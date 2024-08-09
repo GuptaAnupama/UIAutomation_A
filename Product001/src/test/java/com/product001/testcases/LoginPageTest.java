@@ -1,0 +1,111 @@
+package com.product001.testcases;
+
+import java.util.Map;
+
+import org.assertj.core.api.Assertions;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.product001.Constants.URLConstants;
+import com.product001.FrameworkAnnotation.FrameworkAnnotations;
+import com.product001.enums.CategoryType;
+import com.product001.pageobjects.LoginPage;
+import com.product001.pageobjects.ProjectPage;
+
+/**
+ * <p>Contains the tests related to Login page.</p>
+ * 
+ */
+public final class LoginPageTest extends BaseTest {
+
+	/**
+	 * Private constructor to avoid external instantiation
+	 */
+	private LoginPageTest() {}
+
+	/**
+	 * Test Name mentioned here should match the column name "TestName" in excel sheet.
+	 * This is mandatory to run this test. Otherwise it will be ignored.
+	 * The match has to be there in both of the RUNMANAGER and DATA sheet
+	 * Set the authors who have the created the test which will be logged to the reports
+	 * Set the category which this particular test case belongs to
+	 * 
+	 * @param data HashMap containing all the values of test data needed to run the tests
+	 * @throws InterruptedException 
+	 */
+	
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.SMOKE })	
+	@Test
+	public void verifyLoginPageTitle(Map<String, String> data) throws InterruptedException {
+		String expectedLoginPageTitle = new LoginPage().getTitle();
+		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("ConstructivIQ");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyEmailFieldVisibility(Map<String, String> data) throws InterruptedException {
+		boolean flag= new LoginPage().checkEmailPresence(); 
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
+		boolean flag= new LoginPage().checkPasswordPresence(); 
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyLoginButtonVisibility(Map<String, String> data) throws InterruptedException {
+		boolean flag= new LoginPage().checkLoginButtonPresence(); 
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyForgotPasswordVisibilty(Map<String, String> data) throws InterruptedException {
+		boolean flag= new LoginPage().checkForgotPasswordPresence(); 
+		Assertions.assertThat(flag);
+	}
+	
+	
+	
+	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.SMOKE })
+	
+	@Test
+	public void loginTest(Map<String, String> data) throws InterruptedException {
+		String expectedLoginPageTitle = new LoginPage()
+				.enterUsername(data.get("Username")).enterPassword(data.get("Password"))
+				.clickLoginBtn().clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn().getTitle();
+		System.out.println(expectedLoginPageTitle);
+		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("ConstructivIQ");
+	}
+
+	
+	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })
+	
+	@Test
+	public void loginTest(Map<String, String> data) throws InterruptedException {
+		String expectedHomePageURL = new LoginPage()
+				.enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+				.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn().getTitle();
+		
+		System.out.println(expectedHomePageURL);
+		//Condition to handle validation based on valid and invalid test data
+		if(data.get("Username").equalsIgnoreCase("ragini@constructivIQ.com") && data.get("Password").equalsIgnoreCase("Mypassword@001")) {
+			Assertions.assertThat(expectedHomePageURL)
+			.isEqualTo(URLConstants.getHomepageUrl());
+			new ProjectPage().clickOnLoggedinUserIcon().clickOnLogout();
+		} 
+		else {
+			System.out.println("Invalid credentials");
+		}
+	}*/
+}

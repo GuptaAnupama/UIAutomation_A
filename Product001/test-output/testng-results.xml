@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2024-08-09T10:18:17 IST" name="Suite" finished-at="2024-08-09T10:18:29 IST" duration-ms="11566">
+    <groups>
+    </groups>
+    <test started-at="2024-08-09T10:18:17 IST" name="Test" finished-at="2024-08-09T10:18:29 IST" duration-ms="11566">
+      <class name="com.product001.testcases.LoginPageTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:18 IST" name="setUp" finished-at="2024-08-09T10:18:22 IST" duration-ms="3327" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2b03d52f]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:18 IST" name="setUp" finished-at="2024-08-09T10:18:22 IST" duration-ms="3394" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@37e0292a]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2024-08-09T10:18:22 IST" duration-ms="136" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{TestName=verifyEmailFieldVisibility, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyEmailFieldVisibility -->
+        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2024-08-09T10:18:22 IST" duration-ms="71" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{TestName=verifyForgotPasswordVisibilty, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyForgotPasswordVisibilty -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="tearDown" finished-at="2024-08-09T10:18:22 IST" duration-ms="246" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="tearDown" finished-at="2024-08-09T10:18:22 IST" duration-ms="195" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="setUp" finished-at="2024-08-09T10:18:25 IST" duration-ms="2603" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@4af70944]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:22 IST" name="setUp" finished-at="2024-08-09T10:18:25 IST" duration-ms="2653" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@35267fd4]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:25 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2024-08-09T10:18:25 IST" duration-ms="41" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{TestName=verifyLoginButtonVisibility, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLoginButtonVisibility -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:25 IST" name="tearDown" finished-at="2024-08-09T10:18:25 IST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:25 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2024-08-09T10:18:25 IST" duration-ms="14" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{TestName=verifyLoginPageTitle, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLoginPageTitle -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:25 IST" name="tearDown" finished-at="2024-08-09T10:18:25 IST" duration-ms="150" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:25 IST" name="setUp" finished-at="2024-08-09T10:18:29 IST" duration-ms="3838" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@397ef2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:29 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2024-08-09T10:18:29 IST" duration-ms="41" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{TestName=verifyPasswordFieldVisibility, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyPasswordFieldVisibility -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@4cc451f2]" started-at="2024-08-09T10:18:29 IST" name="tearDown" finished-at="2024-08-09T10:18:29 IST" duration-ms="188" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.product001.testcases.LoginPageTest -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>

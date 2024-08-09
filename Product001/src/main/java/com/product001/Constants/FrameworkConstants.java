@@ -1,0 +1,84 @@
+package com.product001.Constants;
+
+import java.time.Duration;
+
+import com.product001.Utils.PropertyUtils;
+import com.product001.enums.ConfigProperties;
+
+/**
+ * Framework Constants holds all the constant values used within the framework.
+ * If some value needs to be changed or modified often, then it should be stored in the property files.
+ */
+
+public final class FrameworkConstants {
+
+	/**
+	 * Private constructor to avoid external instantiation
+	 */
+	
+	private FrameworkConstants() {}
+
+	private static final String RESOURCES_FOLDER_PATH = System.getProperty("user.dir")+"/src/test/resources";
+	private static final String CONFIG_FILE_PATH = RESOURCES_FOLDER_PATH+"/Config/config.properties";
+	private static final String TEST_DATA_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/testdata.xlsx";
+	private static final String TEST_DATA_JSON_PATH = RESOURCES_FOLDER_PATH+"/JSON/data.json";
+	private static final String EXTENT_REPORT_FOLDER_PATH = System.getProperty("user.dir")+"/extent-output/";
+	private static final String RUNNER_MANAGER_SHEET_NAME = "RUNNERMANAGER";
+	private static final String ITERATION_DATA_SHEET_NAME = "DATA";
+	
+	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(15);
+	private static String extentReporFilePath = "";
+
+	public static String getConfigFilePath() {
+		return CONFIG_FILE_PATH;
+	}
+
+	public static Duration getExplicitWaitTime() {
+		return EXPLICIT_WAIT_TIME;
+	}
+
+	public static String getTestDataExcelPath() {
+		return TEST_DATA_EXCEL_PATH;
+	}
+
+	public static String getTestDataJsonPath() {
+		return TEST_DATA_JSON_PATH;
+	}
+
+	public static String getRunnerManagerSheetName() {
+		return RUNNER_MANAGER_SHEET_NAME;
+	}
+	
+	public static String getIterationDataSheetName() {
+		return ITERATION_DATA_SHEET_NAME;
+	}
+	
+	/**
+	 * @return Extent Report path where the index.html file will be generated.
+	 */
+	
+	public static String getExtentReportFilePath() {
+		if(extentReporFilePath.isEmpty()) {
+			extentReporFilePath = createReportPath();
+		}
+		return extentReporFilePath;
+	}
+	
+	
+	public static String getExtentReportFolderPath() {
+		return EXTENT_REPORT_FOLDER_PATH;
+	}
+	
+	/**
+	 * @return If Override reports value in the 
+	 * property file is no,then the timestamp will be appended
+	 */
+	
+	private static String createReportPath() {
+		if(PropertyUtils.getValue(ConfigProperties.OVERRIDEREPORTS).equalsIgnoreCase("no")) {
+			return getExtentReportFolderPath()+System.currentTimeMillis()+"_index.html";
+		} else {
+			return getExtentReportFolderPath()+"index.html";
+		}
+	}
+}
