@@ -6,20 +6,24 @@ import com.product001.enums.WaitStrategy;
 
 public final class ProjectPage extends BasePage {
 
-	private final By linkLoginIcon = By.id("welcome");
-	private final By linkLogout = By.linkText("Logout");
+	private final By userIcon = By.xpath("//span[@class='ant-avatar ant-avatar-circle flex items-center justify-center']");
+	private final By logout = By.xpath("//div[contains(text(),'Logout')]");
+	private final By projectMenuLink = By.linkText("projects");
 
 	public ProjectPage clickOnLoggedinUserIcon() {
-		doClick(linkLoginIcon, WaitStrategy.CLICKABLE, "Welcome Link");
+		doClick(userIcon, WaitStrategy.CLICKABLE, "User Icon");
 		return this;
 	}
 
 	public LoginPage clickOnLogout() {
-		doClick(linkLogout, WaitStrategy.CLICKABLE, "Logout Button");
+		doClick(logout, WaitStrategy.CLICKABLE, "Logout Button");
 		return new LoginPage();
 	}
 	
-	public String getUrl() {
-		return getPageUrl();
+	public boolean checkProjectsMenuPresence() throws InterruptedException {
+		checkPresence(projectMenuLink, WaitStrategy.VISIBLE, "Projects Menu");
+		return true;
 	}
+		
+
 }

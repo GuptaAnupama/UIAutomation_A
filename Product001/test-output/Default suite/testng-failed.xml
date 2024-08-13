@@ -5,8 +5,9 @@
     <classes>
       <class name="com.product001.testcases.LoginPageTest">
         <methods>
+          <include name="loginTestWithInvalidUsername"/>
           <include name="setUp"/>
-          <include name="loginTest"/>
+          <include name="loginTestWithInvalidPassword"/>
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.LoginPageTest -->

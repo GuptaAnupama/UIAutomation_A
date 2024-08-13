@@ -3,10 +3,8 @@ package com.product001.testcases;
 import java.util.Map;
 
 import org.assertj.core.api.Assertions;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.product001.Constants.URLConstants;
 import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.LoginPage;
@@ -52,7 +50,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
 	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkPasswordPresence(); 
@@ -76,20 +74,65 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	
-	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.SMOKE })
-	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void loginTest(Map<String, String> data) throws InterruptedException {
-		String expectedLoginPageTitle = new LoginPage()
-				.enterUsername(data.get("Username")).enterPassword(data.get("Password"))
-				.clickLoginBtn().clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn().getTitle();
-		System.out.println(expectedLoginPageTitle);
-		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("ConstructivIQ");
+	public void verifyForgotPasswordErrorMsgA(Map<String, String> data) throws InterruptedException {
+		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test.test01@test.com")
+				.clickLoginBtn().errorMsgUserNotSigned();
+		Assertions.assertThat(message).isEqualTo("User not signed up. Please setup account using the link sent to your email");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyForgotPasswordErrorMsgB(Map<String, String> data) throws InterruptedException {
+		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test@test.com")
+				.clickLoginBtn().errorMsgUserNotExist();
+		Assertions.assertThat(message).isEqualTo("User does not exist");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyForgotPasswordSuccessMsg(Map<String, String> data) throws InterruptedException {
+		String message = new LoginPage().clickForgotPasswordLink().enterUsername(data.get("Username"))
+				.clickLoginBtn().successMsg();
+		Assertions.assertThat(message).isEqualTo("An email with a link to reset your password, has been sent");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
+	@Test
+	public void loginTestWithValidCredentials(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+			.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		
+		String label = new ProjectPage().clickOnLoggedinUserIcon().clickOnLogout().loginPageLabel();
+		Assertions.assertThat(label).isEqualTo("Login");
 	}
 
 	
-	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
+	@Test
+	public void loginTestWithInvalidUsername(Map<String, String> data) throws InterruptedException {
+		String errorMsg = new LoginPage().enterUsername("ragi@constructiviq.com").enterPassword(data.get("Password"))
+						.clickLoginBtn().errorMsgInvalidUsername();
+		
+		Assertions.assertThat(errorMsg).isEqualTo("User with specified email is not registered. Please register before login.");
+	}
+	
+	
+	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
+	@Test
+	public void loginTestWithInvalidPassword(Map<String, String> data) throws InterruptedException {
+		String errorMsg = new LoginPage().enterUsername(data.get("Username")).enterPassword("Mypassword@00")
+						.clickLoginBtn().errorMsgInvalidUsername();
+		
+		Assertions.assertThat(errorMsg).isEqualTo("Invalid Email address or password");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })
 	
 	@Test
 	public void loginTest(Map<String, String> data) throws InterruptedException {

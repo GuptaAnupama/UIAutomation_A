@@ -12,8 +12,10 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.8</maven.compiler.source>
-	<maven.compiler.target>1.8</maven.compiler.target>
+    	<java.version>8</java.version>
+    	<maven.compiler.source>${java.version}</maven.compiler.source>
+    	<maven.compiler.target>${java.version}</maven.compiler.target>
+    	<maven.compiler.release>${java.version}</maven.compiler.release>
   </properties>
 
   <dependencies>
@@ -37,7 +39,7 @@
 	    <groupId>org.testng</groupId>
 	    <artifactId>testng</artifactId>
 	    <version>7.10.2</version>
-	    <scope>test</scope>
+	    <!-- <scope>test</scope> -->
 	</dependency>
 	
 	<!-- https://mvnrepository.com/artifact/org.apache.poi/poi -->
@@ -110,9 +112,7 @@
 	    <artifactId>selenium-remote-driver</artifactId>
 	    <version>4.23.0</version>
 	</dependency>
-
-	
-	  
+  
   </dependencies>
   
   
@@ -128,7 +128,7 @@
 					</suiteXmlFiles>
 				</configuration>
 			</plugin>
-		</plugins>
+        </plugins>
 	</build>
   
   

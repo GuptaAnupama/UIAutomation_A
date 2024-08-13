@@ -41,7 +41,7 @@ public class ExtentReport {
 			extent.attachReporter(spark);
 			spark.config().setTheme(Theme.DARK);
 			spark.config().setDocumentTitle("CIQ - Automation Testing Report");
-			spark.config().setReportName("Regression Test Result");
+			spark.config().setReportName("Automation Test Results");
 		}
 	}
 

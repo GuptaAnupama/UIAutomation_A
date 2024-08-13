@@ -76,5 +76,8 @@ public class BasePage {
 	}
 	
 	
+	protected String fetchText (By locator, WaitStrategy waitStrategy, String elementName) {
+		return DriverManager.getDriver().findElement(locator).getText();
+	}
 	
 }
