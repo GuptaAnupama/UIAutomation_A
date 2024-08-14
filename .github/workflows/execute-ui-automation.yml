@@ -23,20 +23,10 @@ jobs:
         sudo apt-get install -y maven
 
     - name: Run Maven TestNG Tests
-      run: mvn clean test -DsuiteXmlFile=testng.xml
+      run: |
+        rm -rf ./extent-output/*_index.html
+        mvn clean test -DsuiteXmlFile=testng.xml
       working-directory: ./Product001
-
-    - name: Find Latest HTML Report
-      id: find_report
-      run: |
-        REPORT_FILE=$(ls -t extent-output/*.html | head -1)
-        echo "::set-output name=report::$REPORT_FILE"
-
-    - name: Read HTML Content
-      id: read_html
-      run: |
-        HTML_CONTENT=$(cat "${{ steps.find_report.outputs.report }}")
-        echo "::set-output name=html_content::$HTML_CONTENT"
 
     - name: Configure AWS Credentials
       run: |
@@ -47,7 +37,9 @@ jobs:
     - name: Send Email with SES
       if: always()
       run: |
-        aws ses send-email \
-          --from "your-verified-email@example.com" \
-          --destination "ToAddresses=recipient@example.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='${{ steps.read_html.outputs.html_content }}',Charset=utf-8}}"
+          html_content=$(cat ./extent-output/*_index.html )
+          aws ses send-email \
+            --from "ciq-alerts-non-prod@constructivIQ.com" \
+            --destination "ToAddresses=shrikant@constructivIQ.com" \
+            --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='$html_content',Charset=utf-8}}"
+        working-directory: ./Product001
