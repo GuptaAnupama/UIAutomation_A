@@ -24,6 +24,7 @@ jobs:
 
     - name: Run Maven TestNG Tests
       run: mvn clean test -DsuiteXmlFile=testng.xml
+      working-directory: ./Product001
 
     - name: Archive Test Results
       if: always()
