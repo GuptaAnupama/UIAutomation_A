@@ -47,11 +47,12 @@ jobs:
           # Read HTML content and escape special characters
           html_content=$(< "$REPORT_FILE")
           echo "$html_content" > content.html
-          echo "::set-output name=html-content::$(cat content.html)"
+          echo "html-content=$(cat content.html)" >> $GITHUB_ENV
         else
           echo "No HTML report found."
           exit 1
         fi
+
 
     - name: Send Test Report via Email
       run: |
