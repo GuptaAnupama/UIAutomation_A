@@ -37,9 +37,9 @@ jobs:
     - name: Send Email with SES
       if: always()
       run: |
+          cd Product001
           html_content=$(cat ./extent-output/*_index.html )
           aws ses send-email \
             --from "ciq-alerts-non-prod@constructivIQ.com" \
             --destination "ToAddresses=shrikant@constructivIQ.com" \
             --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='$html_content',Charset=utf-8}}"
-        working-directory: ./Product001
