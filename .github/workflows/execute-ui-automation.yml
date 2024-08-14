@@ -22,24 +22,19 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y maven
 
-    - name: Run Maven TestNG Tests
-      run: |
-        rm -rf ./extent-output/*_index.html
-        mvn clean test -DsuiteXmlFile=testng.xml
-      working-directory: ./Product001
-
     - name: Configure AWS Credentials
       run: |
         aws configure set aws_access_key_id "${{ secrets.AWS_ACCESS_KEY_ID }}"
         aws configure set aws_secret_access_key "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
         aws configure set region "${{ vars.AWS_REGION }}"
 
-    - name: Send Email with SES
-      if: always()
+    - name: Run Maven TestNG Tests
       run: |
-          cd Product001
-          html_content=$(cat ./extent-output/*_index.html )
-          aws ses send-email \
-            --from "ciq-alerts-non-prod@constructivIQ.com" \
-            --destination "ToAddresses=shrikant@constructivIQ.com" \
-            --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='$html_content',Charset=utf-8}}"
+        rm -rf ./extent-output/*_index.html
+        mvn clean test -DsuiteXmlFile=testng.xml
+        html_content=$(cat ./extent-output/*_index.html )
+        aws ses send-email \
+          --from "ciq-alerts-non-prod@constructivIQ.com" \
+          --destination "ToAddresses=shrikant@constructivIQ.com" \
+          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='$html_content',Charset=utf-8}}"
+      working-directory: ./Product001
