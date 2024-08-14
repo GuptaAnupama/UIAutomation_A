@@ -28,15 +28,58 @@ jobs:
         aws configure set aws_secret_access_key "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
         aws configure set region "${{ vars.AWS_REGION }}"
 
+    # - name: Run Maven TestNG Tests
+    #   run: |
+    #     rm -rf ./extent-output/*_index.html
+    #     mvn -q clean test -DsuiteXmlFile=testng.xml
+    #     ls -l ./extent-output/*_index.html
+    #     html_content=$(cat ./extent-output/*_index.html )
+    #     #echo "-----------------$html_content"
+    #     aws ses send-email \
+    #       --from "ciq-alerts-non-prod@constructivIQ.com" \
+    #       --destination "ToAddresses=shrikant@constructivIQ.com" \
+    #       --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=\"$html_content\",Charset=utf-8}}"
+    #   working-directory: ./Product001
+
+
     - name: Run Maven TestNG Tests
       run: |
+        # Remove any existing report
         rm -rf ./extent-output/*_index.html
+
+        # Run the tests
         mvn -q clean test -DsuiteXmlFile=testng.xml
-        ls -l ./extent-output/*_index.html
-        html_content=$(cat ./extent-output/*_index.html )
-        #echo "-----------------$html_content"
-        aws ses send-email \
-          --from "ciq-alerts-non-prod@constructivIQ.com" \
-          --destination "ToAddresses=shrikant@constructivIQ.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=\"$html_content\",Charset=utf-8}}"
+
+        # Find the latest HTML report
+        ATTACHMENT_FILE=$(ls ./extent-output/*_index.html | head -n 1)
+        ATTACHMENT_NAME=$(basename "$ATTACHMENT_FILE")
+
+        # Create a MIME email message with the HTML report as an attachment
+        EMAIL_CONTENT=$(cat <<EOF
+From: ciq-alerts-non-prod@constructivIQ.com
+To: shrikant@constructivIQ.com
+Subject: Maven Test Results
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="NextPart"
+
+--NextPart
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Please find the test results attached.
+
+--NextPart
+Content-Type: text/html; name="$ATTACHMENT_NAME"
+Content-Description: $ATTACHMENT_NAME
+Content-Disposition: attachment; filename="$ATTACHMENT_NAME"; size=$(stat --format=%s "$ATTACHMENT_FILE")
+Content-Transfer-Encoding: base64
+
+$(base64 "$ATTACHMENT_FILE")
+
+--NextPart--
+EOF
+        )
+
+        # Send the email with SES
+        echo "$EMAIL_CONTENT" | aws ses send-raw-email --raw-message Data="$(cat)"
       working-directory: ./Product001
