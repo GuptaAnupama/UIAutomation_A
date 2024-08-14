@@ -122,7 +122,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
 	@Test
 	public void loginTestWithInvalidPassword(Map<String, String> data) throws InterruptedException {
 		String errorMsg = new LoginPage().enterUsername(data.get("Username")).enterPassword("Mypassword@00")
@@ -132,7 +132,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })
+	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })
 	
 	@Test
 	public void loginTest(Map<String, String> data) throws InterruptedException {
