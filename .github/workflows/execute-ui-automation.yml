@@ -33,10 +33,10 @@ jobs:
         rm -rf ./extent-output/*_index.html
         mvn -q clean test -DsuiteXmlFile=testng.xml
         ls -l ./extent-output/*_index.html
-        html_content=$(cat ./extent-output/*_index.html )
+        html_content=$(cat ./extent-output/*_index.html  | sed -e 's/"/\\"/g' -e 's/$/\\n/g' )
         #echo "-----------------$html_content"
         aws ses send-email \
           --from "ciq-alerts-non-prod@constructivIQ.com" \
           --destination "ToAddresses=shrikant@constructivIQ.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='$html_content',Charset=utf-8}}"
+          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=\"$html_content\",Charset=utf-8}}"
       working-directory: ./Product001
