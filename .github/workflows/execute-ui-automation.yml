@@ -32,23 +32,35 @@ jobs:
       run: |
         # Clean up any existing reports
         rm -rf ./extent-output/*_index.html
-        
         # Run the tests
         mvn -q clean test -DsuiteXmlFile=testng.xml
         
-        # List the generated HTML report
-        ls -l ./extent-output/*_index.html
-        
+      working-directory: ./Product001
+
+
+    - name: Read HTML Report
+      id: read-html
+      run: |
         # Find the latest HTML report
-        ATTACHMENT_FILE=$(ls ./extent-output/*_index.html | head -n 1)
-        ATTACHMENT_NAME=$(basename "$ATTACHMENT_FILE")
-        echo "Report file: $ATTACHMENT_NAME"
-        html_content=$(< "$ATTACHMENT_FILE")
-        escaped_html_content=$(echo "$html_content" | jq -Rs .)
-        
-        # Send the HTML content in the body of the email using file redirection
+        REPORT_FILE=$(ls ./Product001/extent-output/*_index.html | head -n 1)
+        if [ -f "$REPORT_FILE" ]; then
+          # Read HTML content and escape special characters
+          html_content=$(< "$REPORT_FILE")
+          echo "$html_content" > content.html
+          echo "::set-output name=html-content::$(cat content.html)"
+        else
+          echo "No HTML report found."
+          exit 1
+        fi
+
+    - name: Send Test Report via Email
+      run: |
+        # Send the HTML content via AWS SES
         aws ses send-email \
           --from "ciq-alerts-non-prod@constructivIQ.com" \
           --destination "ToAddresses=shrikant@constructivIQ.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=$escaped_html_content,Charset=utf-8}}"
-      working-directory: ./Product001
+          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=${{ steps.read-html.outputs.html-content }},Charset=utf-8}}"
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        AWS_REGION: ${{ vars.AWS_REGION }}
