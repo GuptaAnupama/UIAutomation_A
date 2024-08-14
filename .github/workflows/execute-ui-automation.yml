@@ -17,12 +17,10 @@ jobs:
         java-version: '11'
         distribution: 'temurin'  # 'adoptopenjdk' is also valid, 'temurin' is the new name
 
-
-    - name: Set up Maven
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'maven'
-        maven-version: '3.8.5'
+    - name: Install Maven
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y maven
 
     - name: Run Maven TestNG Tests
       run: mvn clean test -DsuiteXmlFile=testng.xml
