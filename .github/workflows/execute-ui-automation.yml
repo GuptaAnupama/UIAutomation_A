@@ -43,10 +43,12 @@ jobs:
         ATTACHMENT_FILE=$(ls ./extent-output/*_index.html | head -n 1)
         ATTACHMENT_NAME=$(basename "$ATTACHMENT_FILE")
         echo "Report file: $ATTACHMENT_NAME"
+        html_content=$(< "$ATTACHMENT_FILE")
+        escaped_html_content=$(echo "$html_content" | jq -Rs .)
         
         # Send the HTML content in the body of the email using file redirection
         aws ses send-email \
           --from "ciq-alerts-non-prod@constructivIQ.com" \
           --destination "ToAddresses=shrikant@constructivIQ.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=$(< ./extent-output/$ATTACHMENT_NAME),Charset=utf-8}}"
+          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=$escaped_html_content,Charset=utf-8}}"
       working-directory: ./Product001
