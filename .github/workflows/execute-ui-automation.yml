@@ -26,9 +26,28 @@ jobs:
       run: mvn clean test -DsuiteXmlFile=testng.xml
       working-directory: ./Product001
 
-    - name: Archive Test Results
+    - name: Find Latest HTML Report
+      id: find_report
+      run: |
+        REPORT_FILE=$(ls -t extent-output/*.html | head -1)
+        echo "::set-output name=report::$REPORT_FILE"
+
+    - name: Read HTML Content
+      id: read_html
+      run: |
+        HTML_CONTENT=$(cat "${{ steps.find_report.outputs.report }}")
+        echo "::set-output name=html_content::$HTML_CONTENT"
+
+    - name: Configure AWS Credentials
+      run: |
+        aws configure set aws_access_key_id "${{ secrets.AWS_ACCESS_KEY_ID }}"
+        aws configure set aws_secret_access_key "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+        aws configure set region "${{ vars.AWS_REGION }}"
+
+    - name: Send Email with SES
       if: always()
-      uses: actions/upload-artifact@v3
-      with:
-        name: test-results
-        path: target/surefire-reports/
+      run: |
+        aws ses send-email \
+          --from "your-verified-email@example.com" \
+          --destination "ToAddresses=recipient@example.com" \
+          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data='${{ steps.read_html.outputs.html_content }}',Charset=utf-8}}"
