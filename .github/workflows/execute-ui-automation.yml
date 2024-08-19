@@ -1,5 +1,7 @@
 name: execute-ui-automation
 on:
+  schedule:
+    - cron: '30 18 * * 1-5'
   workflow_dispatch:
 
 jobs:
@@ -34,34 +36,61 @@ jobs:
         rm -rf ./extent-output/*_index.html
         # Run the tests
         mvn -q clean test -DsuiteXmlFile=testng.xml
-        
       working-directory: ./Product001
 
 
-    - name: Read HTML Report
-      id: read-html
+    - name: email HTML Report
+      id: email-html-report
       run: |
         # Find the latest HTML report
         REPORT_FILE=$(ls ./Product001/extent-output/*_index.html | head -n 1)
         if [ -f "$REPORT_FILE" ]; then
-          # Read HTML content and escape special characters
-          html_content=$(< "$REPORT_FILE")
-          echo "$html_content" > content.html
-          echo "html-content=$(cat content.html)" >> $GITHUB_ENV
+          FROM_EMAIL="ciq-alerts-non-prod@constructivIQ.com"
+          TO_EMAIL="shrikant@constructivIQ.com"
+          SUBJECT="UI Automation test results"
+          FILENAME="$REPORT_FILE"
+          FILE_PATH="$REPORT_FILE"
+          TMP_EMAIL_FILE="email.txt"
+          base64_encoded=$(base64 -w 0 "$REPORT_FILE")
+          cat > "$TMP_EMAIL_FILE" <<EOF
+          From: $FROM_EMAIL
+          To: $TO_EMAIL
+          Subject: $SUBJECT
+          MIME-Version: 1.0
+          Content-Type: multipart/mixed; boundary="simple-boundary"
+
+          --simple-boundary
+          Content-Type: text/plain; charset="UTF-8"
+          Content-Transfer-Encoding: 7bit
+
+          Hello,
+
+          Please find the HTML attachment below.
+
+          --simple-boundary
+          Content-Type: text/html; name="$FILENAME"
+          Content-Transfer-Encoding: base64
+          Content-Disposition: attachment; filename="$FILENAME"
+
+          $base64_encoded
+
+          --simple-boundary--
+          EOF
+
+          # Ensure the file uses correct Unix-style line endings
+          sed -i 's/\r$//' "$TMP_EMAIL_FILE"
+
+          # Send the email using AWS SES
+          aws ses send-raw-email --raw-message file://"$TMP_EMAIL_FILE"
+
+          # Clean up the temporary email file
+          rm "$TMP_EMAIL_FILE"
         else
           echo "No HTML report found."
           exit 1
         fi
-
-
-    - name: Send Test Report via Email
-      run: |
-        # Send the HTML content via AWS SES
-        aws ses send-email \
-          --from "ciq-alerts-non-prod@constructivIQ.com" \
-          --destination "ToAddresses=shrikant@constructivIQ.com" \
-          --message "Subject={Data=Maven Test Results,Charset=utf-8},Body={Html={Data=${{ steps.read-html.outputs.html-content }},Charset=utf-8}}"
       env:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
