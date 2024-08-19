@@ -68,9 +68,9 @@ jobs:
           Please find the HTML attachment below.
 
           --simple-boundary
-          Content-Type: text/html; name="$FILENAME"
+          Content-Type: text/html; name="$REPORT_FILE"
           Content-Transfer-Encoding: base64
-          Content-Disposition: attachment; filename="$FILENAME"
+          Content-Disposition: attachment; filename="$REPORT_FILE"
 
           $base64_encoded
 
