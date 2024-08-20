@@ -39,52 +39,13 @@ jobs:
       working-directory: ./Product001
 
 
-    - name: email HTML Report
-      id: email-html-report
+    - name: Read HTML Report
+      id: read-html
       run: |
         # Find the latest HTML report
         REPORT_FILE=$(ls ./Product001/extent-output/*_index.html | head -n 1)
         if [ -f "$REPORT_FILE" ]; then
-          FROM_EMAIL="ciq-alerts-non-prod@constructivIQ.com"
-          TO_EMAIL="shrikant@constructivIQ.com"
-          SUBJECT="UI Automation test results"
-          FILENAME="$REPORT_FILE"
-          FILE_PATH="$REPORT_FILE"
-          TMP_EMAIL_FILE="email.txt"
-          base64_encoded=$(base64 -w 0 "$REPORT_FILE")
-          cat > "$TMP_EMAIL_FILE" <<EOF
-          From: $FROM_EMAIL
-          To: $TO_EMAIL
-          Subject: $SUBJECT
-          MIME-Version: 1.0
-          Content-Type: multipart/mixed; boundary="simple-boundary"
-
-          --simple-boundary
-          Content-Type: text/plain; charset="UTF-8"
-          Content-Transfer-Encoding: 7bit
-
-          Hello,
-
-          Please find the HTML attachment below.
-
-          --simple-boundary
-          Content-Type: text/html; name="$REPORT_FILE"
-          Content-Transfer-Encoding: base64
-          Content-Disposition: attachment; filename="$REPORT_FILE"
-
-          $base64_encoded
-
-          --simple-boundary--
-          EOF
-
-          # Ensure the file uses correct Unix-style line endings
-          sed -i 's/\r$//' "$TMP_EMAIL_FILE"
-
-          # Send the email using AWS SES
-          aws ses send-raw-email --raw-message file://"$TMP_EMAIL_FILE"
-
-          # Clean up the temporary email file
-          rm "$TMP_EMAIL_FILE"
+          python3 ./py/email-report.py  "ciq-alerts-non-prod@constructivIQ.com" "ciq-alerts-non-prod@constructivIQ.com" "UI automation test result" "Please see the attached test report of UI automation tests." $REPORT_FILE
         else
           echo "No HTML report found."
           exit 1
