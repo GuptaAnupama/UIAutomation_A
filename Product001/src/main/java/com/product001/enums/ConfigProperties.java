@@ -17,6 +17,7 @@ package com.product001.enums;
 		FAILEDTESTRETRYCOUNT,
 		RUNMODE,
 		AUTOREPORTOPEN,
+		HEADMODE
 		
 	}
 
