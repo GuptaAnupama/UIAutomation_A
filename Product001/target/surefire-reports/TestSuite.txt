@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: TestSuite
 -------------------------------------------------------------------------------
-Tests run: 11, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 122.8 s <<< FAILURE! -- in TestSuite
-com.product001.testcases.LoginPageTest.loginTestWithInvalidPassword[{TestName=loginTestWithInvalidPassword, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 5.698 s <<< FAILURE!
+Tests run: 11, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 124.6 s <<< FAILURE! -- in TestSuite
+com.product001.testcases.LoginPageTest.loginTestWithInvalidPassword[{TestName=loginTestWithInvalidPassword, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 5.726 s <<< FAILURE!
 org.openqa.selenium.NoSuchElementException: 
 no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
   (Session info: chrome=127.0.6533.120)
@@ -10,9 +10,9 @@ For documentation on this error, please visit: https://www.selenium.dev/document
 Build info: version: '4.22.0', revision: 'c5f3146703*'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [07866ffbcbce771ba94ed7bfa2b4cf65, findElement {using=xpath, value=//div[@class='ant-modal-confirm-content']}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63226}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63226/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 07866ffbcbce771ba94ed7bfa2b4cf65
+Command: [bb0a55badc78fd777b149cf9372bf4ed, findElement {using=xpath, value=//div[@class='ant-modal-confirm-content']}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64332}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64332/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: bb0a55badc78fd777b149cf9372bf4ed
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -41,7 +41,7 @@ Session ID: 07866ffbcbce771ba94ed7bfa2b4cf65
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-com.product001.testcases.LoginPageTest.loginTestWithInvalidUsername[{TestName=loginTestWithInvalidUsername, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 5.715 s <<< FAILURE!
+com.product001.testcases.LoginPageTest.loginTestWithInvalidUsername[{TestName=loginTestWithInvalidUsername, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 5.729 s <<< FAILURE!
 org.openqa.selenium.NoSuchElementException: 
 no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
   (Session info: chrome=127.0.6533.120)
@@ -49,9 +49,9 @@ For documentation on this error, please visit: https://www.selenium.dev/document
 Build info: version: '4.22.0', revision: 'c5f3146703*'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [b3d39276c9d187d4ec52c8357ca7e870, findElement {using=xpath, value=//div[@class='ant-modal-confirm-content']}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63225}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63225/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b3d39276c9d187d4ec52c8357ca7e870
+Command: [17592d0d4f3e656d25c7ac75d0b64578, findElement {using=xpath, value=//div[@class='ant-modal-confirm-content']}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64331}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64331/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 17592d0d4f3e656d25c7ac75d0b64578
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -80,7 +80,7 @@ Session ID: b3d39276c9d187d4ec52c8357ca7e870
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgA[{TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.407 s <<< FAILURE!
+com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgA[{TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.950 s <<< FAILURE!
 org.openqa.selenium.NoSuchElementException: 
 no such element: Unable to locate element: {"method":"xpath","selector":"//span[contains(text(),'User not signed up. Please setup account using the link sent to your email')]"}
   (Session info: chrome=127.0.6533.120)
@@ -88,9 +88,9 @@ For documentation on this error, please visit: https://www.selenium.dev/document
 Build info: version: '4.22.0', revision: 'c5f3146703*'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [eca8ef1753bbe769c7a9573c83a41577, findElement {using=xpath, value=//span[contains(text(),'User not signed up. Please setup account using the link sent to your email')]}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63311}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63311/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: eca8ef1753bbe769c7a9573c83a41577
+Command: [30f8bcda31886bed96dc05f7417a8d95, findElement {using=xpath, value=//span[contains(text(),'User not signed up. Please setup account using the link sent to your email')]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64435}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64435/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 30f8bcda31886bed96dc05f7417a8d95
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -119,7 +119,7 @@ Session ID: eca8ef1753bbe769c7a9573c83a41577
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgB[{TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.450 s <<< FAILURE!
+com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgB[{TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.265 s <<< FAILURE!
 org.openqa.selenium.NoSuchElementException: 
 no such element: Unable to locate element: {"method":"xpath","selector":"//span[contains(text(),'User does not exist')]"}
   (Session info: chrome=127.0.6533.120)
@@ -127,9 +127,9 @@ For documentation on this error, please visit: https://www.selenium.dev/document
 Build info: version: '4.22.0', revision: 'c5f3146703*'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [ee7dcd4afe561729bb90b037cceee486, findElement {using=xpath, value=//span[contains(text(),'User does not exist')]}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63339}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63339/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: ee7dcd4afe561729bb90b037cceee486
+Command: [ce0e0feab273490a7d07d289cc445e1f, findElement {using=xpath, value=//span[contains(text(),'User does not exist')]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64466}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64466/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ce0e0feab273490a7d07d289cc445e1f
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -158,7 +158,7 @@ Session ID: ee7dcd4afe561729bb90b037cceee486
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
 
-com.product001.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg[{TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.468 s <<< FAILURE!
+com.product001.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg[{TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Subscription=Auto_Sub_1, Username=ragini@constructivIQ.com, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 6.289 s <<< FAILURE!
 org.openqa.selenium.NoSuchElementException: 
 no such element: Unable to locate element: {"method":"xpath","selector":"//span[contains(text(),'An email with a link to reset your password, has b')]"}
   (Session info: chrome=127.0.6533.120)
@@ -166,9 +166,9 @@ For documentation on this error, please visit: https://www.selenium.dev/document
 Build info: version: '4.22.0', revision: 'c5f3146703*'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [b3abe05b240a6e9c830f1a048bf0dbcc, findElement {using=xpath, value=//span[contains(text(),'An email with a link to reset your password, has b')]}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63353}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63353/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: b3abe05b240a6e9c830f1a048bf0dbcc
+Command: [d193223b536c2f93b32059ad0a4db097, findElement {using=xpath, value=//span[contains(text(),'An email with a link to reset your password, has b')]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 127.0.6533.120, chrome: {chromedriverVersion: 127.0.6533.119 (bdef6783a05..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64478}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64478/devtoo..., se:cdpVersion: 127.0.6533.120, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: d193223b536c2f93b32059ad0a4db097
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
