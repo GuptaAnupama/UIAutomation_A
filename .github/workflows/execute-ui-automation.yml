@@ -49,7 +49,7 @@ jobs:
           python3 ./py/email-report.py  "ciq-alerts-non-prod@constructivIQ.com" "ciq-alerts-non-prod@constructivIQ.com" "UI automation test result" "Please see the attached test report of UI automation tests." $REPORT_FILE
         else
           echo "No HTML report found."
-          aws ses send-email --from ciq-alerts-non-prod@constructivIQ.com --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=\"<html><body><p>The UI automation run has failed, please check the workflow logs. </a>.</p></body></html>\",Charset=UTF-8}}" --region us-east-1
+          aws ses send-email --from ciq-alerts-non-prod@constructivIQ.com --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=\"<html><body><p>The UI automation run has failed, please check the workflow logs </a>.</p></body></html>\",Charset=UTF-8}}" --region us-east-1
           exit 1
         fi
       env:
