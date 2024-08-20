@@ -10,13 +10,13 @@
     <classes>
       <class name="com.product001.testcases.LoginPageTest">
         <methods>
-          <include name="verifyLoginButtonVisibility"/>
+          <include name="loginTestWithInvalidUsername" invocation-numbers="0"/>
           <include name="setUp"/>
-          <include name="verifyForgotPasswordVisibilty"/>
-          <include name="verifyLoginPageTitle"/>
-          <include name="verifyPasswordFieldVisibility"/>
-          <include name="verifyEmailFieldVisibility"/>
+          <include name="verifyForgotPasswordErrorMsgB" invocation-numbers="0"/>
+          <include name="loginTestWithInvalidPassword" invocation-numbers="0"/>
           <include name="tearDown"/>
+          <include name="verifyForgotPasswordErrorMsgA" invocation-numbers="0"/>
+          <include name="verifyForgotPasswordSuccessMsg" invocation-numbers="0"/>
         </methods>
       </class> <!-- com.product001.testcases.LoginPageTest -->
     </classes>

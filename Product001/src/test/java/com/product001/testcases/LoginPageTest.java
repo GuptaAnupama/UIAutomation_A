@@ -50,7 +50,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
 	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkPasswordPresence(); 
@@ -119,13 +119,14 @@ public final class LoginPageTest extends BaseTest {
 						.clickLoginBtn().errorMsgInvalidUsername();
 		
 		Assertions.assertThat(errorMsg).isEqualTo("User with specified email is not registered. Please register before login.");
+		
 	}
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
 	@Test
 	public void loginTestWithInvalidPassword(Map<String, String> data) throws InterruptedException {
-		String errorMsg = new LoginPage().enterUsername(data.get("Username")).enterPassword("Mypassword@00")
+		String errorMsg = new LoginPage().enterUsername(data.get("Username")).enterPassword("1234567")
 						.clickLoginBtn().errorMsgInvalidUsername();
 		
 		Assertions.assertThat(errorMsg).isEqualTo("Invalid Email address or password");

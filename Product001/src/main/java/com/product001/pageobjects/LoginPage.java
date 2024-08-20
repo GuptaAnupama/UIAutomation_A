@@ -83,36 +83,36 @@ public final class LoginPage extends BasePage {
 	
 		
 	public String errorMsgUserNotSigned() throws InterruptedException {
-		Thread.sleep(2000);
-		return fetchText(unSignedUserErrMsgA, WaitStrategy.VISIBLE, "Error Message - User not signed up");
+		Thread.sleep(3000);
+		return fetchText(unSignedUserErrMsgA, WaitStrategy.PRESENCE, "Error Message - User not signed up");
 	}
 	
 	
 	public String errorMsgUserNotExist() throws InterruptedException {
-		Thread.sleep(2000);
-		return fetchText(unSignedUserErrMsgB, WaitStrategy.VISIBLE, "Error Message - User does not exists");
+		Thread.sleep(3000);
+		return fetchText(unSignedUserErrMsgB, WaitStrategy.PRESENCE, "Error Message - User does not exists");
 	}
 	
 	
 	public String successMsg() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return fetchText(successEmailMsg, WaitStrategy.VISIBLE, "An email with a link to reset your password, has been sent");
 	}
 	
 	
 	public String loginPageLabel() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return fetchText(loginLabel, WaitStrategy.VISIBLE, "Login Label");
 	}
 	
 	public String errorMsgInvalidUsername() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return fetchText(invalidUsername, WaitStrategy.VISIBLE, "Error Message - Invalid username");
 	}
 	
 	
 	public String errorMsgInvalidPassword() throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return fetchText(invalidPassword, WaitStrategy.VISIBLE, "Error Message - Invalid Password");
 	}
 	
