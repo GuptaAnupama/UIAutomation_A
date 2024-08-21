@@ -58,8 +58,9 @@ public final class ProjectPage extends BasePage {
 		return this;
 	}
 
-	public LoginPage clickOnLogout() {
+	public LoginPage clickOnLogout() throws InterruptedException {
 		doClick(logout, WaitStrategy.CLICKABLE, "Logout Button");
+		Thread.sleep(2000);
 		return new LoginPage();
 	}
 	
