@@ -67,15 +67,15 @@ public final class LoginPage extends BasePage {
 		return this;
 	}
 	
-	public LoginPage clickContinueBtn() {
+	public void clickContinueBtn() throws InterruptedException {
 		doClick(continueButton, WaitStrategy.CLICKABLE, "Continue Button");
-		return this;
+		Thread.sleep(2000);
 	}
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
 		doClick(subscrptionSearch, WaitStrategy.CLICKABLE, "Subscription Search");
-		Thread.sleep(2000);
-		doSelectDropdownValue(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
+		Thread.sleep(1000);
+		doSelectFromMultiple(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
 		return this;
 	}
 	

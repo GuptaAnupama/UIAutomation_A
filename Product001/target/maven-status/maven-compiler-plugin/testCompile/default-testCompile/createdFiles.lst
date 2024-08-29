@@ -1,4 +1,5 @@
 com\product001\testcases\LoginPageTest.class
 com\product001\testcases\ProjectPageTest.class
 com\product001\testcases\BaseTest.class
+com\product001\testcases\DashboardTest.class
 com\product001\testcases\Sample.class

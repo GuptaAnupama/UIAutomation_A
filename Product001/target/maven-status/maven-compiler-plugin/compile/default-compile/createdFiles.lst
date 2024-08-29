@@ -8,8 +8,10 @@ com\product001\Listeners\RetryFailedTests.class
 com\product001\Driver\Drivers.class
 com\product001\Factories\DriverFactory.class
 com\product001\Factories\ExplicitWaitFactory.class
+com\product001\pageobjects\DashboardPage.class
 com\product001\Utils\ExcelUtils.class
 com\product001\enums\ConfigProperties.class
+com\product001\pageobjects\SubmittalsPage.class
 com\product001\Driver\DriverManager.class
 com\product001\Constants\FrameworkConstants.class
 com\product001\FrameworkAnnotation\FrameworkAnnotations.class

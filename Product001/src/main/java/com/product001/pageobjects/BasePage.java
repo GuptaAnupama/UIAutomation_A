@@ -58,12 +58,12 @@ public class BasePage {
 	}
 
 	
-	protected void doSelectDropdownValue(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void doSelectFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
 					Thread.sleep(1000);
-					elm.click();
+					elm.click();			
 				}
 			}
 		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
@@ -72,12 +72,37 @@ public class BasePage {
 	
 	protected void checkPresence(By locator, WaitStrategy waitStrategy, String elementName) {
 		DriverManager.getDriver().findElement(locator).isDisplayed();
-		ExtentLogger.pass(elementName +"is displayed", true);
+		ExtentLogger.pass(elementName + " is displayed", true);
+	}
+	
+	
+	protected void checkPresenceInMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		boolean flag = false;
+		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
+		for(WebElement elm: subOptions) {
+			if(elm.getText().equalsIgnoreCase(inputText)) {
+				Thread.sleep(1000);
+				flag = true;
+			}
+		}
+		ExtentLogger.pass(elementName +" is displayed", flag);
 	}
 	
 	
 	protected String fetchText (By locator, WaitStrategy waitStrategy, String elementName) {
 		return DriverManager.getDriver().findElement(locator).getText();
+	}
+	
+	
+	protected String randomValues() {
+		String text = ("TestName" + "_" + (int)(Math.random()*10000));
+		return text;
+	}
+	
+	protected void doRandomInput(By locator, WaitStrategy waitStrategy, String elementName) {
+		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		elem.sendKeys("Testdata" + "_" + (int)(Math.random()*10000));
+		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
 }

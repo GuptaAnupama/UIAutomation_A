@@ -12,6 +12,7 @@
 	<test thread-count="2" name="Test" parallel="methods">
 		<classes>
 			<class name="com.product001.testcases.LoginPageTest" />
+			<class name="com.product001.testcases.ProjectPageTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

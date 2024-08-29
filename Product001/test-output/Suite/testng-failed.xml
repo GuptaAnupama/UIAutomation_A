@@ -10,9 +10,9 @@
     <classes>
       <class name="com.product001.testcases.LoginPageTest">
         <methods>
-          <include name="loginTestWithValidCredentials" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
+          <include name="verifyForgotPasswordSuccessMsg" invocation-numbers="0"/>
         </methods>
       </class> <!-- com.product001.testcases.LoginPageTest -->
     </classes>

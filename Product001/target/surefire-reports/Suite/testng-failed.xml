@@ -8,13 +8,20 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
+      <class name="com.product001.testcases.ProjectPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifyNewProjectCreation" invocation-numbers="0"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.product001.testcases.ProjectPageTest -->
       <class name="com.product001.testcases.LoginPageTest">
         <methods>
           <include name="loginTestWithInvalidUsername" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="verifyForgotPasswordErrorMsgB" invocation-numbers="0"/>
-          <include name="loginTestWithInvalidPassword" invocation-numbers="0"/>
           <include name="tearDown"/>
+          <include name="loginTestWithInvalidPassword" invocation-numbers="0"/>
           <include name="verifyForgotPasswordErrorMsgA" invocation-numbers="0"/>
           <include name="verifyForgotPasswordSuccessMsg" invocation-numbers="0"/>
         </methods>

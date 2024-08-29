@@ -17,8 +17,10 @@ D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Liste
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Listeners\MethodInterceptor.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Listeners\RetryFailedTests.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\pageobjects\BasePage.java
+D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\pageobjects\DashboardPage.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\pageobjects\LoginPage.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\pageobjects\ProjectPage.java
+D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\pageobjects\SubmittalsPage.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Reports\ExtentLogger.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Reports\ExtentManager.java
 D:\CIQ\Office\QA\eclipse-workspace\Product001\src\main\java\com\product001\Reports\ExtentReport.java
