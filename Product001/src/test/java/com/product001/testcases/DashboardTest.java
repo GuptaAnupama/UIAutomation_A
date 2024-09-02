@@ -36,7 +36,7 @@ public final class DashboardTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
+	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -49,7 +49,7 @@ public final class DashboardTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifyMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
+	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -62,7 +62,7 @@ public final class DashboardTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
+	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -75,7 +75,7 @@ public final class DashboardTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifyReportsLinkPresence(Map<String, String> data) throws InterruptedException {
+	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -88,7 +88,7 @@ public final class DashboardTest extends BaseTest {
 
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySettingsLinkPresence(Map<String, String> data) throws InterruptedException {
+	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -101,7 +101,7 @@ public final class DashboardTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySubmittalsPageNavigation(Map<String, String> data) throws InterruptedException {
+	public void verifyDSubmittalsPageNavigation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
