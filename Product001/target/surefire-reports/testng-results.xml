@@ -1,793 +1,797 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="18" passed="12" failed="6" skipped="0">
+<testng-results ignored="0" total="30" passed="30" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-08-29T21:44:52 IST" name="Suite" finished-at="2024-08-29T21:49:31 IST" duration-ms="279209">
+  <suite started-at="2024-09-02T10:25:58 IST" name="Suite" finished-at="2024-09-02T10:27:54 IST" duration-ms="116256">
     <groups>
     </groups>
-    <test started-at="2024-08-29T21:44:52 IST" name="Test" finished-at="2024-08-29T21:49:31 IST" duration-ms="279209">
+    <test started-at="2024-09-02T10:25:58 IST" name="Test" finished-at="2024-09-02T10:27:54 IST" duration-ms="116256">
       <class name="com.product001.testcases.ProjectPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:46:55 IST" name="setUp" finished-at="2024-08-29T21:47:11 IST" duration-ms="16497" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:27 IST" name="setUp" finished-at="2024-09-02T10:26:29 IST" duration-ms="2100" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@6917bb4]]>
+                <![CDATA[[Ljava.lang.Object;@7661b5a]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:46:59 IST" name="setUp" finished-at="2024-08-29T21:47:12 IST" duration-ms="13199" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:29 IST" name="setUp" finished-at="2024-09-02T10:26:31 IST" duration-ms="2168" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@6ed16657]]>
+                <![CDATA[[Ljava.lang.Object;@7c36db44]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyAddProjectBtnPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:11 IST" name="verifyAddProjectBtnPresence" description="To verify the presence of Add Project button" data-provider="getData" finished-at="2024-08-29T21:47:33 IST" duration-ms="21432" status="PASS">
+        <test-method signature="verifyAddProjectBtnPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:29 IST" name="verifyAddProjectBtnPresence" description="To verify the presence of Add Project button" data-provider="getData" finished-at="2024-09-02T10:26:37 IST" duration-ms="8199" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyAddProjectBtnPresence -->
-        <test-method signature="verifyCompaniesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:12 IST" name="verifyCompaniesLinkPresence" description="To verify the presence of Companies link" data-provider="getData" finished-at="2024-08-29T21:47:34 IST" duration-ms="21381" status="PASS">
+        <test-method signature="verifyCompaniesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:31 IST" name="verifyCompaniesLinkPresence" description="To verify the presence of Companies link" data-provider="getData" finished-at="2024-09-02T10:26:39 IST" duration-ms="8183" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyCompaniesLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:33 IST" name="tearDown" finished-at="2024-08-29T21:47:33 IST" duration-ms="132" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:37 IST" name="tearDown" finished-at="2024-09-02T10:26:38 IST" duration-ms="136" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:33 IST" name="setUp" finished-at="2024-08-29T21:47:50 IST" duration-ms="16633" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:38 IST" name="setUp" finished-at="2024-09-02T10:26:40 IST" duration-ms="2124" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@1442f788]]>
+                <![CDATA[[Ljava.lang.Object;@65c33b92]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:34 IST" name="tearDown" finished-at="2024-08-29T21:47:34 IST" duration-ms="156" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:39 IST" name="tearDown" finished-at="2024-09-02T10:26:39 IST" duration-ms="138" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:34 IST" name="setUp" finished-at="2024-08-29T21:47:59 IST" duration-ms="24842" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:39 IST" name="setUp" finished-at="2024-09-02T10:26:41 IST" duration-ms="2263" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@113e13f9]]>
+                <![CDATA[[Ljava.lang.Object;@7903d448]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyNewProjectCreation(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:50 IST" name="verifyNewProjectCreation" description="To verify new project creation functionality" data-provider="getData" finished-at="2024-08-29T21:48:12 IST" duration-ms="22439" status="FAIL">
+        <test-method signature="verifyProjectPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:40 IST" name="verifyProjectPresence" description="To verify if the project is listed" data-provider="getData" finished-at="2024-09-02T10:26:49 IST" duration-ms="8886" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyNewProjectCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Test Integration, SubmittalMode=INTEGRATION MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifyProjectPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.ElementClickInterceptedException">
-            <message>
-              <![CDATA[element click intercepted: Element <span>...</span> is not clickable at point (2023, 72). Other element would receive the click: <button title="You do not have permission to take this action." type="button" class="ant-btn ant-btn-default" disabled="">...</button>
-  (Session info: chrome=128.0.6613.114)
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [f2cbf704e325899afb0ba647bd21ec8c, clickElement {id=f.D7E59AFF04B8669098CBF28C4816B08E.d.CD61600AF56355B30945DC698209661D.e.46}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55111}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55111/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (f2cbf704e325899afb0ba647bd21ec8c)] -> xpath: //span[normalize-space()='Add Project']]
-Session ID: f2cbf704e325899afb0ba647bd21ec8c]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <span>...</span> is not clickable at point (2023, 72). Other element would receive the click: <button title="You do not have permission to take this action." type="button" class="ant-btn ant-btn-default" disabled="">...</button>
-  (Session info: chrome=128.0.6613.114)
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [f2cbf704e325899afb0ba647bd21ec8c, clickElement {id=f.D7E59AFF04B8669098CBF28C4816B08E.d.CD61600AF56355B30945DC698209661D.e.46}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:55111}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:55111/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (f2cbf704e325899afb0ba647bd21ec8c)] -> xpath: //span[normalize-space()='Add Project']]
-Session ID: f2cbf704e325899afb0ba647bd21ec8c
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
-at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
-at com.product001.pageobjects.BasePage.doClick(BasePage.java:25)
-at com.product001.pageobjects.ProjectPage.createProject(ProjectPage.java:86)
-at com.product001.testcases.ProjectPageTest.verifyNewProjectCreation(ProjectPageTest.java:110)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.ElementClickInterceptedException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyNewProjectCreation -->
-        <test-method signature="verifyProjectSearchPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:47:59 IST" name="verifyProjectSearchPresence" description="To verify the presence of Search" data-provider="getData" finished-at="2024-08-29T21:48:11 IST" duration-ms="12161" status="PASS">
+        </test-method> <!-- verifyProjectPresence -->
+        <test-method signature="verifyProjectSearchPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:41 IST" name="verifyProjectSearchPresence" description="To verify the presence of Search" data-provider="getData" finished-at="2024-09-02T10:26:50 IST" duration-ms="8083" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyProjectSearchPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:11 IST" name="tearDown" finished-at="2024-08-29T21:48:11 IST" duration-ms="142" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:49 IST" name="tearDown" finished-at="2024-09-02T10:26:49 IST" duration-ms="133" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:11 IST" name="setUp" finished-at="2024-08-29T21:48:28 IST" duration-ms="17360" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:49 IST" name="setUp" finished-at="2024-09-02T10:26:51 IST" duration-ms="2388" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@1c7f96b1]]>
+                <![CDATA[[Ljava.lang.Object;@4e08acf9]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:12 IST" name="tearDown" finished-at="2024-08-29T21:48:12 IST" duration-ms="152" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:50 IST" name="tearDown" finished-at="2024-09-02T10:26:50 IST" duration-ms="151" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:12 IST" name="setUp" finished-at="2024-08-29T21:48:28 IST" duration-ms="15923" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:50 IST" name="setUp" finished-at="2024-09-02T10:26:52 IST" duration-ms="2377" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@7979b8b7]]>
+                <![CDATA[[Ljava.lang.Object;@42ea287]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:28 IST" name="verifyProjectsLinkPresence" description="To verify the presence of Projects link" data-provider="getData" finished-at="2024-08-29T21:48:50 IST" duration-ms="21318" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:50 IST" name="setUp" finished-at="2024-09-02T10:26:52 IST" duration-ms="2517" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[[Ljava.lang.Object;@78cd163b]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyProjectsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:51 IST" name="verifyProjectsLinkPresence" description="To verify the presence of Projects link" data-provider="getData" finished-at="2024-09-02T10:27:00 IST" duration-ms="8471" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyProjectsLinkPresence -->
-        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:28 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" data-provider="getData" finished-at="2024-08-29T21:48:50 IST" duration-ms="21298" status="PASS">
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:52 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" data-provider="getData" finished-at="2024-09-02T10:27:00 IST" duration-ms="8261" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifySettingsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:50 IST" name="tearDown" finished-at="2024-08-29T21:48:50 IST" duration-ms="158" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:50 IST" name="tearDown" finished-at="2024-08-29T21:48:50 IST" duration-ms="177" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:48:50 IST" name="setUp" finished-at="2024-08-29T21:49:07 IST" duration-ms="16850" status="PASS">
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:26:52 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" data-provider="getData" finished-at="2024-09-02T10:27:01 IST" duration-ms="8343" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@7a04fea7]]>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:00 IST" name="tearDown" finished-at="2024-09-02T10:27:01 IST" duration-ms="1658" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:00 IST" name="tearDown" finished-at="2024-09-02T10:27:01 IST" duration-ms="142" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:01 IST" name="tearDown" finished-at="2024-09-02T10:27:02 IST" duration-ms="1735" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:01 IST" name="setUp" finished-at="2024-09-02T10:27:04 IST" duration-ms="2414" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@1f0b3cfe]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyUsersLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:49:07 IST" name="verifyUsersLinkPresence" description="To verify the presence of Users link" data-provider="getData" finished-at="2024-08-29T21:49:31 IST" duration-ms="23969" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:01 IST" name="setUp" finished-at="2024-09-02T10:27:03 IST" duration-ms="2323" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[[Ljava.lang.Object;@14ef2482]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:02 IST" name="setUp" finished-at="2024-09-02T10:27:05 IST" duration-ms="2447" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@65a48602]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:03 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" finished-at="2024-09-02T10:27:12 IST" duration-ms="8406" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:04 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" finished-at="2024-09-02T10:27:12 IST" duration-ms="8478" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method signature="verifyUsersLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:05 IST" name="verifyUsersLinkPresence" description="To verify the presence of Users link" data-provider="getData" finished-at="2024-09-02T10:27:13 IST" duration-ms="8046" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyUsersLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@5b8dfcc1]" started-at="2024-08-29T21:49:31 IST" name="tearDown" finished-at="2024-08-29T21:49:31 IST" duration-ms="131" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:12 IST" name="tearDown" finished-at="2024-09-02T10:27:12 IST" duration-ms="140" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:12 IST" name="tearDown" finished-at="2024-09-02T10:27:12 IST" duration-ms="126" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@55183b20]" started-at="2024-09-02T10:27:13 IST" name="tearDown" finished-at="2024-09-02T10:27:13 IST" duration-ms="146" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- com.product001.testcases.ProjectPageTest -->
       <class name="com.product001.testcases.LoginPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:44:52 IST" name="setUp" finished-at="2024-08-29T21:45:11 IST" duration-ms="18764" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:25:59 IST" name="setUp" finished-at="2024-09-02T10:26:02 IST" duration-ms="2997" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@3ad4a7d6]]>
+                <![CDATA[[Ljava.lang.Object;@4ee6291f]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:44:52 IST" name="setUp" finished-at="2024-08-29T21:45:11 IST" duration-ms="18781" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:25:59 IST" name="setUp" finished-at="2024-09-02T10:26:02 IST" duration-ms="3169" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@68d651f2]]>
+                <![CDATA[[Ljava.lang.Object;@2b03d52f]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithInvalidUsername(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:11 IST" name="loginTestWithInvalidUsername" description="To verify Login with invalid username" data-provider="getData" finished-at="2024-08-29T21:45:16 IST" duration-ms="4325" status="FAIL">
+        <test-method signature="loginTestWithInvalidUsername(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:02 IST" name="loginTestWithInvalidUsername" description="To verify Login with invalid username" data-provider="getData" finished-at="2024-09-02T10:26:05 IST" duration-ms="3349" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [3e4c098e201d54196dd26d3ae359503c, findElement {value=//div[@class='ant-modal-confirm-content'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54789}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54789/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 3e4c098e201d54196dd26d3ae359503c]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [3e4c098e201d54196dd26d3ae359503c, findElement {value=//div[@class='ant-modal-confirm-content'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54789}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54789/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 3e4c098e201d54196dd26d3ae359503c
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:357)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:351)
-at com.product001.pageobjects.BasePage.fetchText(BasePage.java:93)
-at com.product001.pageobjects.LoginPage.errorMsgInvalidUsername(LoginPage.java:107)
-at com.product001.testcases.LoginPageTest.loginTestWithInvalidUsername(LoginPageTest.java:119)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- loginTestWithInvalidUsername -->
-        <test-method signature="loginTestWithInvalidPassword(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:11 IST" name="loginTestWithInvalidPassword" description="To verify Login with invalid password" data-provider="getData" finished-at="2024-08-29T21:45:16 IST" duration-ms="4327" status="FAIL">
+        <test-method signature="loginTestWithInvalidPassword(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:02 IST" name="loginTestWithInvalidPassword" description="To verify Login with invalid password" data-provider="getData" finished-at="2024-09-02T10:26:05 IST" duration-ms="3177" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [ef31a0717b958a1eb8627a7ee1f0e424, findElement {value=//div[@class='ant-modal-confirm-content'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54790}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54790/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: ef31a0717b958a1eb8627a7ee1f0e424]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//div[@class='ant-modal-confirm-content']"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [ef31a0717b958a1eb8627a7ee1f0e424, findElement {value=//div[@class='ant-modal-confirm-content'], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54790}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54790/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: ef31a0717b958a1eb8627a7ee1f0e424
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:357)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:351)
-at com.product001.pageobjects.BasePage.fetchText(BasePage.java:93)
-at com.product001.pageobjects.LoginPage.errorMsgInvalidUsername(LoginPage.java:107)
-at com.product001.testcases.LoginPageTest.loginTestWithInvalidPassword(LoginPageTest.java:130)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- loginTestWithInvalidPassword -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:16 IST" name="tearDown" finished-at="2024-08-29T21:45:16 IST" duration-ms="167" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:05 IST" name="tearDown" finished-at="2024-09-02T10:26:05 IST" duration-ms="187" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:16 IST" name="tearDown" finished-at="2024-08-29T21:45:16 IST" duration-ms="163" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:05 IST" name="tearDown" finished-at="2024-09-02T10:26:05 IST" duration-ms="140" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:16 IST" name="setUp" finished-at="2024-08-29T21:45:33 IST" duration-ms="17093" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:05 IST" name="setUp" finished-at="2024-09-02T10:26:08 IST" duration-ms="2204" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@1e43e323]]>
+                <![CDATA[[Ljava.lang.Object;@37e0292a]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:16 IST" name="setUp" finished-at="2024-08-29T21:45:33 IST" duration-ms="17172" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:05 IST" name="setUp" finished-at="2024-09-02T10:26:08 IST" duration-ms="2158" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@4a67b4ec]]>
+                <![CDATA[[Ljava.lang.Object;@4af70944]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithValidCredentials(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:33 IST" name="loginTestWithValidCredentials" description="To verify Login with valid credentials" data-provider="getData" finished-at="2024-08-29T21:46:00 IST" duration-ms="27315" status="PASS">
+        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:08 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2024-09-02T10:26:08 IST" duration-ms="257" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithValidCredentials -->
-        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:33 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2024-08-29T21:45:33 IST" duration-ms="302" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyEmailFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:33 IST" name="tearDown" finished-at="2024-08-29T21:45:34 IST" duration-ms="163" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:34 IST" name="setUp" finished-at="2024-08-29T21:45:50 IST" duration-ms="16859" status="PASS">
+        <test-method signature="loginTestWithValidCredentials(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:08 IST" name="loginTestWithValidCredentials" description="To verify Login with valid credentials" data-provider="getData" finished-at="2024-09-02T10:26:19 IST" duration-ms="11156" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@10643593]]>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTestWithValidCredentials -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:08 IST" name="tearDown" finished-at="2024-09-02T10:26:08 IST" duration-ms="132" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:08 IST" name="setUp" finished-at="2024-09-02T10:26:10 IST" duration-ms="2058" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@35267fd4]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordErrorMsgA(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:50 IST" name="verifyForgotPasswordErrorMsgA" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-08-29T21:45:58 IST" duration-ms="7104" status="FAIL">
+        <test-method signature="verifyForgotPasswordErrorMsgA(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:10 IST" name="verifyForgotPasswordErrorMsgA" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-09-02T10:26:14 IST" duration-ms="3671" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'User not signed up. Please setup account using the link sent to your email')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [15b01b06c3a643ef5b717509827afa47, findElement {value=//*[contains(text(),'User not signed up. Please setup account using the link sent to your email')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54877}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54877/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 15b01b06c3a643ef5b717509827afa47]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'User not signed up. Please setup account using the link sent to your email')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [15b01b06c3a643ef5b717509827afa47, findElement {value=//*[contains(text(),'User not signed up. Please setup account using the link sent to your email')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54877}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54877/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 15b01b06c3a643ef5b717509827afa47
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:357)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:351)
-at com.product001.pageobjects.BasePage.fetchText(BasePage.java:93)
-at com.product001.pageobjects.LoginPage.errorMsgUserNotSigned(LoginPage.java:88)
-at com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgA(LoginPageTest.java:81)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyForgotPasswordErrorMsgA -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:58 IST" name="tearDown" finished-at="2024-08-29T21:45:58 IST" duration-ms="152" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:14 IST" name="tearDown" finished-at="2024-09-02T10:26:14 IST" duration-ms="149" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:45:58 IST" name="setUp" finished-at="2024-08-29T21:46:15 IST" duration-ms="16666" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:14 IST" name="setUp" finished-at="2024-09-02T10:26:16 IST" duration-ms="2131" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@f91da5e]]>
+                <![CDATA[[Ljava.lang.Object;@397ef2]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:00 IST" name="tearDown" finished-at="2024-08-29T21:46:00 IST" duration-ms="151" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:00 IST" name="setUp" finished-at="2024-08-29T21:46:15 IST" duration-ms="14416" status="PASS">
+        <test-method signature="verifyForgotPasswordErrorMsgB(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:16 IST" name="verifyForgotPasswordErrorMsgB" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-09-02T10:26:19 IST" duration-ms="3421" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@eca6a74]]>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordErrorMsgB(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:15 IST" name="verifyForgotPasswordErrorMsgB" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-08-29T21:46:20 IST" duration-ms="4940" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'User does not exist')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [83cfccb273eeab570ae9e9fdcf8d8863, findElement {value=//*[contains(text(),'User does not exist')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54910}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54910/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 83cfccb273eeab570ae9e9fdcf8d8863]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'User does not exist')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [83cfccb273eeab570ae9e9fdcf8d8863, findElement {value=//*[contains(text(),'User does not exist')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54910}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54910/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 83cfccb273eeab570ae9e9fdcf8d8863
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:357)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:351)
-at com.product001.pageobjects.BasePage.fetchText(BasePage.java:93)
-at com.product001.pageobjects.LoginPage.errorMsgUserNotExist(LoginPage.java:93)
-at com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgB(LoginPageTest.java:90)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyForgotPasswordErrorMsgB -->
-        <test-method signature="verifyForgotPasswordSuccessMsg(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:15 IST" name="verifyForgotPasswordSuccessMsg" description="To verify functionality of Forgot password with valid email" data-provider="getData" finished-at="2024-08-29T21:46:23 IST" duration-ms="7850" status="FAIL">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:19 IST" name="tearDown" finished-at="2024-09-02T10:26:19 IST" duration-ms="138" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:19 IST" name="setUp" finished-at="2024-09-02T10:26:21 IST" duration-ms="2065" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[[Ljava.lang.Object;@36a6bea6]]>
               </value>
             </param>
           </params>
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'An email with a link to reset your password, has b')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [db9a7b7db1766d673d0f66bc9fbd7b2e, findElement {value=//*[contains(text(),'An email with a link to reset your password, has b')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54923}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54923/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: db9a7b7db1766d673d0f66bc9fbd7b2e]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"xpath","selector":"//*[contains(text(),'An email with a link to reset your password, has b')]"}
-  (Session info: chrome=128.0.6613.114)
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
-Build info: version: '4.22.0', revision: 'c5f3146703*'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [db9a7b7db1766d673d0f66bc9fbd7b2e, findElement {value=//*[contains(text(),'An email with a link to reset your password, has b')], using=xpath}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 128.0.6613.114, chrome: {chromedriverVersion: 128.0.6613.86 (3045ed680fda..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54923}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54923/devtoo..., se:cdpVersion: 128.0.6613.114, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: db9a7b7db1766d673d0f66bc9fbd7b2e
-at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
-at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
-at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
-at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
-at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
-at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
-at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
-at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:527)
-at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
-at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:357)
-at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:351)
-at com.product001.pageobjects.BasePage.fetchText(BasePage.java:93)
-at com.product001.pageobjects.LoginPage.successMsg(LoginPage.java:98)
-at com.product001.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg(LoginPageTest.java:99)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1583)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:19 IST" name="tearDown" finished-at="2024-09-02T10:26:21 IST" duration-ms="1645" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method signature="verifyForgotPasswordSuccessMsg(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:21 IST" name="verifyForgotPasswordSuccessMsg" description="To verify functionality of Forgot password with valid email" data-provider="getData" finished-at="2024-09-02T10:26:25 IST" duration-ms="3730" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyForgotPasswordSuccessMsg -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:20 IST" name="tearDown" finished-at="2024-08-29T21:46:20 IST" duration-ms="154" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:20 IST" name="setUp" finished-at="2024-08-29T21:46:37 IST" duration-ms="16970" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:21 IST" name="setUp" finished-at="2024-09-02T10:26:23 IST" duration-ms="2083" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@79fd6f95]]>
+                <![CDATA[[Ljava.lang.Object;@44e93c1f]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:23 IST" name="tearDown" finished-at="2024-08-29T21:46:23 IST" duration-ms="142" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:23 IST" name="setUp" finished-at="2024-08-29T21:46:37 IST" duration-ms="14042" status="PASS">
+        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:23 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2024-09-02T10:26:23 IST" duration-ms="219" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@48840594]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:37 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2024-08-29T21:46:41 IST" duration-ms="3694" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyForgotPasswordVisibilty -->
-        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:37 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2024-08-29T21:46:37 IST" duration-ms="246" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:23 IST" name="tearDown" finished-at="2024-09-02T10:26:23 IST" duration-ms="124" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:23 IST" name="setUp" finished-at="2024-09-02T10:26:26 IST" duration-ms="2239" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[[Ljava.lang.Object;@42373389]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:25 IST" name="tearDown" finished-at="2024-09-02T10:26:25 IST" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:25 IST" name="setUp" finished-at="2024-09-02T10:26:27 IST" duration-ms="2154" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@9b21bd3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:26 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2024-09-02T10:26:26 IST" duration-ms="218" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyLoginButtonVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:37 IST" name="tearDown" finished-at="2024-08-29T21:46:38 IST" duration-ms="158" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:26 IST" name="tearDown" finished-at="2024-09-02T10:26:26 IST" duration-ms="122" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:38 IST" name="setUp" finished-at="2024-08-29T21:46:55 IST" duration-ms="17255" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:26 IST" name="setUp" finished-at="2024-09-02T10:26:28 IST" duration-ms="2328" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@49c675f0]]>
+                <![CDATA[[Ljava.lang.Object;@a62c7cd]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:41 IST" name="tearDown" finished-at="2024-08-29T21:46:41 IST" duration-ms="140" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:41 IST" name="setUp" finished-at="2024-08-29T21:46:55 IST" duration-ms="14358" status="PASS">
+        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:27 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2024-09-02T10:26:27 IST" duration-ms="6" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@14823f76]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:55 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2024-08-29T21:46:55 IST" duration-ms="13" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyLoginPageTitle -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:55 IST" name="tearDown" finished-at="2024-08-29T21:46:55 IST" duration-ms="182" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:27 IST" name="tearDown" finished-at="2024-09-02T10:26:27 IST" duration-ms="113" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:55 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2024-08-29T21:46:59 IST" duration-ms="3887" status="PASS">
+        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:28 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2024-09-02T10:26:29 IST" duration-ms="235" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=ACC Test, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyPasswordFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@79924b]" started-at="2024-08-29T21:46:59 IST" name="tearDown" finished-at="2024-08-29T21:46:59 IST" duration-ms="146" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@67d48005]" started-at="2024-09-02T10:26:29 IST" name="tearDown" finished-at="2024-09-02T10:26:29 IST" duration-ms="164" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- com.product001.testcases.LoginPageTest -->
+      <class name="com.product001.testcases.DashboardTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:12 IST" name="setUp" finished-at="2024-09-02T10:27:14 IST" duration-ms="2160" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@75483843]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:13 IST" name="setUp" finished-at="2024-09-02T10:27:15 IST" duration-ms="2132" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@336206d8]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyMaterialsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:14 IST" name="verifyMaterialsLinkPresence" description="To verify the presence of Materials link" data-provider="getData" finished-at="2024-09-02T10:27:22 IST" duration-ms="7953" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifyMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMaterialsLinkPresence -->
+        <test-method signature="verifyReportsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:15 IST" name="verifyReportsLinkPresence" description="To verify the presence of Reports link" data-provider="getData" finished-at="2024-09-02T10:27:23 IST" duration-ms="7922" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifyReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyReportsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:22 IST" name="tearDown" finished-at="2024-09-02T10:27:22 IST" duration-ms="134" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:22 IST" name="setUp" finished-at="2024-09-02T10:27:25 IST" duration-ms="2338" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@5ec4ff02]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:23 IST" name="tearDown" finished-at="2024-09-02T10:27:23 IST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:23 IST" name="setUp" finished-at="2024-09-02T10:27:25 IST" duration-ms="2315" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@1f11f64e]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:23 IST" name="setUp" finished-at="2024-09-02T10:27:26 IST" duration-ms="2454" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2b2f5fcf]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifySchedulesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:25 IST" name="verifySchedulesLinkPresence" description="To verify the presence of Schedules link" data-provider="getData" finished-at="2024-09-02T10:27:33 IST" duration-ms="8151" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySchedulesLinkPresence -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:25 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" data-provider="getData" finished-at="2024-09-02T10:27:33 IST" duration-ms="7018" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:26 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" data-provider="getData" finished-at="2024-09-02T10:27:34 IST" duration-ms="8147" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:33 IST" name="tearDown" finished-at="2024-09-02T10:27:33 IST" duration-ms="143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:33 IST" name="tearDown" finished-at="2024-09-02T10:27:33 IST" duration-ms="117" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:33 IST" name="setUp" finished-at="2024-09-02T10:27:35 IST" duration-ms="2404" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@858d8b4]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:33 IST" name="setUp" finished-at="2024-09-02T10:27:36 IST" duration-ms="2467" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@711d1a52]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:34 IST" name="tearDown" finished-at="2024-09-02T10:27:34 IST" duration-ms="176" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:34 IST" name="setUp" finished-at="2024-09-02T10:27:36 IST" duration-ms="2320" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@612e21b9]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:35 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" finished-at="2024-09-02T10:27:43 IST" duration-ms="7063" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Auto_Sub_1, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:36 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link" finished-at="2024-09-02T10:27:44 IST" duration-ms="8266" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method signature="verifySubmittalsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:36 IST" name="verifySubmittalsLinkPresence" description="To verify the presence of Submittals link" data-provider="getData" finished-at="2024-09-02T10:27:44 IST" duration-ms="8086" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySubmittalsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:43 IST" name="tearDown" finished-at="2024-09-02T10:27:43 IST" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:44 IST" name="tearDown" finished-at="2024-09-02T10:27:44 IST" duration-ms="123" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:44 IST" name="setUp" finished-at="2024-09-02T10:27:46 IST" duration-ms="2141" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@302edb74]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:44 IST" name="tearDown" finished-at="2024-09-02T10:27:44 IST" duration-ms="128" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method signature="verifySubmittalsPageNavigation(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:46 IST" name="verifySubmittalsPageNavigation" description="To verify user landed on Submittals page" data-provider="getData" finished-at="2024-09-02T10:27:54 IST" duration-ms="8070" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=Demo_Project_07/15_4, TestName=verifySubmittalsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySubmittalsPageNavigation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardTest@4f83df68]" started-at="2024-09-02T10:27:54 IST" name="tearDown" finished-at="2024-09-02T10:27:54 IST" duration-ms="122" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.product001.testcases.DashboardTest -->
     </test> <!-- Test -->
   </suite> <!-- Suite -->
 </testng-results>

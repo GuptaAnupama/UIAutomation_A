@@ -7,20 +7,47 @@ import com.product001.enums.WaitStrategy;
 public final class DashboardPage extends BasePage {
 	
 	private final By projectNameLabel = By.xpath("//a[contains(@href,'projects')]//following::span[2]");
-	private final By submittalMenu = By.xpath("//div[contains(text(),'Submittals')]");
+	private final By submittalsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Submittals')]");
+	private final By materialsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Materials')]");
+	private final By schedulesMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Schedules')]");
+	private final By reportsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Reports')]");
+	private final By settingsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Settings')]");
+
 	
-
-
 	public String checkProjectName() throws InterruptedException {
-		Thread.sleep(3000);
+		Thread.sleep(1000);
 		return fetchText(projectNameLabel, WaitStrategy.VISIBLE, "Project Name");
 	}
 	
-	public SubmittalsPage clickOnSubmittalsMenu() {
-		doClick(submittalMenu, WaitStrategy.CLICKABLE, "Submittal Menu");
-		return new SubmittalsPage();
+	public boolean checkSubmittalsMenuPresence() throws InterruptedException {
+		checkPresence(submittalsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
 	}
 	
+	public boolean checkMaterialsMenuPresence() throws InterruptedException {
+		checkPresence(materialsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
+	}
+
+	public boolean checkSchedulesMenuPresence() throws InterruptedException {
+		checkPresence(schedulesMenu, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
+	}
+	
+	public boolean checkReportsMenuPresence() throws InterruptedException {
+		checkPresence(reportsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
+	}
+	
+	public boolean checkSettingsMenuPresence() throws InterruptedException {
+		checkPresence(settingsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
+	}
+	
+	public SubmittalsPage clickOnSubmittalsMenu() {
+		doClick(submittalsMenu, WaitStrategy.CLICKABLE, "Submittal Menu");
+		return new SubmittalsPage();
+	}
 	
 	
 }

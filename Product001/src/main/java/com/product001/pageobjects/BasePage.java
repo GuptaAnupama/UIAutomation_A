@@ -26,6 +26,7 @@ public class BasePage {
 		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 
+	
 	/**
 	 * Locates element by given wait strategy, sends the value to located webelement and
 	 * writes the pass even to the extent report.
@@ -58,15 +59,29 @@ public class BasePage {
 	}
 
 	
-	protected void doSelectFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void doSelectFromMultiple (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
+			for(WebElement elm: subOptions) {
+				if(elm.getText().equalsIgnoreCase(inputText)) {
+					Thread.sleep(1000);
+					elm.click();
+				}
+			}
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
+	}
+	
+	
+	protected void doSelectFromMultipleLinks (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
 					Thread.sleep(1000);
-					elm.click();			
+					elm.click();
+					break;
 				}
 			}
-		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+			
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	

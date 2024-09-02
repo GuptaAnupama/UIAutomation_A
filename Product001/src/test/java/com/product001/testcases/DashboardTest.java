@@ -7,8 +7,10 @@ import org.testng.annotations.Test;
 
 import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
+import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
 import com.product001.pageobjects.ProjectPage;
+import com.product001.pageobjects.SubmittalsPage;
 
 /**
  * <p>Contains the tests related to Login page.</p>
@@ -32,9 +34,83 @@ public final class DashboardTest extends BaseTest {
 	 * @throws InterruptedException 
 	 */
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().checkSubmittalsMenuPresence();
+		Assertions.assertThat(flag);
+	}
 	
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().checkMaterialsMenuPresence();
+		Assertions.assertThat(flag);
+	}
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().checkSchedulesMenuPresence();
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyReportsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().checkReportsMenuPresence();
+		Assertions.assertThat(flag);
+	}
+	
+
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySettingsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().checkSettingsMenuPresence();
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySubmittalsPageNavigation(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		
+		boolean flag = new SubmittalsPage().checkSubmittalSearchPresence();
+		Assertions.assertThat(flag);
+	}
 
 	
 	

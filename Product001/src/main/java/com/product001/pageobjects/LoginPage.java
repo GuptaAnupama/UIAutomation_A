@@ -18,7 +18,7 @@ public final class LoginPage extends BasePage {
 	private final By subscriptionDropdwn = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By continueButton = By.xpath("//*[contains(text(),'Continue')]");
 	private final By invalidUsername = By.xpath("//div[@class='ant-modal-confirm-content']");
-	private final By errorOKBtn = By.xpath("//span[normalize-space()='OK']");
+	//private final By errorOKBtn = By.xpath("//span[normalize-space()='OK']");
 	private final By invalidPassword = By.xpath("//div[@class='ant-modal-confirm-content']");
 	
 	
@@ -30,12 +30,13 @@ public final class LoginPage extends BasePage {
 	
 	public LoginPage enterPassword(String password) {
 		doInput(textboxPassword, DecodeUtils.getDecodedString(password), WaitStrategy.PRESENCE, "Password");
+		//doInput(textboxPassword, password, WaitStrategy.PRESENCE, "Password");
 		return this;
 	}
 	
 	public LoginPage clickLoginBtn() throws InterruptedException {
 		doClick(buttonLogin, WaitStrategy.CLICKABLE, "Login Button");
-		Thread.sleep(3000);
+		Thread.sleep(2000);
 		return this;
 	}
 	
@@ -74,8 +75,8 @@ public final class LoginPage extends BasePage {
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
 		doClick(subscrptionSearch, WaitStrategy.CLICKABLE, "Subscription Search");
-		Thread.sleep(1000);
 		doSelectFromMultiple(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
+		Thread.sleep(1000);
 		return this;
 	}
 	

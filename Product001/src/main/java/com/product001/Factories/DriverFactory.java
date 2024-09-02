@@ -76,6 +76,6 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 				driver = new EdgeDriver();
 			}
 		}
-		return driver;
+			return driver;
 	}
 }

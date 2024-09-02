@@ -11,6 +11,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeTest;
 
 import com.product001.Driver.Drivers;
+import com.product001.Utils.PropertyUtils;
+import com.product001.enums.ConfigProperties;
 
 /**
  * <p>Acts as a parent class for all the test classes in this framework.
@@ -39,6 +41,13 @@ public class BaseTest {
 		Map<String, String> map = (Map<String, String>)data[0];
 		Drivers.initDriver(map.get("Browser"));
 	}
+	
+	/*@BeforeMethod
+	protected void setUp() throws URISyntaxException {
+		String browser = PropertyUtils.getValue(ConfigProperties.BROWSER);
+		Drivers.initDriver(browser);
+	}*/
+	
 	
 	/**
 	 * Terminates the browser instance

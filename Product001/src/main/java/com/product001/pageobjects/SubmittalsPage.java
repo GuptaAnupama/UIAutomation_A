@@ -6,12 +6,12 @@ import com.product001.Utils.DecodeUtils;
 
 public final class SubmittalsPage extends BasePage {
 	
-	private final By submittalMenu = By.xpath("//div[contains(text(),'Submittals')]");
+	private final By submittalSearch = By.xpath("//input[@placeholder='Search Submittals']");
 	
 	
-	public SubmittalsPage clickOnSubmittalsMenu() {
-		doClick(submittalMenu, WaitStrategy.CLICKABLE, "Submittal Menu");
-		return new SubmittalsPage();
+	public boolean checkSubmittalSearchPresence() throws InterruptedException {
+		checkPresence(submittalSearch, WaitStrategy.VISIBLE, "User menu is present");
+		return true;
 	}
 	
 	

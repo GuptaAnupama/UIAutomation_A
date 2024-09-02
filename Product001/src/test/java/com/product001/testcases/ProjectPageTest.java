@@ -44,6 +44,7 @@ public final class ProjectPageTest extends BaseTest {
 		boolean flag= new ProjectPage().checkUserMenuPresence(); 
 		Assertions.assertThat(flag);
 	}
+
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
@@ -111,31 +112,15 @@ public final class ProjectPageTest extends BaseTest {
 		Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());
 	}
 	
-	
+
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
 	public void verifyProjectPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
-		String projectName = new ProjectPage().performExistingProjectSearch(data.get("Project Name"));	
-		Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());
-	}
-
-	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
-	public void verifyProjectPresence() throws InterruptedException {
-		new LoginPage().enterUsername("ragini@constructivIQ.com").enterPassword("MyPassword001").clickLoginBtn()
-		.clickSubscriptionDropdwn("Test Integration").clickContinueBtn();
-		
-		String projectName = new ProjectPage().performExistingProjectSearch("ACC Test");
-		System.out.println(projectName);
-		
-		String projectName1 = new DashboardPage().checkProjectName();
-		System.out.println(projectName1);
-		
-		//Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());
+		String projectname = new ProjectPage().performExistingProjectSearch(data.get("Project Name"));		
+		Assertions.assertThat(projectname).isEqualTo(new DashboardPage().checkProjectName());
 	}
 	
 	

@@ -39,9 +39,9 @@ public class ExtentReport {
 			extent = new ExtentReports();
 			ExtentSparkReporter spark = new ExtentSparkReporter(FrameworkConstants.getExtentReportFilePath());
 			extent.attachReporter(spark);
-			spark.config().setTheme(Theme.DARK);
-			spark.config().setDocumentTitle("CIQ - Automation Testing Report");
-			spark.config().setReportName("Automation Test Results");
+			spark.config().setTheme(Theme.STANDARD);
+			spark.config().setDocumentTitle("CIQ - UI Automation Report");
+			spark.config().setReportName("CIQ - UI Automation Report");
 		}
 	}
 

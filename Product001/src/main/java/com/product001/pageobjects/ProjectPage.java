@@ -19,7 +19,7 @@ import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.ExcelUtils;
 import com.product001.enums.WaitStrategy;
 
-public final class ProjectPage extends BasePage implements IMethodInterceptor,IAnnotationTransformer {
+public final class ProjectPage extends BasePage  {
 
 	private final String nameOfProject = randomValues();
 	private final By userIcon = By.xpath("//span[@class='ant-avatar ant-avatar-circle flex items-center justify-center']");
@@ -35,7 +35,7 @@ public final class ProjectPage extends BasePage implements IMethodInterceptor,IA
 	private final By projectNumber = By.xpath("//input[@id='number']");
 	private final By managementMode = By.xpath("//span[@class='form-field-heading-2']");
 	private final By createProjectButton = By.xpath("//button[@type='submit']");
-	private final By listOfProjects = By.linkText("a");
+	private final By listOfProjects = By.xpath("//div[@col-id='name']//a");
 	
 	
 	public boolean checkUserMenuPresence() throws InterruptedException {
@@ -74,11 +74,10 @@ public final class ProjectPage extends BasePage implements IMethodInterceptor,IA
 		return nameOfProject;
 	}
 	
-	public String performExistingProjectSearch(String projectName) throws InterruptedException {
-		Thread.sleep(5000);
-		//doInput(searchProjects, projectName, WaitStrategy.VISIBLE, "Search");
-		doSelectFromMultiple(listOfProjects, projectName, WaitStrategy.VISIBLE,"Project is present");
-		return projectName;
+	public String performExistingProjectSearch(String project) throws InterruptedException {
+		doSelectFromMultipleLinks(listOfProjects, project, WaitStrategy.VISIBLE,"Project is present");
+		Thread.sleep(1000);
+		return project;
 	}
 	
 	
@@ -105,7 +104,7 @@ public final class ProjectPage extends BasePage implements IMethodInterceptor,IA
 		return new LoginPage();
 	}
 
-	@Override
+	/*@Override
 	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
 			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
 			List<IMethodInstance> result = new ArrayList<>();
@@ -131,7 +130,9 @@ public final class ProjectPage extends BasePage implements IMethodInterceptor,IA
 		annotation.setDataProviderClass(DataProviderUtils.class);
 		annotation.setRetryAnalyzer(RetryFailedTests.class);
 	}
-
+	
+	implements IMethodInterceptor,IAnnotationTransformer
+*/
 
 		
 
