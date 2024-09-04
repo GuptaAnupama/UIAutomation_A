@@ -1,10 +1,11 @@
 package com.product001.pageobjects;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-
 import com.product001.Driver.DriverManager;
 import com.product001.enums.WaitStrategy;
 import com.product001.Factories.ExplicitWaitFactory;
@@ -80,7 +81,6 @@ public class BasePage {
 					break;
 				}
 			}
-			
 		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
@@ -120,4 +120,57 @@ public class BasePage {
 		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
+	protected void doSelectCheckboxeswithCondition(By locator, By locator1, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> status = DriverManager.getDriver().findElements(locator);
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator1);
+		int counter =0;
+		for(int i=0;i<checkboxes.size();i++) {	
+			if((status.get(i).getText().contains("Pending SC Assignment")) && counter<3) {
+				checkboxes.get(i).click();	
+				Thread.sleep(1000);
+			} 
+				counter++;
+		}
+		ExtentLogger.pass(elementName +" is checked", true);	
+	}
+		
+	
+	protected Map<String, String> doRetrieveSpecifications(By slocator, By clocator, By ilocator,By speclocator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> status = DriverManager.getDriver().findElements(slocator);
+		List<WebElement> submittalID = DriverManager.getDriver().findElements(ilocator);
+		List<WebElement> specificationValue = DriverManager.getDriver().findElements(speclocator);
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(clocator);
+		Map<String,String> hm = new HashMap<String,String>();
+		int counter =0;
+		for(int i=0;i<checkboxes.size();i++) {	
+			if((status.get(i).getText().contains("Pending SC Assignment")) && counter<3) {
+				checkboxes.get(i).click();				
+				hm.put(submittalID.get(i).getText(),specificationValue.get(i).getText());	
+				Thread.sleep(1000);
+			} 
+				counter++;
+		}
+		return hm;	
+	}
+	
+	protected void doSelectCheckboxes(By locator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator);
+		int counter = 0;
+		for(WebElement elm: checkboxes) {	
+			if(!elm.isSelected() && counter<3) {
+					Thread.sleep(1000);
+					elm.click();
+					counter++;
+				}
+			}
+		ExtentLogger.pass(elementName +" is checked", true);
+	}
+	
+	protected void pageRefresh() throws InterruptedException {
+		DriverManager.getDriver().navigate().refresh();
+		Thread.sleep(2000);
+	}
+		
+
 }
+	

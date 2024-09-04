@@ -13,7 +13,8 @@
 		<classes>
 			<class name="com.product001.testcases.LoginPageTest" />
 			<class name="com.product001.testcases.ProjectPageTest" />
-			<class name="com.product001.testcases.DashboardTest" />
+			<class name="com.product001.testcases.DashboardPageTest" />
+			<class name="com.product001.testcases.SubmittalsPageTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

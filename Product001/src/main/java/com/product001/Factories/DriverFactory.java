@@ -56,7 +56,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 		} 
 		else if(browser.equalsIgnoreCase("firefox")) {	
 			if(runmode.equalsIgnoreCase("remote")) {
-				DesiredCapabilities cap = new DesiredCapabilities();
+				//DesiredCapabilities cap = new DesiredCapabilities();
 				//cap.setBrowserName(BrowserType.FIREFOX);
 				//driver = new RemoteWebDriver(new URL(remoteHubURL), cap);
 			}
@@ -67,7 +67,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 		} 
 		else if(browser.equalsIgnoreCase("edge")) {	
 			if(runmode.equalsIgnoreCase("remote")) {
-				DesiredCapabilities cap = new DesiredCapabilities();
+				//DesiredCapabilities cap = new DesiredCapabilities();
 				//cap.setBrowserName(BrowserType.EDGE);
 				//driver = new RemoteWebDriver(new URL(remoteHubURL), cap);
 			} 

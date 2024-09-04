@@ -2,20 +2,20 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-08-30T14:52:10 IST" name="Default suite" finished-at="2024-08-30T14:52:20 IST" duration-ms="10545">
+  <suite started-at="2024-09-04T16:08:15 IST" name="Default suite" finished-at="2024-09-04T16:08:42 IST" duration-ms="27083">
     <groups>
     </groups>
-    <test started-at="2024-08-30T14:52:10 IST" name="Default test" finished-at="2024-08-30T14:52:20 IST" duration-ms="10545">
-      <class name="com.product001.testcases.ProjectPageTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.ProjectPageTest@359f7cdf]" started-at="2024-08-30T14:52:10 IST" name="setUp" finished-at="2024-08-30T14:52:13 IST" duration-ms="2743" status="PASS">
+    <test started-at="2024-09-04T16:08:15 IST" name="Default test" finished-at="2024-09-04T16:08:42 IST" duration-ms="27083">
+      <class name="com.product001.testcases.SubmittalsPageTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@359f7cdf]" started-at="2024-09-04T16:08:15 IST" name="setUp" finished-at="2024-09-04T16:08:18 IST" duration-ms="2884" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectPresence()[pri:0, instance:com.product001.testcases.ProjectPageTest@359f7cdf]" started-at="2024-08-30T14:52:13 IST" name="verifyProjectPresence" finished-at="2024-08-30T14:52:20 IST" duration-ms="7768" status="PASS">
+        <test-method signature="verifySBulkEditPresence()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@359f7cdf]" started-at="2024-09-04T16:08:18 IST" name="verifySBulkEditPresence" finished-at="2024-09-04T16:08:42 IST" duration-ms="24154" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyProjectPresence -->
-      </class> <!-- com.product001.testcases.ProjectPageTest -->
+        </test-method> <!-- verifySBulkEditPresence -->
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>
