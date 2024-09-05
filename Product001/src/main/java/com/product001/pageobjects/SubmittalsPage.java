@@ -20,7 +20,7 @@ import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.DecodeUtils;
 import com.product001.Utils.ExcelUtils;
 
-public final class SubmittalsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {
+public final class SubmittalsPage extends BasePage  {
 	
 	private final By submittalSearchBox = By.xpath("//input[@placeholder='Search Submittals']");
 	private final By checkboxID = By.xpath("//span[contains(text(),'ID')]/preceding::input[@type='checkbox']");
@@ -31,10 +31,15 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	private final By pendingstatus = By.xpath("//div[@class='grow truncate status-col']");
 	private final By submittalId = By.xpath("//a[@class='gridIdLink']");
 	private final By specification = By.xpath("//div[@class='w-full max-w-full truncate']");
-	private final By statusFilter = By.xpath("//span[@class='ag-icon ag-icon-menu']/following::span[contains(text(),'STATUS')]");
+	private final By type = By.xpath("//div[@class='grow truncate text-left']");
 	private final By specSection = By.xpath("//div[@class='ant-form-item-control-input-content']");
 	private final By specList = By.xpath("//div[@class='ant-select-item-option-content']");
+	private final By typeList = By.xpath("//div[@class='ant-form-item-control-input-content']");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
+	private final By statusFilter = By.xpath("//span[@class='ag-icon ag-icon-menu']/following::span[contains(text(),'STATUS')]");
+
+	
+	
 	
 	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
 		checkPresence(submittalSearchBox, WaitStrategy.VISIBLE, "Submittal is present");
@@ -89,7 +94,7 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	
 	
 //************************************************************************
-	@Override
+	/*@Override
 	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
 			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
 			List<IMethodInstance> result = new ArrayList<>();
@@ -115,6 +120,8 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 		annotation.setDataProviderClass(DataProviderUtils.class);
 		annotation.setRetryAnalyzer(RetryFailedTests.class);
 	}
+	
+	implements IMethodInterceptor, IAnnotationTransformer*/
 
 
 }

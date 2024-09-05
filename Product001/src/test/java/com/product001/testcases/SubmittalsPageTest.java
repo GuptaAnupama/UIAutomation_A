@@ -1,6 +1,5 @@
 package com.product001.testcases;
 
-import java.util.HashSet;
 import java.util.Map;
 
 import org.assertj.core.api.Assertions;
@@ -101,4 +100,29 @@ public final class SubmittalsPageTest extends BaseTest {
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}	
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditType(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		Map<String,String> map1 = new SubmittalsPage().validateSpecifications();
+		new SubmittalsPage().clickSBulkEditDetails();
+		new SubmittalsPage().editSpecifications("83323 - OVERHEAD COILING DOORS");
+		Map<String,String> map2 = new SubmittalsPage().validateSpecifications();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			String value= "83323 - OVERHEAD COILING DOORS";
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
+		}		
+	}
+	
+	
+	
+	
+	
 }
