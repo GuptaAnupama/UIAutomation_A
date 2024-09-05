@@ -26,7 +26,7 @@ public final class FrameworkConstants {
 	private static final String RUNNER_MANAGER_SHEET_NAME = "RUNNERMANAGER";
 	private static final String ITERATION_DATA_SHEET_NAME = "DATA";
 	
-	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(20);
+	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(25);
 	private static String extentReporFilePath = "";
 
 	public static String getConfigFilePath() {

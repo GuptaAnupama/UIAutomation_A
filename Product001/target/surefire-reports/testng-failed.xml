@@ -8,27 +8,6 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.product001.testcases.DashboardPageTest">
-        <methods>
-          <include name="verifyDSubmittalsLinkPresence" invocation-numbers="0"/>
-          <include name="verifyDSubmittalsPageNavigation" invocation-numbers="0"/>
-          <include name="verifyDMaterialsLinkPresence" invocation-numbers="0"/>
-          <include name="setUp"/>
-          <include name="verifyDReportsLinkPresence" invocation-numbers="0"/>
-          <include name="verifyDSchedulesLinkPresence" invocation-numbers="0"/>
-          <include name="tearDown"/>
-        </methods>
-      </class> <!-- com.product001.testcases.DashboardPageTest -->
-      <class name="com.product001.testcases.SubmittalsPageTest">
-        <methods>
-          <include name="verifySBulkEditDetailsLanding" invocation-numbers="0"/>
-          <include name="verifySBulkEditPresence" invocation-numbers="0"/>
-          <include name="setUp"/>
-          <include name="verifySBulkEditDetailsPresence" invocation-numbers="0"/>
-          <include name="tearDown"/>
-          <include name="verifySBulkEditSpecifications" invocation-numbers="0"/>
-        </methods>
-      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
       <class name="com.product001.testcases.ProjectPageTest">
         <methods>
           <include name="verifyProjectPresence" invocation-numbers="0"/>
@@ -36,17 +15,6 @@
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.ProjectPageTest -->
-      <class name="com.product001.testcases.LoginPageTest">
-        <methods>
-          <include name="loginTestWithInvalidUsername" invocation-numbers="0"/>
-          <include name="setUp"/>
-          <include name="verifyForgotPasswordErrorMsgB" invocation-numbers="0"/>
-          <include name="loginTestWithInvalidPassword" invocation-numbers="0"/>
-          <include name="tearDown"/>
-          <include name="verifyForgotPasswordErrorMsgA" invocation-numbers="0"/>
-          <include name="verifyForgotPasswordSuccessMsg" invocation-numbers="0"/>
-        </methods>
-      </class> <!-- com.product001.testcases.LoginPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

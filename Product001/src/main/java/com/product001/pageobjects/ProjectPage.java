@@ -59,7 +59,7 @@ public final class ProjectPage extends BasePage  {
 	}
 	
 	public String performExistingProjectSearch(String project) throws InterruptedException {
-		doSelectFromMultipleLinks(listOfProjects, project, WaitStrategy.VISIBLE,"Project is present");
+		doSelectFromMultipleLinks(listOfProjects, project, WaitStrategy.CLICKABLE,"Project is present");
 		return project;
 	}
 	

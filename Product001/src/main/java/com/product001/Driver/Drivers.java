@@ -2,6 +2,7 @@ package com.product001.Driver;
 
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
+import java.time.Duration;
 import java.util.Objects;
 
 import com.product001.enums.ConfigProperties;
@@ -42,6 +43,7 @@ public final class Drivers {
 			}
 				DriverManager.getDriver().get(PropertyUtils.getValue(ConfigProperties.URL));
 				DriverManager.getDriver().manage().window().maximize();
+				DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(25));
 		}
 	}
 
