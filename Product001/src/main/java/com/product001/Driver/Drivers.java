@@ -43,7 +43,7 @@ public final class Drivers {
 			}
 				DriverManager.getDriver().get(PropertyUtils.getValue(ConfigProperties.URL));
 				DriverManager.getDriver().manage().window().maximize();
-				DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(25));
+				DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
 		}
 	}
 

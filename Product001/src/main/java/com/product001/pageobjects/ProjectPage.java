@@ -23,32 +23,32 @@ public final class ProjectPage extends BasePage  {
 	
 	
 	public boolean checkUserMenuPresence() throws InterruptedException {
-		checkPresence(usersMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkPresence(usersMenu, WaitStrategy.CLICKABLE, "User menu is present");
 		return true;
 	}
 	
 	public boolean checkCompaniesMenuPresence() throws InterruptedException {
-		checkPresence(companiesMenu, WaitStrategy.VISIBLE, "Companies menu is present");
+		checkPresence(companiesMenu, WaitStrategy.CLICKABLE, "Companies menu is present");
 		return true;
 	}
 	
 	public boolean checkProjectMenuPresence() throws InterruptedException {
-		checkPresence(projectsMenu, WaitStrategy.VISIBLE, "Projects menu is present");
+		checkPresence(projectsMenu, WaitStrategy.CLICKABLE, "Projects menu is present");
 		return true;
 	}
 	
 	public boolean checkSettingsMenuPresence() throws InterruptedException {
-		checkPresence(settingsMenu, WaitStrategy.VISIBLE, "Settings menu is present");
+		checkPresence(settingsMenu, WaitStrategy.CLICKABLE, "Settings menu is present");
 		return true;
 	}
 	
 	public boolean checkProjectSearchPresence() throws InterruptedException {
-		checkPresence(searchProjects, WaitStrategy.VISIBLE, "Project Search is present");
+		checkPresence(searchProjects, WaitStrategy.CLICKABLE, "Project Search is present");
 		return true;
 	}
 	
 	public boolean checkAddProjectBtnPresence() throws InterruptedException {
-		checkPresence(addProjectButton, WaitStrategy.VISIBLE, "Add Project button is present");
+		checkPresence(addProjectButton, WaitStrategy.CLICKABLE, "Add Project button is present");
 		return true;
 	}
 	

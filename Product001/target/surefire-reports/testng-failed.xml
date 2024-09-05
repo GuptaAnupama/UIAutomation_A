@@ -10,7 +10,10 @@
     <classes>
       <class name="com.product001.testcases.ProjectPageTest">
         <methods>
-          <include name="verifyProjectPresence" invocation-numbers="0"/>
+          <include name="verifyProjectsLinkPresence"/>
+          <include name="verifyProjectSearchPresence"/>
+          <include name="verifyUsersLinkPresence"/>
+          <include name="verifySettingsLinkPresence"/>
           <include name="setUp"/>
           <include name="tearDown"/>
         </methods>
