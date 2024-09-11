@@ -105,7 +105,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test
 	public void loginTestWithValidCredentials(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-			.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+			.clickContinueBtn();
 		
 		String label = new ProjectPage().clickOnLoggedinUserIcon().clickOnLogout().loginPageLabel();
 		Assertions.assertThat(label).isEqualTo("Login");

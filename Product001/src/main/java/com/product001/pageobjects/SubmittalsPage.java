@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.testng.IAnnotationTransformer;
 import org.testng.IMethodInstance;
 import org.testng.IMethodInterceptor;
@@ -15,12 +17,13 @@ import org.testng.annotations.ITestAnnotation;
 
 import com.product001.enums.WaitStrategy;
 import com.product001.Constants.FrameworkConstants;
+import com.product001.Driver.DriverManager;
 import com.product001.Listeners.RetryFailedTests;
 import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.DecodeUtils;
 import com.product001.Utils.ExcelUtils;
 
-public final class SubmittalsPage extends BasePage  {
+public final class SubmittalsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {
 	
 	private final By submittalSearchBox = By.xpath("//input[@placeholder='Search Submittals']");
 	private final By checkboxID = By.xpath("//span[contains(text(),'ID')]/preceding::input[@type='checkbox']");
@@ -32,13 +35,25 @@ public final class SubmittalsPage extends BasePage  {
 	private final By submittalId = By.xpath("//a[@class='gridIdLink']");
 	private final By specification = By.xpath("//div[@class='w-full max-w-full truncate']");
 	private final By type = By.xpath("//div[@class='grow truncate text-left']");
-	private final By specSection = By.xpath("//div[@class='ant-form-item-control-input-content']");
-	private final By specList = By.xpath("//div[@class='ant-select-item-option-content']");
-	private final By typeList = By.xpath("//div[@class='ant-form-item-control-input-content']");
+	private final By responsibleContractor = By.xpath("//div[@class='grow truncate']");
+	private final By submitter = By.xpath("//div[@col-id='submitter']//div[@class='grow']//p[@class='colFirstValue']");
+	private final By specSection = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
+	private final By typeSection = By.xpath("//label[@title='TYPE']//following::div[1]");
+	private final By rcSection = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
+	private final By submitterSection = By.xpath("//label[@title='SUBMITTER']//following::div[3]");
+	private final By submitterLabel = By.xpath("//label[@title='SUBMITTER']//following::span[@class='ant-select-selection-item'][1]//div[1]");
+	private final By specList = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
+	private final By typeList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
+	private final By rcList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
+	private final By submitterList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
 	private final By statusFilter = By.xpath("//span[@class='ag-icon ag-icon-menu']/following::span[contains(text(),'STATUS')]");
-
-	
+	private final By columnsButton = By.xpath("//button[@class='ag-side-button-button']");
+	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");
+	private final By columnLabels = By.xpath("//span[@class='ag-column-select-column-label']");
+	private final By columnCheckboxes = By.xpath("//span[contains(@class,'ag-column-select-column-drag-handle')]//following::input[@type='checkbox']");
+	private final By headerCheckbox = By.xpath("//div[@ref='eSelect']//input");
+	private final By allColumnSelect = By.xpath("//input[@aria-label='Toggle Select All Columns']");
 	
 	
 	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
@@ -70,31 +85,126 @@ public final class SubmittalsPage extends BasePage  {
 	}
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
-		return doRetrieveSpecifications(pendingstatus, allCheckboxes, submittalId, specification, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingstatus, allCheckboxes, submittalId, specification, WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
+	
+	public Map<String, String> validateSubmittalType() throws InterruptedException {
+		return doRetrieveValues(pendingstatus, allCheckboxes, submittalId, type, WaitStrategy.VISIBLE, "Checkbox selected");		
+	}
+	
+	public Map<String, String> validateSubmittalRC() throws InterruptedException {
+		return doRetrieveValues(pendingstatus, allCheckboxes, submittalId, responsibleContractor, WaitStrategy.VISIBLE, "Checkbox selected");		
+	}
+	
+	public Map<String, String> validateSubmitter() throws InterruptedException {
+		return doRetrieveValues(pendingstatus, allCheckboxes, submittalId, submitter, WaitStrategy.VISIBLE, "Checkbox selected");		
+	}
+	
 	
 	public void editSpecifications(String value) throws InterruptedException {
 		doClick(specSection,WaitStrategy.VISIBLE, "Spec section is clicked");
 		doSelectFromMultiple(specList,value, WaitStrategy.VISIBLE, "Item selected");
+		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
+		Thread.sleep(1000);
+		pageRefresh();
+		Thread.sleep(1000);
+	}
+	
+	public void editTypes(String value) throws InterruptedException {
+		doClick(typeSection,WaitStrategy.VISIBLE, "Type section is clicked");
+		Thread.sleep(1000);
+		doSelectFromMultiple(typeList,value, WaitStrategy.VISIBLE, "Item selected");
+		Thread.sleep(1000);
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(2000);
 		pageRefresh();
 		Thread.sleep(1000);
 	}
 	
+	public String editRC() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(rcSection).getText();
+		Thread.sleep(1000);
+		doClick(rcSection,WaitStrategy.VISIBLE, "RC section is clicked");	
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(rcList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				Thread.sleep(1000);
+				if(!(elm.getText().contains(value))) {
+					Thread.sleep(1000);
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+		}	
+			DriverManager.getDriver().findElement(applyButton).click();
+			pageRefresh();
+			Thread.sleep(1000);
+			return selectedOption;
+	}
+	
+	public String editSubmitter() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(submitterSection).getText();
+		Thread.sleep(1000);
+		doClick(submitterSection,WaitStrategy.VISIBLE, "Submitter section is clicked");		
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(submitterList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				Thread.sleep(1000);
+				if(!(elm.getText().contains(value))) {
+					Thread.sleep(1000);
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+
+				else {
+					Thread.sleep(1000);
+					elm.click();
+					selectedOption = elm.getText();
+					break;				
+				}
+		}	
+			DriverManager.getDriver().findElement(applyButton).click();
+			pageRefresh();
+			Thread.sleep(1000);
+			return selectedOption;
+	}
 	
 	
 	
 	
+	public void viewSelection(String columnName) throws InterruptedException {
+		doClick(columnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
+		WebElement allcheckbox = DriverManager.getDriver().findElement(allColumnSelect);
+		for(int i=0;i<2;i++) {
+			allcheckbox.click();
+			/*if(allcheckbox.isSelected()) {
+				Thread.sleep(1000);
+				allcheckbox.click();	
+				}*/
+			}
+		doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
+		WebElement checkbox = DriverManager.getDriver().findElement(columnCheckboxes);
+			if(!(checkbox.isSelected())) {
+				Thread.sleep(1000);
+				DriverManager.getDriver().findElement(headerCheckbox).click();
+			}
+		doClick(columnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+	}	
 	
 	
+	
+		
 	
 	
 	
 	
 	
 //************************************************************************
-	/*@Override
+	@Override
 	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
 			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
 			List<IMethodInstance> result = new ArrayList<>();
@@ -121,7 +231,7 @@ public final class SubmittalsPage extends BasePage  {
 		annotation.setRetryAnalyzer(RetryFailedTests.class);
 	}
 	
-	implements IMethodInterceptor, IAnnotationTransformer*/
+
 
 
 }

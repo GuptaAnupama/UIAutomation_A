@@ -5,8 +5,9 @@
     <classes>
       <class name="com.product001.testcases.SubmittalsPageTest">
         <methods>
-          <include name="verifySBulkEditPresence"/>
           <include name="setUp"/>
+          <include name="tearDown"/>
+          <include name="verifySBulkEditRC"/>
         </methods>
       </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>

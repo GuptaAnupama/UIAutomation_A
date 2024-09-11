@@ -46,7 +46,7 @@ public class BaseTest {
 	protected void setUp() throws URISyntaxException {
 		String browser = PropertyUtils.getValue(ConfigProperties.BROWSER);
 		Drivers.initDriver(browser);
-	}*/
+	}
 	
 	
 	/**

@@ -39,7 +39,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyUsersLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkUserMenuPresence(); 
 		Assertions.assertThat(flag);
@@ -51,7 +51,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyCompaniesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkCompaniesMenuPresence(); 
 		Assertions.assertThat(flag);
@@ -62,7 +62,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyProjectsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkProjectMenuPresence(); 
 		Assertions.assertThat(flag);
@@ -73,7 +73,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifySettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkSettingsMenuPresence(); 
 		Assertions.assertThat(flag);
@@ -84,7 +84,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyProjectSearchPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkProjectSearchPresence(); 
 		Assertions.assertThat(flag);
@@ -95,7 +95,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyAddProjectBtnPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkAddProjectBtnPresence(); 
 		Assertions.assertThat(flag);
@@ -106,7 +106,7 @@ public final class ProjectPageTest extends BaseTest {
 	@Test
 	public void verifyNewProjectCreation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickSubscriptionDropdwn(data.get("Subscription")).clickContinueBtn();
+		.clickContinueBtn();
 		
 		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
 		Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());

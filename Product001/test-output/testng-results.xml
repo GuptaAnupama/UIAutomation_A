@@ -2,19 +2,23 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-09-04T16:08:15 IST" name="Default suite" finished-at="2024-09-04T16:08:42 IST" duration-ms="27083">
+  <suite started-at="2024-09-11T11:06:29 IST" name="Default suite" finished-at="2024-09-11T11:06:58 IST" duration-ms="28841">
     <groups>
     </groups>
-    <test started-at="2024-09-04T16:08:15 IST" name="Default test" finished-at="2024-09-04T16:08:42 IST" duration-ms="27083">
+    <test started-at="2024-09-11T11:06:29 IST" name="Default test" finished-at="2024-09-11T11:06:58 IST" duration-ms="28841">
       <class name="com.product001.testcases.SubmittalsPageTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@359f7cdf]" started-at="2024-09-04T16:08:15 IST" name="setUp" finished-at="2024-09-04T16:08:18 IST" duration-ms="2884" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-11T11:06:29 IST" name="setUp" finished-at="2024-09-11T11:06:33 IST" duration-ms="3469" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditPresence()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@359f7cdf]" started-at="2024-09-04T16:08:18 IST" name="verifySBulkEditPresence" finished-at="2024-09-04T16:08:42 IST" duration-ms="24154" status="PASS">
+        <test-method signature="verifySBulkEditRC()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-11T11:06:33 IST" name="verifySBulkEditRC" finished-at="2024-09-11T11:06:58 IST" duration-ms="24927" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditPresence -->
+        </test-method> <!-- verifySBulkEditRC -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-11T11:06:58 IST" name="tearDown" finished-at="2024-09-11T11:06:58 IST" duration-ms="391" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
       </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->

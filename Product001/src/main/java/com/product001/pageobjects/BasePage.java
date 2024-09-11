@@ -63,7 +63,7 @@ public class BasePage {
 	protected void doSelectFromMultiple (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
-				if(elm.getText().equalsIgnoreCase(inputText)) {
+				if(elm.getText().contains(inputText)) {
 					Thread.sleep(1000);
 					elm.click();
 				}
@@ -135,17 +135,17 @@ public class BasePage {
 	}
 		
 	
-	protected Map<String, String> doRetrieveSpecifications(By slocator, By clocator, By ilocator,By speclocator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected Map<String, String> doRetrieveValues(By slocator, By clocator, By ilocator,By speclocator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> status = DriverManager.getDriver().findElements(slocator);
 		List<WebElement> submittalID = DriverManager.getDriver().findElements(ilocator);
-		List<WebElement> specificationValue = DriverManager.getDriver().findElements(speclocator);
+		List<WebElement> value = DriverManager.getDriver().findElements(speclocator);
 		List<WebElement> checkboxes = DriverManager.getDriver().findElements(clocator);
 		Map<String,String> hm = new HashMap<String,String>();
 		int counter =0;
 		for(int i=0;i<checkboxes.size();i++) {	
 			if((status.get(i).getText().contains("Pending SC Assignment")) && counter<3) {
 				checkboxes.get(i).click();				
-				hm.put(submittalID.get(i).getText(),specificationValue.get(i).getText());	
+				hm.put(submittalID.get(i).getText(),value.get(i).getText());	
 				Thread.sleep(1000);
 			} 
 				counter++;
@@ -170,6 +170,8 @@ public class BasePage {
 		DriverManager.getDriver().navigate().refresh();
 		Thread.sleep(2000);
 	}
+	
+	
 		
 
 }

@@ -90,6 +90,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelection("SPEC SECTION");
 		Map<String,String> map1 = new SubmittalsPage().validateSpecifications();
 		new SubmittalsPage().clickSBulkEditDetails();
 		new SubmittalsPage().editSpecifications("83323 - OVERHEAD COILING DOORS");
@@ -110,18 +111,78 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		Map<String,String> map1 = new SubmittalsPage().validateSpecifications();
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalType();
 		new SubmittalsPage().clickSBulkEditDetails();
-		new SubmittalsPage().editSpecifications("83323 - OVERHEAD COILING DOORS");
-		Map<String,String> map2 = new SubmittalsPage().validateSpecifications();
+		new SubmittalsPage().editTypes("Quality Assurance");
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalType();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			String value= "83323 - OVERHEAD COILING DOORS";
+			String value= "Quality Assurance";
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}
 	
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditRC(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelection("RESPONSIBLE CONTRACTOR");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalRC();
+		new SubmittalsPage().clickSBulkEditDetails();
+		String RC = new SubmittalsPage().editRC();
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalRC();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
+		}		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditSubmitter(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelection("SUBMITTER");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmitter();
+		new SubmittalsPage().clickSBulkEditDetails();
+		String submitter = new SubmittalsPage().editSubmitter();
+		Map<String,String> map2 = new SubmittalsPage().validateSubmitter();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
+		}	
+	}
+	
+
+	
+	
+/*	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditRC() throws InterruptedException {
+		new LoginPage().enterUsername("ragini@constructivIQ.com").enterPassword("Mypassword@001").clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch("Demo_Project_07/15_4");
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelection("SUBMITTER");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmitter();
+		new SubmittalsPage().clickSBulkEditDetails();
+		String submitter = new SubmittalsPage().editSubmitter();
+		Map<String,String> map2 = new SubmittalsPage().validateSubmitter();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
+		}		
+	}*/
 	
 	
 	
