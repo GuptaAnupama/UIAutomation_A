@@ -18,7 +18,6 @@ public final class LoginPage extends BasePage {
 	private final By subscriptionDropdwn = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By continueButton = By.xpath("//*[contains(text(),'Continue')]");
 	private final By invalidUsername = By.xpath("//div[@class='ant-modal-confirm-content']");
-	//private final By errorOKBtn = By.xpath("//span[normalize-space()='OK']");
 	private final By invalidPassword = By.xpath("//div[@class='ant-modal-confirm-content']");
 	
 	
@@ -75,7 +74,7 @@ public final class LoginPage extends BasePage {
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
 		doClick(subscrptionSearch, WaitStrategy.CLICKABLE, "Subscription Search");
-		doSelectFromMultiple(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
+		doSelectFromDropdownList(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
 		Thread.sleep(1000);
 		return this;
 	}

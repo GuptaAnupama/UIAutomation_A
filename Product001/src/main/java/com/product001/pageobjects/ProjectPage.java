@@ -54,7 +54,7 @@ public final class ProjectPage extends BasePage  {
 	
 	public String performNewProjectSearch() throws InterruptedException {
 		doInput(searchProjects, nameOfProject, WaitStrategy.VISIBLE, "Search");
-		doSelectFromMultiple(listOfProjects, nameOfProject, WaitStrategy.VISIBLE,"Project is present");
+		doSelectFromDropdownList(listOfProjects, nameOfProject, WaitStrategy.VISIBLE,"Project is present");
 		return nameOfProject;
 	}
 	
@@ -70,7 +70,7 @@ public final class ProjectPage extends BasePage  {
 		doInput(projectName, nameOfProject, WaitStrategy.VISIBLE, "Project Number");
 		doInput(projectDetails, "Test Project", WaitStrategy.VISIBLE, "Project Details");	
 		doRandomInput(projectNumber, WaitStrategy.VISIBLE, "Project Number");
-		doSelectFromMultiple(managementMode,submittalMode,WaitStrategy.VISIBLE,"Submittal Management Mode select");
+		doSelectFromDropdownList(managementMode,submittalMode,WaitStrategy.VISIBLE,"Submittal Management Mode select");
 		doClick(createProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
 		Thread.sleep(2000);
 		return nameOfProject;		

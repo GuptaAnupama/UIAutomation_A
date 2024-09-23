@@ -8,13 +8,14 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.product001.testcases.LoginPageTest">
+      <class name="com.product001.testcases.SubmittalsPageTest">
         <methods>
-          <include name="loginTestWithValidCredentials" invocation-numbers="0"/>
+          <include name="verifySBulkEditDesignReviewer" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
+          <include name="verifySBulkEditSpecifications" invocation-numbers="0"/>
         </methods>
-      </class> <!-- com.product001.testcases.LoginPageTest -->
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

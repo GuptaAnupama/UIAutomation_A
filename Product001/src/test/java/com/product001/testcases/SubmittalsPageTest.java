@@ -45,7 +45,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().clickCheckbox();
+		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		boolean flag = new SubmittalsPage().sBulkEditButtonPresence();
 		Assertions.assertThat(flag);
@@ -60,7 +60,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().clickCheckbox();
+		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		boolean flag = new SubmittalsPage().sBulkEditDetailsButtonPresence();
 		Assertions.assertThat(flag);
@@ -75,12 +75,41 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().clickCheckbox();
+		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		String text = new SubmittalsPage().clickSBulkEditDetails();
 		Assertions.assertThat(text).isEqualTo("BULK EDIT DETAILS");
 	}
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickPendingSubmittalCheckbox();
+		
+		boolean flag = new SubmittalsPage().sBulkEditDurationsButtonPresence();
+		Assertions.assertThat(flag);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickPendingSubmittalCheckbox();
+		
+		String text = new SubmittalsPage().clickSBulkEditDurations();
+		Assertions.assertThat(text).isEqualTo("BULK EDIT DURATIONS");
+	}
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
@@ -90,17 +119,18 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().viewSelection("SPEC SECTION");
+		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
 		Map<String,String> map1 = new SubmittalsPage().validateSpecifications();
 		new SubmittalsPage().clickSBulkEditDetails();
-		new SubmittalsPage().editSpecifications("83323 - OVERHEAD COILING DOORS");
+		new SubmittalsPage().bulkEditSubmittalSpecifications("83323 - OVERHEAD COILING DOORS");
+		
 		Map<String,String> map2 = new SubmittalsPage().validateSpecifications();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			String value= "83323 - OVERHEAD COILING DOORS";
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
-	}	
+	}
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
@@ -113,7 +143,8 @@ public final class SubmittalsPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalType();
 		new SubmittalsPage().clickSBulkEditDetails();
-		new SubmittalsPage().editTypes("Quality Assurance");
+		new SubmittalsPage().bulkEditSubmittalType("Quality Assurance");
+		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalType();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
@@ -131,10 +162,11 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().viewSelection("RESPONSIBLE CONTRACTOR");
+		new SubmittalsPage().selectSubmittalGridColumn("RESPONSIBLE CONTRACTOR");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalRC();
 		new SubmittalsPage().clickSBulkEditDetails();
-		String RC = new SubmittalsPage().editRC();
+		String RC = new SubmittalsPage().bulkEditSubmittalResponsibleContractor();
+		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalRC();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
@@ -151,10 +183,11 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().viewSelection("SUBMITTER");
+		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTER");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmitter();
 		new SubmittalsPage().clickSBulkEditDetails();
-		String submitter = new SubmittalsPage().editSubmitter();
+		String submitter = new SubmittalsPage().bulkEditSubmittalSubmitter();
+		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmitter();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
@@ -163,27 +196,139 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 
-	
-	
-/*	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySBulkEditRC() throws InterruptedException {
-		new LoginPage().enterUsername("ragini@constructivIQ.com").enterPassword("Mypassword@001").clickLoginBtn()
+	public void verifySBulkEditGC(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
-		new ProjectPage().performExistingProjectSearch("Demo_Project_07/15_4");
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().viewSelection("SUBMITTER");
-		Map<String,String> map1 = new SubmittalsPage().validateSubmitter();
+		new SubmittalsPage().selectSubmittalGridColumn("GC REVIEWER");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalGC();
 		new SubmittalsPage().clickSBulkEditDetails();
-		String submitter = new SubmittalsPage().editSubmitter();
-		Map<String,String> map2 = new SubmittalsPage().validateSubmitter();
+		String gcReviewer = new SubmittalsPage().bulkEditSubmittalGC();
+		
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalGC();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcReviewer));
+		}	
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditDesignReviewer(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("DESIGN REVIEWER");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalDesignReviewer();
+		new SubmittalsPage().clickSBulkEditDetails();
+		String submitter = new SubmittalsPage().bulkEditSubmittalDesignReviewer();
+		
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalDesignReviewer();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
 		}		
-	}*/
+	}
 	
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditForCompletedSubmittals(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickCompletedSubmittalsCheckbox();
+		new SubmittalsPage().clickSBulkEditDetails();
+		
+		String text = new SubmittalsPage().completedSubmittalsText();
+		Assertions.assertThat(text).containsIgnoringCase(text);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditForSubmittalPrepDuration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("DURATIONS");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalPrepDuration();
+		new SubmittalsPage().clickSBulkEditDurations();
+		String prepDuration = new SubmittalsPage().bulkEditSubmittalPrepDuration("12");
+		
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalPrepDuration();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(prepDuration));
+		}		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditForSubmittalGCDuration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("DURATIONS");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalGCDuration();
+		new SubmittalsPage().clickSBulkEditDurations();
+		String gcDuration = new SubmittalsPage().bulkEditSubmittalGCDuration("5");
+		
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalGCDuration();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcDuration));
+		}		
+	}
+	
+		
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditForSubmittalFloatDuration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL FLOAT");
+		Map<String,String> map1 = new SubmittalsPage().validateSubmittalFloatDuration();
+		new SubmittalsPage().clickSBulkEditDurations();
+		String designDuration = new SubmittalsPage().bulkEditSubmittalFloatDuration("10");
+		
+		Map<String,String> map2 = new SubmittalsPage().validateSubmittalFloatDuration();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(designDuration));
+		}		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifySBulkEditDurationForCompletedSubmittal(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickCompletedSubmittalsCheckbox();
+		new SubmittalsPage().clickSBulkEditDurations();
+		String text = new SubmittalsPage().completedSubmittalsDurationText();
+		
+		Assertions.assertThat(text).containsIgnoringCase(text);
+	}		
 	
 }

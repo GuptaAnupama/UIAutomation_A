@@ -5,9 +5,16 @@ import java.util.List;
 import java.util.Map;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
 import com.product001.Driver.DriverManager;
 import com.product001.enums.WaitStrategy;
+
+import io.opentelemetry.exporter.logging.SystemOutLogRecordExporter;
+
 import com.product001.Factories.ExplicitWaitFactory;
 import com.product001.Reports.ExtentLogger;
 
@@ -39,6 +46,7 @@ public class BasePage {
 	 */
 	protected void doInput(By locator, String inputText, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		elem.clear();
 		elem.sendKeys(inputText);
 		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
@@ -60,7 +68,7 @@ public class BasePage {
 	}
 
 	
-	protected void doSelectFromMultiple (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void doSelectFromDropdownList (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
@@ -91,7 +99,7 @@ public class BasePage {
 	}
 	
 	
-	protected void checkPresenceInMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void checkPresenceFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		boolean flag = false;
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 		for(WebElement elm: subOptions) {
@@ -120,12 +128,12 @@ public class BasePage {
 		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
-	protected void doSelectCheckboxeswithCondition(By locator, By locator1, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void doSelectCheckboxeswithCondition(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> status = DriverManager.getDriver().findElements(locator);
 		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator1);
 		int counter =0;
-		for(int i=0;i<checkboxes.size();i++) {	
-			if((status.get(i).getText().contains("Pending SC Assignment")) && counter<3) {
+		for(int i=0;i<status.size();i++) {	
+			if((status.get(i).getText().contains(condition)) && counter<3) {
 				checkboxes.get(i).click();	
 				Thread.sleep(1000);
 			} 
@@ -133,7 +141,24 @@ public class BasePage {
 		}
 		ExtentLogger.pass(elementName +" is checked", true);	
 	}
-		
+	
+	protected void doSelectCheckboxeswithConditions(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> status = DriverManager.getDriver().findElements(locator);
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator1);
+		int counter=0;
+		for(int i=0;i<status.size();i++) {	
+			if((status.get(i).getText().contains(condition)) && counter<3) {
+				checkboxes.get(i).click();
+				Thread.sleep(1000);
+					if(checkboxes.get(i).isSelected()) {
+						counter++;
+						Thread.sleep(1000);
+				}
+			} 
+
+		}
+		ExtentLogger.pass(elementName +" is checked", true);	
+	}
 	
 	protected Map<String, String> doRetrieveValues(By slocator, By clocator, By ilocator,By speclocator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> status = DriverManager.getDriver().findElements(slocator);
@@ -171,8 +196,30 @@ public class BasePage {
 		Thread.sleep(2000);
 	}
 	
+	protected void doMouseHover(By locator, WaitStrategy waitStrategy) throws InterruptedException {
+		Actions action = new Actions(DriverManager.getDriver());
+		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		action.moveToElement(element).build().perform();
+		Thread.sleep(1000);		
+	}
 	
-		
+	protected void doScrollView(By locator, WaitStrategy waitStrategy) {
+		JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
+		WebElement element = DriverManager.getDriver().findElement(locator);
+		js.executeScript("arguments[0].scrollIntoView();", element);		
+	}
+	
+	protected void doZoom() {
+		JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
+		js.executeScript("document.body.style.zoom='90%'");		
+	}
+	
+	protected void doMove(By locator, WaitStrategy waitStrategy) throws InterruptedException {
+		Actions action = new Actions(DriverManager.getDriver());
+		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		action.moveToElement(element).click();
+		Thread.sleep(1000);		
+	}
 
 }
 	

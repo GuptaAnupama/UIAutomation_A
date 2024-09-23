@@ -6,8 +6,8 @@
       <class name="com.product001.testcases.SubmittalsPageTest">
         <methods>
           <include name="setUp"/>
+          <include name="verifySBulkEditForSubmittalDesignDuration"/>
           <include name="tearDown"/>
-          <include name="verifySBulkEditRC"/>
         </methods>
       </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>
