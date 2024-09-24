@@ -13,7 +13,6 @@
           <include name="verifySBulkEditDesignReviewer" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="verifySBulkEditSpecifications" invocation-numbers="0"/>
         </methods>
       </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>

@@ -271,23 +271,18 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 		Thread.sleep(1000);
 		doScrollView(applyButton, WaitStrategy.VISIBLE);
 		List<WebElement> options = DriverManager.getDriver().findElements(designReviewerList);
+		String selectedOption = "";
 		for(WebElement elm : options) {				
-				if(!(elm.getText().equalsIgnoreCase(value))) {
+				if(!(elm.getText().contains(value))) {
 					elm.click();
-					Thread.sleep(1000);
-					value = elm.getText();
+					selectedOption = elm.getText();
 					break;
 				}				
-				/*else if (elm.getText().equalsIgnoreCase(value)){
-					DriverManager.getDriver().findElement(cancelButton).click();
-					Thread.sleep(1000);
-					break;
-				}*/
 			}	
 			DriverManager.getDriver().findElement(applyButton).click();
 			pageRefresh();
 			Thread.sleep(2000);
-			return value;
+			return selectedOption;
 	}
 	
 	public String bulkEditSubmittalPrepDuration(String prep) throws InterruptedException {
