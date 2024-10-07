@@ -15,6 +15,7 @@
 			<class name="com.product001.testcases.ProjectPageTest" />
 			<class name="com.product001.testcases.DashboardPageTest" />
 			<class name="com.product001.testcases.SubmittalsPageTest" />
+			<class name="com.product001.testcases.MaterialsPageTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

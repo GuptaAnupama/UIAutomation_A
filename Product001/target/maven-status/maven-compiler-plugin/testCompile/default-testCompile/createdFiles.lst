@@ -2,5 +2,5 @@ com\product001\testcases\LoginPageTest.class
 com\product001\testcases\ProjectPageTest.class
 com\product001\testcases\SubmittalsPageTest.class
 com\product001\testcases\BaseTest.class
-com\product001\testcases\Sample.class
+com\product001\testcases\MaterialsPageTest.class
 com\product001\testcases\DashboardPageTest.class

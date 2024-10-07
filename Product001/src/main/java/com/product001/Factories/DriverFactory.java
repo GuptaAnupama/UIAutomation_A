@@ -50,7 +50,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 			else {
 				WebDriverManager.chromedriver().setup();
 				ChromeOptions options = new ChromeOptions();
-				options.addArguments("headless");
+				options.addArguments("--headless");
 				driver = new ChromeDriver(options);
 			}
 		} 

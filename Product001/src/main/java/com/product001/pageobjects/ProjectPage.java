@@ -4,6 +4,9 @@ import org.openqa.selenium.By;
 import com.product001.enums.WaitStrategy;
 
 public final class ProjectPage extends BasePage  {
+	
+	
+//============================================= PAGE LOCATORS ===========================================// 
 
 	private final String nameOfProject = randomValues();
 	private final By userIcon = By.xpath("//span[@class='ant-avatar ant-avatar-circle flex items-center justify-center']");
@@ -20,6 +23,9 @@ public final class ProjectPage extends BasePage  {
 	private final By managementMode = By.xpath("//span[@class='form-field-heading-2']");
 	private final By createProjectButton = By.xpath("//button[@type='submit']");
 	private final By listOfProjects = By.xpath("//div[@col-id='name']//a");
+	
+	
+//============================================= PAGE METHODS ===========================================// 	
 	
 	
 	public boolean checkUserMenuPresence() throws InterruptedException {

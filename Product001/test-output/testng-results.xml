@@ -2,24 +2,24 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-09-22T18:52:49 IST" name="Default suite" finished-at="2024-09-22T18:53:12 IST" duration-ms="23003">
+  <suite started-at="2024-10-07T13:06:30 IST" name="Default suite" finished-at="2024-10-07T13:07:08 IST" duration-ms="38678">
     <groups>
     </groups>
-    <test started-at="2024-09-22T18:52:49 IST" name="Default test" finished-at="2024-09-22T18:53:12 IST" duration-ms="23003">
-      <class name="com.product001.testcases.SubmittalsPageTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-22T18:52:49 IST" name="setUp" finished-at="2024-09-22T18:52:54 IST" duration-ms="5047" status="PASS">
+    <test started-at="2024-10-07T13:06:30 IST" name="Default test" finished-at="2024-10-07T13:07:08 IST" duration-ms="38678">
+      <class name="com.product001.testcases.MaterialsPageTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.MaterialsPageTest@402c4085]" started-at="2024-10-07T13:06:30 IST" name="setUp" finished-at="2024-10-07T13:06:33 IST" duration-ms="3064" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDurationForCompletedSubmittal()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-22T18:52:54 IST" name="verifySBulkEditDurationForCompletedSubmittal" finished-at="2024-09-22T18:53:12 IST" duration-ms="17668" status="PASS">
+        <test-method signature="verifyMBulkEditQuantity()[pri:0, instance:com.product001.testcases.MaterialsPageTest@402c4085]" started-at="2024-10-07T13:06:33 IST" name="verifyMBulkEditQuantity" finished-at="2024-10-07T13:07:08 IST" duration-ms="35331" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditDurationForCompletedSubmittal -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@4681c175]" started-at="2024-09-22T18:53:12 IST" name="tearDown" finished-at="2024-09-22T18:53:12 IST" duration-ms="235" status="PASS">
+        </test-method> <!-- verifyMBulkEditQuantity -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@402c4085]" started-at="2024-10-07T13:07:08 IST" name="tearDown" finished-at="2024-10-07T13:07:08 IST" duration-ms="250" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
+      </class> <!-- com.product001.testcases.MaterialsPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

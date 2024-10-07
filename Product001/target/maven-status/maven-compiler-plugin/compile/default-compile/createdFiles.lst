@@ -15,6 +15,7 @@ com\product001\pageobjects\SubmittalsPage.class
 com\product001\Driver\DriverManager.class
 com\product001\Constants\FrameworkConstants.class
 com\product001\FrameworkAnnotation\FrameworkAnnotations.class
+com\product001\pageobjects\MaterialsPage.class
 com\product001\enums\CategoryType.class
 com\product001\Utils\DynamicXpathUtils.class
 com\product001\Utils\PropertyUtils.class

@@ -9,6 +9,7 @@ import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
+import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
 import com.product001.pageobjects.SubmittalsPage;
 
@@ -112,6 +113,19 @@ public final class DashboardPageTest extends BaseTest {
 		Assertions.assertThat(flag);
 	}
 
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyDMaterialsPageNavigation(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		
+		boolean flag = new MaterialsPage().checkMaterialSearchBoxPresence();
+		Assertions.assertThat(flag);
+	}
 	
 	
 	

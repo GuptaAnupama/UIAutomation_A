@@ -1,29 +1,16 @@
 package com.product001.pageobjects;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.testng.IAnnotationTransformer;
-import org.testng.IMethodInstance;
-import org.testng.IMethodInterceptor;
-import org.testng.ITestContext;
-import org.testng.annotations.ITestAnnotation;
-
 import com.product001.enums.WaitStrategy;
-import com.product001.Constants.FrameworkConstants;
 import com.product001.Driver.DriverManager;
-import com.product001.Listeners.RetryFailedTests;
-import com.product001.Utils.DataProviderUtils;
-import com.product001.Utils.DecodeUtils;
-import com.product001.Utils.ExcelUtils;
 
-public final class SubmittalsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {
+public final class SubmittalsPage extends BasePage {
+	
+
+//============================================= PAGE LOCATORS ===========================================// 
 	
 	private final By submittalSearch = By.xpath("//input[@placeholder='Search Submittals']");
 	private final By allSubmittalCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
@@ -46,7 +33,7 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	private final By submittalDesignReviewer = By.xpath("//div[@col-id='design_reviewer']//div[@class='grow']//p[@class='colFirstValue']");
 	private final By submittalPrep = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
 	private final By submittalGCDuration = By.xpath("//div[@col-id='offset_2']//child::span[@class='ag-cell-value']");
-	private final By submittalDesignDurationCol = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'DURATION NAME 3')]");
+	//private final By submittalDesignDurationCol = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'DURATION NAME 3')]");
 	private final By submittalDesignDuration = By.xpath("//div[@col-id='offset_3']//child::span[@class='ag-cell-value']");
 	private final By submittalFloatDuration = By.xpath("//div[@col-id='float']//child::div//span[@class='ag-cell-value']");
 	
@@ -65,7 +52,7 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	private final By designReviewerList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By gcList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
-	private final By cancelButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Cancel')]");
+	//private final By cancelButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Cancel')]");
 	private final By completeSubmittalText = By.xpath("//div[contains(text(),'Closed submittals will not be updated.')]");
 	private final By completeSubmittalDurationText = By.xpath("//div[contains(text(),'Durations cannot be edited as all the selected submittals are closed.')]");
 	
@@ -91,13 +78,13 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");
 	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
 	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
-	private final By statusFilterPendingSC = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Pending SC')]");
+	//private final By statusFilterPendingSC = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Pending SC')]");
 	private final By statusFilterClosedDistributed = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Closed')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
 	private final By filterButton = By.xpath("//div[contains(@class,'custom-filter-bar')]");
 	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear')]");
 	
-	
+//============================================= PAGE METHODS ===========================================// 
 	
 	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
 		checkPresence(submittalSearch, WaitStrategy.VISIBLE, "Submittal is present");
@@ -146,43 +133,43 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	}
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSpecification, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSpecification, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalType() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalType, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalType, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalRC() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalResponsibleContractor, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalResponsibleContractor, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmitter() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSubmitter, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSubmitter, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGC() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGC, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGC, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignReviewer() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignReviewer, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignReviewer, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalPrepDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalPrep, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalPrep, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGCDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGCDuration, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGCDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignDuration, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalFloatDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalFloatDuration, WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
@@ -383,37 +370,4 @@ public final class SubmittalsPage extends BasePage implements IMethodInterceptor
 	}
 	
 	
-	
-	
-//************************************************************************
-	@Override
-	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
-			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
-			List<IMethodInstance> result = new ArrayList<>();
-
-			for(int i=0; i<methods.size(); i++) {
-				for(int j=0; j<list.size(); j++) {
-					if(methods.get(i).getMethod().getMethodName().equalsIgnoreCase(list.get(j).get("TestName")) && 
-							list.get(j).get("Execute").equalsIgnoreCase("yes")) {
-						methods.get(i).getMethod().setDescription(list.get(j).get("TestDescription"));
-						methods.get(i).getMethod().setInvocationCount(Integer.parseInt(list.get(j).get("Count")));
-						methods.get(i).getMethod().setPriority(Integer.parseInt(list.get(j).get("Priority")));
-						result.add(methods.get(i));
-					}
-				}
-			}
-			return result;
-		}
-
-	@SuppressWarnings("rawtypes")
-	@Override
-	public void transform(ITestAnnotation annotation, Class testClass, Constructor testConstructor, Method testMethod) {
-		annotation.setDataProvider("getData");
-		annotation.setDataProviderClass(DataProviderUtils.class);
-		annotation.setRetryAnalyzer(RetryFailedTests.class);
-	}
-	
-
-
-
 }

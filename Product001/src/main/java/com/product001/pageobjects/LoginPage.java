@@ -6,6 +6,9 @@ import com.product001.Utils.DecodeUtils;
 
 public final class LoginPage extends BasePage {
 	
+	
+//============================================= PAGE LOCATORS ===========================================// 
+	
 	private final By textboxUsername = By.id("email");
 	private final By textboxPassword = By.id("password");
 	private final By buttonLogin = By.xpath("//button[@type='submit']");
@@ -22,12 +25,15 @@ public final class LoginPage extends BasePage {
 	
 	
 	
-	public LoginPage enterUsername(String username) {
+//============================================= PAGE METHODS ===========================================// 
+	
+	
+	public LoginPage enterUsername(String username) throws InterruptedException {
 		doInput(textboxUsername, username, WaitStrategy.PRESENCE, "Username");
 		return this;
 	}
 	
-	public LoginPage enterPassword(String password) {
+	public LoginPage enterPassword(String password) throws InterruptedException {
 		doInput(textboxPassword, DecodeUtils.getDecodedString(password), WaitStrategy.PRESENCE, "Password");
 		//doInput(textboxPassword, password, WaitStrategy.PRESENCE, "Password");
 		return this;
