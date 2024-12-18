@@ -177,6 +177,7 @@ public final class SubmittalsPage extends BasePage {
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
 		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");
+		Thread.sleep(1000);
 		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);

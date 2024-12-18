@@ -152,6 +152,7 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	
 	public void bulkEditMaterialSpecifications(String value) throws InterruptedException {
 		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");	
+		Thread.sleep(1000);
 		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Sepc section dropdown value is selected");
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);
