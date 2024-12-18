@@ -80,6 +80,7 @@ public final class LoginPage extends BasePage {
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
 		doClick(subscrptionSearch, WaitStrategy.CLICKABLE, "Subscription Search");
+		Thread.sleep(1000);
 		doSelectFromDropdownList(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
 		Thread.sleep(1000);
 		return this;

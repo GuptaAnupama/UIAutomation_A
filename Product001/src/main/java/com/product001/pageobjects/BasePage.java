@@ -3,6 +3,7 @@ package com.product001.pageobjects;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -10,10 +11,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import com.product001.Driver.DriverManager;
-import com.product001.enums.WaitStrategy;
-
 import com.product001.Factories.ExplicitWaitFactory;
 import com.product001.Reports.ExtentLogger;
+import com.product001.enums.WaitStrategy;
 
 public class BasePage {
 
@@ -28,7 +28,7 @@ public class BasePage {
 	protected void doClick(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.click();
-		//ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 
 	
@@ -47,7 +47,7 @@ public class BasePage {
 		elem.clear();
 		Thread.sleep(1000);
 		elem.sendKeys(inputText);
-		//ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 
 	/**
@@ -75,7 +75,7 @@ public class BasePage {
 					elm.click();
 				}
 			}
-		//ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	
@@ -88,14 +88,20 @@ public class BasePage {
 					break;
 				}
 			}
-		//ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	
-	protected void checkPresence(By locator, WaitStrategy waitStrategy, String elementName) {
-		DriverManager.getDriver().findElement(locator).isDisplayed();
-		//ExtentLogger.pass(elementName + " is displayed", true);
+	protected boolean checkPresence(By locator, WaitStrategy waitStrategy, String elementName) {
+		try{
+			DriverManager.getDriver().findElement(locator).isDisplayed();
+			return true;
+		} 
+		catch (NoSuchElementException e){			
+		return false;
+		}
 	}
+	
 	
 	
 	protected void checkPresenceFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -107,7 +113,7 @@ public class BasePage {
 				flag = true;
 			}
 		}
-		//ExtentLogger.pass(elementName +" is displayed", flag);
+		ExtentLogger.pass(elementName +" is displayed", flag);
 	}
 	
 	
@@ -124,7 +130,7 @@ public class BasePage {
 	protected void doRandomInput(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.sendKeys("Testdata" + "_" + (int)(Math.random()*10000));
-		//ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
 	protected void doSelectCheckboxeswithCondition(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -138,7 +144,7 @@ public class BasePage {
 			} 
 				counter++;
 		}
-		//ExtentLogger.pass(elementName +" is checked", true);	
+		ExtentLogger.pass(elementName +" is checked", true);	
 	}
 	
 	protected void doSelectCheckboxeswithConditions(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -156,7 +162,7 @@ public class BasePage {
 			} 
 
 		}
-		//ExtentLogger.pass(elementName +" is checked", true);	
+		ExtentLogger.pass(elementName +" is checked", true);	
 	}
 	
 	protected Map<String, String> doRetrieveValues(By status, By checkboxes, By Id, By column, String value, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -166,7 +172,7 @@ public class BasePage {
 		List<WebElement> allCheckboxes = DriverManager.getDriver().findElements(checkboxes);
 		Map<String,String> hm = new HashMap<String,String>();
 		int counter = 0;
-		for(int i=0;i<allStatus.size();i++) {		
+		for(int i=0;i<allID.size();i++) {		
 			if((allStatus.get(i).getText().contains(value)) && counter<3) {
 				allCheckboxes.get(i).click();				
 				hm.put(allID.get(i).getText(),allColumn.get(i).getText());	
@@ -177,6 +183,7 @@ public class BasePage {
 		return hm;	
 	}
 	
+		
 	protected void doSelectCheckboxes(By locator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator);
 		int counter = 0;
@@ -187,7 +194,7 @@ public class BasePage {
 					counter++;
 				}
 			}
-		//ExtentLogger.pass(elementName +" is checked", true);
+		ExtentLogger.pass(elementName +" is checked", true);
 	}
 	
 	protected void pageRefresh() throws InterruptedException {

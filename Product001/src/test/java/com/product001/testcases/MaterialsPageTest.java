@@ -49,7 +49,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		
 		boolean flag = new MaterialsPage().mBulkEditButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -64,7 +64,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		
 		boolean flag = new MaterialsPage().mBulkEditDetailsButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -94,7 +94,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		
 		boolean flag = new MaterialsPage().mBulkEditDurationsButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -111,6 +111,7 @@ public final class MaterialsPageTest extends BaseTest {
 		String text = new MaterialsPage().clickMBulkEditDurations();
 		Assertions.assertThat(text).isEqualTo("BULK EDIT DURATIONS");
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
@@ -155,25 +156,158 @@ public final class MaterialsPageTest extends BaseTest {
 		}		
 	}
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		Map<String,String> map1 = new MaterialsPage().validateResponsibleContractor();
+		new MaterialsPage().clickMBulkEditDetails();
+		String RC =new MaterialsPage().bulkEditMaterialRC();
+		
+		Map<String,String> map2 = new MaterialsPage().validateResponsibleContractor();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
+		}		
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditAssignee(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		Map<String,String> map1 = new MaterialsPage().validateAssignee();
+		new MaterialsPage().clickMBulkEditDetails();
+		String assignee =new MaterialsPage().bulkEditMaterialAssignee();
+		
+		Map<String,String> map2 = new MaterialsPage().validateAssignee();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(assignee));
+		}		
+	}
+		
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditGC(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().selectMaterialGridColumn("GC");
+		Map<String,String> map1 = new MaterialsPage().validateGC();
+		new MaterialsPage().clickMBulkEditDetails();
+		String gc =new MaterialsPage().bulkEditMaterialGC();
+		
+		Map<String,String> map2 = new MaterialsPage().validateGC();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(gc));
+		}		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditMaterialTemplate(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().selectMaterialGridColumn("MATERIAL TEMPLATE");
+		Map<String,String> map1 = new MaterialsPage().validateMaterialTemplate();
+		new MaterialsPage().clickMBulkEditDetails();
+		String template = new MaterialsPage().bulkEditMaterialTemplate();
+		
+		Map<String,String> map2 = new MaterialsPage().validateMaterialTemplate();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(template));
+		}		
+	}
+	
+	
 	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifyMBulkEditResponsibleContractor() throws InterruptedException {
+	public void verifyMBulkEditCompletedMaterials() throws InterruptedException {
 		new LoginPage().enterUsername("ragini@constructivIQ.com").enterPassword("Mypassword@001").clickLoginBtn()
 		.clickContinueBtn();
 		
-		new ProjectPage().performExistingProjectSearch("Demo_Project_07/15_4");
+		new ProjectPage().performExistingProjectSearch("AutomationProject-002");
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().selectMaterialGridColumn("QUANTITY");
-		Map<String,String> map1 = new MaterialsPage().validateQuantity();
+		new MaterialsPage().clickCompletedMaterialsCheckbox();
 		new MaterialsPage().clickMBulkEditDetails();
-		new MaterialsPage().bulkEditMaterialQuantity("10", "in");
+		boolean flag = new MaterialsPage().checkMaterialTemplatePresence();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}*/
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditForMaterialPrepDuration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
 		
-		Map<String,String> map2 = new MaterialsPage().validateQuantity();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().selectMaterialGridColumn("DURATIONS");
+		Map<String,String> map1 = new MaterialsPage().validateMaterialPrepDuration();
+		new MaterialsPage().clickMBulkEditDurations();
+		String orderDuration = new MaterialsPage().bulkEditMaterialPrepDuration("5");
+		
+		Map<String,String> map2 = new MaterialsPage().validateMaterialPrepDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			String value= "10 in";
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(value));
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(orderDuration));
 		}		
-	}*/
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditForMaterialFloatDuration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
 		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().selectMaterialGridColumn("MATERIAL FLOAT");
+		Map<String,String> map1 = new MaterialsPage().validateMaterialFloatDuration();
+		new MaterialsPage().clickMBulkEditDurations();
+		String floatDuration = new MaterialsPage().bulkEditMaterialFloatDuration("10");
+		
+		Map<String,String> map2 = new MaterialsPage().validateMaterialFloatDuration();
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
+		}		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test
+	public void verifyMBulkEditDurationForCompletedMaterial(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().clickCompletedMaterialsCheckbox();
+		new MaterialsPage().clickMBulkEditDurations();
+		String text = new MaterialsPage().completedMaterialsDurationText();
+		
+		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected materials are closed.");
+	}	
+	
 }

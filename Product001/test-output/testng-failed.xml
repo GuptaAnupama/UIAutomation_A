@@ -5,7 +5,7 @@
     <classes>
       <class name="com.product001.testcases.MaterialsPageTest">
         <methods>
-          <include name="verifyMBulkEditQuantity"/>
+          <include name="verifyMBulkEditCompletedMaterials"/>
           <include name="setUp"/>
           <include name="tearDown"/>
         </methods>

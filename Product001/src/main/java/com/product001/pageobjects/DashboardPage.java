@@ -60,7 +60,7 @@ public final class DashboardPage extends BasePage {
 	
 	public SubmittalsPage clickOnMaterialsMenu() throws InterruptedException {
 		doClick(materialsMenu, WaitStrategy.CLICKABLE, "Materials Menu");
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return new SubmittalsPage();
 	}
 	

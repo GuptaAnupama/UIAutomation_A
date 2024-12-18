@@ -44,7 +44,7 @@ public final class DashboardPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().checkSubmittalsMenuPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -57,7 +57,7 @@ public final class DashboardPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().checkMaterialsMenuPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -70,7 +70,7 @@ public final class DashboardPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().checkSchedulesMenuPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -83,7 +83,7 @@ public final class DashboardPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().checkReportsMenuPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 
@@ -96,7 +96,7 @@ public final class DashboardPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().checkSettingsMenuPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -110,7 +110,7 @@ public final class DashboardPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		boolean flag = new SubmittalsPage().checkSubmittalSearchBoxPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 
 	
@@ -124,7 +124,7 @@ public final class DashboardPageTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		boolean flag = new MaterialsPage().checkMaterialSearchBoxPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	

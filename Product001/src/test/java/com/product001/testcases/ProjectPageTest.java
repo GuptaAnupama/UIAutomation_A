@@ -42,7 +42,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkUserMenuPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 
 	
@@ -54,7 +54,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkCompaniesMenuPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -65,7 +65,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkProjectMenuPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -76,7 +76,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkSettingsMenuPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -87,7 +87,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkProjectSearchPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 
@@ -98,7 +98,7 @@ public final class ProjectPageTest extends BaseTest {
 		.clickContinueBtn();
 		
 		boolean flag= new ProjectPage().checkAddProjectBtnPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	

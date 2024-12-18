@@ -48,7 +48,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		boolean flag = new SubmittalsPage().sBulkEditButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -63,7 +63,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		boolean flag = new SubmittalsPage().sBulkEditDetailsButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -93,7 +93,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		boolean flag = new SubmittalsPage().sBulkEditDurationsButtonPresence();
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -156,13 +156,13 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
-	public void verifySBulkEditRC(Map<String, String> data) throws InterruptedException {
+	public void verifySBulkEditSubmittalRC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().selectSubmittalGridColumn("RESPONSIBLE CONTRACTOR");
+		new SubmittalsPage().selectRCColumn("RESPONSIBLE CONTRACTOR");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalRC();
 		new SubmittalsPage().clickSBulkEditDetails();
 		String RC = new SubmittalsPage().bulkEditSubmittalResponsibleContractor();
@@ -171,7 +171,8 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
-		}		
+		}	
+		
 	}
 	
 	
@@ -195,7 +196,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		}	
 	}
 	
-
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test
 	public void verifySBulkEditGC(Map<String, String> data) throws InterruptedException {
@@ -306,12 +307,12 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL FLOAT");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalFloatDuration();
 		new SubmittalsPage().clickSBulkEditDurations();
-		String designDuration = new SubmittalsPage().bulkEditSubmittalFloatDuration("10");
+		String floatDuration = new SubmittalsPage().bulkEditSubmittalFloatDuration("10");
 		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalFloatDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(designDuration));
+			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
 		}		
 	}
 	
@@ -328,7 +329,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickSBulkEditDurations();
 		String text = new SubmittalsPage().completedSubmittalsDurationText();
 		
-		Assertions.assertThat(text).containsIgnoringCase(text);
-	}		
+		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected submittals are closed.");
+	}	
 	
 }

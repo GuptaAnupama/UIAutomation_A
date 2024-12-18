@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -27,12 +28,13 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 //============================================= PAGE LOCATORS ===========================================// 
 	
 	private final By MaterialSearch = By.xpath("//input[@placeholder='Search Materials']");
-	private final By mBulkEditButton = By.xpath("//button[@title='Bulk Edit']");
+	private final By mBulkEditButton = By.xpath("//button[@title='Actions']");
 	private final By mBulkEditDetailsButton = By.xpath("//span[contains(text(),'Bulk Edit Details')]");
 	private final By mBulkEditDurationButton = By.xpath("//span[contains(text(),'Bulk Edit Durations')]");
 	private final By mBulkEditDetailsTitle = By.xpath("//div[@class='ant-modal-title']");
 	private final By materialStatus = By.xpath("//div[@col-id='status']//child::span[@class='ag-cell-value']");
 	private final By allMaterialCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
+	private final By completedMaterialStatus = By.xpath("//div[@class='flex space-x-2 items-center justify-between']//span");
 	
 	private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
 	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");	
@@ -49,8 +51,37 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	private final By bulkEditQuantity = By.xpath("//input[@placeholder='Enter Quantity']");
 	private final By bulkEditQuantityUnit = By.xpath("//label[@title='QUANTITY UNIT']//following::div[3]");
 	private final By quantityUnitList = By.xpath("//span[@class='ant-select-tree-title']");
+	private final By materialRC = By.xpath("//div[@col-id='trade_partner']//child::div//span//button//div[@class='grow truncate']");
+	private final By bulkEditMRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
+	private final By mrcList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
+	private final By materialAssignee = By.xpath("//div[@col-id='assignee']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
+	private final By bulkEditAssignee = By.xpath("//label[@title='ASSIGNEE']//following::div[3]");
+	private final By bulkEditAssigneeValue = By.xpath("//label[@title='ASSIGNEE']//following::div[3]//div//div//span[2]//div[1]");
+	//private final By assigneeList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
+	private final By assigneeList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
+	private final By materialGC = By.xpath("//div[@col-id='gc_representative']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
+	private final By bulkEditGCValue = By.xpath("//label[@title='GC REPRESENTATIVE']//following::div[3]//div//div//span[2]//div[1]");
+	private final By bulkEditGC = By.xpath("//label[@title='GC REPRESENTATIVE']//following::div[3]");
+	private final By gcList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
+	private final By materialtemplate = By.xpath("//div[@col-id='date_block_template_name']//div[@class='grow overflow-hidden truncate h-[40px]']");
+	private final By materialTemplateLabel = By.xpath("//label[@title='MATERIAL TEMPLATE']");
+	private final By bulkEditMaterialTemplate = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[3]");
+	private final By materialTemplateList = By.xpath("//div[@class='rc-virtual-list-holder-inner']//div//div[contains(@class,'ant-select-item-option-content')]");
+	private final By bulkEditTemplateValue = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[1]//div/div/div/div/span[2]");
+	private final By materialOrderDuration = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
+	private final By materialFloatDuration = By.xpath("//div[@col-id='float']//child::div//span[@class='ag-cell-value']");
 	
-	
+	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
+	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
+	private final By durationXbutton = By.xpath("//span[@class='anticon anticon-close ant-modal-close-icon']");
+	private final By durationArrow = By.xpath("//span[contains(@class,'anticon anticon-right ant-collapse-arrow')]");
+	private final By materialOrderEdit = By.xpath("//span[@aria-label='Order Duration']//following-sibling::div//span[@aria-label='edit']");
+	private final By materialOrderBox=By.xpath("//span[@aria-label='Order Duration']//following::input[@id='name'][1]");
+	private final By materialOrderCheck = By.xpath("//span[@aria-label='Order Duration']//following::span[@aria-label='check'][1]");
+	private final By materialFloatEdit = By.xpath("//span[@aria-label='Material Float']//following-sibling::div//span[@aria-label='edit']");
+	private final By materialFloatBox=By.xpath("//span[@aria-label='Material Float']//following::input[@id='name'][1]");
+	private final By materialFloatCheck = By.xpath("//span[@aria-label='Material Float']//following::span[@aria-label='check'][1]");
+	private final By completeMaterialDurationText = By.xpath("//div[contains(text(),'Durations cannot be edited as all the selected materials are closed.')]");
 	
 //============================================= PAGE METHODS ===========================================// 
 	
@@ -61,36 +92,36 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	}
 	
 	public boolean mBulkEditButtonPresence() {
-		checkPresence(mBulkEditButton, WaitStrategy.VISIBLE, "Edit button is present");
+		checkPresence(mBulkEditButton, WaitStrategy.VISIBLE, "Bulk Edit button is present");
 		return true;	
 	}
 	
 	public boolean mBulkEditDetailsButtonPresence() throws InterruptedException {
 		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Click Edit button");
 		Thread.sleep(1000);
-		checkPresence(mBulkEditDetailsButton, WaitStrategy.VISIBLE, "Edit details button is present");
+		checkPresence(mBulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit details button is present");
 		return true;	
 	}
 	
 	public boolean mBulkEditDurationsButtonPresence() throws InterruptedException {
 		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Click Edit button");
 		Thread.sleep(1000);
-		checkPresence(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Edit details button is present");
+		checkPresence(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Durations button is present");
 		return true;	
 	}
 	
 	public String clickMBulkEditDetails() throws InterruptedException {
-		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
+		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Bulk Edit button is clicked");
 		doClick(mBulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
 		Thread.sleep(2000);
-		return fetchText(mBulkEditDetailsTitle, WaitStrategy.VISIBLE, "Title is fetched");
+		return fetchText(mBulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk Edit Details Title is fetched");
 	}
 	
 	public String clickMBulkEditDurations() throws InterruptedException {
-		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
-		doClick(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
+		doClick(mBulkEditButton, WaitStrategy.VISIBLE, "Bulk Edit button is clicked");
+		doClick(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Durations button is clicked");
 		Thread.sleep(2000);
-		return fetchText(mBulkEditDetailsTitle, WaitStrategy.VISIBLE, "Title is fetched");
+		return fetchText(mBulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk edit durations Title is fetched");
 	}
 	
 	public void clickNotStartedMaterialsCheckbox() throws InterruptedException {
@@ -98,7 +129,7 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	}
 	
 	public void selectMaterialGridColumn(String columnName) throws InterruptedException {
-		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column button is clicked");
 		Thread.sleep(1000);
 		WebElement allcheckbox = DriverManager.getDriver().findElement(allColumnSelect);
 			for(int i=0;i<2;i++) {
@@ -112,7 +143,7 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 				Thread.sleep(1000);
 				DriverManager.getDriver().findElement(colHeaderCheckbox).click();
 			}
-		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column button is clicked");
 	}	
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
@@ -121,11 +152,11 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	
 	public void bulkEditMaterialSpecifications(String value) throws InterruptedException {
 		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");	
-		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Item selected");
+		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Sepc section dropdown value is selected");
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 	}
 	
 	public Map<String, String> validateQuantity() throws InterruptedException {
@@ -134,8 +165,8 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	
 	public void bulkEditMaterialQuantity(String quantity, String unit ) throws InterruptedException {
 		doInput(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
-		doClick(bulkEditQuantityUnit,WaitStrategy.VISIBLE, "Field is clicked");
-		doSelectFromMultipleLinks(quantityUnitList,unit, WaitStrategy.VISIBLE, "Item selected");
+		doClick(bulkEditQuantityUnit,WaitStrategy.VISIBLE, "Quantity Field is clicked");
+		doSelectFromMultipleLinks(quantityUnitList,unit, WaitStrategy.VISIBLE, "Quantity unit is selected");
 		Thread.sleep(1000);
 		doMove(applyButton, WaitStrategy.VISIBLE);
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
@@ -143,6 +174,173 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 		pageRefresh();
 		Thread.sleep(2000);
 	}
+	
+	public Map<String, String> validateResponsibleContractor() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialRC, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");
+	}
+	
+	public String bulkEditMaterialRC() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(bulkEditMRC).getText();
+		Thread.sleep(1000);
+		doClick(bulkEditMRC,WaitStrategy.VISIBLE, "RC section is clicked");	
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(mrcList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				if(!(elm.getText().equalsIgnoreCase(value))) {
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+			}
+			
+			doClick(bulkEditAssignee,WaitStrategy.VISIBLE, "Assignee section is clicked");
+			List<WebElement> assignee = DriverManager.getDriver().findElements(assigneeList);
+			for(WebElement elm : assignee) {
+					elm.click();
+					break;
+				}	
+			
+			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(2000);
+			pageRefresh();
+			Thread.sleep(2000);
+			return selectedOption;
+	}
+	
+	public Map<String, String> validateAssignee() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialAssignee, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");
+	}
+	
+	public String bulkEditMaterialAssignee() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(bulkEditAssigneeValue).getText();
+		Thread.sleep(1000);
+		doClick(bulkEditAssignee,WaitStrategy.VISIBLE, "Assignee section is clicked");	
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(assigneeList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				if(!(elm.getText().equalsIgnoreCase(value))) {
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+			}	
+			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(2000);
+			pageRefresh();
+			Thread.sleep(2000);
+			return selectedOption;
+	}
+	
+	public Map<String, String> validateGC() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialGC, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");
+	}
+	
+	public String bulkEditMaterialGC() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(bulkEditGCValue).getText();
+		Thread.sleep(1000);
+		doClick(bulkEditGC,WaitStrategy.VISIBLE, "GC section is clicked");	
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(gcList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				if(!(elm.getText().contains(value))) {
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+			}	
+			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(2000);
+			pageRefresh();
+			Thread.sleep(2000);
+			return selectedOption;
+	}
+	
+	public Map<String, String> validateMaterialTemplate() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialtemplate, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");
+	}
+	
+	public String bulkEditMaterialTemplate() throws InterruptedException {
+		String value = DriverManager.getDriver().findElement(bulkEditTemplateValue).getText();
+		Thread.sleep(1000);
+		doClick(bulkEditMaterialTemplate,WaitStrategy.VISIBLE, "Material template is clicked");
+		Thread.sleep(1000);
+		List<WebElement> options = DriverManager.getDriver().findElements(materialTemplateList);
+		String selectedOption = "";
+			for(WebElement elm : options) {
+				if(!(elm.getText().contains(value))) {
+					elm.click();
+					selectedOption = elm.getText();
+					break;
+				}
+			}	
+		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
+		Thread.sleep(1000);
+		pageRefresh();
+		Thread.sleep(2000);
+		return selectedOption;
+	}
+	
+	public boolean checkMaterialTemplatePresence() throws InterruptedException {		
+		boolean flag;
+		try {
+			checkPresence(materialTemplateLabel, WaitStrategy.VISIBLE, "Element is Present");
+			flag = false;
+			} 
+		catch (NoSuchElementException e) {
+			flag = true;
+			}
+				return flag;
+	}
+	
+	public void clickCompletedMaterialsCheckbox() throws InterruptedException {
+		doSelectCheckboxeswithConditions(completedMaterialStatus, allMaterialCheckbox,"Material Delivered", WaitStrategy.VISIBLE, "Checkbox selected");
+	}
+		
+	public Map<String, String> validateMaterialPrepDuration() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialOrderDuration, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");		
+	}
+	
+	public String bulkEditMaterialPrepDuration(String prep) throws InterruptedException {
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk edit duration Button is clicked");
+		doClick(durationArrow, WaitStrategy.VISIBLE, "Arrow is clicked");
+		doClick(materialOrderEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		Thread.sleep(1000);
+		doInput(materialOrderBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
+		doClick(materialOrderCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
+		Thread.sleep(1000);
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		pageRefresh();
+		Thread.sleep(3000);
+		return prep;
+	}
+	
+	public Map<String, String> validateMaterialFloatDuration() throws InterruptedException {
+		return doRetrieveValues(materialStatus, allMaterialCheckbox, materialId, materialFloatDuration, "Not Started", WaitStrategy.VISIBLE, "Checkbox selected");		
+	}
+	
+	public String bulkEditMaterialFloatDuration(String prep) throws InterruptedException {
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk edit duration Button is clicked");
+		doClick(durationArrow, WaitStrategy.VISIBLE, "Arrow is clicked");
+		doClick(materialFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		Thread.sleep(1000);
+		doInput(materialFloatBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
+		doClick(materialFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
+		Thread.sleep(1000);
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		pageRefresh();
+		Thread.sleep(3000);
+		return prep;
+	}
+	
+	public String completedMaterialsDurationText() {
+		return fetchText(completeMaterialDurationText, WaitStrategy.VISIBLE, "Text" );		
+	}
+	
 	
 //************************************************************************
 	@Override

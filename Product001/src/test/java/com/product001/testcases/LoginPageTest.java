@@ -46,7 +46,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test
 	public void verifyEmailFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkEmailPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -54,7 +54,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test
 	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkPasswordPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -62,7 +62,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test
 	public void verifyLoginButtonVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkLoginButtonPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	
@@ -70,7 +70,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test
 	public void verifyForgotPasswordVisibilty(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkForgotPasswordPresence(); 
-		Assertions.assertThat(flag);
+		Assertions.assertThat(flag).isEqualTo(true);
 	}
 	
 	

@@ -41,6 +41,7 @@ public final class SubmittalsPage extends BasePage {
 	private final By bulkEditSpecification = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
 	private final By bulkEditType = By.xpath("//label[@title='TYPE']//following::div[1]");
 	private final By bulkEditRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
+	private final By bulkEditSubmitterValue = By.xpath("//label[@title='SUBMITTER']//following::div[3]//div//div//span[2]//div[1]");
 	private final By bulkEditSubmitter = By.xpath("//label[@title='SUBMITTER']//following::div[3]");
 	private final By bulkEditGC = By.xpath("//label[@title='GC REVIEWER']//following::div[3]");
 	private final By bulkEditDesignReviewer = By.xpath("//label[@title='DESIGN REVIEWER']//following::div[3]");
@@ -48,7 +49,8 @@ public final class SubmittalsPage extends BasePage {
 	private final By specificationsList = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By typeList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
 	private final By rcList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
-	private final By submitterList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
+	private final By submitterList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
+	//private final By submitterList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By designReviewerList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By gcList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
@@ -72,13 +74,14 @@ public final class SubmittalsPage extends BasePage {
 	private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
 	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");	
 	private final By columnCheckboxes = By.xpath("//span[contains(@class,'ag-column-select-column-drag-handle')]//following::input[@type='checkbox']");
+	private final By reponsibleContractorCheckbox = By.xpath("//div[@aria-label='RESPONSIBLE CONTRACTOR Column']//child::div[1]//child::div[2]//input[@type='checkbox']");
+	private final By submitterCheckbox = By.xpath("//div[@aria-label='SUBMITTER Column']//child::div[1]//child::div[2]//input[@type='checkbox']");
 	private final By colHeaderCheckbox = By.xpath("//div[@ref='eSelect']//input");
 	private final By allColumnSelect = By.xpath("//input[@aria-label='Toggle Select All Columns']");
 
 	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");
 	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
 	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
-	//private final By statusFilterPendingSC = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Pending SC')]");
 	private final By statusFilterClosedDistributed = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Closed')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
 	private final By filterButton = By.xpath("//div[contains(@class,'custom-filter-bar')]");
@@ -122,14 +125,14 @@ public final class SubmittalsPage extends BasePage {
 		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
 		doClick(bulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
 		Thread.sleep(2000);
-		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Title is fetched");
+		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk Edit Details Title is fetched");
 	}
 	
 	public String clickSBulkEditDurations() throws InterruptedException {
 		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
 		doClick(bulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
 		Thread.sleep(2000);
-		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Title is fetched");
+		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk Edit Duration Title is fetched");
 	}
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
@@ -174,21 +177,21 @@ public final class SubmittalsPage extends BasePage {
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
 		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");
-		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Item selected");
+		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 	}
 	
 	public void bulkEditSubmittalType(String value) throws InterruptedException {
 		doClick(bulkEditType,WaitStrategy.VISIBLE, "Type section is clicked");
 		Thread.sleep(1000);
-		doSelectFromDropdownList(typeList,value, WaitStrategy.VISIBLE, "Item selected");
+		doSelectFromDropdownList(typeList,value, WaitStrategy.VISIBLE, "Type section dropdown value selected");
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 	}
 	
 	public String bulkEditSubmittalResponsibleContractor() throws InterruptedException {
@@ -204,7 +207,16 @@ public final class SubmittalsPage extends BasePage {
 					selectedOption = elm.getText();
 					break;
 				}
-			}	
+			}
+			
+			doClick(bulkEditSubmitter,WaitStrategy.VISIBLE, "Submitter section is clicked");		
+			Thread.sleep(1000);
+			List<WebElement> submitter = DriverManager.getDriver().findElements(submitterList);
+				for(WebElement elm : submitter) {
+						elm.click();
+						break;
+					}	
+			
 			DriverManager.getDriver().findElement(applyButton).click();
 			pageRefresh();
 			Thread.sleep(2000);
@@ -212,14 +224,14 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String bulkEditSubmittalSubmitter() throws InterruptedException {
-		String value = DriverManager.getDriver().findElement(bulkEditSubmitter).getText();
+		String value = DriverManager.getDriver().findElement(bulkEditSubmitterValue).getText();
 		Thread.sleep(1000);
 		doClick(bulkEditSubmitter,WaitStrategy.VISIBLE, "Submitter section is clicked");		
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(submitterList);
 		String selectedOption = "";
 			for(WebElement elm : options) {
-				if(!(elm.getText().equalsIgnoreCase(value))) {
+				if(!(elm.getText().contains(value))) {
 					elm.click();
 					selectedOption = elm.getText();
 					break;
@@ -227,15 +239,14 @@ public final class SubmittalsPage extends BasePage {
 			}	
 			DriverManager.getDriver().findElement(applyButton).click();
 			pageRefresh();
-			Thread.sleep(2000);
+			Thread.sleep(3000);
 			return selectedOption;
 	}
-	
 	
 	public String bulkEditSubmittalGC() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(submittalGC).getText();
 		Thread.sleep(1000);
-		doClick(bulkEditGC,WaitStrategy.VISIBLE, "Item is clicked");
+		doClick(bulkEditGC,WaitStrategy.VISIBLE, "Bulk edit GC is clicked");
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(gcList);
 		String selectedOption = "";
@@ -248,13 +259,13 @@ public final class SubmittalsPage extends BasePage {
 		}	
 			DriverManager.getDriver().findElement(applyButton).click();
 			pageRefresh();
-			Thread.sleep(2000);
+			Thread.sleep(3000);
 			return selectedOption;
 	}
 	
 	public String bulkEditSubmittalDesignReviewer() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(submittalDesignReviewer).getText();
-		doClick(bulkEditDesignReviewer,WaitStrategy.VISIBLE, "Item is clicked");	
+		doClick(bulkEditDesignReviewer,WaitStrategy.VISIBLE, "Bulk edit Desgin reviewer is clicked");	
 		Thread.sleep(1000);
 		doScrollView(applyButton, WaitStrategy.VISIBLE);
 		List<WebElement> options = DriverManager.getDriver().findElements(designReviewerList);
@@ -268,65 +279,65 @@ public final class SubmittalsPage extends BasePage {
 			}	
 			DriverManager.getDriver().findElement(applyButton).click();
 			pageRefresh();
-			Thread.sleep(2000);
+			Thread.sleep(3000);
 			return selectedOption;
 	}
 	
 	public String bulkEditSubmittalPrepDuration(String prep) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(submittalPrepEdit, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
+		doClick(submittalPrepEdit, WaitStrategy.VISIBLE, "Edit button is clicked");
 		Thread.sleep(1000);
-		doInput(submittalPrepBox, prep, WaitStrategy.VISIBLE, "Data entered");
-		doClick(submittalPrepCheck, WaitStrategy.VISIBLE, "Button is clicked");
+		doInput(submittalPrepBox, prep, WaitStrategy.VISIBLE, "Data is entered for Submittal Prep duration entered");
+		doClick(submittalPrepCheck, WaitStrategy.VISIBLE, "Check button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return prep;
 	}
 	
 	public String bulkEditSubmittalGCDuration(String gcDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(submittalGCReviewEdit, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
+		doClick(submittalGCReviewEdit, WaitStrategy.VISIBLE, "Edit button is clicked");
 		Thread.sleep(1000);
-		doInput(submittalGCReviewBox, gcDuration, WaitStrategy.VISIBLE, "Data entered");
-		doClick(submittalGCReviewCheck, WaitStrategy.VISIBLE, "Button is clicked");
+		doInput(submittalGCReviewBox, gcDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal GC review");
+		doClick(submittalGCReviewCheck, WaitStrategy.VISIBLE, "Check button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return gcDuration;
 	}
 	
 	public String bulkEditSubmittalDesignDuration(String designDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(submittalDesignEdit, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
+		doClick(submittalDesignEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
 		Thread.sleep(1000);
-		doInput(submittalDesignBox, designDuration, WaitStrategy.VISIBLE, "Data entered");
-		doClick(submittalDesignCheck, WaitStrategy.VISIBLE, "Button is clicked");
+		doInput(submittalDesignBox, designDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Design Duration");
+		doClick(submittalDesignCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return designDuration;
 	}
 	
 	public String bulkEditSubmittalFloatDuration(String designDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration Button is clicked");
 		Thread.sleep(1000);
 		doScrollView(submittalFloatEdit, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
-		doClick(submittalFloatEdit, WaitStrategy.VISIBLE, "Button is clicked");
-		doInput(submittalFloatBox, designDuration, WaitStrategy.VISIBLE, "Data entered");
-		doClick(submittalFloatCheck, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(submittalFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		doInput(submittalFloatBox, designDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Float");
+		doClick(submittalFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
 		pageRefresh();
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return designDuration;
 	}
 		
@@ -344,7 +355,36 @@ public final class SubmittalsPage extends BasePage {
 				DriverManager.getDriver().findElement(colHeaderCheckbox).click();
 			}
 		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
+	}
+	
+	public void selectRCColumn(String columnName) throws InterruptedException {
+		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
+
+		//doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
+		WebElement checkbox = DriverManager.getDriver().findElement(reponsibleContractorCheckbox);
+			if(!(checkbox.isSelected())) {
+				Thread.sleep(1000);
+				checkbox.click();
+			}
+		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
 	}	
+	
+	public void selectSubmitterColumn(String columnName) throws InterruptedException {
+		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
+
+		//doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
+		WebElement checkbox = DriverManager.getDriver().findElement(submitterCheckbox);
+			if(!(checkbox.isSelected())) {
+				Thread.sleep(1000);
+				checkbox.click();
+			}
+		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		Thread.sleep(1000);
+	}
 	
 	public void filterForStatusClosed() throws InterruptedException {
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
