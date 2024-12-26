@@ -38,7 +38,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -53,7 +53,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -68,7 +68,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -83,7 +83,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -98,7 +98,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -112,7 +112,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -134,7 +134,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditType(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -155,7 +155,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditSubmittalRC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -177,7 +177,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditSubmitter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -198,7 +198,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditGC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -218,7 +218,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditDesignReviewer(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -239,7 +239,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditForCompletedSubmittals(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -255,7 +255,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalPrepDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -276,7 +276,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalGCDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -297,7 +297,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalFloatDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -318,7 +318,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditDurationForCompletedSubmittal(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();

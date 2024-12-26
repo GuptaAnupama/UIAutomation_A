@@ -39,7 +39,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifyMBulkEditPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -54,7 +54,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifyMBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -69,7 +69,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifyMBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -84,7 +84,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifyMBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -99,7 +99,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "UITest", "BulkEdit" })
 	public void verifyMBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -114,7 +114,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -136,7 +136,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditQuantity(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -151,14 +151,14 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateQuantity();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			String value= "10 in";
+			String value= "10 sq in";
 			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(value));
 		}		
 	}
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -177,7 +177,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditAssignee(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -197,7 +197,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditGC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -218,7 +218,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditMaterialTemplate(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -254,7 +254,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditForMaterialPrepDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -275,7 +275,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditForMaterialFloatDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -296,7 +296,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test
+	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditDurationForCompletedMaterial(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();

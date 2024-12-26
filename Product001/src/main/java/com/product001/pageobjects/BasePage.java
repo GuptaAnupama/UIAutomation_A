@@ -7,6 +7,7 @@ import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
@@ -28,7 +29,7 @@ public class BasePage {
 	protected void doClick(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.click();
-		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+			ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 
 	
@@ -45,9 +46,43 @@ public class BasePage {
 	protected void doInput(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.clear();
-		Thread.sleep(1000);
 		elem.sendKeys(inputText);
-		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+			ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+	}
+	
+	
+	/**
+	 * Locates element by given wait strategy, sends the value to located webelement and
+	 * writes the pass even to the extent report.
+	 * 
+	 * @param locator : By Locator of the webelement
+	 * @param inputText : value to be send the text box
+	 * @param waitStrategy : Strategy to find webelement.
+	 * @param elementName : Name of the element that needs to be logged in the report.
+	 * @throws InterruptedException 
+	 */
+	protected void doInputValue(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		elem.sendKeys(inputText);
+			ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+	}
+	
+	
+	/**
+	 * Clears element by given wait strategy
+	 * writes the pass even to the extent report.
+	 * 
+	 * @param locator : By Locator of the webelement
+	 * @param inputText : value to be send the text box
+	 * @param waitStrategy : Strategy to find webelement.
+	 * @param elementName : Name of the element that needs to be logged in the report.
+	 */	
+	protected void doClear(By locator, WaitStrategy waitStrategy, String elementName) {
+		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+			while(!element.getAttribute("value").isEmpty()) {
+				element.sendKeys(Keys.BACK_SPACE);
+		}
+			ExtentLogger.pass("Text '" + "' is successfully cleared of "+ elementName, true);
 	}
 
 	/**

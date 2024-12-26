@@ -165,7 +165,9 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	}
 	
 	public void bulkEditMaterialQuantity(String quantity, String unit ) throws InterruptedException {
-		doInput(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
+		doClear(bulkEditQuantity,WaitStrategy.VISIBLE, "Qunatity field is cleared");
+		Thread.sleep(1000);
+		doInputValue(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
 		doClick(bulkEditQuantityUnit,WaitStrategy.VISIBLE, "Quantity Field is clicked");
 		doSelectFromMultipleLinks(quantityUnitList,unit, WaitStrategy.VISIBLE, "Quantity unit is selected");
 		Thread.sleep(1000);

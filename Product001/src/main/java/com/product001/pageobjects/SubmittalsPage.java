@@ -14,7 +14,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	private final By submittalSearch = By.xpath("//input[@placeholder='Search Submittals']");
 	private final By allSubmittalCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
-	private final By bulkEditButton = By.xpath("//button[@title='Bulk Edit']");
+	private final By bulkEditButton = By.xpath("//button[@title='Actions']");
 	private final By bulkEditDetailsButton = By.xpath("//span[contains(text(),'Bulk Edit Details')]");
 	private final By bulkEditDurationButton = By.xpath("//span[contains(text(),'Bulk Edit Durations')]");
 	private final By bulkEditDetailsTitle = By.xpath("//div[@class='ant-modal-title']");
