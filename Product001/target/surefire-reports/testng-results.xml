@@ -2,7 +2,7 @@
 <testng-results ignored="0" total="55" passed="55" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2024-12-26T16:30:54 IST" name="Suite" finished-at="2024-12-26T16:47:11 IST" duration-ms="976830">
+  <suite started-at="2025-01-02T10:29:33 IST" name="Suite" finished-at="2025-01-02T10:46:18 IST" duration-ms="1004752">
     <groups>
       <group name="BulkEdit">
         <method signature="MaterialsPageTest.verifyMBulkEditAssignee(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" name="verifyMBulkEditAssignee" class="com.product001.testcases.MaterialsPageTest"/>
@@ -75,113 +75,9 @@
         <method signature="SubmittalsPageTest.verifySBulkEditPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" name="verifySBulkEditPresence" class="com.product001.testcases.SubmittalsPageTest"/>
       </group> <!-- UITest -->
     </groups>
-    <test started-at="2024-12-26T16:30:54 IST" name="Test" finished-at="2024-12-26T16:47:11 IST" duration-ms="976830">
+    <test started-at="2025-01-02T10:29:33 IST" name="Test" finished-at="2025-01-02T10:46:18 IST" duration-ms="1004752">
       <class name="com.product001.testcases.SubmittalsPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:33:44 IST" name="setUp" finished-at="2024-12-26T16:33:47 IST" duration-ms="2241" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@ef60710]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDesignReviewer(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:33:47 IST" name="verifySBulkEditDesignReviewer" description="To verify the bulk update of Design reviewer for submittals" data-provider="getData" finished-at="2024-12-26T16:34:15 IST" duration-ms="28406" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySBulkEditDesignReviewer -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:15 IST" name="tearDown" finished-at="2024-12-26T16:34:15 IST" duration-ms="141" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:15 IST" name="setUp" finished-at="2024-12-26T16:34:18 IST" duration-ms="2372" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@600f5704]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDetailsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:18 IST" name="verifySBulkEditDetailsLanding" description="To verify the landing on Bulk edit details page on submittals page" data-provider="getData" finished-at="2024-12-26T16:34:35 IST" duration-ms="17065" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySBulkEditDetailsLanding -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:35 IST" name="tearDown" finished-at="2024-12-26T16:34:35 IST" duration-ms="150" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:35 IST" name="setUp" finished-at="2024-12-26T16:34:37 IST" duration-ms="2367" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@2503ec73]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDetailsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:37 IST" name="verifySBulkEditDetailsPresence" description="To verify the presence of Bulk edit details button on submittals page" data-provider="getData" finished-at="2024-12-26T16:34:52 IST" duration-ms="15155" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySBulkEditDetailsPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:52 IST" name="tearDown" finished-at="2024-12-26T16:34:52 IST" duration-ms="165" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:52 IST" name="setUp" finished-at="2024-12-26T16:34:55 IST" duration-ms="2475" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@606f81b5]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDurationForCompletedSubmittal(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:34:55 IST" name="verifySBulkEditDurationForCompletedSubmittal" description="To verify bulk Duration update is unavailable for Completed submittals" data-provider="getData" finished-at="2024-12-26T16:35:12 IST" duration-ms="16979" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationForCompletedSubmittal, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySBulkEditDurationForCompletedSubmittal -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:12 IST" name="tearDown" finished-at="2024-12-26T16:35:12 IST" duration-ms="155" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:12 IST" name="setUp" finished-at="2024-12-26T16:35:14 IST" duration-ms="2380" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:32:17 IST" name="setUp" finished-at="2025-01-02T10:32:20 IST" duration-ms="2190" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -192,22 +88,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDurationsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:14 IST" name="verifySBulkEditDurationsLanding" description="To verify the landing on Bulk edit Duration page on submittals page" data-provider="getData" finished-at="2024-12-26T16:35:31 IST" duration-ms="17041" status="PASS">
+        <test-method signature="verifySBulkEditDesignReviewer(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:32:20 IST" name="verifySBulkEditDesignReviewer" description="To verify the bulk update of Responsible Contractor for submittals" data-provider="getData" finished-at="2025-01-02T10:32:53 IST" duration-ms="33395" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditDurationsLanding -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:31 IST" name="tearDown" finished-at="2024-12-26T16:35:32 IST" duration-ms="146" status="PASS">
+        </test-method> <!-- verifySBulkEditDesignReviewer -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:32:53 IST" name="tearDown" finished-at="2025-01-02T10:32:53 IST" duration-ms="270" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:32 IST" name="setUp" finished-at="2024-12-26T16:35:34 IST" duration-ms="2460" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:32:53 IST" name="setUp" finished-at="2025-01-02T10:32:56 IST" duration-ms="2514" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -218,22 +114,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditDurationsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:34 IST" name="verifySBulkEditDurationsPresence" description="To verify the presence of Bulk edit duration button on submittals page" data-provider="getData" finished-at="2024-12-26T16:35:49 IST" duration-ms="15214" status="PASS">
+        <test-method signature="verifySBulkEditDetailsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:32:56 IST" name="verifySBulkEditDetailsLanding" description="To verify the landing on Bulk edit details page on submittals page" data-provider="getData" finished-at="2025-01-02T10:33:14 IST" duration-ms="18407" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditDurationsPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:49 IST" name="tearDown" finished-at="2024-12-26T16:35:49 IST" duration-ms="165" status="PASS">
+        </test-method> <!-- verifySBulkEditDetailsLanding -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:14 IST" name="tearDown" finished-at="2025-01-02T10:33:15 IST" duration-ms="281" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:49 IST" name="setUp" finished-at="2024-12-26T16:35:52 IST" duration-ms="2260" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:15 IST" name="setUp" finished-at="2025-01-02T10:33:17 IST" duration-ms="2430" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -244,22 +140,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditForCompletedSubmittals(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:35:52 IST" name="verifySBulkEditForCompletedSubmittals" description="To verify bulk update is unavailable for Completed submittals" data-provider="getData" finished-at="2024-12-26T16:36:09 IST" duration-ms="17028" status="PASS">
+        <test-method signature="verifySBulkEditDetailsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:17 IST" name="verifySBulkEditDetailsPresence" description="To verify the presence of Bulk edit details button on submittals page" data-provider="getData" finished-at="2025-01-02T10:33:33 IST" duration-ms="16077" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForCompletedSubmittals, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditForCompletedSubmittals -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:09 IST" name="tearDown" finished-at="2024-12-26T16:36:09 IST" duration-ms="161" status="PASS">
+        </test-method> <!-- verifySBulkEditDetailsPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:33 IST" name="tearDown" finished-at="2025-01-02T10:33:33 IST" duration-ms="287" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:09 IST" name="setUp" finished-at="2024-12-26T16:36:11 IST" duration-ms="2273" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:33 IST" name="setUp" finished-at="2025-01-02T10:33:36 IST" duration-ms="2441" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -270,22 +166,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditForSubmittalFloatDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:11 IST" name="verifySBulkEditForSubmittalFloatDuration" description="To verify the bulk update of Submittal Float Duration for submittals" data-provider="getData" finished-at="2024-12-26T16:36:42 IST" duration-ms="31171" status="PASS">
+        <test-method signature="verifySBulkEditDurationForCompletedSubmittal(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:36 IST" name="verifySBulkEditDurationForCompletedSubmittal" description="To verify bulk Duration update is unavailable for Completed submittals" data-provider="getData" finished-at="2025-01-02T10:33:54 IST" duration-ms="18540" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationForCompletedSubmittal, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditForSubmittalFloatDuration -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:42 IST" name="tearDown" finished-at="2024-12-26T16:36:43 IST" duration-ms="159" status="PASS">
+        </test-method> <!-- verifySBulkEditDurationForCompletedSubmittal -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:54 IST" name="tearDown" finished-at="2025-01-02T10:33:55 IST" duration-ms="260" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:43 IST" name="setUp" finished-at="2024-12-26T16:36:45 IST" duration-ms="2392" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:55 IST" name="setUp" finished-at="2025-01-02T10:33:57 IST" duration-ms="2417" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -296,22 +192,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditForSubmittalGCDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:36:45 IST" name="verifySBulkEditForSubmittalGCDuration" description="To verify the bulk update of Submittal GC Review Duration for submittals" data-provider="getData" finished-at="2024-12-26T16:37:15 IST" duration-ms="29798" status="PASS">
+        <test-method signature="verifySBulkEditDurationsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:33:57 IST" name="verifySBulkEditDurationsLanding" description="To verify the landing on Bulk edit Duration page on submittals page" data-provider="getData" finished-at="2025-01-02T10:34:15 IST" duration-ms="18393" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditForSubmittalGCDuration -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:15 IST" name="tearDown" finished-at="2024-12-26T16:37:15 IST" duration-ms="161" status="PASS">
+        </test-method> <!-- verifySBulkEditDurationsLanding -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:15 IST" name="tearDown" finished-at="2025-01-02T10:34:16 IST" duration-ms="280" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:15 IST" name="setUp" finished-at="2024-12-26T16:37:17 IST" duration-ms="2467" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:16 IST" name="setUp" finished-at="2025-01-02T10:34:18 IST" duration-ms="2468" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -322,22 +218,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditForSubmittalPrepDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:17 IST" name="verifySBulkEditForSubmittalPrepDuration" description="To verify the bulk update of Submittal Prep Duration for submittals" data-provider="getData" finished-at="2024-12-26T16:37:47 IST" duration-ms="29933" status="PASS">
+        <test-method signature="verifySBulkEditDurationsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:18 IST" name="verifySBulkEditDurationsPresence" description="To verify the presence of Bulk edit duration button on submittals page" data-provider="getData" finished-at="2025-01-02T10:34:34 IST" duration-ms="16171" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditForSubmittalPrepDuration -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:47 IST" name="tearDown" finished-at="2024-12-26T16:37:48 IST" duration-ms="260" status="PASS">
+        </test-method> <!-- verifySBulkEditDurationsPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:34 IST" name="tearDown" finished-at="2025-01-02T10:34:35 IST" duration-ms="286" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:48 IST" name="setUp" finished-at="2024-12-26T16:37:50 IST" duration-ms="2480" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:35 IST" name="setUp" finished-at="2025-01-02T10:34:37 IST" duration-ms="2451" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -348,22 +244,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:37:50 IST" name="verifySBulkEditPresence" description="To verify the presence of Bulk edit button on submittals page" data-provider="getData" finished-at="2024-12-26T16:38:05 IST" duration-ms="14906" status="PASS">
+        <test-method signature="verifySBulkEditForCompletedSubmittals(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:37 IST" name="verifySBulkEditForCompletedSubmittals" description="To verify bulk update is unavailable for Completed submittals" data-provider="getData" finished-at="2025-01-02T10:34:55 IST" duration-ms="17768" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForCompletedSubmittals, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:05 IST" name="tearDown" finished-at="2024-12-26T16:38:05 IST" duration-ms="267" status="PASS">
+        </test-method> <!-- verifySBulkEditForCompletedSubmittals -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:55 IST" name="tearDown" finished-at="2025-01-02T10:34:55 IST" duration-ms="262" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:05 IST" name="setUp" finished-at="2024-12-26T16:38:08 IST" duration-ms="2463" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:55 IST" name="setUp" finished-at="2025-01-02T10:34:58 IST" duration-ms="2405" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -374,22 +270,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditSpecifications(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:08 IST" name="verifySBulkEditSpecifications" description="To verify the bulk update of Submittal specification for submittals" data-provider="getData" finished-at="2024-12-26T16:38:42 IST" duration-ms="34029" status="PASS">
+        <test-method signature="verifySBulkEditForSubmittalFloatDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:34:58 IST" name="verifySBulkEditForSubmittalFloatDuration" description="To verify the bulk update of Submittal Float Duration for submittals" data-provider="getData" finished-at="2025-01-02T10:35:34 IST" duration-ms="36100" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditSpecifications -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:42 IST" name="tearDown" finished-at="2024-12-26T16:38:42 IST" duration-ms="161" status="PASS">
+        </test-method> <!-- verifySBulkEditForSubmittalFloatDuration -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:35:34 IST" name="tearDown" finished-at="2025-01-02T10:35:34 IST" duration-ms="286" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:42 IST" name="setUp" finished-at="2024-12-26T16:38:44 IST" duration-ms="2531" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:35:34 IST" name="setUp" finished-at="2025-01-02T10:35:36 IST" duration-ms="2138" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -400,22 +296,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditSubmittalRC(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:38:44 IST" name="verifySBulkEditSubmittalRC" description="To verify the bulk update of Responsible Contractor for submittals" data-provider="getData" finished-at="2024-12-26T16:39:13 IST" duration-ms="28863" status="PASS">
+        <test-method signature="verifySBulkEditForSubmittalGCDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:35:36 IST" name="verifySBulkEditForSubmittalGCDuration" description="To verify the bulk update of Submittal GC Review Duration for submittals" data-provider="getData" finished-at="2025-01-02T10:36:10 IST" duration-ms="33893" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSubmittalRC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditSubmittalRC -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:13 IST" name="tearDown" finished-at="2024-12-26T16:39:13 IST" duration-ms="165" status="PASS">
+        </test-method> <!-- verifySBulkEditForSubmittalGCDuration -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:10 IST" name="tearDown" finished-at="2025-01-02T10:36:10 IST" duration-ms="285" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:13 IST" name="setUp" finished-at="2024-12-26T16:39:16 IST" duration-ms="2569" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:10 IST" name="setUp" finished-at="2025-01-02T10:36:13 IST" duration-ms="2442" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -426,22 +322,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditSubmittalRC(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:16 IST" name="verifySBulkEditSubmittalRC" description="To verify the bulk update of Responsible Contractor for submittals" finished-at="2024-12-26T16:39:44 IST" duration-ms="27990" status="PASS">
+        <test-method signature="verifySBulkEditForSubmittalPrepDuration(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:13 IST" name="verifySBulkEditForSubmittalPrepDuration" description="To verify the bulk update of Submittal Prep Duration for submittals" data-provider="getData" finished-at="2025-01-02T10:36:47 IST" duration-ms="34298" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSubmittalRC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditSubmittalRC -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:44 IST" name="tearDown" finished-at="2024-12-26T16:39:44 IST" duration-ms="166" status="PASS">
+        </test-method> <!-- verifySBulkEditForSubmittalPrepDuration -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:47 IST" name="tearDown" finished-at="2025-01-02T10:36:47 IST" duration-ms="273" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:44 IST" name="setUp" finished-at="2024-12-26T16:39:47 IST" duration-ms="2496" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:47 IST" name="setUp" finished-at="2025-01-02T10:36:50 IST" duration-ms="2364" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -452,22 +348,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditSubmitter(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:39:47 IST" name="verifySBulkEditSubmitter" description="To verify the bulk update of Submitter for submittals" data-provider="getData" finished-at="2024-12-26T16:40:16 IST" duration-ms="29541" status="PASS">
+        <test-method signature="verifySBulkEditGC(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:36:50 IST" name="verifySBulkEditGC" description="To verify the bulk update of Design reviewer for submittals" data-provider="getData" finished-at="2025-01-02T10:37:24 IST" duration-ms="34183" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSubmitter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditSubmitter -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:40:16 IST" name="tearDown" finished-at="2024-12-26T16:40:16 IST" duration-ms="158" status="PASS">
+        </test-method> <!-- verifySBulkEditGC -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:24 IST" name="tearDown" finished-at="2025-01-02T10:37:24 IST" duration-ms="267" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:40:16 IST" name="setUp" finished-at="2024-12-26T16:40:19 IST" duration-ms="2370" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:24 IST" name="setUp" finished-at="2025-01-02T10:37:26 IST" duration-ms="2422" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -478,680 +374,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifySBulkEditType(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:40:19 IST" name="verifySBulkEditType" description="To verify the bulk update of Submittal type for submittals" data-provider="getData" finished-at="2024-12-26T16:40:45 IST" duration-ms="26679" status="PASS">
+        <test-method signature="verifySBulkEditPresence(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:26 IST" name="verifySBulkEditPresence" description="To verify the presence of Bulk edit button on submittals page" data-provider="getData" finished-at="2025-01-02T10:37:41 IST" duration-ms="15002" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditType, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditType -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2024-12-26T16:40:45 IST" name="tearDown" finished-at="2024-12-26T16:40:46 IST" duration-ms="173" status="PASS">
+        </test-method> <!-- verifySBulkEditPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:41 IST" name="tearDown" finished-at="2025-01-02T10:37:42 IST" duration-ms="288" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
-      <class name="com.product001.testcases.DashboardPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:32:41 IST" name="setUp" finished-at="2024-12-26T16:32:44 IST" duration-ms="2270" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@56399b9e]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDMaterialsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:32:44 IST" name="verifyDMaterialsLinkPresence" description="To verify the presence of Materials link on Dashboard page" data-provider="getData" finished-at="2024-12-26T16:32:49 IST" duration-ms="5662" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDMaterialsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:32:49 IST" name="tearDown" finished-at="2024-12-26T16:32:49 IST" duration-ms="133" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:32:49 IST" name="setUp" finished-at="2024-12-26T16:32:52 IST" duration-ms="2365" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@34b9eb03]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDMaterialsPageNavigation(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:32:52 IST" name="verifyDMaterialsPageNavigation" description="To verify user landed on Materials page" data-provider="getData" finished-at="2024-12-26T16:33:00 IST" duration-ms="8730" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDMaterialsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDMaterialsPageNavigation -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:00 IST" name="tearDown" finished-at="2024-12-26T16:33:01 IST" duration-ms="162" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:01 IST" name="setUp" finished-at="2024-12-26T16:33:03 IST" duration-ms="2382" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@43fda8d9]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDReportsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:03 IST" name="verifyDReportsLinkPresence" description="To verify the presence of Reports link on Dashboard page" data-provider="getData" finished-at="2024-12-26T16:33:10 IST" duration-ms="6663" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDReportsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:10 IST" name="tearDown" finished-at="2024-12-26T16:33:10 IST" duration-ms="151" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:10 IST" name="setUp" finished-at="2024-12-26T16:33:12 IST" duration-ms="2266" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@49d831c2]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSchedulesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:12 IST" name="verifyDSchedulesLinkPresence" description="To verify the presence of Schedules link on Dashboard page" data-provider="getData" finished-at="2024-12-26T16:33:18 IST" duration-ms="5707" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSchedulesLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:18 IST" name="tearDown" finished-at="2024-12-26T16:33:18 IST" duration-ms="161" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:18 IST" name="setUp" finished-at="2024-12-26T16:33:20 IST" duration-ms="2334" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@53a7a60c]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:20 IST" name="verifyDSettingsLinkPresence" description="To verify the presence of Settings link on Dashboard page" data-provider="getData" finished-at="2024-12-26T16:33:26 IST" duration-ms="5676" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSettingsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:26 IST" name="tearDown" finished-at="2024-12-26T16:33:26 IST" duration-ms="144" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:26 IST" name="setUp" finished-at="2024-12-26T16:33:28 IST" duration-ms="2230" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@28bdbe88]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSubmittalsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:28 IST" name="verifyDSubmittalsLinkPresence" description="To verify the presence of Submittals link on Dashboard page" data-provider="getData" finished-at="2024-12-26T16:33:34 IST" duration-ms="5670" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSubmittalsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:34 IST" name="tearDown" finished-at="2024-12-26T16:33:34 IST" duration-ms="147" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:34 IST" name="setUp" finished-at="2024-12-26T16:33:36 IST" duration-ms="2385" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@6a87026]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSubmittalsPageNavigation(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:36 IST" name="verifyDSubmittalsPageNavigation" description="To verify user landed on Submittals page" data-provider="getData" finished-at="2024-12-26T16:33:44 IST" duration-ms="7746" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSubmittalsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSubmittalsPageNavigation -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2024-12-26T16:33:44 IST" name="tearDown" finished-at="2024-12-26T16:33:44 IST" duration-ms="153" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.DashboardPageTest -->
-      <class name="com.product001.testcases.ProjectPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:31:50 IST" name="setUp" finished-at="2024-12-26T16:31:52 IST" duration-ms="2360" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@77f68df]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyAddProjectBtnPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:31:52 IST" name="verifyAddProjectBtnPresence" description="To verify the presence of Add Project button" data-provider="getData" finished-at="2024-12-26T16:31:57 IST" duration-ms="4588" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyAddProjectBtnPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:31:57 IST" name="tearDown" finished-at="2024-12-26T16:31:57 IST" duration-ms="167" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:31:57 IST" name="setUp" finished-at="2024-12-26T16:31:59 IST" duration-ms="2353" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@3e4e4c1]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyCompaniesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:31:59 IST" name="verifyCompaniesLinkPresence" description="To verify the presence of Companies link on Projectlist page" data-provider="getData" finished-at="2024-12-26T16:32:04 IST" duration-ms="4536" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyCompaniesLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:04 IST" name="tearDown" finished-at="2024-12-26T16:32:04 IST" duration-ms="146" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:04 IST" name="setUp" finished-at="2024-12-26T16:32:06 IST" duration-ms="2327" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@7e7f3cfd]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:06 IST" name="verifyProjectPresence" description="To verify if the project is listed" data-provider="getData" finished-at="2024-12-26T16:32:13 IST" duration-ms="6719" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyProjectPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyProjectPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:13 IST" name="tearDown" finished-at="2024-12-26T16:32:13 IST" duration-ms="151" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:13 IST" name="setUp" finished-at="2024-12-26T16:32:16 IST" duration-ms="2453" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@3ae126d1]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectSearchPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:16 IST" name="verifyProjectSearchPresence" description="To verify the presence of Search on Projectlist page" data-provider="getData" finished-at="2024-12-26T16:32:20 IST" duration-ms="4526" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyProjectSearchPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:20 IST" name="tearDown" finished-at="2024-12-26T16:32:20 IST" duration-ms="149" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:20 IST" name="setUp" finished-at="2024-12-26T16:32:23 IST" duration-ms="2240" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@46a488c2]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:23 IST" name="verifyProjectsLinkPresence" description="To verify the presence of Projects link on Projectlist page" data-provider="getData" finished-at="2024-12-26T16:32:27 IST" duration-ms="4580" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyProjectsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:27 IST" name="tearDown" finished-at="2024-12-26T16:32:27 IST" duration-ms="130" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:27 IST" name="setUp" finished-at="2024-12-26T16:32:30 IST" duration-ms="2315" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@6242ae3b]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:30 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link on Projectlist page" data-provider="getData" finished-at="2024-12-26T16:32:34 IST" duration-ms="4530" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySettingsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:34 IST" name="tearDown" finished-at="2024-12-26T16:32:34 IST" duration-ms="157" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:34 IST" name="setUp" finished-at="2024-12-26T16:32:37 IST" duration-ms="2249" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@65ddee5a]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyUsersLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:37 IST" name="verifyUsersLinkPresence" description="To verify the presence of Users link on Projectlist page" data-provider="getData" finished-at="2024-12-26T16:32:41 IST" duration-ms="4561" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyUsersLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2024-12-26T16:32:41 IST" name="tearDown" finished-at="2024-12-26T16:32:41 IST" duration-ms="149" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.ProjectPageTest -->
-      <class name="com.product001.testcases.LoginPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:30:55 IST" name="setUp" finished-at="2024-12-26T16:31:02 IST" duration-ms="6411" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@1df1ced0]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithInvalidPassword(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:02 IST" name="loginTestWithInvalidPassword" description="To verify Login with invalid password" data-provider="getData" finished-at="2024-12-26T16:31:04 IST" duration-ms="2515" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithInvalidPassword -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:04 IST" name="tearDown" finished-at="2024-12-26T16:31:04 IST" duration-ms="133" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:04 IST" name="setUp" finished-at="2024-12-26T16:31:06 IST" duration-ms="2269" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@5349b246]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithInvalidUsername(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:06 IST" name="loginTestWithInvalidUsername" description="To verify Login with invalid username" data-provider="getData" finished-at="2024-12-26T16:31:09 IST" duration-ms="2392" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithInvalidUsername -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:09 IST" name="tearDown" finished-at="2024-12-26T16:31:09 IST" duration-ms="174" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:09 IST" name="setUp" finished-at="2024-12-26T16:31:11 IST" duration-ms="2358" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@32b0876c]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithValidCredentials(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:11 IST" name="loginTestWithValidCredentials" description="To verify Login with valid credentials" data-provider="getData" finished-at="2024-12-26T16:31:19 IST" duration-ms="7320" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithValidCredentials -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:19 IST" name="tearDown" finished-at="2024-12-26T16:31:19 IST" duration-ms="161" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:19 IST" name="setUp" finished-at="2024-12-26T16:31:21 IST" duration-ms="2462" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@2aaf152b]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:21 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2024-12-26T16:31:21 IST" duration-ms="25" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyEmailFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:21 IST" name="tearDown" finished-at="2024-12-26T16:31:22 IST" duration-ms="126" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:22 IST" name="setUp" finished-at="2024-12-26T16:31:24 IST" duration-ms="2440" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@39bbd9e0]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordErrorMsgA(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:24 IST" name="verifyForgotPasswordErrorMsgA" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-12-26T16:31:27 IST" duration-ms="3145" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordErrorMsgA -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:27 IST" name="tearDown" finished-at="2024-12-26T16:31:27 IST" duration-ms="146" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:27 IST" name="setUp" finished-at="2024-12-26T16:31:30 IST" duration-ms="2377" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@27fe9713]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordErrorMsgB(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:30 IST" name="verifyForgotPasswordErrorMsgB" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2024-12-26T16:31:32 IST" duration-ms="2720" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordErrorMsgB -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:32 IST" name="tearDown" finished-at="2024-12-26T16:31:32 IST" duration-ms="133" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:32 IST" name="setUp" finished-at="2024-12-26T16:31:35 IST" duration-ms="2383" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@11c3ff67]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordSuccessMsg(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:35 IST" name="verifyForgotPasswordSuccessMsg" description="To verify functionality of Forgot password with valid email" data-provider="getData" finished-at="2024-12-26T16:31:38 IST" duration-ms="3170" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordSuccessMsg -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:38 IST" name="tearDown" finished-at="2024-12-26T16:31:40 IST" duration-ms="1667" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:40 IST" name="setUp" finished-at="2024-12-26T16:31:42 IST" duration-ms="2455" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@4397a639]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:42 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2024-12-26T16:31:42 IST" duration-ms="28" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordVisibilty -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:42 IST" name="tearDown" finished-at="2024-12-26T16:31:42 IST" duration-ms="107" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:42 IST" name="setUp" finished-at="2024-12-26T16:31:45 IST" duration-ms="2265" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@24841372]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:45 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2024-12-26T16:31:45 IST" duration-ms="26" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyLoginButtonVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:45 IST" name="tearDown" finished-at="2024-12-26T16:31:45 IST" duration-ms="142" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:45 IST" name="setUp" finished-at="2024-12-26T16:31:47 IST" duration-ms="2457" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@77114efe]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:47 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2024-12-26T16:31:47 IST" duration-ms="9" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyLoginPageTitle -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:47 IST" name="tearDown" finished-at="2024-12-26T16:31:47 IST" duration-ms="130" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:47 IST" name="setUp" finished-at="2024-12-26T16:31:50 IST" duration-ms="2366" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@79a7bfbc]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:50 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2024-12-26T16:31:50 IST" duration-ms="27" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyPasswordFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2024-12-26T16:31:50 IST" name="tearDown" finished-at="2024-12-26T16:31:50 IST" duration-ms="122" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.LoginPageTest -->
-      <class name="com.product001.testcases.MaterialsPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:40:46 IST" name="setUp" finished-at="2024-12-26T16:40:48 IST" duration-ms="2472" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:42 IST" name="setUp" finished-at="2025-01-02T10:37:44 IST" duration-ms="2251" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1162,22 +400,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditAssignee(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:40:48 IST" name="verifyMBulkEditAssignee" description="To verify the bulk update of Materials Assignee" data-provider="getData" finished-at="2024-12-26T16:41:16 IST" duration-ms="27712" status="PASS">
+        <test-method signature="verifySBulkEditSpecifications(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:37:44 IST" name="verifySBulkEditSpecifications" description="To verify the bulk update of Submittal specification for submittals" data-provider="getData" finished-at="2025-01-02T10:38:18 IST" duration-ms="34150" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditAssignee, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditAssignee -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:16 IST" name="tearDown" finished-at="2024-12-26T16:41:16 IST" duration-ms="141" status="PASS">
+        </test-method> <!-- verifySBulkEditSpecifications -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:18 IST" name="tearDown" finished-at="2025-01-02T10:38:18 IST" duration-ms="259" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:16 IST" name="setUp" finished-at="2024-12-26T16:41:18 IST" duration-ms="2480" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:18 IST" name="setUp" finished-at="2025-01-02T10:38:21 IST" duration-ms="2618" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1188,22 +426,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDetailsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:18 IST" name="verifyMBulkEditDetailsLanding" description="To verify the landing on Bulk edit details page on Materials page" data-provider="getData" finished-at="2024-12-26T16:41:36 IST" duration-ms="18058" status="PASS">
+        <test-method signature="verifySBulkEditSubmittalRC(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:21 IST" name="verifySBulkEditSubmittalRC" description="To verify the bulk update of Submitter for submittals" data-provider="getData" finished-at="2025-01-02T10:38:53 IST" duration-ms="32351" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSubmittalRC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDetailsLanding -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:36 IST" name="tearDown" finished-at="2024-12-26T16:41:37 IST" duration-ms="172" status="PASS">
+        </test-method> <!-- verifySBulkEditSubmittalRC -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:53 IST" name="tearDown" finished-at="2025-01-02T10:38:54 IST" duration-ms="262" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:37 IST" name="setUp" finished-at="2024-12-26T16:41:39 IST" duration-ms="2519" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:54 IST" name="setUp" finished-at="2025-01-02T10:38:56 IST" duration-ms="2413" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1214,22 +452,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDetailsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:39 IST" name="verifyMBulkEditDetailsPresence" description="To verify the presence of Bulk edit details button on Materials page" data-provider="getData" finished-at="2024-12-26T16:41:55 IST" duration-ms="16247" status="PASS">
+        <test-method signature="verifySBulkEditSubmitter(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:38:56 IST" name="verifySBulkEditSubmitter" description="To verify the bulk update of GC reviewer for submittals" data-provider="getData" finished-at="2025-01-02T10:39:26 IST" duration-ms="29502" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditSubmitter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDetailsPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:55 IST" name="tearDown" finished-at="2024-12-26T16:41:56 IST" duration-ms="164" status="PASS">
+        </test-method> <!-- verifySBulkEditSubmitter -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:39:26 IST" name="tearDown" finished-at="2025-01-02T10:39:26 IST" duration-ms="163" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:56 IST" name="setUp" finished-at="2024-12-26T16:41:58 IST" duration-ms="2359" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:39:26 IST" name="setUp" finished-at="2025-01-02T10:39:28 IST" duration-ms="2096" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1240,22 +478,680 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDurationForCompletedMaterial(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:41:58 IST" name="verifyMBulkEditDurationForCompletedMaterial" description="To verify bulk Duration update is unavailable for Completed materials" data-provider="getData" finished-at="2024-12-26T16:42:16 IST" duration-ms="18055" status="PASS">
+        <test-method signature="verifySBulkEditType(java.util.Map)[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:39:28 IST" name="verifySBulkEditType" description="To verify the bulk update of Submittal type for submittals" data-provider="getData" finished-at="2025-01-02T10:39:55 IST" duration-ms="26718" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationForCompletedMaterial, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifySBulkEditType, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDurationForCompletedMaterial -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:16 IST" name="tearDown" finished-at="2024-12-26T16:42:16 IST" duration-ms="159" status="PASS">
+        </test-method> <!-- verifySBulkEditType -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.SubmittalsPageTest@7ae0a9ec]" started-at="2025-01-02T10:39:55 IST" name="tearDown" finished-at="2025-01-02T10:39:55 IST" duration-ms="172" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:16 IST" name="setUp" finished-at="2024-12-26T16:42:19 IST" duration-ms="2624" status="PASS">
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
+      <class name="com.product001.testcases.DashboardPageTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:15 IST" name="setUp" finished-at="2025-01-02T10:31:17 IST" duration-ms="2089" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@53a7a60c]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDMaterialsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:17 IST" name="verifyDMaterialsLinkPresence" description="To verify the presence of Materials link on Dashboard page" data-provider="getData" finished-at="2025-01-02T10:31:23 IST" duration-ms="5733" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDMaterialsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:23 IST" name="tearDown" finished-at="2025-01-02T10:31:23 IST" duration-ms="148" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:23 IST" name="setUp" finished-at="2025-01-02T10:31:25 IST" duration-ms="2076" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@28bdbe88]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDMaterialsPageNavigation(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:25 IST" name="verifyDMaterialsPageNavigation" description="To verify user landed on Materials page" data-provider="getData" finished-at="2025-01-02T10:31:34 IST" duration-ms="8819" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDMaterialsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDMaterialsPageNavigation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:34 IST" name="tearDown" finished-at="2025-01-02T10:31:34 IST" duration-ms="146" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:34 IST" name="setUp" finished-at="2025-01-02T10:31:36 IST" duration-ms="2081" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6a87026]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDReportsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:36 IST" name="verifyDReportsLinkPresence" description="To verify the presence of Reports link on Dashboard page" data-provider="getData" finished-at="2025-01-02T10:31:43 IST" duration-ms="6755" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDReportsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:43 IST" name="tearDown" finished-at="2025-01-02T10:31:43 IST" duration-ms="153" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:43 IST" name="setUp" finished-at="2025-01-02T10:31:45 IST" duration-ms="2345" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@ef60710]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDSchedulesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:45 IST" name="verifyDSchedulesLinkPresence" description="To verify the presence of Schedules link on Dashboard page" data-provider="getData" finished-at="2025-01-02T10:31:51 IST" duration-ms="5719" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDSchedulesLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:51 IST" name="tearDown" finished-at="2025-01-02T10:31:51 IST" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:51 IST" name="setUp" finished-at="2025-01-02T10:31:53 IST" duration-ms="2046" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@600f5704]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDSettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:53 IST" name="verifyDSettingsLinkPresence" description="To verify the presence of Settings link on Dashboard page" data-provider="getData" finished-at="2025-01-02T10:31:59 IST" duration-ms="5756" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDSettingsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:59 IST" name="tearDown" finished-at="2025-01-02T10:31:59 IST" duration-ms="155" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:31:59 IST" name="setUp" finished-at="2025-01-02T10:32:01 IST" duration-ms="2118" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@2503ec73]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDSubmittalsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:32:01 IST" name="verifyDSubmittalsLinkPresence" description="To verify the presence of Submittals link on Dashboard page" data-provider="getData" finished-at="2025-01-02T10:32:07 IST" duration-ms="5734" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDSubmittalsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:32:07 IST" name="tearDown" finished-at="2025-01-02T10:32:07 IST" duration-ms="149" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:32:07 IST" name="setUp" finished-at="2025-01-02T10:32:10 IST" duration-ms="2303" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@606f81b5]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyDSubmittalsPageNavigation(java.util.Map)[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:32:10 IST" name="verifyDSubmittalsPageNavigation" description="To verify user landed on Submittals page" data-provider="getData" finished-at="2025-01-02T10:32:17 IST" duration-ms="7805" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyDSubmittalsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyDSubmittalsPageNavigation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.DashboardPageTest@1972e513]" started-at="2025-01-02T10:32:17 IST" name="tearDown" finished-at="2025-01-02T10:32:17 IST" duration-ms="160" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.product001.testcases.DashboardPageTest -->
+      <class name="com.product001.testcases.ProjectPageTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:23 IST" name="setUp" finished-at="2025-01-02T10:30:26 IST" duration-ms="2513" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@46a488c2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyAddProjectBtnPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:26 IST" name="verifyAddProjectBtnPresence" description="To verify the presence of Add Project button" data-provider="getData" finished-at="2025-01-02T10:30:31 IST" duration-ms="4648" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyAddProjectBtnPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:31 IST" name="tearDown" finished-at="2025-01-02T10:30:31 IST" duration-ms="163" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:31 IST" name="setUp" finished-at="2025-01-02T10:30:33 IST" duration-ms="2195" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6242ae3b]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyCompaniesLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:33 IST" name="verifyCompaniesLinkPresence" description="To verify the presence of Companies link on Projectlist page" data-provider="getData" finished-at="2025-01-02T10:30:38 IST" duration-ms="4640" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyCompaniesLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:38 IST" name="tearDown" finished-at="2025-01-02T10:30:38 IST" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:38 IST" name="setUp" finished-at="2025-01-02T10:30:40 IST" duration-ms="2324" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@65ddee5a]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyProjectPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:40 IST" name="verifyProjectPresence" description="To verify if the project is listed" data-provider="getData" finished-at="2025-01-02T10:30:47 IST" duration-ms="6703" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyProjectPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProjectPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:47 IST" name="tearDown" finished-at="2025-01-02T10:30:47 IST" duration-ms="168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:47 IST" name="setUp" finished-at="2025-01-02T10:30:49 IST" duration-ms="2303" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@56399b9e]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyProjectSearchPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:49 IST" name="verifyProjectSearchPresence" description="To verify the presence of Search on Projectlist page" data-provider="getData" finished-at="2025-01-02T10:30:54 IST" duration-ms="4599" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProjectSearchPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:54 IST" name="tearDown" finished-at="2025-01-02T10:30:54 IST" duration-ms="166" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:54 IST" name="setUp" finished-at="2025-01-02T10:30:56 IST" duration-ms="2147" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@34b9eb03]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyProjectsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:30:56 IST" name="verifyProjectsLinkPresence" description="To verify the presence of Projects link on Projectlist page" data-provider="getData" finished-at="2025-01-02T10:31:01 IST" duration-ms="4629" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyProjectsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:01 IST" name="tearDown" finished-at="2025-01-02T10:31:01 IST" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:01 IST" name="setUp" finished-at="2025-01-02T10:31:03 IST" duration-ms="2309" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@43fda8d9]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:03 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link on Projectlist page" data-provider="getData" finished-at="2025-01-02T10:31:08 IST" duration-ms="4601" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySettingsLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:08 IST" name="tearDown" finished-at="2025-01-02T10:31:08 IST" duration-ms="143" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:08 IST" name="setUp" finished-at="2025-01-02T10:31:10 IST" duration-ms="2387" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@49d831c2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyUsersLinkPresence(java.util.Map)[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:10 IST" name="verifyUsersLinkPresence" description="To verify the presence of Users link on Projectlist page" data-provider="getData" finished-at="2025-01-02T10:31:15 IST" duration-ms="4574" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyUsersLinkPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@302c971f]" started-at="2025-01-02T10:31:15 IST" name="tearDown" finished-at="2025-01-02T10:31:15 IST" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.product001.testcases.ProjectPageTest -->
+      <class name="com.product001.testcases.LoginPageTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:34 IST" name="setUp" finished-at="2025-01-02T10:29:37 IST" duration-ms="3160" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@39bbd9e0]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="loginTestWithInvalidPassword(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:37 IST" name="loginTestWithInvalidPassword" description="To verify Login with invalid password" data-provider="getData" finished-at="2025-01-02T10:29:40 IST" duration-ms="2498" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTestWithInvalidPassword -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:40 IST" name="tearDown" finished-at="2025-01-02T10:29:40 IST" duration-ms="156" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:40 IST" name="setUp" finished-at="2025-01-02T10:29:42 IST" duration-ms="2211" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@27fe9713]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="loginTestWithInvalidUsername(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:42 IST" name="loginTestWithInvalidUsername" description="To verify Login with invalid username" data-provider="getData" finished-at="2025-01-02T10:29:45 IST" duration-ms="2488" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTestWithInvalidUsername -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:45 IST" name="tearDown" finished-at="2025-01-02T10:29:45 IST" duration-ms="152" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:45 IST" name="setUp" finished-at="2025-01-02T10:29:47 IST" duration-ms="2208" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@11c3ff67]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="loginTestWithValidCredentials(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:47 IST" name="loginTestWithValidCredentials" description="To verify Login with valid credentials" data-provider="getData" finished-at="2025-01-02T10:29:55 IST" duration-ms="7384" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTestWithValidCredentials -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:55 IST" name="tearDown" finished-at="2025-01-02T10:29:55 IST" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:55 IST" name="setUp" finished-at="2025-01-02T10:29:57 IST" duration-ms="2156" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@4397a639]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:57 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2025-01-02T10:29:57 IST" duration-ms="34" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyEmailFieldVisibility -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:57 IST" name="tearDown" finished-at="2025-01-02T10:29:57 IST" duration-ms="144" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:29:57 IST" name="setUp" finished-at="2025-01-02T10:30:00 IST" duration-ms="2453" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@24841372]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyForgotPasswordErrorMsgA(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:00 IST" name="verifyForgotPasswordErrorMsgA" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2025-01-02T10:30:03 IST" duration-ms="3170" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyForgotPasswordErrorMsgA -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:03 IST" name="tearDown" finished-at="2025-01-02T10:30:03 IST" duration-ms="173" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:03 IST" name="setUp" finished-at="2025-01-02T10:30:05 IST" duration-ms="2169" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@77114efe]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyForgotPasswordErrorMsgB(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:05 IST" name="verifyForgotPasswordErrorMsgB" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2025-01-02T10:30:08 IST" duration-ms="2696" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyForgotPasswordErrorMsgB -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:08 IST" name="tearDown" finished-at="2025-01-02T10:30:08 IST" duration-ms="129" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:08 IST" name="setUp" finished-at="2025-01-02T10:30:10 IST" duration-ms="2123" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@79a7bfbc]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyForgotPasswordSuccessMsg(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:10 IST" name="verifyForgotPasswordSuccessMsg" description="To verify functionality of Forgot password with valid email" data-provider="getData" finished-at="2025-01-02T10:30:13 IST" duration-ms="3121" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyForgotPasswordSuccessMsg -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:13 IST" name="tearDown" finished-at="2025-01-02T10:30:13 IST" duration-ms="128" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:13 IST" name="setUp" finished-at="2025-01-02T10:30:16 IST" duration-ms="2312" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@77f68df]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:16 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2025-01-02T10:30:16 IST" duration-ms="26" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyForgotPasswordVisibilty -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:16 IST" name="tearDown" finished-at="2025-01-02T10:30:16 IST" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:16 IST" name="setUp" finished-at="2025-01-02T10:30:18 IST" duration-ms="2456" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@3e4e4c1]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:18 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2025-01-02T10:30:18 IST" duration-ms="29" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLoginButtonVisibility -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:18 IST" name="tearDown" finished-at="2025-01-02T10:30:18 IST" duration-ms="135" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:18 IST" name="setUp" finished-at="2025-01-02T10:30:21 IST" duration-ms="2198" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@7e7f3cfd]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:21 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2025-01-02T10:30:21 IST" duration-ms="10" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyLoginPageTitle -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:21 IST" name="tearDown" finished-at="2025-01-02T10:30:21 IST" duration-ms="155" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:21 IST" name="setUp" finished-at="2025-01-02T10:30:23 IST" duration-ms="2500" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@3ae126d1]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:23 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2025-01-02T10:30:23 IST" duration-ms="29" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyPasswordFieldVisibility -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.LoginPageTest@606e4010]" started-at="2025-01-02T10:30:23 IST" name="tearDown" finished-at="2025-01-02T10:30:23 IST" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- com.product001.testcases.LoginPageTest -->
+      <class name="com.product001.testcases.MaterialsPageTest">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:39:55 IST" name="setUp" finished-at="2025-01-02T10:39:57 IST" duration-ms="2073" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1266,22 +1162,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDurationsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:19 IST" name="verifyMBulkEditDurationsLanding" description="To verify the landing on Bulk edit Duration page on Materials page" data-provider="getData" finished-at="2024-12-26T16:42:37 IST" duration-ms="18017" status="PASS">
+        <test-method signature="verifyMBulkEditAssignee(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:39:57 IST" name="verifyMBulkEditAssignee" description="To verify the bulk update of Materials Assignee" data-provider="getData" finished-at="2025-01-02T10:40:26 IST" duration-ms="29634" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditAssignee, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDurationsLanding -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:37 IST" name="tearDown" finished-at="2024-12-26T16:42:37 IST" duration-ms="165" status="PASS">
+        </test-method> <!-- verifyMBulkEditAssignee -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:26 IST" name="tearDown" finished-at="2025-01-02T10:40:27 IST" duration-ms="152" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:37 IST" name="setUp" finished-at="2024-12-26T16:42:39 IST" duration-ms="2385" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:27 IST" name="setUp" finished-at="2025-01-02T10:40:29 IST" duration-ms="2096" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1292,22 +1188,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDurationsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:39 IST" name="verifyMBulkEditDurationsPresence" description="To verify the presence of Bulk edit duration button on Materials page" data-provider="getData" finished-at="2024-12-26T16:42:56 IST" duration-ms="16278" status="PASS">
+        <test-method signature="verifyMBulkEditDetailsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:29 IST" name="verifyMBulkEditDetailsLanding" description="To verify the landing on Bulk edit details page on Materials page" data-provider="getData" finished-at="2025-01-02T10:40:47 IST" duration-ms="18141" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDurationsPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:56 IST" name="tearDown" finished-at="2024-12-26T16:42:56 IST" duration-ms="154" status="PASS">
+        </test-method> <!-- verifyMBulkEditDetailsLanding -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:47 IST" name="tearDown" finished-at="2025-01-02T10:40:47 IST" duration-ms="155" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:56 IST" name="setUp" finished-at="2024-12-26T16:42:58 IST" duration-ms="2406" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:47 IST" name="setUp" finished-at="2025-01-02T10:40:49 IST" duration-ms="2073" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1318,22 +1214,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditForMaterialFloatDuration(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:42:58 IST" name="verifyMBulkEditForMaterialFloatDuration" description="To verify the bulk update of Material Float Duration for materials" data-provider="getData" finished-at="2024-12-26T16:43:30 IST" duration-ms="31390" status="PASS">
+        <test-method signature="verifyMBulkEditDetailsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:40:49 IST" name="verifyMBulkEditDetailsPresence" description="To verify the presence of Bulk edit details button on Materials page" data-provider="getData" finished-at="2025-01-02T10:41:05 IST" duration-ms="16261" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditForMaterialFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditForMaterialFloatDuration -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:43:30 IST" name="tearDown" finished-at="2024-12-26T16:43:30 IST" duration-ms="169" status="PASS">
+        </test-method> <!-- verifyMBulkEditDetailsPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:05 IST" name="tearDown" finished-at="2025-01-02T10:41:05 IST" duration-ms="172" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:43:30 IST" name="setUp" finished-at="2024-12-26T16:43:32 IST" duration-ms="2253" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:05 IST" name="setUp" finished-at="2025-01-02T10:41:08 IST" duration-ms="2035" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1344,22 +1240,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditForMaterialPrepDuration(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:43:32 IST" name="verifyMBulkEditForMaterialPrepDuration" description="To verify the bulk update of Material Prep Duration for materials" data-provider="getData" finished-at="2024-12-26T16:44:03 IST" duration-ms="31228" status="PASS">
+        <test-method signature="verifyMBulkEditDurationForCompletedMaterial(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:08 IST" name="verifyMBulkEditDurationForCompletedMaterial" description="To verify bulk Duration update is unavailable for Completed materials" data-provider="getData" finished-at="2025-01-02T10:41:26 IST" duration-ms="18129" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditForMaterialPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationForCompletedMaterial, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditForMaterialPrepDuration -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:03 IST" name="tearDown" finished-at="2024-12-26T16:44:03 IST" duration-ms="127" status="PASS">
+        </test-method> <!-- verifyMBulkEditDurationForCompletedMaterial -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:26 IST" name="tearDown" finished-at="2025-01-02T10:41:26 IST" duration-ms="165" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:03 IST" name="setUp" finished-at="2024-12-26T16:44:06 IST" duration-ms="2470" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:26 IST" name="setUp" finished-at="2025-01-02T10:41:28 IST" duration-ms="2022" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1370,22 +1266,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditGC(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:06 IST" name="verifyMBulkEditGC" description="To verify the bulk update of Materials GC" data-provider="getData" finished-at="2024-12-26T16:44:37 IST" duration-ms="31488" status="PASS">
+        <test-method signature="verifyMBulkEditDurationsLanding(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:28 IST" name="verifyMBulkEditDurationsLanding" description="To verify the landing on Bulk edit Duration page on Materials page" data-provider="getData" finished-at="2025-01-02T10:41:46 IST" duration-ms="18090" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditGC -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:37 IST" name="tearDown" finished-at="2024-12-26T16:44:37 IST" duration-ms="145" status="PASS">
+        </test-method> <!-- verifyMBulkEditDurationsLanding -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:46 IST" name="tearDown" finished-at="2025-01-02T10:41:46 IST" duration-ms="163" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:37 IST" name="setUp" finished-at="2024-12-26T16:44:40 IST" duration-ms="2515" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:46 IST" name="setUp" finished-at="2025-01-02T10:41:48 IST" duration-ms="2094" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1396,22 +1292,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditMaterialTemplate(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:44:40 IST" name="verifyMBulkEditMaterialTemplate" description="To verify the bulk update of Materials Template" data-provider="getData" finished-at="2024-12-26T16:45:10 IST" duration-ms="30489" status="PASS">
+        <test-method signature="verifyMBulkEditDurationsPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:41:48 IST" name="verifyMBulkEditDurationsPresence" description="To verify the presence of Bulk edit duration button on Materials page" data-provider="getData" finished-at="2025-01-02T10:42:04 IST" duration-ms="16261" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditMaterialTemplate, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditMaterialTemplate -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:10 IST" name="tearDown" finished-at="2024-12-26T16:45:11 IST" duration-ms="154" status="PASS">
+        </test-method> <!-- verifyMBulkEditDurationsPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:04 IST" name="tearDown" finished-at="2025-01-02T10:42:05 IST" duration-ms="150" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:11 IST" name="setUp" finished-at="2024-12-26T16:45:14 IST" duration-ms="3572" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:05 IST" name="setUp" finished-at="2025-01-02T10:42:07 IST" duration-ms="2036" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1422,22 +1318,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:14 IST" name="verifyMBulkEditPresence" description="To verify the presence of Bulk edit button on Materials page" data-provider="getData" finished-at="2024-12-26T16:45:29 IST" duration-ms="15160" status="PASS">
+        <test-method signature="verifyMBulkEditForMaterialFloatDuration(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:07 IST" name="verifyMBulkEditForMaterialFloatDuration" description="To verify the bulk update of Material Float Duration for materials" data-provider="getData" finished-at="2025-01-02T10:42:38 IST" duration-ms="31167" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditForMaterialFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:29 IST" name="tearDown" finished-at="2024-12-26T16:45:31 IST" duration-ms="1675" status="PASS">
+        </test-method> <!-- verifyMBulkEditForMaterialFloatDuration -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:38 IST" name="tearDown" finished-at="2025-01-02T10:42:38 IST" duration-ms="158" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:31 IST" name="setUp" finished-at="2024-12-26T16:45:33 IST" duration-ms="2354" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:38 IST" name="setUp" finished-at="2025-01-02T10:42:40 IST" duration-ms="2024" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1448,22 +1344,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditQuantity(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:45:33 IST" name="verifyMBulkEditQuantity" description="To verify the bulk update of Materials Quantity and Unit" data-provider="getData" finished-at="2024-12-26T16:46:06 IST" duration-ms="32859" status="PASS">
+        <test-method signature="verifyMBulkEditForMaterialPrepDuration(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:42:40 IST" name="verifyMBulkEditForMaterialPrepDuration" description="To verify the bulk update of Material Prep Duration for materials" data-provider="getData" finished-at="2025-01-02T10:43:11 IST" duration-ms="31419" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditQuantity, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditForMaterialPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditQuantity -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:06 IST" name="tearDown" finished-at="2024-12-26T16:46:06 IST" duration-ms="161" status="PASS">
+        </test-method> <!-- verifyMBulkEditForMaterialPrepDuration -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:11 IST" name="tearDown" finished-at="2025-01-02T10:43:12 IST" duration-ms="162" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:06 IST" name="setUp" finished-at="2024-12-26T16:46:09 IST" duration-ms="2333" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:12 IST" name="setUp" finished-at="2025-01-02T10:43:14 IST" duration-ms="2316" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1474,22 +1370,22 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditResponsibleContractor(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:09 IST" name="verifyMBulkEditResponsibleContractor" description="To verify the bulk update of Materials Responsible contractor" data-provider="getData" finished-at="2024-12-26T16:46:36 IST" duration-ms="27735" status="PASS">
+        <test-method signature="verifyMBulkEditGC(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:14 IST" name="verifyMBulkEditGC" description="To verify the bulk update of Materials GC" data-provider="getData" finished-at="2025-01-02T10:43:47 IST" duration-ms="33171" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditResponsibleContractor -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:36 IST" name="tearDown" finished-at="2024-12-26T16:46:37 IST" duration-ms="150" status="PASS">
+        </test-method> <!-- verifyMBulkEditGC -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:47 IST" name="tearDown" finished-at="2025-01-02T10:43:47 IST" duration-ms="242" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:37 IST" name="setUp" finished-at="2024-12-26T16:46:39 IST" duration-ms="2606" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:47 IST" name="setUp" finished-at="2025-01-02T10:43:50 IST" duration-ms="2474" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1500,7 +1396,111 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditSpecifications(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:46:39 IST" name="verifyMBulkEditSpecifications" description="To verify the bulk update of Materials specification" data-provider="getData" finished-at="2024-12-26T16:47:11 IST" duration-ms="31414" status="PASS">
+        <test-method signature="verifyMBulkEditMaterialTemplate(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:43:50 IST" name="verifyMBulkEditMaterialTemplate" description="To verify the bulk update of Materials Template" data-provider="getData" finished-at="2025-01-02T10:44:20 IST" duration-ms="30666" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditMaterialTemplate, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMBulkEditMaterialTemplate -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:20 IST" name="tearDown" finished-at="2025-01-02T10:44:21 IST" duration-ms="168" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:21 IST" name="setUp" finished-at="2025-01-02T10:44:23 IST" duration-ms="2270" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@7ad1caa2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyMBulkEditPresence(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:23 IST" name="verifyMBulkEditPresence" description="To verify the presence of Bulk edit button on Materials page" data-provider="getData" finished-at="2025-01-02T10:44:38 IST" duration-ms="15223" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMBulkEditPresence -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:38 IST" name="tearDown" finished-at="2025-01-02T10:44:38 IST" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:38 IST" name="setUp" finished-at="2025-01-02T10:44:41 IST" duration-ms="2380" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@6b6b3572]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyMBulkEditQuantity(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:44:41 IST" name="verifyMBulkEditQuantity" description="To verify the bulk update of Materials Quantity and Unit" data-provider="getData" finished-at="2025-01-02T10:45:13 IST" duration-ms="32790" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditQuantity, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMBulkEditQuantity -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:13 IST" name="tearDown" finished-at="2025-01-02T10:45:14 IST" duration-ms="177" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:14 IST" name="setUp" finished-at="2025-01-02T10:45:16 IST" duration-ms="2085" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@65d8dff8]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyMBulkEditResponsibleContractor(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:16 IST" name="verifyMBulkEditResponsibleContractor" description="To verify the bulk update of Materials Responsible contractor" data-provider="getData" finished-at="2025-01-02T10:45:44 IST" duration-ms="28038" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[{Project Name=AutomationProject-002, TestName=verifyMBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifyMBulkEditResponsibleContractor -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:44 IST" name="tearDown" finished-at="2025-01-02T10:45:44 IST" duration-ms="145" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:44 IST" name="setUp" finished-at="2025-01-02T10:45:46 IST" duration-ms="2285" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[Ljava.lang.Object;@444f44c5]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="verifyMBulkEditSpecifications(java.util.Map)[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:45:46 IST" name="verifyMBulkEditSpecifications" description="To verify the bulk update of Materials specification" data-provider="getData" finished-at="2025-01-02T10:46:18 IST" duration-ms="31551" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -1511,7 +1511,7 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- verifyMBulkEditSpecifications -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2024-12-26T16:47:11 IST" name="tearDown" finished-at="2024-12-26T16:47:11 IST" duration-ms="156" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@35841320]" started-at="2025-01-02T10:46:18 IST" name="tearDown" finished-at="2025-01-02T10:46:18 IST" duration-ms="161" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
