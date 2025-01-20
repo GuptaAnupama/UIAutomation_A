@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.util.List;
 import java.util.Map;
 
 import org.assertj.core.api.Assertions;
@@ -11,8 +12,6 @@ import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
 import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
-import com.product001.pageobjects.SubmittalsPage;
-
 import junit.framework.Assert;
 
 /**
@@ -309,5 +308,81 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected materials are closed.");
 	}	
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMViewSelection(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		String message = new MaterialsPage().viewSelection();
+		new MaterialsPage().viewDelete();
+		
+		Assertions.assertThat(message).isEqualTo("Successfully added a view");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMStatusFilter(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().filterForStatusClosed();
+		List<String> filteredList = new MaterialsPage().FilteredStatusElementsList();
+		new MaterialsPage().clearFilter();
+		
+		Assertions.assertThat(filteredList).containsOnly("Material Delivered");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMIDSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().clickMaterialTitleColumn();
+		List<Integer> sortedList = new MaterialsPage().columnIDSort();
+		new MaterialsPage().clickMaterialTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMStatusSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().clickMaterialTitleColumn();
+		List<String> sortedList = new MaterialsPage().columnStatusSort();
+		new MaterialsPage().clickMaterialTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyNewMaterialCreation(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		String materialTitle = new MaterialsPage().newMaterialCreation("33000 - CAST-IN-PLACE CONCRETE");
+		
+		Assertions.assertThat(materialTitle).isEqualTo(new MaterialsPage().searchMaterial(materialTitle));
+	}
+	
 	
 }

@@ -110,6 +110,10 @@ public final class ProjectPageTest extends BaseTest {
 		
 		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
 		Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());
+		
+		new ProjectPage().clickOnConstructivIQ();
+		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 	
 

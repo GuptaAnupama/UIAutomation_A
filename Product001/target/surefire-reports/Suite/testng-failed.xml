@@ -10,9 +10,8 @@
     <classes>
       <class name="com.product001.testcases.MaterialsPageTest">
         <methods>
-          <include name="verifyMBulkEditQuantity" invocation-numbers="0"/>
+          <include name="verifyNewMaterialCreation" invocation-numbers="0"/>
           <include name="setUp"/>
-          <include name="verifyMBulkEditSpecifications" invocation-numbers="0"/>
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.MaterialsPageTest -->

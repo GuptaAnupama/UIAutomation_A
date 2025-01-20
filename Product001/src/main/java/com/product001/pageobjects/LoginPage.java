@@ -75,14 +75,12 @@ public final class LoginPage extends BasePage {
 	
 	public void clickContinueBtn() throws InterruptedException {
 		doClick(continueButton, WaitStrategy.CLICKABLE, "Continue Button");
-		Thread.sleep(2000);
+		Thread.sleep(1000);
 	}
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
 		doClick(subscrptionSearch, WaitStrategy.CLICKABLE, "Subscription Search");
-		Thread.sleep(1000);
-		doSelectFromDropdownList(subscriptionDropdwn,subscription,WaitStrategy.VISIBLE,"Subscription Select");
-		Thread.sleep(1000);
+		doSelectFromDropdownList(subscriptionDropdwn,subscription,WaitStrategy.CLICKABLE,"Subscription Select");
 		return this;
 	}
 	
@@ -92,12 +90,12 @@ public final class LoginPage extends BasePage {
 	
 		
 	public String errorMsgUserNotSigned() throws InterruptedException {
-		return fetchText(unSignedUserErrMsgA, WaitStrategy.PRESENCE, "Error Message - User not signed up");
+		return fetchText(unSignedUserErrMsgA, WaitStrategy.VISIBLE, "Error Message - User not signed up");
 	}
 	
 	
 	public String errorMsgUserNotExist() throws InterruptedException {
-		return fetchText(unSignedUserErrMsgB, WaitStrategy.PRESENCE, "Error Message - User does not exists");
+		return fetchText(unSignedUserErrMsgB, WaitStrategy.VISIBLE, "Error Message - User does not exists");
 	}
 	
 	

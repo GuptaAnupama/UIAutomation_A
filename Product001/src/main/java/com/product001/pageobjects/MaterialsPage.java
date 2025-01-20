@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -22,12 +23,14 @@ import com.product001.Listeners.RetryFailedTests;
 import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.ExcelUtils;
 
-public final class MaterialsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {
-	
+public final class MaterialsPage extends BasePage   {
+//public final class MaterialsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {	
 	
 //============================================= PAGE LOCATORS ===========================================// 
 	
-	private final By MaterialSearch = By.xpath("//input[@placeholder='Search Materials']");
+	String materialTitle = randomValues();
+	private final By materialSearch = By.xpath("//input[@placeholder='Search Materials']");
+	private final By newMaterialButton = By.xpath("//button[@data-testid='new-material-button']");
 	private final By mBulkEditButton = By.xpath("//button[@title='Actions']");
 	private final By mBulkEditDetailsButton = By.xpath("//span[contains(text(),'Bulk Edit Details')]");
 	private final By mBulkEditDurationButton = By.xpath("//span[contains(text(),'Bulk Edit Durations')]");
@@ -35,6 +38,11 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	private final By materialStatus = By.xpath("//div[@col-id='status']//child::span[@class='ag-cell-value']");
 	private final By allMaterialCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
 	private final By completedMaterialStatus = By.xpath("//div[@class='flex space-x-2 items-center justify-between']//span");
+	
+	private final By newMaterialTitle = By.xpath("//input[@id='name']");
+	private final By newMaterialDiscription = By.xpath("//textarea[@placeholder='Enter material description']");
+	private final By createMaterialButton = By.xpath("//span[contains(text(),'Create Material')]");
+	private final By materialTitleColumn = By.xpath("//a[@class='gridIdLink grow truncate']");
 	
 	private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
 	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");	
@@ -57,7 +65,6 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	private final By materialAssignee = By.xpath("//div[@col-id='assignee']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
 	private final By bulkEditAssignee = By.xpath("//label[@title='ASSIGNEE']//following::div[3]");
 	private final By bulkEditAssigneeValue = By.xpath("//label[@title='ASSIGNEE']//following::div[3]//div//div//span[2]//div[1]");
-	//private final By assigneeList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By assigneeList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By materialGC = By.xpath("//div[@col-id='gc_representative']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
 	private final By bulkEditGCValue = By.xpath("//label[@title='GC REPRESENTATIVE']//following::div[3]//div//div//span[2]//div[1]");
@@ -83,11 +90,30 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 	private final By materialFloatCheck = By.xpath("//span[@aria-label='Material Float']//following::span[@aria-label='check'][1]");
 	private final By completeMaterialDurationText = By.xpath("//div[contains(text(),'Durations cannot be edited as all the selected materials are closed.')]");
 	
+	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");
+	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
+	private final By statusFilterMaterialDelievered = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Material Delivered')]");
+	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
+	private final By filterButton = By.xpath("//div[contains(@class,'custom-filter-bar')]");
+	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear')]");
+	private final By materialTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'MATERIAL TITLE')]");
+	private final By materialIdHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]");
+	
+	private final By viewButton = By.xpath("//span[contains(text(),'Views')]");
+	private final By saveView = By.xpath("//span[contains(text(),'Save Current View')]");
+	private final By viewName = By.xpath("//input[@placeholder='Enter View Name here']");
+	private final By viewSave = By.xpath("//span[contains(text(),'SAVE')]");
+	private final By viewSuccessMessage = By.xpath("//span[contains(text(),'Successfully added a view')]");
+	private final By viewDelete = By.xpath("//span[@aria-label='delete']");
+	private final By viewDeleteOk = By.xpath("//span[contains(text(),'OK')]");
+	
+	
 //============================================= PAGE METHODS ===========================================// 
 	
 	
 	public boolean checkMaterialSearchBoxPresence() throws InterruptedException {
-		checkPresence(MaterialSearch, WaitStrategy.VISIBLE, "Material is present");
+		checkPresence(materialSearch, WaitStrategy.VISIBLE, "Material is present");
 		return true;
 	}
 	
@@ -344,8 +370,86 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 		return fetchText(completeMaterialDurationText, WaitStrategy.VISIBLE, "Text" );		
 	}
 	
+	public void filterForStatusClosed() throws InterruptedException {
+		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
+		doClick(statusFilterIcon, WaitStrategy.VISIBLE, "Status filter is clicked");
+		doClick(statusFilterAll, WaitStrategy.VISIBLE, "Status filter is clicked");	
+		doClick(statusFilterMaterialDelievered, WaitStrategy.VISIBLE, "Status filter is clicked");
+		doClick(statusFilterImg, WaitStrategy.VISIBLE, "Status filter is clicked");
+		Thread.sleep(2000);	
+	}
 	
-//************************************************************************
+	public void clearFilter() throws InterruptedException {
+		doClick(filterButton, WaitStrategy.VISIBLE, "Filter button is clicked");
+		doClick(filterClearButton, WaitStrategy.VISIBLE, "Filter is cleared");
+		Thread.sleep(2000);	
+	}
+	
+	public String viewSelection() throws InterruptedException {
+		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
+		doClick(saveView, WaitStrategy.VISIBLE, "Save view button is clicked");
+		doInput(viewName,"myView",WaitStrategy.VISIBLE, "View name is entered");
+		doClick(viewSave, WaitStrategy.VISIBLE, "View name is saved");	
+		Thread.sleep(2000);
+		return fetchText(viewSuccessMessage, WaitStrategy.VISIBLE, "View success message");		
+	}
+	
+	public void viewDelete() throws InterruptedException {
+		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
+		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
+		doClick(viewDelete, WaitStrategy.VISIBLE, "View delete button is clicked");
+		doClick(viewDeleteOk, WaitStrategy.VISIBLE, "View button is clicked");	
+	}
+	
+	public void clickMaterialTitleColumn() throws InterruptedException {
+		doClick(materialTitleHeader, WaitStrategy.VISIBLE, "View button is clicked");
+	}
+	
+	public List<String> FilteredStatusElementsList() {
+		List<WebElement> element = DriverManager.getDriver().findElements(materialStatus);
+		List<String> listOfFilteredElements= element.stream().map(ele->ele.getText()).collect(Collectors.toList());
+		return listOfFilteredElements;		
+	}
+	
+	public List<Integer> columnIDSort() {
+		doClick(materialIdHeader, WaitStrategy.VISIBLE, "Material header is clicked");
+		List<WebElement> elementList = DriverManager.getDriver().findElements(materialId);
+		List<Integer> listBeforeSort= elementList.stream().map(ele->Integer.parseInt(ele.getText())).collect(Collectors.toList());
+		List<Integer> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
+		return listAfterSort;		
+	}
+	
+	public List<String> columnStatusSort() throws InterruptedException {
+		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Material Status coloumn is clicked");
+		List<WebElement> elementList = DriverManager.getDriver().findElements(materialStatus);
+		List<String> listBeforeSort= elementList.stream().map(ele->ele.getText()).collect(Collectors.toList());
+		List<String> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
+		return listAfterSort;		
+	}
+	
+	public String newMaterialCreation(String spec) throws InterruptedException {
+		doClick(newMaterialButton, WaitStrategy.VISIBLE, "New Material button is clicked");
+		doInput(newMaterialTitle,materialTitle,WaitStrategy.VISIBLE, "Name is entered");
+		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");	
+		Thread.sleep(1000);	
+		doSelectFromDropdownList(specificationsList,spec, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
+		doInput(newMaterialDiscription,"Test new material",WaitStrategy.VISIBLE, "New Material description is entered");
+		doScrollView(createMaterialButton,WaitStrategy.VISIBLE);
+		doClick(createMaterialButton,WaitStrategy.VISIBLE, "Create Material button is clicked");
+		Thread.sleep(1000);	
+		return materialTitle;			
+	}
+	
+	public String searchMaterial(String material) throws InterruptedException {
+		Thread.sleep(2000);
+		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Material Title is entered");
+		Thread.sleep(1000);
+		String materialName = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Text" );	
+		return materialName;		
+	}
+	
+	
+/*//************************************************************************
 	@Override
 	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
 			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
@@ -373,7 +477,7 @@ public final class MaterialsPage extends BasePage implements IMethodInterceptor,
 		annotation.setRetryAnalyzer(RetryFailedTests.class);
 	}
 	
-
+*/
 
 
 }

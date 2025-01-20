@@ -22,17 +22,17 @@ public final class DashboardPage extends BasePage {
 
 	
 	public String checkProjectName() throws InterruptedException {
-		Thread.sleep(1000);
-		return fetchText(projectNameLabel, WaitStrategy.VISIBLE, "Project Name");
+		Thread.sleep(2000);
+		return fetchText(projectNameLabel, WaitStrategy.CLICKABLE, "Project Name");
 	}
 	
 	public boolean checkSubmittalsMenuPresence() throws InterruptedException {
-		checkPresence(submittalsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkPresence(submittalsMenu, WaitStrategy.PRESENCE, "User menu is present");
 		return true;
 	}
 	
 	public boolean checkMaterialsMenuPresence() throws InterruptedException {
-		checkPresence(materialsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkPresence(materialsMenu, WaitStrategy.PRESENCE, "User menu is present");
 		return true;
 	}
 
@@ -42,7 +42,6 @@ public final class DashboardPage extends BasePage {
 	}
 	
 	public boolean checkReportsMenuPresence() throws InterruptedException {
-		Thread.sleep(1000);
 		checkPresence(reportsMenu, WaitStrategy.VISIBLE, "User menu is present");
 		return true;
 	}
@@ -54,13 +53,11 @@ public final class DashboardPage extends BasePage {
 	
 	public SubmittalsPage clickOnSubmittalsMenu() throws InterruptedException {
 		doClick(submittalsMenu, WaitStrategy.CLICKABLE, "Submittal Menu");
-		Thread.sleep(2000);
 		return new SubmittalsPage();
 	}
 	
 	public SubmittalsPage clickOnMaterialsMenu() throws InterruptedException {
 		doClick(materialsMenu, WaitStrategy.CLICKABLE, "Materials Menu");
-		Thread.sleep(3000);
 		return new SubmittalsPage();
 	}
 	

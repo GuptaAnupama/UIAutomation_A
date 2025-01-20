@@ -5,6 +5,8 @@ import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.Objects;
 
+import org.openqa.selenium.JavascriptExecutor;
+
 import com.product001.enums.ConfigProperties;
 import com.product001.Exceptions.BrowserInovkationFailedException;
 import com.product001.Factories.DriverFactory;
@@ -43,7 +45,8 @@ public final class Drivers {
 			}
 				DriverManager.getDriver().get(PropertyUtils.getValue(ConfigProperties.URL));
 				DriverManager.getDriver().manage().window().maximize();
-				DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+				JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
+				DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(40));
 		}
 	}
 

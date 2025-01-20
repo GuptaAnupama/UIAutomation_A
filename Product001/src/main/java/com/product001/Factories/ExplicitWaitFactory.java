@@ -22,7 +22,7 @@ import com.product001.enums.WaitStrategy;
 		private ExplicitWaitFactory() {}
 		
 		/**
-		 * @param waitStrategy : Strategy to be applied to find a webelement {@link com.testnepal.enums.WaitStrategy}
+		 * @param waitStrategy : Strategy to be applied to find a webelement
 		 * @param locator : By locator of the webelement
 		 * @return webelement Locates and return the webelement
 		 */
@@ -47,6 +47,7 @@ import com.product001.enums.WaitStrategy;
 		}
 
 		
+
 		@SuppressWarnings("unchecked")
 		public static List<WebElement> performExplicitWaits(WaitStrategy waitStrategy, By locator) {
 			List<WebElement> elem=null;

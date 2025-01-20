@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-
+import java.util.stream.Collectors;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -64,7 +64,7 @@ public class BasePage {
 	protected void doInputValue(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.sendKeys(inputText);
-			ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	
@@ -106,7 +106,7 @@ public class BasePage {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
-					Thread.sleep(1000);
+					Thread.sleep(2000);
 					elm.click();
 				}
 			}
@@ -207,10 +207,9 @@ public class BasePage {
 		List<WebElement> allCheckboxes = DriverManager.getDriver().findElements(checkboxes);
 		Map<String,String> hm = new HashMap<String,String>();
 		int counter = 0;
-		for(int i=0;i<allID.size();i++) {		
+		for(int i=0;i<allStatus.size();i++) {				
 			if((allStatus.get(i).getText().contains(value)) && counter<3) {
-				allCheckboxes.get(i).click();				
-				hm.put(allID.get(i).getText(),allColumn.get(i).getText());	
+				allCheckboxes.get(i).click();					
 				Thread.sleep(1000);
 				counter++;
 			} 				
@@ -247,7 +246,7 @@ public class BasePage {
 	protected void doScrollView(By locator, WaitStrategy waitStrategy) {
 		JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
 		WebElement element = DriverManager.getDriver().findElement(locator);
-		js.executeScript("arguments[0].scrollIntoView();", element);		
+		js.executeScript("arguments[0].scrollIntoView(true);", element);		
 	}
 	
 	protected void doZoom() {
@@ -260,6 +259,17 @@ public class BasePage {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		action.moveToElement(element).click();
 		Thread.sleep(1000);		
+	}
+	
+	protected List<WebElement> doStoreList(By locator,WaitStrategy waitStrategy) {
+		List<WebElement> element = DriverManager.getDriver().findElements(locator);
+		return element;
+	}
+	
+	protected List<WebElement> filteredList(By locator,WaitStrategy waitStrategy, String value){
+		List<WebElement> element = DriverManager.getDriver().findElements(locator);
+		List<WebElement> filteredList = element.stream().filter(ele->ele.getText().contains(value)).collect(Collectors.toList());
+		return filteredList;
 	}
 
 }

@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.util.List;
 import java.util.Map;
 
 import org.assertj.core.api.Assertions;
@@ -330,6 +331,97 @@ public final class SubmittalsPageTest extends BaseTest {
 		String text = new SubmittalsPage().completedSubmittalsDurationText();
 		
 		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected submittals are closed.");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySViewSelection(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		String message = new SubmittalsPage().viewSelection();
+		new SubmittalsPage().viewDelete();
+		
+		Assertions.assertThat(message).isEqualTo("Successfully added a view");
 	}	
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySStatusFilter(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().filterForStatusClosed();
+		List<String> filteredList = new SubmittalsPage().FilteredStatusElementsList();
+		new SubmittalsPage().clearFilter();
+		
+		Assertions.assertThat(filteredList).containsOnly("Closed & Distributed");
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySStateFilter(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("STATE");
+		new SubmittalsPage().filterForStateOpen();
+		List<String> filteredList = new SubmittalsPage().FilteredStateElementsList();
+		new SubmittalsPage().clearFilter();
+		
+		Assertions.assertThat(filteredList).containsOnly("Open");
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySIDSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		List<Integer> sortedList = new SubmittalsPage().columnIDSort();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySStatusSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		List<String> sortedList = new SubmittalsPage().columnStatusSort();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyNewSubmittalCreation(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		String submittalTitle = new SubmittalsPage().newSubmittalCreation("33000 - CAST-IN-PLACE CONCRETE");
+		
+		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));
+		
+	}                          
 	
 }

@@ -23,6 +23,10 @@ public final class ProjectPage extends BasePage  {
 	private final By managementMode = By.xpath("//span[@class='form-field-heading-2']");
 	private final By createProjectButton = By.xpath("//button[@type='submit']");
 	private final By listOfProjects = By.xpath("//div[@col-id='name']//a");
+	private final By deleteProjectIcon = By.xpath("//span[@aria-label='delete']");
+	private final By deleteProjectButton = By.xpath("//span[normalize-space()='Delete']");
+	private final By projectDeleteMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']");
+	private final By projectListing = By.xpath("//a[@href='/projects']");
 	
 	
 //============================================= PAGE METHODS ===========================================// 	
@@ -71,15 +75,24 @@ public final class ProjectPage extends BasePage  {
 	
 	
 	public String createProject(String submittalMode) throws InterruptedException {
-		doClick(addProjectButton, WaitStrategy.CLICKABLE, "Add Project button");
+		doClick(addProjectButton, WaitStrategy.VISIBLE, "Add Project button");
 		Thread.sleep(1000);
-		doInput(projectName, nameOfProject, WaitStrategy.VISIBLE, "Project Number");
-		doInput(projectDetails, "Test Project", WaitStrategy.VISIBLE, "Project Details");	
-		doRandomInput(projectNumber, WaitStrategy.VISIBLE, "Project Number");
-		doSelectFromDropdownList(managementMode,submittalMode,WaitStrategy.VISIBLE,"Submittal Management Mode select");
+		doInput(projectName, nameOfProject, WaitStrategy.CLICKABLE, "Project Number");
+		doInput(projectDetails, "Test Project", WaitStrategy.CLICKABLE, "Project Details");	
+		doRandomInput(projectNumber, WaitStrategy.CLICKABLE, "Project Number");
+		doSelectFromDropdownList(managementMode,submittalMode,WaitStrategy.CLICKABLE,"Submittal Management Mode select");
 		doClick(createProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
-		Thread.sleep(2000);
+		Thread.sleep(4000);
 		return nameOfProject;		
+	}
+	
+	public String deleteProject(String projectName) throws InterruptedException {
+		Thread.sleep(2000);
+		doInput(searchProjects, projectName, WaitStrategy.CLICKABLE, "Search Project");
+		doClick(deleteProjectIcon, WaitStrategy.CLICKABLE, "Create Project button");
+		doClick(deleteProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
+		Thread.sleep(1000);
+		return fetchText(projectDeleteMessage, WaitStrategy.PRESENCE, "Project Name");		
 	}
 		
 	public ProjectPage clickOnLoggedinUserIcon() {
@@ -89,8 +102,12 @@ public final class ProjectPage extends BasePage  {
 
 	public LoginPage clickOnLogout() throws InterruptedException {
 		doClick(logout, WaitStrategy.CLICKABLE, "Logout Button");
-		Thread.sleep(2000);
 		return new LoginPage();
 	}
 
+	public ProjectPage clickOnConstructivIQ() {
+		doClick(projectListing, WaitStrategy.CLICKABLE, "ConstructivIQ Icon");
+		return this;
+	}
+	
 }
