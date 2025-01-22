@@ -305,10 +305,10 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL FLOAT");
+		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL PLANNED FLOAT");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalFloatDuration();
 		new SubmittalsPage().clickSBulkEditDurations();
-		String floatDuration = new SubmittalsPage().bulkEditSubmittalFloatDuration("10");
+		String floatDuration = new SubmittalsPage().bulkEditSubmittalFloatDuration("5");
 		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalFloatDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {

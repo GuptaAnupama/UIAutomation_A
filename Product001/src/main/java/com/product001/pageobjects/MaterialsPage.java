@@ -76,7 +76,7 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialTemplateList = By.xpath("//div[@class='rc-virtual-list-holder-inner']//div//div[contains(@class,'ant-select-item-option-content')]");
 	private final By bulkEditTemplateValue = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[1]//div/div/div/div/span[2]");
 	private final By materialOrderDuration = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
-	private final By materialFloatDuration = By.xpath("//div[@col-id='float']//child::div//span[@class='ag-cell-value']");
+	private final By materialFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div//span[@class='ag-cell-value']");
 	
 	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
 	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
@@ -85,9 +85,9 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialOrderEdit = By.xpath("//span[@aria-label='Order Duration']//following-sibling::div//span[@aria-label='edit']");
 	private final By materialOrderBox=By.xpath("//span[@aria-label='Order Duration']//following::input[@id='name'][1]");
 	private final By materialOrderCheck = By.xpath("//span[@aria-label='Order Duration']//following::span[@aria-label='check'][1]");
-	private final By materialFloatEdit = By.xpath("//span[@aria-label='Material Float']//following-sibling::div//span[@aria-label='edit']");
-	private final By materialFloatBox=By.xpath("//span[@aria-label='Material Float']//following::input[@id='name'][1]");
-	private final By materialFloatCheck = By.xpath("//span[@aria-label='Material Float']//following::span[@aria-label='check'][1]");
+	private final By materialFloatEdit = By.xpath("//span[@aria-label='Material Planned Float']//following-sibling::div//span[@aria-label='edit']");
+	private final By materialFloatBox=By.xpath("//span[@aria-label='Material Planned Float']//following::input[@id='name'][1]");
+	private final By materialFloatCheck = By.xpath("//span[@aria-label='Material Planned Float']//following::span[@aria-label='check'][1]");
 	private final By completeMaterialDurationText = By.xpath("//div[contains(text(),'Durations cannot be edited as all the selected materials are closed.')]");
 	
 	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");

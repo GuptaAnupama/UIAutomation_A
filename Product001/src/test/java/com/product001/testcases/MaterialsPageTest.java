@@ -281,10 +281,10 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().selectMaterialGridColumn("MATERIAL FLOAT");
+		new MaterialsPage().selectMaterialGridColumn("PLANNED FLOAT");
 		Map<String,String> map1 = new MaterialsPage().validateMaterialFloatDuration();
 		new MaterialsPage().clickMBulkEditDurations();
-		String floatDuration = new MaterialsPage().bulkEditMaterialFloatDuration("10");
+		String floatDuration = new MaterialsPage().bulkEditMaterialFloatDuration("5");
 		
 		Map<String,String> map2 = new MaterialsPage().validateMaterialFloatDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {

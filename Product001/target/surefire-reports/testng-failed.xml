@@ -8,13 +8,13 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.product001.testcases.MaterialsPageTest">
+      <class name="com.product001.testcases.SubmittalsPageTest">
         <methods>
-          <include name="verifyNewMaterialCreation" invocation-numbers="0"/>
+          <include name="verifySViewSelection" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
         </methods>
-      </class> <!-- com.product001.testcases.MaterialsPageTest -->
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

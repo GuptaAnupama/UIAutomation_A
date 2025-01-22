@@ -43,7 +43,7 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalPrep = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
 	private final By submittalGCDuration = By.xpath("//div[@col-id='offset_2']//child::span[@class='ag-cell-value']");
 	private final By submittalDesignDuration = By.xpath("//div[@col-id='offset_3']//child::span[@class='ag-cell-value']");
-	private final By submittalFloatDuration = By.xpath("//div[@col-id='float']//child::div//span[@class='ag-cell-value']");
+	private final By submittalPlannedFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div[@class='grow overflow-hidden truncate']");
 		
 	private final By bulkEditSpecification = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
 	
@@ -74,9 +74,9 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalDesignEdit = By.xpath("//span[@aria-label='Design Review']//following-sibling::div//span[@aria-label='edit']");
 	private final By submittalDesignBox=By.xpath("//span[@aria-label='Design Review']//following::input[@id='name'][1]");
 	private final By submittalDesignCheck = By.xpath("//span[@aria-label='Design Review']//following::span[@aria-label='check'][1]");
-	private final By submittalFloatEdit = By.xpath("//span[@aria-label='Submittal Float']//following-sibling::div//span[@aria-label='edit']");
-	private final By submittalFloatBox=By.xpath("//span[@aria-label='Submittal Float']//following::input[@id='name'][1]");
-	private final By submittalFloatCheck = By.xpath("//span[@aria-label='Submittal Float']//following::span[@aria-label='check'][1]");
+	private final By submittalPlannedFloatEdit = By.xpath("//span[@aria-label='Submittal Planned Float']//following-sibling::div//span[@aria-label='edit']");
+	private final By submittalPlannedFloatBox=By.xpath("//span[@aria-label='Submittal Planned Float']//following::input[@id='name'][1]");
+	private final By submittalPlannedFloatCheck = By.xpath("//span[@aria-label='Submittal Planned Float']//following::span[@aria-label='check'][1]");
 	
 	private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
 	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");	
@@ -197,7 +197,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public Map<String, String> validateSubmittalFloatDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalPlannedFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
@@ -351,20 +351,20 @@ public final class SubmittalsPage extends BasePage {
 		return designDuration;
 	}
 	
-	public String bulkEditSubmittalFloatDuration(String designDuration) throws InterruptedException {
+	public String bulkEditSubmittalFloatDuration(String floatDuration) throws InterruptedException {
 		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration Button is clicked");
 		Thread.sleep(1000);
-		doScrollView(submittalFloatEdit, WaitStrategy.VISIBLE);
+		doScrollView(submittalPlannedFloatEdit, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
-		doClick(submittalFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
-		doInput(submittalFloatBox, designDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Float");
-		doClick(submittalFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
+		doClick(submittalPlannedFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		doInput(submittalPlannedFloatBox, floatDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Float");
+		doClick(submittalPlannedFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
 		Thread.sleep(1000);
 		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
 		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
 		pageRefresh();
 		Thread.sleep(3000);
-		return designDuration;
+		return floatDuration;
 	}
 		
 	public void selectSubmittalGridColumn(String columnName) throws InterruptedException {
@@ -387,8 +387,6 @@ public final class SubmittalsPage extends BasePage {
 	public void selectRCColumn(String columnName) throws InterruptedException {
 		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
 		Thread.sleep(1000);
-
-		//doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
 		WebElement checkbox = DriverManager.getDriver().findElement(reponsibleContractorCheckbox);
 			if(!(checkbox.isSelected())) {
 				Thread.sleep(1000);
@@ -401,8 +399,6 @@ public final class SubmittalsPage extends BasePage {
 	public void selectSubmitterColumn(String columnName) throws InterruptedException {
 		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
 		Thread.sleep(1000);
-
-		//doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
 		WebElement checkbox = DriverManager.getDriver().findElement(submitterCheckbox);
 			if(!(checkbox.isSelected())) {
 				Thread.sleep(1000);
