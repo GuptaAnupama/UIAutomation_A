@@ -1,18 +1,18 @@
 -------------------------------------------------------------------------------
 Test set: TestSuite
 -------------------------------------------------------------------------------
-Tests run: 67, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1313 s <<< FAILURE! -- in TestSuite
-com.product001.testcases.SubmittalsPageTest.verifySViewSelection[{Project Name=UIAutomation_Project01, TestName=verifySViewSelection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 14.64 s <<< FAILURE!
-org.openqa.selenium.ElementClickInterceptedException: 
-element click intercepted: Element <span>...</span> is not clickable at point (1238, 197). Other element would receive the click: <div class="ant-modal-body">...</div>
-  (Session info: chrome=132.0.6834.84)
+Tests run: 74, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1372 s <<< FAILURE! -- in TestSuite
+com.product001.testcases.SubmittalsPageTest.verifyInlineEditSubmittalTitle[{Project Name=UIAutomation_Project01, TestName=verifyInlineEditSubmittalTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=TXlwYXNzd29yZEAwMDE=}](1) -- Time elapsed: 57.20 s <<< FAILURE!
+org.openqa.selenium.NoSuchElementException: 
+no such element: Unable to locate element: {"method":"xpath","selector":"//a[@class='gridIdLink grow truncate text-left']"}
+  (Session info: chrome=133.0.6943.98)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
 Build info: version: '4.25.0', revision: '8a8aea2337'
-System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.4'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.2'
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [fc1836dd1d920044bf336bd64a046e05, clickElement {id=f.81505B8CDCB167AF2C6EDC12C5BD468A.d.138CC1A858E1284977745DDA78104259.e.118}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 132.0.6834.84, chrome: {chromedriverVersion: 132.0.6834.83 (03d59cf5ecf1..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56563}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56563/devtoo..., se:cdpVersion: 132.0.6834.84, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (fc1836dd1d920044bf336bd64a046e05)] -> xpath: //span[contains(text(),'OK')]]
-Session ID: fc1836dd1d920044bf336bd64a046e05
+Command: [056a4b731d997d1beda7ee8ad999ccca, findElement {using=xpath, value=//a[@class='gridIdLink grow truncate text-left']}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 133.0.6943.98, chrome: {chromedriverVersion: 133.0.6943.98 (da53563ceb66..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64495}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64495/devtoo..., se:cdpVersion: 133.0.6943.98, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 056a4b731d997d1beda7ee8ad999ccca
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -23,11 +23,13 @@ Session ID: fc1836dd1d920044bf336bd64a046e05
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
 	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
-	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
-	at com.product001.pageobjects.BasePage.doClick(BasePage.java:31)
-	at com.product001.pageobjects.SubmittalsPage.viewDelete(SubmittalsPage.java:474)
-	at com.product001.testcases.SubmittalsPageTest.verifySViewSelection(SubmittalsPageTest.java:346)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
+	at com.product001.pageobjects.BasePage.fetchText(BasePage.java:157)
+	at com.product001.pageobjects.SubmittalsPage.searchSubmittal(SubmittalsPage.java:531)
+	at com.product001.testcases.SubmittalsPageTest.verifyInlineEditSubmittalTitle(SubmittalsPageTest.java:458)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
@@ -37,5 +39,5 @@ Session ID: fc1836dd1d920044bf336bd64a046e05
 	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1583)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
 

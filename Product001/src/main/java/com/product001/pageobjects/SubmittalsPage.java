@@ -1,5 +1,7 @@
 package com.product001.pageobjects;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -31,6 +33,12 @@ public final class SubmittalsPage extends BasePage {
 	private final By newSubmittalTitle = By.xpath("//input[@placeholder='Enter Submittal title']");
 	private final By newSubmittalDiscription = By.xpath("//textarea[@placeholder='Fill the Description']");
 	private final By createSubmittalButton = By.xpath("//button[@type='submit']");
+	private final By nextDeadlineDates = By.xpath("//div[@col-id='next_planned_deadline']//span[@class='ag-cell-value']//child::div//div");
+	private final By editSubmittalTitle = By.xpath("//span[@class='anticon anticon-edit cell-edit-icon px-2']");
+	private final By updateMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']//span[2]");
+	private final By inlineEditSubmittalTitle = By.xpath("//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]");
+	private final By editSubmittalFloat = By.xpath("//div[@col-id='planned_float']//span[@class='anticon anticon-edit cell-edit-icon']");
+	private final By inlineEditSubmittalFloat = By.xpath("//div[@col-id='planned_float']//div[@class='h-full flex items-end']//input[contains(@type,'number')]");
 		
 	private final By submittalId = By.xpath("//a[@class='gridIdLink']");
 	private final By submittalTitleColumn = By.xpath("//a[@class='gridIdLink grow truncate text-left']");
@@ -417,6 +425,14 @@ public final class SubmittalsPage extends BasePage {
 		Thread.sleep(1000);	
 	}
 	
+	public void filterForStatusOpen() throws InterruptedException {
+		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
+		doClick(statusFilterIcon, WaitStrategy.VISIBLE, "Status filter is clicked");
+		doClick(statusFilterClosedDistributed, WaitStrategy.VISIBLE, "Status filter is clicked");
+		doClick(statusFilterImg, WaitStrategy.VISIBLE, "Status filter is clicked");
+		Thread.sleep(1000);	
+	}
+	
 	public void filterForStateOpen() throws InterruptedException {
 		doMouseHover(stateColumnLabel, WaitStrategy.VISIBLE);
 		doClick(stateFilterIcon, WaitStrategy.VISIBLE, "State filter is clicked");
@@ -509,10 +525,50 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String searchSubmittal(String submittal) throws InterruptedException {
 		Thread.sleep(2000);
+		doClear(submittalSearch,WaitStrategy.VISIBLE, "Float field is cleared");
 		doInput(submittalSearch,submittal,WaitStrategy.VISIBLE, "Submittal Title is entered");
 		Thread.sleep(1000);
 		String submittalName = fetchText(submittalTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return submittalName;		
+	}
+	
+	public List<LocalDate> nextDeadlineSort() throws InterruptedException {
+		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Next deadline coloumn is clicked");		
+		List<WebElement> elementList = DriverManager.getDriver().findElements(nextDeadlineDates);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd-yyyy");
+		List<LocalDate> listBeforeSort= elementList.stream().map(ele->LocalDate.parse(ele.getText(),formatter)).collect(Collectors.toList());
+		/*for(LocalDate elm: listBeforeSort) {
+				System.out.println("before" + elm.toString());			
+		}*/
+		List<LocalDate> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
+		/*for(LocalDate elm: listAfterSort) {
+			System.out.println("after" + elm.toString());			
+		}*/
+		Thread.sleep(1000);
+		return listAfterSort;		
+	}
+	
+	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
+		doMouseHover(submittalTitleColumn, WaitStrategy.VISIBLE);
+		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Material name is clicked");
+		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Material Title is entered");
+		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Material Title is entered");
+		Thread.sleep(2000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
+	}
+	
+	public String inlineEditSubmittalFloat(String Title) throws InterruptedException {
+		doMouseHover(submittalPlannedFloatDuration, WaitStrategy.VISIBLE);
+		doClick(editSubmittalFloat, WaitStrategy.VISIBLE, "Inline edit of Material Float is clicked");
+		doClear(inlineEditSubmittalFloat,WaitStrategy.VISIBLE, "Float field is cleared");
+		doInputValue(inlineEditSubmittalFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
+		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Material Float is entered");
+		Thread.sleep(1000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
 	}
 	
 }

@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -420,8 +421,59 @@ public final class SubmittalsPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		String submittalTitle = new SubmittalsPage().newSubmittalCreation("33000 - CAST-IN-PLACE CONCRETE");
 		
-		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));
-		
+		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));		
 	}                          
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySnextDeadlineSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		new SubmittalsPage().filterForStatusOpen();
+		List<LocalDate> sortedList = new SubmittalsPage().nextDeadlineSort();
+		new SubmittalsPage().clearFilter();
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyInlineEditSubmittalTitle(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().searchSubmittal("Submittal01");
+		String message = new SubmittalsPage().inlineEditSubmittalTitle("TestSubmittal");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		
+		new SubmittalsPage().searchSubmittal("TestSubmittal");
+		new SubmittalsPage().inlineEditSubmittalTitle("Submittal01");
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyInlineEditSubmittalFloat(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("PLANNED FLOAT");
+		new SubmittalsPage().searchSubmittal("Submittal01");
+		String message = new SubmittalsPage().inlineEditSubmittalFloat("10");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		
+		new SubmittalsPage().searchSubmittal("Submittal01");
+		new SubmittalsPage().inlineEditSubmittalFloat("5");
+	}
 }

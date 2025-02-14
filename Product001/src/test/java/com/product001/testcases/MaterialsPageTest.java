@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -384,5 +385,72 @@ public final class MaterialsPageTest extends BaseTest {
 		Assertions.assertThat(materialTitle).isEqualTo(new MaterialsPage().searchMaterial(materialTitle));
 	}
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMnextDeadlineSort(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().clickMaterialTitleColumn();
+		new MaterialsPage().filterForStatusOpen();
+		List<LocalDate> sortedList = new MaterialsPage().nextDeadlineSort();
+		new MaterialsPage().clearFilter();
+		new MaterialsPage().clickMaterialTitleColumn();
+		
+		Assertions.assertThat(sortedList).isSorted();
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyInlineEditMaterialTitle(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().searchMaterial("M1");
+		String message = new MaterialsPage().inlineEditMaterialTitle("TestMaterial");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		
+		new MaterialsPage().searchMaterial("TestMaterial");
+		new MaterialsPage().inlineEditMaterialTitle("M1");
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyInlineEditMaterialFloat(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().selectMaterialGridColumn("PLANNED FLOAT");
+		new MaterialsPage().searchMaterial("M1");
+		String message = new MaterialsPage().inlineEditMaterialFloat("10");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		
+		new MaterialsPage().searchMaterial("M1");
+		new MaterialsPage().inlineEditMaterialFloat("5");
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifyMaterialEarlyStart(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().searchMaterial("M1");
+		String message = new MaterialsPage().materialEarlyStart("M1");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully.");
+		
+		new MaterialsPage().clearCalendardate();
+	}
 	
 }

@@ -2,6 +2,8 @@ package com.product001.pageobjects;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -38,6 +40,20 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialStatus = By.xpath("//div[@col-id='status']//child::span[@class='ag-cell-value']");
 	private final By allMaterialCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
 	private final By completedMaterialStatus = By.xpath("//div[@class='flex space-x-2 items-center justify-between']//span");
+	private final By nextDeadlineDates = By.xpath("//div[@col-id='next_planned_deadline']//div[@class='flex items-center w-20']//span");
+	private final By editMaterialName = By.xpath("//span[@class='anticon anticon-edit cell-edit-icon px-1']");
+	private final By updateMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']//span[2]");
+	private final By inlineEditMaterialName = By.xpath("//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]");
+	private final By materialFloatColumn = By.xpath("//div[@class='grow overflow-hidden truncate h-[40px]']");
+	private final By editMaterialFloat = By.xpath("//div[@col-id='planned_float']//span[@class='anticon anticon-edit cell-edit-icon']");
+	private final By inlineEditMaterialFloat = By.xpath("//div[@col-id='planned_float']//div[@class='h-full flex items-end']//input[contains(@type,'number')]");
+	private final By materialEarlyStartIcon = By.xpath("//div[contains(@class,'min-w-0 pl-1 items-center flex')]");
+	private final By earlyStartReason = By.xpath("//textarea[@placeholder='Please enter reason to start early.']");
+	private final By earlyCalendar = By.xpath("//div[@class='ant-modal-body']//div[3]//child::div//child::div[@class='form-item-required']//following::div[2]//button//span[@class='anticon anticon-calendar']");
+	private final By todayDate = By.xpath("//td[@class='ant-picker-cell ant-picker-cell-in-view ant-picker-cell-today']//div");
+	private final By confirmButton = By.xpath("//button[@class='ant-btn ant-btn-primary w-24']");
+	private final By clearButton = By.xpath("//span[contains(text(),'Clear All')]");
+	private final By actualCalendar = By.xpath("//div[contains(@class,'min-w-0 pl-1 items-center flex')]");
 	
 	private final By newMaterialTitle = By.xpath("//input[@id='name']");
 	private final By newMaterialDiscription = By.xpath("//textarea[@placeholder='Enter material description']");
@@ -77,7 +93,7 @@ public final class MaterialsPage extends BasePage   {
 	private final By bulkEditTemplateValue = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[1]//div/div/div/div/span[2]");
 	private final By materialOrderDuration = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
 	private final By materialFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div//span[@class='ag-cell-value']");
-	
+
 	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
 	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
 	private final By durationXbutton = By.xpath("//span[@class='anticon anticon-close ant-modal-close-icon']");
@@ -191,7 +207,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public void bulkEditMaterialQuantity(String quantity, String unit ) throws InterruptedException {
-		doClear(bulkEditQuantity,WaitStrategy.VISIBLE, "Qunatity field is cleared");
+		doClear(bulkEditQuantity,WaitStrategy.VISIBLE, "Quantity field is cleared");
 		Thread.sleep(1000);
 		doInputValue(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
 		doClick(bulkEditQuantityUnit,WaitStrategy.VISIBLE, "Quantity Field is clicked");
@@ -379,6 +395,14 @@ public final class MaterialsPage extends BasePage   {
 		Thread.sleep(2000);	
 	}
 	
+	public void filterForStatusOpen() throws InterruptedException {
+		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
+		doClick(statusFilterIcon, WaitStrategy.VISIBLE, "Status filter is clicked");	
+		doClick(statusFilterMaterialDelievered, WaitStrategy.VISIBLE, "Status filter is clicked");
+		doClick(statusFilterImg, WaitStrategy.VISIBLE, "Status filter is clicked");
+		Thread.sleep(2000);	
+	}
+	
 	public void clearFilter() throws InterruptedException {
 		doClick(filterButton, WaitStrategy.VISIBLE, "Filter button is clicked");
 		doClick(filterClearButton, WaitStrategy.VISIBLE, "Filter is cleared");
@@ -442,11 +466,72 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String searchMaterial(String material) throws InterruptedException {
 		Thread.sleep(2000);
-		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Material Title is entered");
+		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
+		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
 		Thread.sleep(1000);
 		String materialName = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return materialName;		
 	}
+	
+	public List<LocalDate> nextDeadlineSort() throws InterruptedException {
+		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Next deadline coloumn is clicked");		
+		List<WebElement> elementList = DriverManager.getDriver().findElements(nextDeadlineDates);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd-yyyy");
+		List<LocalDate> listBeforeSort= elementList.stream().map(ele->LocalDate.parse(ele.getText(),formatter)).collect(Collectors.toList());
+		/*for(LocalDate elm: listBeforeSort) {
+				System.out.println("before" + elm.toString());			
+		}*/
+		List<LocalDate> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
+		/*for(LocalDate elm: listAfterSort) {
+			System.out.println("after" + elm.toString());			
+		}*/
+		Thread.sleep(1000);
+		return listAfterSort;	
+	}
+	
+	public String inlineEditMaterialTitle(String Title) throws InterruptedException {
+		doMouseHover(materialTitleColumn, WaitStrategy.VISIBLE);
+		doClick(editMaterialName, WaitStrategy.VISIBLE, "Inline edit of Material name is clicked");
+		doInputValue(inlineEditMaterialName, Title, WaitStrategy.VISIBLE, "Material Title is entered");
+		doEnter(inlineEditMaterialName, WaitStrategy.VISIBLE, "Material Title is entered");
+		Thread.sleep(2000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
+	}
+	
+	public String inlineEditMaterialFloat(String Title) throws InterruptedException {
+		doMouseHover(materialFloatColumn, WaitStrategy.VISIBLE);
+		doClick(editMaterialFloat, WaitStrategy.VISIBLE, "Inline edit of Material Float is clicked");
+		doClear(inlineEditMaterialFloat,WaitStrategy.VISIBLE, "Float field is cleared");
+		doInputValue(inlineEditMaterialFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
+		doEnter(inlineEditMaterialFloat, WaitStrategy.VISIBLE, "Material Float is entered");
+		Thread.sleep(1000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
+	}
+	
+	public String materialEarlyStart(String material) throws InterruptedException {
+		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		doClick(materialTitleColumn, WaitStrategy.VISIBLE, "Material is clicked");
+		doClick(materialEarlyStartIcon, WaitStrategy.VISIBLE, "Early start icon is clicked");
+		doInput(earlyStartReason,"Material workflow starting early",WaitStrategy.VISIBLE, "Early start reason entered");
+		doClick(earlyCalendar, WaitStrategy.VISIBLE, "Calendar icon is clicked");
+		doClick(todayDate,WaitStrategy.VISIBLE, "Date is clicked");
+		doClick(confirmButton,WaitStrategy.VISIBLE, "Confirm button is clicked");
+		Thread.sleep(2000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
+	}
+	
+	public void clearCalendardate() throws InterruptedException {
+		doClick(actualCalendar, WaitStrategy.VISIBLE, "Calendar icon is clicked");
+		doClick(clearButton,WaitStrategy.VISIBLE, "Clear All button is clicked");
+		Thread.sleep(1000);
+	}
+	
 	
 	
 /*//************************************************************************

@@ -81,9 +81,10 @@ public class BasePage {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 			while(!element.getAttribute("value").isEmpty()) {
 				element.sendKeys(Keys.BACK_SPACE);
-		}
+			}
 			ExtentLogger.pass("Text '" + "' is successfully cleared of "+ elementName, true);
 	}
+	
 
 	/**
 	 * Return page title of webpage in String
@@ -271,6 +272,10 @@ public class BasePage {
 		List<WebElement> filteredList = element.stream().filter(ele->ele.getText().contains(value)).collect(Collectors.toList());
 		return filteredList;
 	}
-
+	
+	protected void doEnter(By locator, WaitStrategy waitStrategy, String elementName) {
+		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		element.sendKeys(Keys.ENTER);
+	}
 }
 	
