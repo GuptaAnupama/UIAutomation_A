@@ -465,7 +465,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String searchMaterial(String material) throws InterruptedException {
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
 		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
 		Thread.sleep(1000);
@@ -506,9 +506,9 @@ public final class MaterialsPage extends BasePage   {
 		doClear(inlineEditMaterialFloat,WaitStrategy.VISIBLE, "Float field is cleared");
 		doInputValue(inlineEditMaterialFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
 		doEnter(inlineEditMaterialFloat, WaitStrategy.VISIBLE, "Material Float is entered");
-		Thread.sleep(1000);
+		Thread.sleep(3000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return successMessage;		
 	}
 	
@@ -522,14 +522,15 @@ public final class MaterialsPage extends BasePage   {
 		doClick(confirmButton,WaitStrategy.VISIBLE, "Confirm button is clicked");
 		Thread.sleep(2000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		return successMessage;		
 	}
 	
 	public void clearCalendardate() throws InterruptedException {
+		Thread.sleep(3000);
 		doClick(actualCalendar, WaitStrategy.VISIBLE, "Calendar icon is clicked");
 		doClick(clearButton,WaitStrategy.VISIBLE, "Clear All button is clicked");
-		Thread.sleep(1000);
+		Thread.sleep(2000);
 	}
 	
 	

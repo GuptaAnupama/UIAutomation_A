@@ -130,7 +130,8 @@ public final class MaterialsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			String value= "83323 - OVERHEAD COILING DOORS";
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(value));
+			//Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(value));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}
 	
@@ -152,7 +153,7 @@ public final class MaterialsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			String value= "10 sq in";
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(value));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}
 	
@@ -172,9 +173,10 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateResponsibleContractor();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
 		}		
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "BulkEdit" })
@@ -191,7 +193,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateAssignee();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(assignee));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(assignee));
 		}		
 	}
 		
@@ -212,7 +214,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateGC();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(gc));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gc));			
 		}		
 	}
 	
@@ -233,7 +235,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateMaterialTemplate();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).contains(template));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(template));
 		}		
 	}
 	
@@ -269,11 +271,11 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateMaterialPrepDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(orderDuration));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(orderDuration));
 		}		
 	}
 	
-	
+
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "BulkEdit" })
 	public void verifyMBulkEditForMaterialFloatDuration(Map<String, String> data) throws InterruptedException {
@@ -290,7 +292,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Map<String,String> map2 = new MaterialsPage().validateMaterialFloatDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
 		}		
 	}
 	
@@ -357,6 +359,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Assertions.assertThat(sortedList).isSorted();
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifyMStatusSort(Map<String, String> data) throws InterruptedException {
@@ -372,6 +375,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Assertions.assertThat(sortedList).isSorted();
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifyNewMaterialCreation(Map<String, String> data) throws InterruptedException {
@@ -384,6 +388,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		Assertions.assertThat(materialTitle).isEqualTo(new MaterialsPage().searchMaterial(materialTitle));
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
@@ -402,6 +407,7 @@ public final class MaterialsPageTest extends BaseTest {
 		Assertions.assertThat(sortedList).isSorted();
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifyInlineEditMaterialTitle(Map<String, String> data) throws InterruptedException {
@@ -418,6 +424,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().searchMaterial("TestMaterial");
 		new MaterialsPage().inlineEditMaterialTitle("M1");
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
@@ -436,6 +443,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().searchMaterial("M1");
 		new MaterialsPage().inlineEditMaterialFloat("5");
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })

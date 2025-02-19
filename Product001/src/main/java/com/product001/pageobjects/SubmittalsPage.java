@@ -54,7 +54,6 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalPlannedFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div[@class='grow overflow-hidden truncate']");
 		
 	private final By bulkEditSpecification = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
-	
 	private final By bulkEditType = By.xpath("//label[@title='TYPE']//following::div[1]");
 	private final By bulkEditRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
 	private final By bulkEditSubmitterValue = By.xpath("//label[@title='SUBMITTER']//following::div[3]//div//div//span[2]//div[1]");
@@ -118,7 +117,10 @@ public final class SubmittalsPage extends BasePage {
 	
 	private final By submittalTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'SUBMITTAL TITLE')]");
 	private final By submittalIdHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]");
-	
+	private final By gIsubmittalNumber = By.xpath("//label[@title='SUBMITTAL NUMBER']/following::div[1]//input[@type='text']");
+	private final By gIsubmittalNumberLabel = By.xpath("//label[@title='SUBMITTAL NUMBER']");
+	private final By submittalMenu = By.xpath("//div[@class='flex items-center ml-4 border-solid border-[black] border-x-0 border-t-0 border-b-2 font-semibold'][contains(text(),'Submittals')]");
+	private final By gIspecSection = By.xpath("//div[contains(text(),'SPEC SECTION')]//following::div[1]");
 	
 //============================================= PAGE METHODS ===========================================// 
 	
@@ -552,7 +554,7 @@ public final class SubmittalsPage extends BasePage {
 		doMouseHover(submittalTitleColumn, WaitStrategy.VISIBLE);
 		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Material name is clicked");
 		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Material Title is entered");
-		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Material Title is entered");
+		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Submittal Title is entered");
 		Thread.sleep(2000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		Thread.sleep(2000);
@@ -564,11 +566,43 @@ public final class SubmittalsPage extends BasePage {
 		doClick(editSubmittalFloat, WaitStrategy.VISIBLE, "Inline edit of Material Float is clicked");
 		doClear(inlineEditSubmittalFloat,WaitStrategy.VISIBLE, "Float field is cleared");
 		doInputValue(inlineEditSubmittalFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
-		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Material Float is entered");
+		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Submittal Float is entered");
 		Thread.sleep(1000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		Thread.sleep(2000);
 		return successMessage;		
 	}
 	
+	public String submittalNumber(String number) throws InterruptedException {
+		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doClear(gIsubmittalNumber,WaitStrategy.VISIBLE, "Submittal number is cleared");
+		doInputValue(gIsubmittalNumber, number, WaitStrategy.VISIBLE, "Submittal number is entered");
+		doClick(gIsubmittalNumberLabel, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		Thread.sleep(1000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		return successMessage;		
+	}
+	
+	public void clickSubmittalMenu() throws InterruptedException {
+		doScrollView(submittalMenu, WaitStrategy.VISIBLE);
+		Thread.sleep(1000);
+		doClick(submittalMenu, WaitStrategy.VISIBLE, "Submittal menu is clicked");
+	}
+	
+	public String submittalSpecSection() throws InterruptedException {
+		String value = fetchText(submittalSpecification, WaitStrategy.VISIBLE, "Submittal spec section text is fetched");
+		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doClick(gIspecSection, WaitStrategy.VISIBLE, "Spec section is clicked");
+		List<WebElement> options = DriverManager.getDriver().findElements(specificationsList);
+		for(WebElement elm : options) {	
+				if(!(elm.getText().contains(value))) {
+					elm.click();
+					break;
+				}				
+			}
+		Thread.sleep(1000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		return successMessage;
+	}
 }

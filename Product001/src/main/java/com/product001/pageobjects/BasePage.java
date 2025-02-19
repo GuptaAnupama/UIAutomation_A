@@ -77,6 +77,7 @@ public class BasePage {
 	 * @param waitStrategy : Strategy to find webelement.
 	 * @param elementName : Name of the element that needs to be logged in the report.
 	 */	
+	@SuppressWarnings("deprecation")
 	protected void doClear(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 			while(!element.getAttribute("value").isEmpty()) {
@@ -107,7 +108,7 @@ public class BasePage {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
-					Thread.sleep(2000);
+					Thread.sleep(1000);
 					elm.click();
 				}
 			}
@@ -169,19 +170,16 @@ public class BasePage {
 		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
-	protected void doSelectCheckboxeswithCondition(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		List<WebElement> status = DriverManager.getDriver().findElements(locator);
-		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator1);
-		int counter =0;
-		for(int i=0;i<status.size();i++) {	
-			if((status.get(i).getText().contains(condition)) && counter<3) {
-				checkboxes.get(i).click();	
-				Thread.sleep(1000);
-			} 
-				counter++;
-		}
-		ExtentLogger.pass(elementName +" is checked", true);	
-	}
+	/*
+	 * protected void doSelectCheckboxeswithCondition(By locator, By locator1,
+	 * String condition, WaitStrategy waitStrategy, String elementName) throws
+	 * InterruptedException { List<WebElement> status =
+	 * DriverManager.getDriver().findElements(locator); List<WebElement> checkboxes
+	 * = DriverManager.getDriver().findElements(locator1); int counter =0; for(int
+	 * i=0;i<status.size();i++) { if((status.get(i).getText().contains(condition))
+	 * && counter<3) { checkboxes.get(i).click(); Thread.sleep(1000); } counter++; }
+	 * ExtentLogger.pass(elementName +" is checked", true); }
+	 */
 	
 	protected void doSelectCheckboxeswithConditions(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> status = DriverManager.getDriver().findElements(locator);
@@ -203,8 +201,8 @@ public class BasePage {
 	
 	protected Map<String, String> doRetrieveValues(By status, By checkboxes, By Id, By column, String value, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> allStatus = DriverManager.getDriver().findElements(status);
-		List<WebElement> allID = DriverManager.getDriver().findElements(Id);
-		List<WebElement> allColumn = DriverManager.getDriver().findElements(column);
+		//List<WebElement> allID = DriverManager.getDriver().findElements(Id);
+		//List<WebElement> allColumn = DriverManager.getDriver().findElements(column);
 		List<WebElement> allCheckboxes = DriverManager.getDriver().findElements(checkboxes);
 		Map<String,String> hm = new HashMap<String,String>();
 		int counter = 0;
@@ -221,6 +219,7 @@ public class BasePage {
 		
 	protected void doSelectCheckboxes(By locator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator);
+		
 		int counter = 0;
 		for(WebElement elm: checkboxes) {	
 			if(!elm.isSelected() && counter<3) {

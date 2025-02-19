@@ -14,8 +14,6 @@ import com.product001.pageobjects.LoginPage;
 import com.product001.pageobjects.ProjectPage;
 import com.product001.pageobjects.SubmittalsPage;
 
-import junit.framework.Assert;
-
 /**
  * <p>Contains the tests related to Login page.</p>
  * 
@@ -113,6 +111,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Assertions.assertThat(text).isEqualTo("BULK EDIT DURATIONS");
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "BulkEdit" })
 	public void verifySBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
@@ -130,7 +129,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			String value= "83323 - OVERHEAD COILING DOORS";
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}
 	
@@ -151,7 +150,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			String value= "Quality Assurance";
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
 		}		
 	}
 	
@@ -172,7 +171,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalRC();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
 		}	
 		
 	}
@@ -194,7 +193,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmitter();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
 		}	
 	}
 	
@@ -215,9 +214,10 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalGC();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcReviewer));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcReviewer));
 		}	
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "BulkEdit" })
@@ -230,12 +230,12 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().selectSubmittalGridColumn("DESIGN REVIEWER");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalDesignReviewer();
 		new SubmittalsPage().clickSBulkEditDetails();
-		String submitter = new SubmittalsPage().bulkEditSubmittalDesignReviewer();
+		String dReviewer = new SubmittalsPage().bulkEditSubmittalDesignReviewer();
 		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalDesignReviewer();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(dReviewer));
 		}		
 	}
 	
@@ -272,7 +272,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalPrepDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(prepDuration));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(prepDuration));
 		}		
 	}
 	
@@ -293,7 +293,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalGCDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcDuration));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcDuration));
 		}		
 	}
 	
@@ -314,7 +314,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalFloatDuration();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			Assert.assertTrue(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(floatDuration));
 		}		
 	}
 	
@@ -365,6 +365,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Assertions.assertThat(filteredList).containsOnly("Closed & Distributed");
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifySStateFilter(Map<String, String> data) throws InterruptedException {
@@ -381,6 +382,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Assertions.assertThat(filteredList).containsOnly("Open");
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifySIDSort(Map<String, String> data) throws InterruptedException {
@@ -396,6 +398,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Assertions.assertThat(sortedList).isSorted();
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifySStatusSort(Map<String, String> data) throws InterruptedException {
@@ -410,6 +413,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		Assertions.assertThat(sortedList).isSorted();
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
@@ -442,6 +446,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		Assertions.assertThat(sortedList).isSorted();
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
 	public void verifyInlineEditSubmittalTitle(Map<String, String> data) throws InterruptedException {
@@ -458,6 +463,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().searchSubmittal("TestSubmittal");
 		new SubmittalsPage().inlineEditSubmittalTitle("Submittal01");
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(groups = { "Functional" })
@@ -476,4 +482,44 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().searchSubmittal("Submittal01");
 		new SubmittalsPage().inlineEditSubmittalFloat("5");
 	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySubmittalDetailsGInumber(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL NUMBER");
+		new SubmittalsPage().searchSubmittal("Submittal04");
+		String message = new SubmittalsPage().submittalNumber("1108");
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		
+		new SubmittalsPage().clickSubmittalMenu();
+		new SubmittalsPage().searchSubmittal("Submittal04");
+		new SubmittalsPage().submittalNumber("004");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySubmittalDetailsGIspecSection(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
+		new SubmittalsPage().searchSubmittal("Submittal04");
+		String message = new SubmittalsPage().submittalSpecSection();
+		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+	}
+	
+	
+	
+	
 }
