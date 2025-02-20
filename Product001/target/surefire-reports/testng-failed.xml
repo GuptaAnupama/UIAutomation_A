@@ -10,12 +10,21 @@
     <classes>
       <class name="com.product001.testcases.MaterialsPageTest">
         <methods>
+          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
           <include name="verifyMBulkEditGC" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="verifyMBulkEditMaterialTemplate" invocation-numbers="0"/>
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.MaterialsPageTest -->
+      <class name="com.product001.testcases.SubmittalsPageTest">
+        <methods>
+          <include name="verifySBulkEditDesignReviewer" invocation-numbers="0"/>
+          <include name="setUp"/>
+          <include name="tearDown"/>
+          <include name="verifyInlineEditSubmittalTitle" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

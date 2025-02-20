@@ -13,7 +13,6 @@ import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
 import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
-import junit.framework.Assert;
 
 /**
  * <p>Contains the tests related to Login page.</p>
