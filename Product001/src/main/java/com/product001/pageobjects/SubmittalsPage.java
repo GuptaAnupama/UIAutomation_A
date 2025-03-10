@@ -1,5 +1,10 @@
 package com.product001.pageobjects;
 
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -26,8 +31,8 @@ public final class SubmittalsPage extends BasePage {
 	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
 	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
 	private final By durationXbutton = By.xpath("//span[@class='anticon anticon-close ant-modal-close-icon']");
-	private final By completedSubmittalStatus = By.xpath("//div[@class='grow truncate status-col']");
-	private final By pendingSubmittalStatus = By.xpath("//div[@class='grow truncate status-col']");
+	//private final By completedSubmittalStatus = By.xpath("//div[@class='grow truncate status-col']");
+	private final By submittalStatus = By.xpath("//div[@col-id='status']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By submittalState = By.xpath("//div[@col-id='state']//span[@class='ag-cell-value']");
 	private final By newSubmittalButton = By.xpath("//button[@data-testid='new-submittal-button']");
 	private final By newSubmittalTitle = By.xpath("//input[@placeholder='Enter Submittal title']");
@@ -122,6 +127,12 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalMenu = By.xpath("//div[@class='flex items-center ml-4 border-solid border-[black] border-x-0 border-t-0 border-b-2 font-semibold'][contains(text(),'Submittals')]");
 	private final By gIspecSection = By.xpath("//div[contains(text(),'SPEC SECTION')]//following::div[1]");
 	
+	private final By attachmentsTab = By.xpath("//div[@role='tab'][contains(text(),'Attachments')]");
+	private final By submittalDetailsTab = By.xpath("//div[@role='tab'][contains(text(),'Submittal Details')]");
+	private final By attachmentAddButton = By.xpath("//button[@class='ant-btn ant-btn-default ant-btn-block']");
+	private final By attachmentDeleteButton = By.xpath("//span[@aria-label='delete']");
+
+	
 //============================================= PAGE METHODS ===========================================// 
 	
 	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
@@ -130,11 +141,11 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void clickPendingSubmittalCheckbox() throws InterruptedException {
-		doSelectCheckboxeswithConditions(pendingSubmittalStatus, allSubmittalCheckbox,"Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");
+		doSelectCheckboxeswithConditions(submittalStatus, allSubmittalCheckbox,"Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");
 	}
 	
 	public void clickCompletedSubmittalsCheckbox() throws InterruptedException {
-		doSelectCheckboxeswithConditions(completedSubmittalStatus, allSubmittalCheckbox,"Closed & Distributed", WaitStrategy.VISIBLE, "Checkbox selected");
+		doSelectCheckboxeswithConditions(submittalStatus, allSubmittalCheckbox,"Closed & Distributed", WaitStrategy.VISIBLE, "Checkbox selected");
 	}
 	
 	public boolean sBulkEditButtonPresence() {
@@ -171,43 +182,43 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSpecification, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalSpecification, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalType() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalType, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalType, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalRC() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalResponsibleContractor, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalResponsibleContractor, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmitter() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalSubmitter, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalSubmitter, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGC() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGC, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalGC, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignReviewer() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignReviewer, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalDesignReviewer, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalPrepDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalPrep, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalPrep, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGCDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalGCDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalGCDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalDesignDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalDesignDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalFloatDuration() throws InterruptedException {
-		return doRetrieveValues(pendingSubmittalStatus, allSubmittalCheckbox, submittalId, submittalPlannedFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalPlannedFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
@@ -445,13 +456,13 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public List<WebElement> elementList() throws InterruptedException {
-		List<WebElement> listOfElements= doStoreList(pendingSubmittalStatus, WaitStrategy.VISIBLE);	
+		List<WebElement> listOfElements= doStoreList(submittalStatus, WaitStrategy.VISIBLE);	
 		Thread.sleep(1000);	
 		return listOfElements;
 	}
 	
 	public List<String> FilteredStatusElementsList() {
-		List<WebElement> element = DriverManager.getDriver().findElements(pendingSubmittalStatus);
+		List<WebElement> element = DriverManager.getDriver().findElements(submittalStatus);
 		List<String> listOfFilteredElements= element.stream().map(ele->ele.getText()).collect(Collectors.toList());
 		return listOfFilteredElements;		
 	}
@@ -506,7 +517,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public List<String> columnStatusSort() throws InterruptedException {
 		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Status coloumn is clicked");
-		List<WebElement> elementList = DriverManager.getDriver().findElements(pendingSubmittalStatus);
+		List<WebElement> elementList = DriverManager.getDriver().findElements(submittalStatus);
 		List<String> listBeforeSort= elementList.stream().map(ele->ele.getText()).collect(Collectors.toList());
 		List<String> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
 		return listAfterSort;		
@@ -552,8 +563,8 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
 		doMouseHover(submittalTitleColumn, WaitStrategy.VISIBLE);
-		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Material name is clicked");
-		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Material Title is entered");
+		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Submittal name is clicked");
+		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Submittal Title is entered");
 		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Submittal Title is entered");
 		Thread.sleep(2000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
@@ -563,10 +574,10 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String inlineEditSubmittalFloat(String Title) throws InterruptedException {
 		doMouseHover(submittalPlannedFloatDuration, WaitStrategy.VISIBLE);
-		doClick(editSubmittalFloat, WaitStrategy.VISIBLE, "Inline edit of Material Float is clicked");
+		doClick(editSubmittalFloat, WaitStrategy.VISIBLE, "Inline edit of Submittal Float is clicked");
 		doClear(inlineEditSubmittalFloat,WaitStrategy.VISIBLE, "Float field is cleared");
-		doInputValue(inlineEditSubmittalFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
-		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Submittal Float is entered");
+		doInputValue(inlineEditSubmittalFloat, Title, WaitStrategy.VISIBLE, "Submittal Float is entered");
+		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Enter is clicked");
 		Thread.sleep(1000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		Thread.sleep(2000);
@@ -604,5 +615,30 @@ public final class SubmittalsPage extends BasePage {
 		Thread.sleep(1000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;
+	}
+	
+	public String submittalHistory() throws InterruptedException, AWTException {
+		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doClick(attachmentsTab, WaitStrategy.VISIBLE, "Attchments tab is clicked");
+		Thread.sleep(1000);
+		doClick(attachmentAddButton, WaitStrategy.VISIBLE, "Add button is clicked");
+		Thread.sleep(1000);
+		Robot rb = new Robot();
+		StringSelection str = new StringSelection("C:\\Users\\Ragini\\ABC.docx");
+	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);
+
+		    rb.keyPress(KeyEvent.VK_CONTROL);
+		    rb.keyPress(KeyEvent.VK_V);
+		    rb.keyRelease(KeyEvent.VK_CONTROL);
+		    rb.keyRelease(KeyEvent.VK_V);
+		    rb.keyPress(KeyEvent.VK_ENTER);
+		    rb.keyRelease(KeyEvent.VK_ENTER);
+	   
+		Thread.sleep(3000);
+		doClick(submittalDetailsTab, WaitStrategy.VISIBLE, "Submittal details tab is clicked");
+	    doClick(attachmentDeleteButton, WaitStrategy.VISIBLE, "Attchments tab is Deleted");
+	    String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+	    return successMessage;
+		
 	}
 }

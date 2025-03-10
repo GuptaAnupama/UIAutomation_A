@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.awt.AWTException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -520,6 +521,19 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(groups = { "Functional" })
+	public void verifySubmittalAttachments(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().searchSubmittal("Submittal01");
+		new SubmittalsPage().submittalHistory();
+		
+
+	}
 	
 	
 }
