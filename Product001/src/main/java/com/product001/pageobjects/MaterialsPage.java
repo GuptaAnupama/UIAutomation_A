@@ -39,12 +39,11 @@ public final class MaterialsPage extends BasePage   {
 	private final By mBulkEditDetailsTitle = By.xpath("//div[@class='ant-modal-title']");
 	private final By materialStatus = By.xpath("//div[@col-id='status']//child::span[@class='ag-cell-value']");
 	private final By allMaterialCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
-	private final By completedMaterialStatus = By.xpath("//div[@class='flex space-x-2 items-center justify-between']//span");
 	private final By nextDeadlineDates = By.xpath("//div[@col-id='next_planned_deadline']//div[@class='flex items-center w-20']//span");
 	private final By editMaterialName = By.xpath("//span[@class='anticon anticon-edit cell-edit-icon px-1']");
 	private final By updateMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']//span[2]");
 	private final By inlineEditMaterialName = By.xpath("//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]");
-	private final By materialFloatColumn = By.xpath("//div[@class='grow overflow-hidden truncate h-[40px]']");
+	private final By materialFloatColumn = By.xpath("//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By editMaterialFloat = By.xpath("//div[@col-id='planned_float']//span[@class='anticon anticon-edit cell-edit-icon']");
 	private final By inlineEditMaterialFloat = By.xpath("//div[@col-id='planned_float']//div[@class='h-full flex items-end']//input[contains(@type,'number')]");
 	private final By materialEarlyStartIcon = By.xpath("//div[contains(@class,'min-w-0 pl-1 items-center flex')]");
@@ -341,7 +340,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public void clickCompletedMaterialsCheckbox() throws InterruptedException {
-		doSelectCheckboxeswithConditions(completedMaterialStatus, allMaterialCheckbox,"Material Delivered", WaitStrategy.VISIBLE, "Checkbox selected");
+		doSelectCheckboxeswithConditions(materialStatus, allMaterialCheckbox,"Material Delivered", WaitStrategy.VISIBLE, "Checkbox selected");
 	}
 		
 	public Map<String, String> validateMaterialPrepDuration() throws InterruptedException {
@@ -455,12 +454,12 @@ public final class MaterialsPage extends BasePage   {
 		doClick(newMaterialButton, WaitStrategy.VISIBLE, "New Material button is clicked");
 		doInput(newMaterialTitle,materialTitle,WaitStrategy.VISIBLE, "Name is entered");
 		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");	
-		Thread.sleep(1000);	
+		//Thread.sleep(1000);	
 		doSelectFromDropdownList(specificationsList,spec, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
 		doInput(newMaterialDiscription,"Test new material",WaitStrategy.VISIBLE, "New Material description is entered");
-		doScrollView(createMaterialButton,WaitStrategy.VISIBLE);
+		//doScrollView(createMaterialButton,WaitStrategy.VISIBLE);
 		doClick(createMaterialButton,WaitStrategy.VISIBLE, "Create Material button is clicked");
-		Thread.sleep(1000);	
+		Thread.sleep(3000);	
 		return materialTitle;			
 	}
 	
@@ -468,10 +467,11 @@ public final class MaterialsPage extends BasePage   {
 		Thread.sleep(3000);
 		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
 		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
-		Thread.sleep(1000);
+		Thread.sleep(2000);
 		String materialName = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return materialName;		
 	}
+	
 	
 	public List<LocalDate> nextDeadlineSort() throws InterruptedException {
 		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Next deadline coloumn is clicked");		
@@ -520,13 +520,15 @@ public final class MaterialsPage extends BasePage   {
 		doClick(earlyCalendar, WaitStrategy.VISIBLE, "Calendar icon is clicked");
 		doClick(todayDate,WaitStrategy.VISIBLE, "Date is clicked");
 		doClick(confirmButton,WaitStrategy.VISIBLE, "Confirm button is clicked");
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		Thread.sleep(3000);
 		return successMessage;		
 	}
 	
 	public void clearCalendardate() throws InterruptedException {
+		Thread.sleep(3000);
+		pageRefresh();
 		Thread.sleep(3000);
 		doClick(actualCalendar, WaitStrategy.VISIBLE, "Calendar icon is clicked");
 		doClick(clearButton,WaitStrategy.VISIBLE, "Clear All button is clicked");

@@ -31,7 +31,6 @@ public final class SubmittalsPage extends BasePage {
 	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
 	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
 	private final By durationXbutton = By.xpath("//span[@class='anticon anticon-close ant-modal-close-icon']");
-	//private final By completedSubmittalStatus = By.xpath("//div[@class='grow truncate status-col']");
 	private final By submittalStatus = By.xpath("//div[@col-id='status']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By submittalState = By.xpath("//div[@col-id='state']//span[@class='ag-cell-value']");
 	private final By newSubmittalButton = By.xpath("//button[@data-testid='new-submittal-button']");
@@ -47,7 +46,7 @@ public final class SubmittalsPage extends BasePage {
 		
 	private final By submittalId = By.xpath("//a[@class='gridIdLink']");
 	private final By submittalTitleColumn = By.xpath("//a[@class='gridIdLink grow truncate text-left']");
-	private final By submittalSpecification = By.xpath("//div[@class='w-full max-w-full truncate']");
+	private final By submittalSpecification = By.xpath("//div[@col-id='custom_spec_section']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By submittalType = By.xpath("//div[@class='grow truncate text-left']");
 	private final By submittalResponsibleContractor = By.xpath("//div[@class='grow truncate']");
 	private final By submittalSubmitter = By.xpath("//div[@col-id='submitter']//div[@class='grow']//p[@class='colFirstValue']");
@@ -63,8 +62,8 @@ public final class SubmittalsPage extends BasePage {
 	private final By bulkEditRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
 	private final By bulkEditSubmitterValue = By.xpath("//label[@title='SUBMITTER']//following::div[3]//div//div//span[2]//div[1]");
 	private final By bulkEditSubmitter = By.xpath("//label[@title='SUBMITTER']//following::div[3]");
-	private final By bulkEditGC = By.xpath("//label[@title='GC REVIEWER']//following::div[3]");
-	private final By bulkEditDesignReviewer = By.xpath("//label[@title='DESIGN REVIEWER']//following::div[1]");
+	private final By bulkEditGC = By.xpath("//label[@title='GC REVIEWER']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
+	private final By bulkEditDesignReviewer = By.xpath("//label[@title='DESIGN REVIEWER']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
 	
 	private final By specificationsList = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By newSpecificationsList = By.xpath("//span[@class='ant-select-item-option-state']//preceding::div[1][contains(@class,'ant-select-item-option-content')]");
@@ -126,6 +125,7 @@ public final class SubmittalsPage extends BasePage {
 	private final By gIsubmittalNumberLabel = By.xpath("//label[@title='SUBMITTAL NUMBER']");
 	private final By submittalMenu = By.xpath("//div[@class='flex items-center ml-4 border-solid border-[black] border-x-0 border-t-0 border-b-2 font-semibold'][contains(text(),'Submittals')]");
 	private final By gIspecSection = By.xpath("//div[contains(text(),'SPEC SECTION')]//following::div[1]");
+	private final By descriptionLabel = By.xpath("//label[@title='DESCRIPTION']");
 	
 	private final By attachmentsTab = By.xpath("//div[@role='tab'][contains(text(),'Attachments')]");
 	private final By submittalDetailsTab = By.xpath("//div[@role='tab'][contains(text(),'Submittal Details')]");
@@ -243,7 +243,6 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalResponsibleContractor() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditRC).getText();
-		Thread.sleep(1000);
 		doClick(bulkEditRC,WaitStrategy.VISIBLE, "RC section is clicked");	
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(rcList);
@@ -265,6 +264,7 @@ public final class SubmittalsPage extends BasePage {
 					}	
 			
 			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(1000);
 			pageRefresh();
 			Thread.sleep(2000);
 			return selectedOption;
@@ -272,7 +272,6 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalSubmitter() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditSubmitterValue).getText();
-		Thread.sleep(1000);
 		doClick(bulkEditSubmitter,WaitStrategy.VISIBLE, "Submitter section is clicked");		
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(submitterList);
@@ -285,14 +284,14 @@ public final class SubmittalsPage extends BasePage {
 				}
 			}	
 			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(1000);
 			pageRefresh();
-			Thread.sleep(3000);
+			Thread.sleep(2000);
 			return selectedOption;
 	}
 	
 	public String bulkEditSubmittalGC() throws InterruptedException {
-		String value = DriverManager.getDriver().findElement(submittalGC).getText();
-		Thread.sleep(1000);
+		String value = DriverManager.getDriver().findElement(bulkEditGC).getText();
 		doClick(bulkEditGC,WaitStrategy.VISIBLE, "Bulk edit GC is clicked");
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(gcList);
@@ -305,16 +304,16 @@ public final class SubmittalsPage extends BasePage {
 				}
 		}	
 			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(1000);
 			pageRefresh();
-			Thread.sleep(3000);
+			Thread.sleep(2000);
 			return selectedOption;
 	}
 	
 	public String bulkEditSubmittalDesignReviewer() throws InterruptedException {
-		String value = DriverManager.getDriver().findElement(submittalDesignReviewer).getText();
+		String value = DriverManager.getDriver().findElement(bulkEditDesignReviewer).getText();
 		doClick(bulkEditDesignReviewer,WaitStrategy.VISIBLE, "Bulk edit Desgin reviewer is clicked");	
 		Thread.sleep(1000);
-		doScrollView(applyButton, WaitStrategy.VISIBLE);
 		List<WebElement> options = DriverManager.getDriver().findElements(designReviewerList);
 		String selectedOption = "";
 		for(WebElement elm : options) {				
@@ -325,8 +324,9 @@ public final class SubmittalsPage extends BasePage {
 				}				
 			}	
 			DriverManager.getDriver().findElement(applyButton).click();
+			Thread.sleep(1000);
 			pageRefresh();
-			Thread.sleep(3000);
+			Thread.sleep(2000);
 			return selectedOption;
 	}
 	
@@ -566,8 +566,10 @@ public final class SubmittalsPage extends BasePage {
 		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Submittal name is clicked");
 		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Submittal Title is entered");
 		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Submittal Title is entered");
-		Thread.sleep(2000);
+		Thread.sleep(1000);
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		Thread.sleep(2000);
+		pageRefresh();
 		Thread.sleep(2000);
 		return successMessage;		
 	}
@@ -604,6 +606,7 @@ public final class SubmittalsPage extends BasePage {
 	public String submittalSpecSection() throws InterruptedException {
 		String value = fetchText(submittalSpecification, WaitStrategy.VISIBLE, "Submittal spec section text is fetched");
 		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doScrollView(descriptionLabel, WaitStrategy.VISIBLE);
 		doClick(gIspecSection, WaitStrategy.VISIBLE, "Spec section is clicked");
 		List<WebElement> options = DriverManager.getDriver().findElements(specificationsList);
 		for(WebElement elm : options) {	

@@ -433,7 +433,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().selectMaterialGridColumn("PLANNED FLOAT");
+		new MaterialsPage().selectMaterialGridColumn("MATERIAL PLANNED FLOAT");
 		new MaterialsPage().searchMaterial("M1");
 		String message = new MaterialsPage().inlineEditMaterialFloat("10");
 		
