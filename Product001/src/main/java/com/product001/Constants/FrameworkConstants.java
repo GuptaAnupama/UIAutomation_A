@@ -21,12 +21,17 @@ public final class FrameworkConstants {
 	private static final String RESOURCES_FOLDER_PATH = System.getProperty("user.dir")+"/src/test/resources";
 	private static final String CONFIG_FILE_PATH = RESOURCES_FOLDER_PATH+"/Config/config.properties";
 	private static final String TEST_DATA_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/testdata.xlsx";
+	private static final String DATE_BLOCK_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/Date_Block.xlsx";
 	private static final String TEST_DATA_JSON_PATH = RESOURCES_FOLDER_PATH+"/JSON/data.json";
 	private static final String EXTENT_REPORT_FOLDER_PATH = System.getProperty("user.dir")+"/extent-output/";
 	private static final String RUNNER_MANAGER_SHEET_NAME = "RUNNERMANAGER";
 	private static final String ITERATION_DATA_SHEET_NAME = "DATA";
+	private static final String MATERIAL_IMPORT_CSV_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Material_Log.csv";
+	private static final String SUBMITTAL_IMPORT_CSV_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Submittal_Log.csv";
+	private static final String ATTACHMENT_FILE_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Sample.pdf";
+	private static final String DOWNLOAD_FILE_PATH = System.getProperty("user.dir")+"/download/";
 	
-	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(50);
+	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(10);
 	private static String extentReporFilePath = "";
 
 	public static String getConfigFilePath() {
@@ -40,6 +45,18 @@ public final class FrameworkConstants {
 	public static String getTestDataExcelPath() {
 		return TEST_DATA_EXCEL_PATH;
 	}
+	
+	public static String getMaterialImportCSVPath() {
+		return MATERIAL_IMPORT_CSV_PATH;
+	}
+	
+	public static String getSubmittalImportCSVPath() {
+		return SUBMITTAL_IMPORT_CSV_PATH;
+	}
+	
+	public static String getAttachmentPath() {
+		return ATTACHMENT_FILE_PATH;
+	}
 
 	public static String getTestDataJsonPath() {
 		return TEST_DATA_JSON_PATH;
@@ -51,6 +68,14 @@ public final class FrameworkConstants {
 	
 	public static String getIterationDataSheetName() {
 		return ITERATION_DATA_SHEET_NAME;
+	}
+	
+	public static String getDateBlockExcelPath() {
+		return DATE_BLOCK_EXCEL_PATH;
+	}
+	
+	public static String getDownloadPath() {
+		return DOWNLOAD_FILE_PATH;
 	}
 	
 	/**

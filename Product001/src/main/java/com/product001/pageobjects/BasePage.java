@@ -1,5 +1,11 @@
 package com.product001.pageobjects;
 
+import java.awt.AWTException;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +19,7 @@ import org.openqa.selenium.interactions.Actions;
 
 import com.product001.Driver.DriverManager;
 import com.product001.Factories.ExplicitWaitFactory;
+import com.product001.Factories.FluentWaitFactory;
 import com.product001.Reports.ExtentLogger;
 import com.product001.enums.WaitStrategy;
 
@@ -29,9 +36,15 @@ public class BasePage {
 	protected void doClick(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.click();
-			ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 
+	
+	protected void doFluentClick(By locator, String elementName) {
+		WebElement elem = FluentWaitFactory.performFluentWaitForClick(locator,20,2);
+		elem.click();
+		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+	}
 	
 	/**
 	 * Locates element by given wait strategy, sends the value to located webelement and
@@ -108,7 +121,7 @@ public class BasePage {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
-					Thread.sleep(1000);
+					Thread.sleep(2000);
 					elm.click();
 				}
 			}
@@ -140,16 +153,27 @@ public class BasePage {
 	}
 	
 	
+	protected boolean checkFluentVisibilty(By locator, String elementName) {
+		try{
+			WebElement element = FluentWaitFactory.performFluentWaitForVisibility(locator, 20, 2);
+			element.isDisplayed();
+			return true;
+		}
+		catch (NoSuchElementException e){			
+			return false;
+			}		
+	}
+	
 	
 	protected void checkPresenceFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		boolean flag = false;
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
-		for(WebElement elm: subOptions) {
-			if(elm.getText().equalsIgnoreCase(inputText)) {
-				Thread.sleep(1000);
-				flag = true;
+			for(WebElement elm: subOptions) {
+				if(elm.getText().equalsIgnoreCase(inputText)) {
+					Thread.sleep(1000);
+					flag = true;
+				}
 			}
-		}
 		ExtentLogger.pass(elementName +" is displayed", flag);
 	}
 	
@@ -249,6 +273,7 @@ public class BasePage {
 		js.executeScript("arguments[0].scrollIntoView(true);", element);		
 	}
 	
+	
 	protected void doZoom() {
 		JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
 		js.executeScript("document.body.style.zoom='90%'");		
@@ -272,9 +297,38 @@ public class BasePage {
 		return filteredList;
 	}
 	
+	protected List<String> textList(By locator,WaitStrategy waitStrategy, String value){
+		List<WebElement> element = DriverManager.getDriver().findElements(locator);
+		List<String> ls = new ArrayList<String>();
+		for(WebElement e : element) {
+			ls.add(e.getText());
+		}
+		return ls;	
+	}
+	
 	protected void doEnter(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		element.sendKeys(Keys.ENTER);
 	}
+	
+	protected void doUpload(String fileInputStream) throws AWTException, InterruptedException {
+		Robot rb = new Robot();
+		StringSelection str = new StringSelection(fileInputStream);
+	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);
+
+		    rb.keyPress(KeyEvent.VK_CONTROL);
+		    rb.keyPress(KeyEvent.VK_V);
+		    rb.keyRelease(KeyEvent.VK_CONTROL);
+		    rb.keyRelease(KeyEvent.VK_V);
+		    rb.keyPress(KeyEvent.VK_ENTER);
+		    rb.keyRelease(KeyEvent.VK_ENTER);	   
+		 Thread.sleep(1000);
+	}
+	
+	protected void switchWindowHandle(int index) {
+		Object[] windowHandles=DriverManager.getDriver().getWindowHandles().toArray();
+		DriverManager.getDriver().switchTo().window((String) windowHandles[index]);
+	}
+	
 }
 	

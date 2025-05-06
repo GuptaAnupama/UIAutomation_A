@@ -36,7 +36,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 1, groups = { "UITest" })
 	public void verifyUsersLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -48,7 +48,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 2, groups = { "UITest" })
 	public void verifyCompaniesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -59,7 +59,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 3, groups = { "UITest" })
 	public void verifyProjectsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -70,7 +70,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 4, groups = { "UITest" })
 	public void verifySettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -81,7 +81,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 5, groups = { "UITest" })
 	public void verifyProjectSearchPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -92,7 +92,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 6, groups = { "UITest" })
 	public void verifyAddProjectBtnPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -103,7 +103,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 7, groups = { "UITest" })
 	public void verifyNewProjectCreation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -118,7 +118,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 8, groups = { "UITest" })
 	public void verifyProjectPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -128,5 +128,32 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 9, groups = { "UITest" })
+	public void verifySyncACCIntegration(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
+		
+		String accIntegrationSuccessMessaage = new ProjectPage().addACCIntegration();
+		Assertions.assertThat(accIntegrationSuccessMessaage).isEqualTo("Integration created successfully.");
+		
+		String accIntegrationName = new ProjectPage().fetchACCIntegrationName();
+		Assertions.assertThat(accIntegrationName).isEqualTo("ACC Integration");
+		
+		String sourceApplicationName = new ProjectPage().fetchACCSourceApplicationName();
+		Assertions.assertThat(sourceApplicationName).isEqualTo("Autodesk Construction Cloud");
+		
+		String accountName = new ProjectPage().fetchACCAccountName();
+		Assertions.assertThat(accountName).isEqualTo("Constructiviq");
+		
+		String accprojectName = new ProjectPage().fetchACCProjectName();
+		Assertions.assertThat(accprojectName).isEqualTo("Blue Ridge Conclave");
+		
+		new ProjectPage().clickOnConstructivIQ();
+		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
+	}
 
 }

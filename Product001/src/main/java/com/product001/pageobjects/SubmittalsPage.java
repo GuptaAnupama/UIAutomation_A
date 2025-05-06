@@ -1,12 +1,10 @@
 package com.product001.pageobjects;
 
 import java.awt.AWTException;
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -14,7 +12,10 @@ import java.util.stream.Collectors;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import com.product001.enums.WaitStrategy;
+import com.product001.Constants.FrameworkConstants;
 import com.product001.Driver.DriverManager;
+import com.product001.Utils.CSVUtils;
+import com.product001.Utils.ExcelUtils;
 
 public final class SubmittalsPage extends BasePage {
 	
@@ -22,8 +23,11 @@ public final class SubmittalsPage extends BasePage {
 //============================================= PAGE LOCATORS ===========================================// 
 	
 	String submittalTitle = randomValues(); 
-	private final By submittalSearch = By.xpath("//input[@placeholder='Search Submittals']");
-	private final By allSubmittalCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
+	//String excelDate;
+	//String[] trimDate = new String [3];
+	private final By submittalSearch = By.xpath("//input[@class='ant-input'][@placeholder='Search Submittals']");
+	private final By submittalCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')]");
+	private final By allSubmittalCheckbox = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]//preceding::input[@class='ag-input-field-input ag-checkbox-input']");
 	private final By bulkEditButton = By.xpath("//button[@title='Actions']");
 	private final By bulkEditDetailsButton = By.xpath("//span[contains(text(),'Bulk Edit Details')]");
 	private final By bulkEditDurationButton = By.xpath("//span[contains(text(),'Bulk Edit Durations')]");
@@ -116,8 +120,9 @@ public final class SubmittalsPage extends BasePage {
 	private final By viewName = By.xpath("//input[@placeholder='Enter View Name here']");
 	private final By viewSave = By.xpath("//span[contains(text(),'SAVE')]");
 	private final By viewSuccessMessage = By.xpath("//span[contains(text(),'Successfully added a view')]");
-	private final By viewDelete = By.xpath("//span[@aria-label='delete']");
+	private final By viewDelete = By.xpath("//span[@class='anticon anticon-delete cursor-pointer']");
 	private final By viewDeleteOk = By.xpath("//span[contains(text(),'OK')]");
+	private final By viewRemoveMessage = By.xpath("//span[contains(text(),'Successfully removed')]");
 	
 	private final By submittalTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'SUBMITTAL TITLE')]");
 	private final By submittalIdHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]");
@@ -126,116 +131,137 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalMenu = By.xpath("//div[@class='flex items-center ml-4 border-solid border-[black] border-x-0 border-t-0 border-b-2 font-semibold'][contains(text(),'Submittals')]");
 	private final By gIspecSection = By.xpath("//div[contains(text(),'SPEC SECTION')]//following::div[1]");
 	private final By descriptionLabel = By.xpath("//label[@title='DESCRIPTION']");
+	private final By workflowHistoryLabel = By.xpath("//div[@class='uppercase text-xs font-bold tracking-wider pb-2'][contains(text(),'WORKFLOW HISTORY')]");
 	
 	private final By attachmentsTab = By.xpath("//div[@role='tab'][contains(text(),'Attachments')]");
 	private final By submittalDetailsTab = By.xpath("//div[@role='tab'][contains(text(),'Submittal Details')]");
 	private final By attachmentAddButton = By.xpath("//button[@class='ant-btn ant-btn-default ant-btn-block']");
 	private final By attachmentDeleteButton = By.xpath("//span[@aria-label='delete']");
+	private final By newVersionButton = By.xpath("//span[contains(text(),'+ New version')]");
+	private final By userName = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='font-semibold'][1]");
+	private final By userId = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='text-neutral-600 text-xs']");
+	private final By attachmentTitle = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='font-semibold'][2]");
+	
+	private final By submittalImportLogButton = By.xpath("//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']");
+	private final By submittalExportButton = By.xpath("//button[@data-testid='export-button']");
+	private final By submittalImportUpload = By.xpath("//span[@class='anticon anticon-inbox']");
+	private final By submittalImport = By.xpath("//button[@class='ant-btn ant-btn-primary']");
+	private final By submittalImportedText = By.xpath("//thead[@class='ant-table-thead']//th[contains(text(),'Import status')]");
+	private final By submittalDelete = By.xpath("//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']");
+	private final By modalTitle = By.xpath("//span[@class='ant-modal-confirm-title'][contains(text(),'delete the selected submittal(s)?')]");
+	private final By yesModalButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'Yes')]");
+	private final By submittalDeleteSuccessfully = By.xpath("//span[contains(text(),'Deleted successfully')]");
 
+	private final By calendarIcon = By.xpath("//div[@class='pr-2']//button[@type='button']//span[@class='anticon anticon-carry-out']");
+	private final By datePickerTitleValue = By.xpath("//div[@class='ant-picker-header-view']");
+	private final By calendarNextButton = By.xpath("//button[@type='button'][@class='ant-picker-header-next-btn']");
+	private final By pickerDate = By.xpath("//td[contains(@class,'ant-picker-cell-in-view') and not(contains(@class,'ant-picker-cell ant-picker-cell-disabled'))]//div[@class='ant-picker-cell-inner']");
+	private final By submittalPlannedDates = By.xpath("//div[@class='pr-4']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1']/span");
+	private final By submittalSchedule = By.xpath("//div[@class='uppercase text-xs font-bold tracking-wider h-8 flex items-center']");
+	
+	
 	
 //============================================= PAGE METHODS ===========================================// 
 	
 	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
-		checkPresence(submittalSearch, WaitStrategy.VISIBLE, "Submittal is present");
-		return true;
+		boolean presence = checkFluentVisibilty(submittalSearch, "Search is visible");
+		return presence;
 	}
 	
 	public void clickPendingSubmittalCheckbox() throws InterruptedException {
-		doSelectCheckboxeswithConditions(submittalStatus, allSubmittalCheckbox,"Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");
+		doSelectCheckboxeswithConditions(submittalStatus, submittalCheckbox,"Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");
 	}
 	
 	public void clickCompletedSubmittalsCheckbox() throws InterruptedException {
-		doSelectCheckboxeswithConditions(submittalStatus, allSubmittalCheckbox,"Closed & Distributed", WaitStrategy.VISIBLE, "Checkbox selected");
+		doSelectCheckboxeswithConditions(submittalStatus, submittalCheckbox,"Closed & Distributed", WaitStrategy.VISIBLE, "Checkbox selected");
 	}
 	
 	public boolean sBulkEditButtonPresence() {
-		checkPresence(bulkEditButton, WaitStrategy.VISIBLE, "Edit button is present");
-		return true;	
+		boolean presence = checkFluentVisibilty(bulkEditButton, "Bulk Edit button is visible");
+		return presence;	
 	}
 	
 	public boolean sBulkEditDetailsButtonPresence() throws InterruptedException {
-		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Click Edit button");
-		Thread.sleep(1000);
-		checkPresence(bulkEditDetailsButton, WaitStrategy.VISIBLE, "Edit details button is present");
-		return true;	
+		doClick(bulkEditButton, WaitStrategy.CLICKABLE, "Click Edit button");
+		boolean presence = checkFluentVisibilty(bulkEditDetailsButton, "Bulk Edit details button is visible");
+		return presence;	
 	}
 	
 	public boolean sBulkEditDurationsButtonPresence() throws InterruptedException {
-		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Click Edit button");
-		Thread.sleep(1000);
-		checkPresence(bulkEditDurationButton, WaitStrategy.VISIBLE, "Edit details button is present");
-		return true;	
+		doClick(bulkEditButton, WaitStrategy.CLICKABLE, "Click Edit button");
+		boolean presence = checkFluentVisibilty(bulkEditDurationButton, "Bulk Edit duration button is visible");		
+		return presence;	
 	}
 	
 	public String clickSBulkEditDetails() throws InterruptedException {
-		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
-		doClick(bulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
-		Thread.sleep(2000);
+		doClick(bulkEditButton, WaitStrategy.CLICKABLE, "Edit button is clicked");
+		doClick(bulkEditDetailsButton, WaitStrategy.CLICKABLE, "Bulk Edit Details button is clicked");
+		checkFluentVisibilty(bulkEditDetailsTitle, "Bulk Edit Details Title is visible");
 		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk Edit Details Title is fetched");
 	}
 	
 	public String clickSBulkEditDurations() throws InterruptedException {
 		doClick(bulkEditButton, WaitStrategy.VISIBLE, "Edit button is clicked");
 		doClick(bulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Details button is clicked");
-		Thread.sleep(2000);
+		checkFluentVisibilty(bulkEditDetailsTitle, "Bulk Edit Details Title is visible");
 		return fetchText(bulkEditDetailsTitle, WaitStrategy.VISIBLE, "Bulk Edit Duration Title is fetched");
 	}
 	
 	public Map<String, String> validateSpecifications() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalSpecification, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalSpecification, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalType() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalType, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalType, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalRC() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalResponsibleContractor, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalResponsibleContractor, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmitter() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalSubmitter, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalSubmitter, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGC() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalGC, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalGC, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignReviewer() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalDesignReviewer, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalDesignReviewer, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalPrepDuration() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalPrep, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalPrep, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalGCDuration() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalGCDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalGCDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalDesignDuration() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalDesignDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalDesignDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 	
 	public Map<String, String> validateSubmittalFloatDuration() throws InterruptedException {
-		return doRetrieveValues(submittalStatus, allSubmittalCheckbox, submittalId, submittalPlannedFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
+		return doRetrieveValues(submittalStatus, submittalCheckbox, submittalId, submittalPlannedFloatDuration, "Pending SC Assignment", WaitStrategy.VISIBLE, "Checkbox selected");		
 	}
 		
 	public void bulkEditSubmittalSpecifications(String value) throws InterruptedException {
-		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");
+		doClick(bulkEditSpecification,WaitStrategy.CLICKABLE, "Spec section is clicked");
 		Thread.sleep(1000);
 		doSelectFromDropdownList(specificationsList,value, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
-		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
+		doClick(applyButton,WaitStrategy.CLICKABLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
 		Thread.sleep(3000);
 	}
 	
 	public void bulkEditSubmittalType(String value) throws InterruptedException {
-		doClick(bulkEditType,WaitStrategy.VISIBLE, "Type section is clicked");
+		doClick(bulkEditType,WaitStrategy.CLICKABLE, "Type section is clicked");
 		Thread.sleep(1000);
 		doSelectFromDropdownList(typeList,value, WaitStrategy.VISIBLE, "Type section dropdown value selected");
-		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
+		doClick(applyButton,WaitStrategy.CLICKABLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
 		Thread.sleep(3000);
@@ -243,7 +269,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalResponsibleContractor() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditRC).getText();
-		doClick(bulkEditRC,WaitStrategy.VISIBLE, "RC section is clicked");	
+		doClick(bulkEditRC,WaitStrategy.CLICKABLE, "RC section is clicked");	
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(rcList);
 		String selectedOption = "";
@@ -255,7 +281,7 @@ public final class SubmittalsPage extends BasePage {
 				}
 			}
 			
-			doClick(bulkEditSubmitter,WaitStrategy.VISIBLE, "Submitter section is clicked");		
+			doClick(bulkEditSubmitter,WaitStrategy.CLICKABLE, "Submitter section is clicked");		
 			Thread.sleep(1000);
 			List<WebElement> submitter = DriverManager.getDriver().findElements(submitterList);
 				for(WebElement elm : submitter) {
@@ -272,7 +298,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalSubmitter() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditSubmitterValue).getText();
-		doClick(bulkEditSubmitter,WaitStrategy.VISIBLE, "Submitter section is clicked");		
+		doClick(bulkEditSubmitter,WaitStrategy.CLICKABLE, "Submitter section is clicked");		
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(submitterList);
 		String selectedOption = "";
@@ -292,7 +318,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalGC() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditGC).getText();
-		doClick(bulkEditGC,WaitStrategy.VISIBLE, "Bulk edit GC is clicked");
+		doClick(bulkEditGC,WaitStrategy.CLICKABLE, "Bulk edit GC is clicked");
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(gcList);
 		String selectedOption = "";
@@ -312,7 +338,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String bulkEditSubmittalDesignReviewer() throws InterruptedException {
 		String value = DriverManager.getDriver().findElement(bulkEditDesignReviewer).getText();
-		doClick(bulkEditDesignReviewer,WaitStrategy.VISIBLE, "Bulk edit Desgin reviewer is clicked");	
+		doClick(bulkEditDesignReviewer,WaitStrategy.CLICKABLE, "Bulk edit Desgin reviewer is clicked");	
 		Thread.sleep(1000);
 		List<WebElement> options = DriverManager.getDriver().findElements(designReviewerList);
 		String selectedOption = "";
@@ -331,65 +357,65 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String bulkEditSubmittalPrepDuration(String prep) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
-		doClick(submittalPrepEdit, WaitStrategy.VISIBLE, "Edit button is clicked");
+		doClick(durationEditButton, WaitStrategy.CLICKABLE, "Bulk Edit Duration is clicked");
+		doClick(submittalPrepEdit, WaitStrategy.CLICKABLE, "Edit button is clicked");
 		Thread.sleep(1000);
 		doInput(submittalPrepBox, prep, WaitStrategy.VISIBLE, "Data is entered for Submittal Prep duration entered");
-		doClick(submittalPrepCheck, WaitStrategy.VISIBLE, "Check button is clicked");
+		doClick(submittalPrepCheck, WaitStrategy.CLICKABLE, "Check button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.CLICKABLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.CLICKABLE, "X Button is clicked");
 		pageRefresh();
 		Thread.sleep(3000);
 		return prep;
 	}
 	
 	public String bulkEditSubmittalGCDuration(String gcDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
-		doClick(submittalGCReviewEdit, WaitStrategy.VISIBLE, "Edit button is clicked");
+		doClick(durationEditButton, WaitStrategy.CLICKABLE, "Bulk Edit Duration is clicked");
+		doClick(submittalGCReviewEdit, WaitStrategy.CLICKABLE, "Edit button is clicked");
 		Thread.sleep(1000);
 		doInput(submittalGCReviewBox, gcDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal GC review");
-		doClick(submittalGCReviewCheck, WaitStrategy.VISIBLE, "Check button is clicked");
+		doClick(submittalGCReviewCheck, WaitStrategy.CLICKABLE, "Check button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.CLICKABLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.CLICKABLE, "X Button is clicked");
 		pageRefresh();
 		Thread.sleep(3000);
 		return gcDuration;
 	}
 	
 	public String bulkEditSubmittalDesignDuration(String designDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration is clicked");
-		doClick(submittalDesignEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		doClick(durationEditButton, WaitStrategy.CLICKABLE, "Bulk Edit Duration is clicked");
+		doClick(submittalDesignEdit, WaitStrategy.CLICKABLE, "Edit Button is clicked");
 		Thread.sleep(1000);
 		doInput(submittalDesignBox, designDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Design Duration");
-		doClick(submittalDesignCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
+		doClick(submittalDesignCheck, WaitStrategy.CLICKABLE, "Check Button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.CLICKABLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.CLICKABLE, "X Button is clicked");
 		pageRefresh();
 		Thread.sleep(3000);
 		return designDuration;
 	}
 	
 	public String bulkEditSubmittalFloatDuration(String floatDuration) throws InterruptedException {
-		doClick(durationEditButton, WaitStrategy.VISIBLE, "Bulk Edit Duration Button is clicked");
+		doClick(durationEditButton, WaitStrategy.CLICKABLE, "Bulk Edit Duration Button is clicked");
 		Thread.sleep(1000);
 		doScrollView(submittalPlannedFloatEdit, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
-		doClick(submittalPlannedFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
+		doClick(submittalPlannedFloatEdit, WaitStrategy.CLICKABLE, "Edit Button is clicked");
 		doInput(submittalPlannedFloatBox, floatDuration, WaitStrategy.VISIBLE, "Data is entered for Submittal Float");
-		doClick(submittalPlannedFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
+		doClick(submittalPlannedFloatCheck, WaitStrategy.CLICKABLE, "Check Button is clicked");
 		Thread.sleep(1000);
-		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
-		doClick(durationXbutton, WaitStrategy.VISIBLE, "X Button is clicked");
+		doClick(durationSaveButton, WaitStrategy.CLICKABLE, "Save Button is clicked");
+		doClick(durationXbutton, WaitStrategy.CLICKABLE, "X Button is clicked");
 		pageRefresh();
 		Thread.sleep(3000);
 		return floatDuration;
 	}
 		
 	public void selectSubmittalGridColumn(String columnName) throws InterruptedException {
-		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton,WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 		WebElement allcheckbox = DriverManager.getDriver().findElement(allColumnSelect);
 			for(int i=0;i<2;i++) {
@@ -401,57 +427,58 @@ public final class SubmittalsPage extends BasePage {
 				Thread.sleep(1000);
 				DriverManager.getDriver().findElement(colHeaderCheckbox).click();
 			}
-		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton, WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 	}
 	
 	public void selectRCColumn(String columnName) throws InterruptedException {
-		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton,WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 		WebElement checkbox = DriverManager.getDriver().findElement(reponsibleContractorCheckbox);
 			if(!(checkbox.isSelected())) {
 				Thread.sleep(1000);
 				checkbox.click();
 			}
-		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton, WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 	}	
 	
 	public void selectSubmitterColumn(String columnName) throws InterruptedException {
-		doClick(searchColumnsButton,WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton,WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 		WebElement checkbox = DriverManager.getDriver().findElement(submitterCheckbox);
 			if(!(checkbox.isSelected())) {
 				Thread.sleep(1000);
 				checkbox.click();
 			}
-		doClick(searchColumnsButton, WaitStrategy.VISIBLE, "Column section is clicked");
+		doClick(searchColumnsButton, WaitStrategy.CLICKABLE, "Column section is clicked");
 		Thread.sleep(1000);
 	}
 	
 	public void filterForStatusClosed() throws InterruptedException {
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
-		doClick(statusFilterIcon, WaitStrategy.VISIBLE, "Status filter is clicked");
-		doClick(statusFilterAll, WaitStrategy.VISIBLE, "Status filter is clicked");	
-		doClick(statusFilterClosedDistributed, WaitStrategy.VISIBLE, "Status filter is clicked");
-		doClick(statusFilterImg, WaitStrategy.VISIBLE, "Status filter is clicked");
-		Thread.sleep(1000);	
+		checkFluentVisibilty(statusFilterIcon, "Filter icon is visible");
+		doFluentClick(statusFilterIcon, "Status filter is clicked");
+		doFluentClick(statusFilterAll, "All Status is clicked");
+		doFluentClick(statusFilterClosedDistributed, "Closed Status is clicked");	
+		doFluentClick(statusFilterImg, "Status filter is clicked");
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
-		doClick(statusFilterIcon, WaitStrategy.VISIBLE, "Status filter is clicked");
-		doClick(statusFilterClosedDistributed, WaitStrategy.VISIBLE, "Status filter is clicked");
-		doClick(statusFilterImg, WaitStrategy.VISIBLE, "Status filter is clicked");
-		Thread.sleep(1000);	
+		checkFluentVisibilty(statusFilterIcon, "Filter icon is visible");
+		doFluentClick(statusFilterIcon, "Status filter is clicked");
+		doFluentClick(statusFilterClosedDistributed, "Status filter is clicked");
+		doFluentClick(statusFilterImg, "Status filter is clicked");
 	}
 	
 	public void filterForStateOpen() throws InterruptedException {
 		doMouseHover(stateColumnLabel, WaitStrategy.VISIBLE);
-		doClick(stateFilterIcon, WaitStrategy.VISIBLE, "State filter is clicked");
-		doClick(stateFilterAll, WaitStrategy.VISIBLE, "State filter is clicked");	
-		doClick(stateFilterOpen, WaitStrategy.VISIBLE, "State filter is clicked");
-		doClick(stateFilterImg, WaitStrategy.VISIBLE, "State filter is clicked");
+		checkFluentVisibilty(stateFilterIcon, "Filter icon is visible");
+		doFluentClick(stateFilterIcon, "Status filter is clicked");
+		doFluentClick(stateFilterAll, "Status filter is clicked");
+		doFluentClick(stateFilterOpen, "Status filter is clicked");
+		doFluentClick(stateFilterImg, "Status filter is clicked");
 		Thread.sleep(1000);	
 	}
 	
@@ -474,9 +501,10 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void clearFilter() throws InterruptedException {
-		doClick(filterButton, WaitStrategy.VISIBLE, "Filter button is clicked");
-		Thread.sleep(1000);	
-		doClick(filterClearButton, WaitStrategy.VISIBLE, "Filter is cleared");		
+		checkFluentVisibilty(filterButton, "Filter button is visible");
+		doFluentClick(filterButton, "Filter button is clicked");
+		Thread.sleep(1000);
+		doFluentClick(filterClearButton, "Filter is cleared");	
 	}
 	
 	public String completedSubmittalsText() {
@@ -488,27 +516,29 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String viewSelection() throws InterruptedException {
-		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
-		doClick(saveView, WaitStrategy.VISIBLE, "Save view button is clicked");
+		checkFluentVisibilty(viewButton, "Search is visible");
+		doFluentClick(viewButton, "View button is clicked");
+		doFluentClick(saveView, "Save view button is clicked");
 		doInput(viewName,"myView",WaitStrategy.VISIBLE, "View name is entered");
-		doClick(viewSave, WaitStrategy.VISIBLE, "View name is saved");	
-		Thread.sleep(2000);
-		return fetchText(viewSuccessMessage, WaitStrategy.VISIBLE, "View success message");		
+		doFluentClick(viewSave, "View name is saved");
+		checkFluentVisibilty(viewSuccessMessage, "View success message");	
+		return fetchText(viewSuccessMessage, WaitStrategy.VISIBLE, "View success message");
 	}
 	
 	public void viewDelete() throws InterruptedException {
-		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
-		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
-		doClick(viewDelete, WaitStrategy.VISIBLE, "View delete button is clicked");
-		doClick(viewDeleteOk, WaitStrategy.VISIBLE, "View button is clicked");	
+		doClick(viewButton, WaitStrategy.CLICKABLE, "View button is clicked");
+		doClick(viewButton, WaitStrategy.CLICKABLE, "View button is clicked");
+		doClick(viewDelete, WaitStrategy.CLICKABLE, "View delete button is clicked");
+		doClick(viewDeleteOk, WaitStrategy.CLICKABLE, "View delete Ok button is clicked");
+		checkFluentVisibilty(viewRemoveMessage, "Removed view message");
 	}
 	
 	public void clickSubmittalTitleColumn() throws InterruptedException {
-		doClick(submittalTitleHeader, WaitStrategy.VISIBLE, "View button is clicked");
+		doFluentClick(submittalTitleHeader, "Submittal title header is clicked");
 	}
 	
 	public List<Integer> columnIDSort() {
-		doClick(submittalIdHeader, WaitStrategy.VISIBLE, "Submittal header is clicked");
+		doFluentClick(submittalIdHeader, "Submittal header is clicked");
 		List<WebElement> elementList = DriverManager.getDriver().findElements(submittalId);
 		List<Integer> listBeforeSort= elementList.stream().map(ele->Integer.parseInt(ele.getText())).collect(Collectors.toList());
 		List<Integer> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
@@ -516,98 +546,91 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public List<String> columnStatusSort() throws InterruptedException {
-		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Status coloumn is clicked");
+		doFluentClick(statusColumnLabel, "Submittal Status coloumn is clicked");
 		List<WebElement> elementList = DriverManager.getDriver().findElements(submittalStatus);
 		List<String> listBeforeSort= elementList.stream().map(ele->ele.getText()).collect(Collectors.toList());
+		/*for (String elm: listBeforeSort) {
+			System.out.println("before" + elm);
+		}*/
 		List<String> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
 		return listAfterSort;		
 	}
 	
 	public String newSubmittalCreation(String spec) throws InterruptedException {
-		doClick(newSubmittalButton, WaitStrategy.VISIBLE, "New Submittal button is clicked");
+		doClick(newSubmittalButton, WaitStrategy.CLICKABLE, "New Submittal button is clicked");
 		doInput(newSubmittalTitle,submittalTitle,WaitStrategy.VISIBLE, "Name is entered");
-		doClick(bulkEditSpecification,WaitStrategy.VISIBLE, "Spec section is clicked");	
+		doClick(bulkEditSpecification,WaitStrategy.CLICKABLE, "Spec section is clicked");	
 		Thread.sleep(1000);	
-		doSelectFromDropdownList(newSpecificationsList,spec, WaitStrategy.VISIBLE, "Spec section dropdown value is selected");
+		doSelectFromDropdownList(newSpecificationsList,spec, WaitStrategy.CLICKABLE, "Spec section dropdown value is selected");
 		doInput(newSubmittalDiscription,"Test new submittal",WaitStrategy.VISIBLE, "New submittal description is entered");
 		doScrollView(createSubmittalButton,WaitStrategy.VISIBLE);
-		doClick(createSubmittalButton,WaitStrategy.VISIBLE, "Create submittal button is clicked");
+		doClick(createSubmittalButton,WaitStrategy.CLICKABLE, "Create submittal button is clicked");
 		Thread.sleep(1000);		
 		return submittalTitle;		
 	}
 	
 	public String searchSubmittal(String submittal) throws InterruptedException {
-		Thread.sleep(2000);
-		doClear(submittalSearch,WaitStrategy.VISIBLE, "Float field is cleared");
-		doInput(submittalSearch,submittal,WaitStrategy.VISIBLE, "Submittal Title is entered");
+		Thread.sleep(1000);
+		doClear(submittalSearch,WaitStrategy.VISIBLE, "Field is cleared");
+		doInput(submittalSearch,submittal,WaitStrategy.VISIBLE, "Text to search is entered");
 		Thread.sleep(1000);
 		String submittalName = fetchText(submittalTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return submittalName;		
 	}
 	
 	public List<LocalDate> nextDeadlineSort() throws InterruptedException {
-		doClick(statusColumnLabel, WaitStrategy.VISIBLE, "Submittal Next deadline coloumn is clicked");		
+		doFluentClick(statusColumnLabel, "Submittal Status coloumn is clicked");
 		List<WebElement> elementList = DriverManager.getDriver().findElements(nextDeadlineDates);
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd-yyyy");
 		List<LocalDate> listBeforeSort= elementList.stream().map(ele->LocalDate.parse(ele.getText(),formatter)).collect(Collectors.toList());
-		/*for(LocalDate elm: listBeforeSort) {
-				System.out.println("before" + elm.toString());			
-		}*/
 		List<LocalDate> listAfterSort= listBeforeSort.stream().sorted().collect(Collectors.toList());	
-		/*for(LocalDate elm: listAfterSort) {
-			System.out.println("after" + elm.toString());			
-		}*/
 		Thread.sleep(1000);
 		return listAfterSort;		
 	}
 	
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
 		doMouseHover(submittalTitleColumn, WaitStrategy.VISIBLE);
-		doClick(editSubmittalTitle, WaitStrategy.VISIBLE, "Inline edit of Submittal name is clicked");
+		doClick(editSubmittalTitle, WaitStrategy.CLICKABLE, "Inline edit of Submittal name is clicked");
+		doClear(inlineEditSubmittalTitle,WaitStrategy.VISIBLE, "Float field is cleared");
 		doInputValue(inlineEditSubmittalTitle, Title, WaitStrategy.VISIBLE, "Submittal Title is entered");
 		doEnter(inlineEditSubmittalTitle, WaitStrategy.VISIBLE, "Submittal Title is entered");
-		Thread.sleep(1000);
+		checkFluentVisibilty(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-		Thread.sleep(2000);
-		pageRefresh();
-		Thread.sleep(2000);
 		return successMessage;		
 	}
 	
-	public String inlineEditSubmittalFloat(String Title) throws InterruptedException {
+	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
 		doMouseHover(submittalPlannedFloatDuration, WaitStrategy.VISIBLE);
-		doClick(editSubmittalFloat, WaitStrategy.VISIBLE, "Inline edit of Submittal Float is clicked");
+		doClick(editSubmittalFloat, WaitStrategy.CLICKABLE, "Inline edit of Submittal Float is clicked");
 		doClear(inlineEditSubmittalFloat,WaitStrategy.VISIBLE, "Float field is cleared");
-		doInputValue(inlineEditSubmittalFloat, Title, WaitStrategy.VISIBLE, "Submittal Float is entered");
+		doInputValue(inlineEditSubmittalFloat, floatValue, WaitStrategy.VISIBLE, "Submittal Float is entered");
 		doEnter(inlineEditSubmittalFloat, WaitStrategy.VISIBLE, "Enter is clicked");
-		Thread.sleep(1000);
+		checkFluentVisibilty(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-		Thread.sleep(2000);
 		return successMessage;		
 	}
 	
 	public String submittalNumber(String number) throws InterruptedException {
-		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doClick(submittalTitleColumn, WaitStrategy.CLICKABLE, "Submittal title is clicked");
 		doClear(gIsubmittalNumber,WaitStrategy.VISIBLE, "Submittal number is cleared");
-		doInputValue(gIsubmittalNumber, number, WaitStrategy.VISIBLE, "Submittal number is entered");
-		doClick(gIsubmittalNumberLabel, WaitStrategy.VISIBLE, "Submittal title is clicked");
-		Thread.sleep(1000);
+		doInputValue(gIsubmittalNumber, number, WaitStrategy.CLICKABLE, "Submittal number is entered");
+		doClick(gIsubmittalNumberLabel, WaitStrategy.CLICKABLE, "Submittal title is clicked");
+		checkFluentVisibilty(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-		Thread.sleep(2000);
 		return successMessage;		
 	}
 	
 	public void clickSubmittalMenu() throws InterruptedException {
 		doScrollView(submittalMenu, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
-		doClick(submittalMenu, WaitStrategy.VISIBLE, "Submittal menu is clicked");
+		doClick(submittalMenu, WaitStrategy.CLICKABLE, "Submittal menu is clicked");
 	}
 	
 	public String submittalSpecSection() throws InterruptedException {
 		String value = fetchText(submittalSpecification, WaitStrategy.VISIBLE, "Submittal spec section text is fetched");
-		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
+		doClick(submittalTitleColumn, WaitStrategy.CLICKABLE, "Submittal title is clicked");
 		doScrollView(descriptionLabel, WaitStrategy.VISIBLE);
-		doClick(gIspecSection, WaitStrategy.VISIBLE, "Spec section is clicked");
+		doClick(gIspecSection, WaitStrategy.CLICKABLE, "Spec section is clicked");
 		List<WebElement> options = DriverManager.getDriver().findElements(specificationsList);
 		for(WebElement elm : options) {	
 				if(!(elm.getText().contains(value))) {
@@ -615,33 +638,136 @@ public final class SubmittalsPage extends BasePage {
 					break;
 				}				
 			}
-		Thread.sleep(1000);
+		checkFluentVisibilty(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;
 	}
 	
 	public String submittalHistory() throws InterruptedException, AWTException {
-		doClick(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is clicked");
-		doClick(attachmentsTab, WaitStrategy.VISIBLE, "Attchments tab is clicked");
+		checkFluentVisibilty(submittalTitleColumn, "Add button is visible");
+		doFluentClick(submittalTitleColumn, "Submittal title is clicked");
+		doFluentClick(attachmentsTab, "Attachments tab is clicked");
+		checkFluentVisibilty(attachmentAddButton, "Add button is visible");
+		doFluentClick(attachmentAddButton, "Add button is clicked");
+		doUpload(FrameworkConstants.getAttachmentPath());
 		Thread.sleep(1000);
-		doClick(attachmentAddButton, WaitStrategy.VISIBLE, "Add button is clicked");
-		Thread.sleep(1000);
-		Robot rb = new Robot();
-		StringSelection str = new StringSelection("C:\\Users\\Ragini\\ABC.docx");
-	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);
-
-		    rb.keyPress(KeyEvent.VK_CONTROL);
-		    rb.keyPress(KeyEvent.VK_V);
-		    rb.keyRelease(KeyEvent.VK_CONTROL);
-		    rb.keyRelease(KeyEvent.VK_V);
-		    rb.keyPress(KeyEvent.VK_ENTER);
-		    rb.keyRelease(KeyEvent.VK_ENTER);
-	   
-		Thread.sleep(3000);
-		doClick(submittalDetailsTab, WaitStrategy.VISIBLE, "Submittal details tab is clicked");
-	    doClick(attachmentDeleteButton, WaitStrategy.VISIBLE, "Attchments tab is Deleted");
-	    String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
-	    return successMessage;
-		
+		checkFluentVisibilty(attachmentAddButton, "New version button is visible");
+		doFluentClick(submittalDetailsTab, "Submittal details tab is clicked");
+		doScrollView(workflowHistoryLabel, WaitStrategy.CLICKABLE);
+		String name = fetchText(userName, WaitStrategy.VISIBLE, "username is fetched" );
+		String emailId = fetchText(userId, WaitStrategy.VISIBLE, "user emailid is fetched" );
+		String docName = fetchText(attachmentTitle, WaitStrategy.VISIBLE, "user emailid is fetched" );
+		String history = name + emailId + " " + "added" + " " + docName;
+		doFluentClick(attachmentsTab, "Attachments tab is clicked");
+		doFluentClick(attachmentDeleteButton, "Attachments is Deleted");
+		checkFluentVisibilty(updateMessage, "Removed messgae is visible");
+		return history;		
 	}
+	
+	public String importSubmittal() throws InterruptedException, AWTException {
+		doFluentClick(submittalImportLogButton, "Submittal import log is uploaded");
+		Thread.sleep(1000);
+		doFluentClick(submittalImportLogButton, "Submittal import log is uploaded");
+		doFluentClick(submittalImportUpload, "Submittal import log is uploaded");
+		Thread.sleep(1000);
+		doUpload(FrameworkConstants.getSubmittalImportCSVPath());
+		Thread.sleep(1000);
+		doFluentClick(submittalImport, "Submittal import log is uploaded");
+		checkFluentVisibilty(submittalImportedText, "Submittal are added");
+		doFluentClick(durationXbutton, "Submittal import modal is closed");
+		String submittalTitle = fetchText(submittalTitleColumn, WaitStrategy.VISIBLE, "Submittal title is fetched" );
+		return submittalTitle;				
+	}
+	
+	
+	public String readSubmittalImportCSV() {
+		String submittalName = CSVUtils.readDataFromCSV(FrameworkConstants.getSubmittalImportCSVPath(), "Submittal Title");
+		return submittalName;
+	}
+	
+	public void deleteSubmittal(String submittalName) throws InterruptedException {
+		doClear(submittalSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
+		doInput(submittalSearch,submittalName,WaitStrategy.VISIBLE, "Search text is entered");
+		doFluentClick(submittalCheckbox, "Submittal checkbox is clicked");
+		doFluentClick(submittalDelete, "Submittal Delete button is clicked");
+		checkFluentVisibilty(modalTitle, "Submittal Delete button is visible");
+		doFluentClick(yesModalButton, "Submittal Delete button is clicked");
+		checkFluentVisibilty(submittalDeleteSuccessfully, "Deleted successfully");		
+	}
+	
+	public List<String> exportSubmittal() throws InterruptedException {
+		checkFluentVisibilty(submittalSearch, "Search is visible");
+		List<WebElement> elements = doStoreList(submittalTitleColumn, WaitStrategy.VISIBLE);
+		List<String> textList = new ArrayList<>();
+		for(WebElement item : elements) {
+			String text = item.getText();
+			textList.add(text);
+		}		
+		doFluentClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
+		doFluentClick(submittalExportButton, "Submittal Export button is clicked");
+		Thread.sleep(1000);
+		return textList;
+	}
+	
+	public List<String> readSubmittalExportCSV() {
+		List<String> submittalNames = CSVUtils.csvColumnReader(2,"C:\\Users\\Ragini\\Downloads\\Submittal log_UIAutomation_Project01.csv", ",");
+		List<String> textList = new ArrayList<>();
+		for(String item : submittalNames) {
+			String text = item.replace("\"", "");
+			textList.add(text);
+		}		
+		return textList.stream().sorted().collect(Collectors.toList());
+	}
+	
+	public void selectDatefromDatePicker(String submittalName, int cellNum) throws InterruptedException {
+		checkFluentVisibilty(submittalSearch, "Search is visible");
+		doInput(submittalSearch,submittalName,WaitStrategy.VISIBLE, "Search text is entered");
+		doFluentClick(submittalTitleColumn, "Submittal import log is uploaded");
+		doScrollView(calendarIcon, WaitStrategy.VISIBLE);
+		doFluentClick(calendarIcon, "Material calendar icon is clicked");
+		
+		String excelDate = ExcelUtils.getExcelDataValue("Date_Block", 7, cellNum);
+		String[] trimDate = excelDate.split("-");
+		
+		String currentDateValue = fetchText(datePickerTitleValue, WaitStrategy.VISIBLE, "Current month and year is fetched" );
+		String currentMonth = currentDateValue.substring(0,3).trim().toString();
+		String currentYear = currentDateValue.substring(3, 7).trim().toString();
+		
+		String month = String.valueOf(Month.of(Integer.parseInt(trimDate[0]))).substring(0,3).toString();
+		String date = trimDate[1].replaceAll("^0+", "").trim().toString();
+		String year = trimDate[2].trim().toString();
+
+			while(!(currentMonth.equalsIgnoreCase(month) && currentYear.equals(year))) {
+				doFluentClick(calendarNextButton, "Next button is clicked");	
+				currentDateValue = fetchText(datePickerTitleValue, WaitStrategy.VISIBLE, "Current month and year is fetched" );
+				currentMonth = currentDateValue.substring(0,3).trim().toString();
+				currentYear = currentDateValue.substring(3, 7).trim().toString();
+				}		
+		
+			doSelectFromMultipleLinks(pickerDate, date, WaitStrategy.VISIBLE, "Date is selected");
+			checkFluentVisibilty(updateMessage, "Successful message is displayed");	
+			doScrollView(submittalSchedule, WaitStrategy.VISIBLE);
+			Thread.sleep(2000);
+	}
+	
+	public List<String> submittalPlannedDates() {
+		List<String> submittalPlannedDatesList = textList(submittalPlannedDates, WaitStrategy.VISIBLE, "List of planned dates is stored");
+		return submittalPlannedDatesList;		
+	}
+	
+	public List<String> materialPlannedDates() {
+		List<String> submittalPlannedDatesList = textList(submittalPlannedDates, WaitStrategy.VISIBLE, "List of planned dates is stored");
+		return submittalPlannedDatesList;		
+	}
+	
+	public List<String> validateExcelDates(int rowNum) throws InterruptedException {
+		List<String> excelSubmittalPlannedList = new ArrayList<String>();
+		excelSubmittalPlannedList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 1));
+		excelSubmittalPlannedList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 3));
+		excelSubmittalPlannedList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 5));
+		excelSubmittalPlannedList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 7));
+		excelSubmittalPlannedList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 9));	
+		return excelSubmittalPlannedList;		
+	}
+	
 }

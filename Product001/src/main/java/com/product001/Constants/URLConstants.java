@@ -8,15 +8,15 @@ public final class URLConstants {
 	
 	private URLConstants() {}
 	
-	private static final String CIQ_BASEURL = "https://qa.constructiviq.com/";
-	private static final String HOMEPAGE_URL= "https://qa.constructiviq.com/projects";
+	private static final String CIQ_BASEURL = "https://demo.constructiviq.com/";
+	private static final String HOMEPAGE_URL= "https://demo.constructiviq.com/projects";
 	
 	
-	public static String getOrangeHrmBaseurl() {
+	public static String getBaseurl() {
 		return CIQ_BASEURL;
 	}
 	public static String getHomepageUrl() {
-		return getOrangeHrmBaseurl()+HOMEPAGE_URL;
+		return getBaseurl()+HOMEPAGE_URL;
 	}
 
 }

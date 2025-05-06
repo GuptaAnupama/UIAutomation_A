@@ -4,6 +4,7 @@ import java.awt.AWTException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
@@ -39,7 +40,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest", "BulkEdit" })
+	@Test(priority = 1, groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -54,7 +55,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest", "BulkEdit" })
+	@Test(priority = 2, groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -69,7 +70,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest", "BulkEdit" })
+	@Test(priority = 3, groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -84,7 +85,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest", "BulkEdit" })
+	@Test(priority = 4, groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -99,7 +100,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest", "BulkEdit" })
+	@Test(priority = 5, groups = { "UITest", "BulkEdit" })
 	public void verifySBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -114,7 +115,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 6, groups = { "BulkEdit" })
 	public void verifySBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -136,7 +137,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 7, groups = { "BulkEdit" })
 	public void verifySBulkEditType(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -157,7 +158,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 8, groups = { "BulkEdit" })
 	public void verifySBulkEditSubmittalRC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -173,13 +174,12 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
-		}	
-		
+		}			
 	}
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 9, groups = { "BulkEdit" })
 	public void verifySBulkEditSubmitter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -200,7 +200,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 10, groups = { "BulkEdit" })
 	public void verifySBulkEditGC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -221,7 +221,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 11, groups = { "BulkEdit" })
 	public void verifySBulkEditDesignReviewer(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -242,7 +242,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 12, groups = { "BulkEdit" })
 	public void verifySBulkEditForCompletedSubmittals(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -258,7 +258,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 13, groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalPrepDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -279,7 +279,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 14, groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalGCDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -300,7 +300,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 15, groups = { "BulkEdit" })
 	public void verifySBulkEditForSubmittalFloatDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -321,7 +321,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "BulkEdit" })
+	@Test(priority = 16, groups = { "BulkEdit" })
 	public void verifySBulkEditDurationForCompletedSubmittal(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -337,7 +337,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 17, groups = { "Functional" })
 	public void verifySViewSelection(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -352,7 +352,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 18, groups = { "Functional" })
 	public void verifySStatusFilter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -368,7 +368,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 19, groups = { "Functional" })
 	public void verifySStateFilter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -385,7 +385,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 20, groups = { "Functional" })
 	public void verifySIDSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -401,7 +401,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 21, groups = { "Functional" })
 	public void verifySStatusSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -417,7 +417,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 22, groups = { "Functional" })
 	public void verifyNewSubmittalCreation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -426,18 +426,20 @@ public final class SubmittalsPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		String submittalTitle = new SubmittalsPage().newSubmittalCreation("33000 - CAST-IN-PLACE CONCRETE");
 		
-		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));		
+		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));
+		new SubmittalsPage().deleteSubmittal(submittalTitle);
 	}                          
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 23, groups = { "Functional" })
 	public void verifySnextDeadlineSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("NEXT DEADLINE");
 		new SubmittalsPage().clickSubmittalTitleColumn();
 		new SubmittalsPage().filterForStatusOpen();
 		List<LocalDate> sortedList = new SubmittalsPage().nextDeadlineSort();
@@ -449,7 +451,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 24, groups = { "Functional" })
 	public void verifyInlineEditSubmittalTitle(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -467,7 +469,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 25, groups = { "Functional" })
 	public void verifyInlineEditSubmittalFloat(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -475,18 +477,18 @@ public final class SubmittalsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
 		new SubmittalsPage().selectSubmittalGridColumn("PLANNED FLOAT");
-		new SubmittalsPage().searchSubmittal("Submittal01");
+		new SubmittalsPage().searchSubmittal("Submittal02");
 		String message = new SubmittalsPage().inlineEditSubmittalFloat("10");
 		
 		Assertions.assertThat(message).isEqualTo("Updated successfully");
 		
-		new SubmittalsPage().searchSubmittal("Submittal01");
+		new SubmittalsPage().searchSubmittal("Submittal02");
 		new SubmittalsPage().inlineEditSubmittalFloat("5");
 	}
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 26, groups = { "Functional" })
 	public void verifySubmittalDetailsGInumber(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -506,7 +508,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 27, groups = { "Functional" })
 	public void verifySubmittalDetailsGIspecSection(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -522,17 +524,68 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "Functional" })
+	@Test(priority = 28, groups = { "Functional" })
 	public void verifySubmittalAttachments(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("Submittal01");
-		new SubmittalsPage().submittalHistory();
+		new SubmittalsPage().searchSubmittal("Submittal03");
+		String history = new SubmittalsPage().submittalHistory();
 		
+		Assertions.assertThat(history).isEqualTo("Ragini Saxena(ragini@constructiviq.com) added Sample.pdf");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 29, groups = { "Functional" })
+	public void verifySubmittalImport(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		String submittalNameA = new SubmittalsPage().importSubmittal();
+		String submittalNameB = new SubmittalsPage().readSubmittalImportCSV();
+		
+		Assertions.assertThat(submittalNameA).isEqualTo(submittalNameB);
+		
+		new SubmittalsPage().deleteSubmittal(submittalNameB);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 30, groups = { "Functional" })
+	public void verifySubmittalExport(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
+		List<String> listA = new SubmittalsPage().exportSubmittal().stream().sorted().collect(Collectors.toList());
+		List<String> listB = new SubmittalsPage().readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
+		Assertions.assertThat(listA).isEqualTo(listB);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 31, groups = { "Functional", "DateBlock" })
+	public void verifyDateBlockWhenWorkflowNotStarted(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		
+		SubmittalsPage submittalPage = new SubmittalsPage();		
 
+		submittalPage.selectDatefromDatePicker("S1",20);
+		List<String> uiSubmittalPlannedDates = submittalPage.submittalPlannedDates();
+		List<String> excelSubmittalPlannedDates = submittalPage.validateExcelDates(5);
+		
+		Assertions.assertThat(uiSubmittalPlannedDates).isEqualTo(excelSubmittalPlannedDates);		
 	}
 	
 	

@@ -17,6 +17,7 @@ public final class ProjectPage extends BasePage  {
 	private final By settingsMenu = By.linkText("Settings");
 	private final By searchProjects = By.xpath("//input[@placeholder='Search Projects']");
 	private final By addProjectButton = By.xpath("//span[normalize-space()='Add Project']");
+	private final By inviteUserButton = By.xpath("//button[@title='Invite User']//span[contains(text(),'Invite User')]");
 	private final By projectName = By.xpath("//input[@id='name']");
 	private final By projectDetails = By.xpath("//textarea[@id='details']");
 	private final By projectNumber = By.xpath("//input[@id='number']");
@@ -27,8 +28,33 @@ public final class ProjectPage extends BasePage  {
 	private final By deleteProjectButton = By.xpath("//span[normalize-space()='Delete']");
 	private final By projectDeleteMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']");
 	private final By projectListing = By.xpath("//a[@href='/projects']");
+	private final By timeZone = By.xpath("//span[@class='ant-select-selection-item']");
+	private final By timeZoneValue = By.xpath("//div[@class='rc-virtual-list-holder-inner']//div[@class='ant-select-item-option-content']//span[3]");
+	private final By integrationsTab = By.xpath("//div[@class='ant-tabs-tab-btn' and (contains(text(),'Integrations'))]");
+	private final By addIntegrationButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'ADD INTEGRATION')]");
+	private final By integrationName = By.id("integrationName");
+	private final By sourceApplicationDropdown = By.xpath("//label[@title='Source Application']//following::div[@class='ant-form-item-control-input']");
+	private final By accSourceIntegration = By.xpath("//div[contains(@class,'ant-select-item ant-select-item-option' )and @label='Autodesk Construction Cloud']");
+	private final By nextButton = By.xpath("//button[@type='submit']//span[contains(text(),'Next')]");
+	private final By accAPIintegrationMethod = By.xpath("//div[contains(@class,'font-medium')]//preceding::span[@class='ant-radio-inner']//preceding::span[@class='ant-radio']");
+	private final By accUsername = By.id("userName");
+	private final By accPassword = By.id("password");
+	private final By accNextButton = By.id("verify_user_btn");
+	private final By accSignInButton = By.id("btnSubmit");
+	private final By accAllowButton = By.id("allow_btn");
+	private final By accAccountNameLabel = By.xpath("//span[contains(text(),'ACCOUNT NAME')]");
+	private final By accAccountName = By.id("account_id");
+	private final By accProjectName = By.id("project_id");
+	private final By accNotificationRecipient = By.id("alert_email");	
+	private final By accSaveButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'Save')]");
+	private final By accIntegrationSuccessMessage = By.xpath("//span[contains(text(),'Integration created successfully.')]");
+	private final By accIntegrationName = By.xpath("//div[@class='space-x-1']//span");
+	private final By sourceApplication = By.xpath("//div[@class='flex items-center space-x-2']//div[2]");
+	private final By accountName = By.xpath("//span[@class='ag-cell-value' and (contains(text(),'Constructiviq'))]");
+	private final By projectACCName = By.xpath("//span[@class='ag-cell-value' and (contains(text(),'Blue Ridge Conclave'))]");
 	
 	
+			
 //============================================= PAGE METHODS ===========================================// 	
 	
 	
@@ -75,23 +101,26 @@ public final class ProjectPage extends BasePage  {
 	
 	
 	public String createProject(String submittalMode) throws InterruptedException {
-		doClick(addProjectButton, WaitStrategy.VISIBLE, "Add Project button");
-		Thread.sleep(1000);
+		checkFluentVisibilty(addProjectButton,"Add project button is visible");
+		doFluentClick(addProjectButton, "Add project button is clicked");
 		doInput(projectName, nameOfProject, WaitStrategy.CLICKABLE, "Project Number");
 		doInput(projectDetails, "Test Project", WaitStrategy.CLICKABLE, "Project Details");	
 		doRandomInput(projectNumber, WaitStrategy.CLICKABLE, "Project Number");
 		doSelectFromDropdownList(managementMode,submittalMode,WaitStrategy.CLICKABLE,"Submittal Management Mode select");
-		doClick(createProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
-		Thread.sleep(4000);
+		doClick(timeZone, WaitStrategy.VISIBLE, "Time zone dropdown is clicked");
+		checkFluentVisibilty(timeZoneValue,"Add project button is visible");
+		doSelectFromDropdownList(timeZoneValue,"Alaska Time",WaitStrategy.CLICKABLE,"Time zone value is selected");
+		doFluentClick(createProjectButton, "Create Project button");
+		checkFluentVisibilty(inviteUserButton,"Add project button is visible");
 		return nameOfProject;		
 	}
 	
 	public String deleteProject(String projectName) throws InterruptedException {
-		Thread.sleep(2000);
+		checkFluentVisibilty(addProjectButton,"Add project button is visible");
 		doInput(searchProjects, projectName, WaitStrategy.CLICKABLE, "Search Project");
 		doClick(deleteProjectIcon, WaitStrategy.CLICKABLE, "Create Project button");
 		doClick(deleteProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
-		Thread.sleep(1000);
+		checkFluentVisibilty(projectDeleteMessage,"Project Delete message is visible");
 		return fetchText(projectDeleteMessage, WaitStrategy.PRESENCE, "Project Name");		
 	}
 		
@@ -108,6 +137,57 @@ public final class ProjectPage extends BasePage  {
 	public ProjectPage clickOnConstructivIQ() {
 		doClick(projectListing, WaitStrategy.CLICKABLE, "ConstructivIQ Icon");
 		return this;
+	}
+	
+	public String addACCIntegration() throws InterruptedException {
+		doFluentClick(settingsMenu, "Under Settings, Integration tab is clicked");
+		doFluentClick(integrationsTab, "Under Settings, Integration tab is clicked");
+		checkFluentVisibilty(addIntegrationButton, "Add Integration button is visible");
+		doFluentClick(addIntegrationButton, "Under Settings, Integration tab is clicked");
+		doInput(integrationName, "ACC Integration", WaitStrategy.CLICKABLE, "Integration name is entered");
+		doClick(sourceApplicationDropdown, WaitStrategy.CLICKABLE, "Source application dropdown is clicked");
+		doFluentClick(accSourceIntegration, "ACC integration is clicked");
+		doFluentClick(accAPIintegrationMethod, "API based is clicked");
+		doFluentClick(nextButton, "Next button is clicked");
+		Thread.sleep(5000);
+		switchWindowHandle(1);
+		checkFluentVisibilty(accUsername, "ACC username field is visible");
+		doInput(accUsername, "anupama@constructiviq.com", WaitStrategy.CLICKABLE, "ACC username is entered");
+		Thread.sleep(1000);
+		doFluentClick(accNextButton, "Next button is clicked");
+		doInput(accPassword, "Test@12345678", WaitStrategy.CLICKABLE, "ACC password is entered");
+		doFluentClick(accSignInButton, "SignIn button is clicked");
+		checkFluentVisibilty(accAllowButton, "ACC allow button is visible");
+		doFluentClick(accAllowButton, "Allow button is clicked");
+		Thread.sleep(2000);
+		switchWindowHandle(0);
+		checkFluentVisibilty(accAccountNameLabel, "ACC account name field is visible");
+		doInput(accAccountName, "Constructiviq", WaitStrategy.CLICKABLE, "ACC account name is entered");
+		doEnter(accAccountName, WaitStrategy.CLICKABLE, "ACC account name is added");
+		Thread.sleep(2000);
+		doInput(accProjectName, "Blue Ridge Conclave", WaitStrategy.CLICKABLE, "ACC project name is entered");
+		doEnter(accProjectName, WaitStrategy.CLICKABLE, "ACC project name is added");
+		doInput(accNotificationRecipient, "ragini@constructiviq.com", WaitStrategy.CLICKABLE, "ACC project name is entered");
+		doFluentClick(accSaveButton, "Save button is clicked");
+		doFluentClick(accSaveButton, "Save button is clicked");
+		checkFluentVisibilty(accIntegrationSuccessMessage, "ACC allow button is visible");
+		return fetchText(accIntegrationSuccessMessage, WaitStrategy.PRESENCE, "Integration Name");			
+	}
+	
+	public String fetchACCIntegrationName() {
+		return fetchText(accIntegrationName, WaitStrategy.PRESENCE, "Integration Name");		
+	}
+	
+	public String fetchACCSourceApplicationName() {
+		return fetchText(sourceApplication, WaitStrategy.PRESENCE, "Source Application Name");		
+	}
+	
+	public String fetchACCAccountName() {
+		return fetchText(accountName, WaitStrategy.PRESENCE, "ACC account Name");		
+	}
+	
+	public String fetchACCProjectName() {
+		return fetchText(projectACCName, WaitStrategy.PRESENCE, "ACC account Name");		
 	}
 	
 }

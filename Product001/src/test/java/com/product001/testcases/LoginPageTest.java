@@ -35,7 +35,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.SMOKE })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 1, groups = { "UITest" })
 	public void verifyLoginPageTitle(Map<String, String> data) throws InterruptedException {
 		String expectedLoginPageTitle = new LoginPage().getTitle();
 		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("ConstructivIQ");
@@ -43,7 +43,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 2, groups = { "UITest" })
 	public void verifyEmailFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkEmailPresence(); 
 		Assertions.assertThat(flag).isEqualTo(true);
@@ -51,7 +51,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 3, groups = { "UITest" })
 	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkPasswordPresence(); 
 		Assertions.assertThat(flag).isEqualTo(true);
@@ -59,7 +59,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 4, groups = { "UITest" })
 	public void verifyLoginButtonVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkLoginButtonPresence(); 
 		Assertions.assertThat(flag).isEqualTo(true);
@@ -67,7 +67,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 5, groups = { "UITest" })
 	public void verifyForgotPasswordVisibilty(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkForgotPasswordPresence(); 
 		Assertions.assertThat(flag).isEqualTo(true);
@@ -75,7 +75,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 6, groups = { "UITest" })
 	public void verifyForgotPasswordErrorMsgA(Map<String, String> data) throws InterruptedException {
 		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test.test01@test.com")
 				.clickLoginBtn().errorMsgUserNotSigned();
@@ -84,7 +84,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 7, groups = { "UITest" })
 	public void verifyForgotPasswordErrorMsgB(Map<String, String> data) throws InterruptedException {
 		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test@test.com")
 				.clickLoginBtn().errorMsgUserNotExist();
@@ -93,7 +93,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(groups = { "UITest" })
+	@Test(priority = 8, groups = { "UITest" })
 	public void verifyForgotPasswordSuccessMsg(Map<String, String> data) throws InterruptedException {
 		String message = new LoginPage().clickForgotPasswordLink().enterUsername(data.get("Username"))
 				.clickLoginBtn().successMsg();
@@ -102,7 +102,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
-	@Test(groups = { "UITest" })
+	@Test(priority = 9, groups = { "UITest" })
 	public void loginTestWithValidCredentials(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 			.clickContinueBtn();
@@ -113,7 +113,7 @@ public final class LoginPageTest extends BaseTest {
 
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
-	@Test(groups = { "UITest" })
+	@Test(priority = 10, groups = { "UITest" })
 	public void loginTestWithInvalidUsername(Map<String, String> data) throws InterruptedException {
 		String errorMsg = new LoginPage().enterUsername("ragi@constructiviq.com").enterPassword(data.get("Password"))
 						.clickLoginBtn().errorMsgInvalidUsername();
@@ -124,12 +124,12 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
-	@Test(groups = { "UITest" })
+	@Test(priority = 11, groups = { "UITest" })
 	public void loginTestWithInvalidPassword(Map<String, String> data) throws InterruptedException {
 		String errorMsg = new LoginPage().enterUsername(data.get("Username")).enterPassword("1234567")
 						.clickLoginBtn().errorMsgInvalidUsername();
 		
-		Assertions.assertThat(errorMsg).isEqualTo("Invalid Email address or password");
+		Assertions.assertThat(errorMsg).isEqualTo("Incorrect username or password.");
 	}
 	
 	

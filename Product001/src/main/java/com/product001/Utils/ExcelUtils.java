@@ -8,8 +8,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFFormulaEvaluator;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
 import com.product001.Constants.FrameworkConstants;
 import com.product001.Exceptions.FrameworkExceptions;
 import com.product001.Exceptions.InvalidExcelPathException;
@@ -67,6 +71,26 @@ public final class ExcelUtils {
 			throw new FrameworkExceptions("IO Excepton occured while reading test data excel file");
 		}
 		return list;
+	}
+	
+	public static String getExcelDataValue(String sheetName, int rowNum, int cellNum) {
+		String value = "";		
+		try(FileInputStream fis = new FileInputStream(FrameworkConstants.getDateBlockExcelPath());
+				XSSFWorkbook workbook = new XSSFWorkbook(fis);) {
+				XSSFCell cell = workbook.getSheet(sheetName).getRow(rowNum).getCell(cellNum);
+				
+				XSSFFormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
+				DataFormatter df = new DataFormatter();
+				
+				value = df.formatCellValue(cell, evaluator);
+			} 
+		catch (FileNotFoundException e) {
+			throw new InvalidExcelPathException("Test data Excel file not found!!!!");
+			} 
+		catch (IOException e) {
+			throw new FrameworkExceptions("IO Excepton occured while reading test data excel file");
+			}		
+		return value;
 	}
 
 }
