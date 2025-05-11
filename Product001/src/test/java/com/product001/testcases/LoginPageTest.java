@@ -79,7 +79,7 @@ public final class LoginPageTest extends BaseTest {
 	public void verifyForgotPasswordErrorMsgA(Map<String, String> data) throws InterruptedException {
 		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test.test01@test.com")
 				.clickLoginBtn().errorMsgUserNotSigned();
-		Assertions.assertThat(message).isEqualTo("User not signed up. Please setup account using the link sent to your email");
+		Assertions.assertThat(message).containsIgnoringCase("Email link to reset the password will be sent if a valid and registered email address is entered");
 	}
 	
 	
@@ -97,7 +97,7 @@ public final class LoginPageTest extends BaseTest {
 	public void verifyForgotPasswordSuccessMsg(Map<String, String> data) throws InterruptedException {
 		String message = new LoginPage().clickForgotPasswordLink().enterUsername(data.get("Username"))
 				.clickLoginBtn().successMsg();
-		Assertions.assertThat(message).isEqualTo("An email with a link to reset your password, has been sent");
+		Assertions.assertThat(message).containsIgnoringCase("Email link to reset the password will be sent if a valid and registered email address is entered");
 	}
 	
 	
@@ -118,7 +118,7 @@ public final class LoginPageTest extends BaseTest {
 		String errorMsg = new LoginPage().enterUsername("ragi@constructiviq.com").enterPassword(data.get("Password"))
 						.clickLoginBtn().errorMsgInvalidUsername();
 		
-		Assertions.assertThat(errorMsg).isEqualTo("User with specified email is not registered. Please register before login.");
+		Assertions.assertThat(errorMsg).isEqualTo("Invalid Email address or password");
 		
 	}
 	

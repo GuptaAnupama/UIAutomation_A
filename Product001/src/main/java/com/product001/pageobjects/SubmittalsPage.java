@@ -158,7 +158,7 @@ public final class SubmittalsPage extends BasePage {
 	private final By pickerDate = By.xpath("//td[contains(@class,'ant-picker-cell-in-view') and not(contains(@class,'ant-picker-cell ant-picker-cell-disabled'))]//div[@class='ant-picker-cell-inner']");
 	private final By submittalPlannedDates = By.xpath("//div[@class='pr-4']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1']/span");
 	private final By submittalSchedule = By.xpath("//div[@class='uppercase text-xs font-bold tracking-wider h-8 flex items-center']");
-	
+	private final By clearDate = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear Date')]");
 	
 	
 //============================================= PAGE METHODS ===========================================// 
@@ -456,6 +456,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void filterForStatusClosed() throws InterruptedException {
+		checkFluentVisibilty(statusColumnLabel, "Status column is visible");
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
 		checkFluentVisibilty(statusFilterIcon, "Filter icon is visible");
 		doFluentClick(statusFilterIcon, "Status filter is clicked");
@@ -465,20 +466,22 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
+		checkFluentVisibilty(statusColumnLabel, "Status column is visible");
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
 		checkFluentVisibilty(statusFilterIcon, "Filter icon is visible");
-		doFluentClick(statusFilterIcon, "Status filter is clicked");
-		doFluentClick(statusFilterClosedDistributed, "Status filter is clicked");
-		doFluentClick(statusFilterImg, "Status filter is clicked");
+		doFluentClick(statusFilterIcon, "Status filter icon is clicked");
+		doFluentClick(statusFilterClosedDistributed, "Status filter closed is clicked");
+		doFluentClick(statusFilterImg, "Status filter image is clicked");
 	}
 	
 	public void filterForStateOpen() throws InterruptedException {
+		checkFluentVisibilty(stateColumnLabel, "State column is visible");
 		doMouseHover(stateColumnLabel, WaitStrategy.VISIBLE);
 		checkFluentVisibilty(stateFilterIcon, "Filter icon is visible");
-		doFluentClick(stateFilterIcon, "Status filter is clicked");
-		doFluentClick(stateFilterAll, "Status filter is clicked");
-		doFluentClick(stateFilterOpen, "Status filter is clicked");
-		doFluentClick(stateFilterImg, "Status filter is clicked");
+		doFluentClick(stateFilterIcon, "State filter icon is clicked");
+		doFluentClick(stateFilterAll, "State filter All is clicked");
+		doFluentClick(stateFilterOpen, "State filter Open is clicked");
+		doFluentClick(stateFilterImg, "State filter image is clicked");
 		Thread.sleep(1000);	
 	}
 	
@@ -501,10 +504,11 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void clearFilter() throws InterruptedException {
-		checkFluentVisibilty(filterButton, "Filter button is visible");
-		doFluentClick(filterButton, "Filter button is clicked");
 		Thread.sleep(1000);
-		doFluentClick(filterClearButton, "Filter is cleared");	
+		doFluentClick(filterButton, "Filter button is clicked");
+		checkFluentVisibilty(filterClearButton, "Clear filter button is visible");
+		doFluentClick(filterClearButton, "Filter is cleared");
+		Thread.sleep(1000);
 	}
 	
 	public String completedSubmittalsText() {
@@ -649,26 +653,28 @@ public final class SubmittalsPage extends BasePage {
 		doFluentClick(attachmentsTab, "Attachments tab is clicked");
 		checkFluentVisibilty(attachmentAddButton, "Add button is visible");
 		doFluentClick(attachmentAddButton, "Add button is clicked");
-		doUpload(FrameworkConstants.getAttachmentPath());
 		Thread.sleep(1000);
-		checkFluentVisibilty(attachmentAddButton, "New version button is visible");
+		doUpload(FrameworkConstants.getAttachmentPath());
+		Thread.sleep(4000);
+		checkFluentVisibilty(newVersionButton, "New Version button is visible");
 		doFluentClick(submittalDetailsTab, "Submittal details tab is clicked");
+		Thread.sleep(1000);
 		doScrollView(workflowHistoryLabel, WaitStrategy.CLICKABLE);
 		String name = fetchText(userName, WaitStrategy.VISIBLE, "username is fetched" );
 		String emailId = fetchText(userId, WaitStrategy.VISIBLE, "user emailid is fetched" );
 		String docName = fetchText(attachmentTitle, WaitStrategy.VISIBLE, "user emailid is fetched" );
 		String history = name + emailId + " " + "added" + " " + docName;
 		doFluentClick(attachmentsTab, "Attachments tab is clicked");
+		Thread.sleep(2000);
 		doFluentClick(attachmentDeleteButton, "Attachments is Deleted");
-		checkFluentVisibilty(updateMessage, "Removed messgae is visible");
+		checkFluentVisibilty(updateMessage, "Removed message is visible");
 		return history;		
 	}
 	
 	public String importSubmittal() throws InterruptedException, AWTException {
-		doFluentClick(submittalImportLogButton, "Submittal import log is uploaded");
-		Thread.sleep(1000);
-		doFluentClick(submittalImportLogButton, "Submittal import log is uploaded");
-		doFluentClick(submittalImportUpload, "Submittal import log is uploaded");
+		Thread.sleep(2000);
+		doFluentClick(submittalImportLogButton, "Submittal import log is clicked");
+		doFluentClick(submittalImportUpload, "File upload button clicked");
 		Thread.sleep(1000);
 		doUpload(FrameworkConstants.getSubmittalImportCSVPath());
 		Thread.sleep(1000);
@@ -770,4 +776,14 @@ public final class SubmittalsPage extends BasePage {
 		return excelSubmittalPlannedList;		
 	}
 	
-}
+	public void clearCalanderDate(String submittalName) throws InterruptedException {
+			checkFluentVisibilty(submittalSearch, "Search is visible");
+			doInput(submittalSearch,submittalName,WaitStrategy.VISIBLE, "Search text is entered");
+			doFluentClick(submittalTitleColumn, "Submittal import log is uploaded");
+			doScrollView(calendarIcon, WaitStrategy.VISIBLE);
+			doFluentClick(calendarIcon, "Material calendar icon is clicked");
+			doFluentClick(clearDate, "Clear Button is clicked");
+			checkFluentVisibilty(updateMessage, "Successful message is displayed");			
+	}
+		
+	}

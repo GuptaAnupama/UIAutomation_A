@@ -407,11 +407,13 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().clickMaterialTitleColumn();
-		new MaterialsPage().filterForStatusOpen();
-		List<LocalDate> sortedList = new MaterialsPage().nextDeadlineSort();
-		new MaterialsPage().clearFilter();
-		new MaterialsPage().clickMaterialTitleColumn();
+		MaterialsPage mp = new MaterialsPage();
+		mp.selectMaterialGridColumn("NEXT DEADLINE");
+		mp.clickMaterialTitleColumn();
+		mp.filterForStatusOpen();
+		List<LocalDate> sortedList = mp.nextDeadlineSort();
+		mp.clearFilter();
+		mp.clickMaterialTitleColumn();
 		
 		Assertions.assertThat(sortedList).isSorted();
 	}
@@ -517,8 +519,6 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		Assertions.assertThat(listA).isEqualTo(listB);
 	}
-	
-	
-	
+
 	
 }

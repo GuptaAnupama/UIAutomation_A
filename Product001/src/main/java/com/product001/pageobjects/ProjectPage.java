@@ -52,7 +52,7 @@ public final class ProjectPage extends BasePage  {
 	private final By sourceApplication = By.xpath("//div[@class='flex items-center space-x-2']//div[2]");
 	private final By accountName = By.xpath("//span[@class='ag-cell-value' and (contains(text(),'Constructiviq'))]");
 	private final By projectACCName = By.xpath("//span[@class='ag-cell-value' and (contains(text(),'Blue Ridge Conclave'))]");
-	
+	private final By loginLabel = By.xpath("//h3[contains(text(),'Login')]");
 	
 			
 //============================================= PAGE METHODS ===========================================// 	
@@ -101,7 +101,7 @@ public final class ProjectPage extends BasePage  {
 	
 	
 	public String createProject(String submittalMode) throws InterruptedException {
-		checkFluentVisibilty(addProjectButton,"Add project button is visible");
+		Thread.sleep(2000);
 		doFluentClick(addProjectButton, "Add project button is clicked");
 		doInput(projectName, nameOfProject, WaitStrategy.CLICKABLE, "Project Number");
 		doInput(projectDetails, "Test Project", WaitStrategy.CLICKABLE, "Project Details");	
@@ -125,12 +125,14 @@ public final class ProjectPage extends BasePage  {
 	}
 		
 	public ProjectPage clickOnLoggedinUserIcon() {
-		doClick(userIcon, WaitStrategy.CLICKABLE, "User Icon");
+		doFluentClick(userIcon,"User Icon");
+		checkFluentVisibilty(logout,"Logout is visible");
 		return this;
 	}
 
 	public LoginPage clickOnLogout() throws InterruptedException {
-		doClick(logout, WaitStrategy.CLICKABLE, "Logout Button");
+		doFluentClick(logout, "Logout Button");
+		checkFluentVisibilty(loginLabel,"Label is visible");
 		return new LoginPage();
 	}
 

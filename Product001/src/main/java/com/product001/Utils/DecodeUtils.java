@@ -22,4 +22,6 @@ public final class DecodeUtils {
 		return new String(Base64.getDecoder().decode(encodedString.getBytes()));
 	}
 
+	
+
 }

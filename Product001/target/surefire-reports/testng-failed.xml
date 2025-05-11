@@ -8,20 +8,25 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
+      <class name="com.product001.testcases.ProjectPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifyNewProjectCreation" invocation-numbers="0"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.product001.testcases.ProjectPageTest -->
       <class name="com.product001.testcases.SubmittalsPageTest">
         <methods>
           <include name="verifySubmittalAttachments" invocation-numbers="0"/>
           <include name="setUp"/>
+          <include name="verifySStateFilter" invocation-numbers="0"/>
           <include name="verifySubmittalImport" invocation-numbers="0"/>
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.SubmittalsPageTest -->
       <class name="com.product001.testcases.MaterialsPageTest">
         <methods>
-          <include name="verifyMaterialExport" invocation-numbers="0"/>
-          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
           <include name="setUp"/>
-          <include name="verifyInlineEditMaterialFloat" invocation-numbers="0"/>
           <include name="tearDown"/>
           <include name="verifyMaterialImport" invocation-numbers="0"/>
         </methods>

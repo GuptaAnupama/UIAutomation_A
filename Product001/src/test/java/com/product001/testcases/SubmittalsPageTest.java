@@ -564,6 +564,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
 		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
+		
 		List<String> listA = new SubmittalsPage().exportSubmittal().stream().sorted().collect(Collectors.toList());
 		List<String> listB = new SubmittalsPage().readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
 		Assertions.assertThat(listA).isEqualTo(listB);
@@ -582,10 +583,23 @@ public final class SubmittalsPageTest extends BaseTest {
 		SubmittalsPage submittalPage = new SubmittalsPage();		
 
 		submittalPage.selectDatefromDatePicker("S1",20);
+		
 		List<String> uiSubmittalPlannedDates = submittalPage.submittalPlannedDates();
 		List<String> excelSubmittalPlannedDates = submittalPage.validateExcelDates(5);
 		
-		Assertions.assertThat(uiSubmittalPlannedDates).isEqualTo(excelSubmittalPlannedDates);		
+		List<String> uiSubmittalProjectedDates = submittalPage.submittalPlannedDates();
+		List<String> excelSubmittalProjectedDates = submittalPage.validateExcelDates(5);
+		
+		List<String> uiMaterialPlannedDates = submittalPage.submittalPlannedDates();
+		List<String> excelMaterialPlannedDates = submittalPage.validateExcelDates(5);
+		
+		List<String> uiMaterialProjectedDates = submittalPage.submittalPlannedDates();
+		List<String> excelMaterialProjectedDates = submittalPage.validateExcelDates(5);
+		
+		Assertions.assertThat(uiSubmittalPlannedDates).isEqualTo(excelSubmittalPlannedDates);	
+		Assertions.assertThat(uiSubmittalProjectedDates).isEqualTo(excelSubmittalProjectedDates);	
+		Assertions.assertThat(uiMaterialPlannedDates).isEqualTo(excelMaterialPlannedDates);
+		Assertions.assertThat(uiMaterialProjectedDates).isEqualTo(excelMaterialProjectedDates);
 	}
 	
 	

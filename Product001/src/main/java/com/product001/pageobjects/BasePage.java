@@ -315,13 +315,13 @@ public class BasePage {
 		Robot rb = new Robot();
 		StringSelection str = new StringSelection(fileInputStream);
 	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);
-
+	    	rb.setAutoDelay(100);
 		    rb.keyPress(KeyEvent.VK_CONTROL);
 		    rb.keyPress(KeyEvent.VK_V);
 		    rb.keyRelease(KeyEvent.VK_CONTROL);
 		    rb.keyRelease(KeyEvent.VK_V);
 		    rb.keyPress(KeyEvent.VK_ENTER);
-		    rb.keyRelease(KeyEvent.VK_ENTER);	   
+		    rb.keyRelease(KeyEvent.VK_ENTER);
 		 Thread.sleep(1000);
 	}
 	

@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>7/6/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>78/5/0</td>
 </tr><tr>
-<td>Started on:</td><td>Tue May 06 23:54:10 IST 2025</td>
+<td>Started on:</td><td>Mon May 12 00:43:34 IST 2025</td>
 </tr>
-<tr><td>Total time:</td><td>336 seconds (336364 ms)</td>
+<tr><td>Total time:</td><td>1563 seconds (1563396 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -76,6 +76,84 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments()'><b>verifySubmittalAttachments</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal attachment<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //span[contains(text(),&apos;+ New version&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
+Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
+	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
+	at com.product001.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:659)
+	at com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:535)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1122692971", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1122692971'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //span[contains(text(),&apos;+ New version&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
+Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
+	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
+	at com.product001.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:659)
+	at com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:535)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+</pre></div></td>
+<td>39</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySStateFilter()'><b>verifySStateFilter</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify filter of Submittal state column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //span[@class=&apos;ag-header-cell-text&apos;][contains(text(),&apos;STATE&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
+Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
+	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
+	at com.product001.pageobjects.SubmittalsPage.filterForStateOpen(SubmittalsPage.java:478)
+	at com.product001.testcases.SubmittalsPageTest.verifySStateFilter(SubmittalsPageTest.java:379)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace340082454", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace340082454'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //span[@class=&apos;ag-header-cell-text&apos;][contains(text(),&apos;STATE&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
+Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
+	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
+	at com.product001.pageobjects.SubmittalsPage.filterForStateOpen(SubmittalsPage.java:478)
+	at com.product001.testcases.SubmittalsPageTest.verifySStateFilter(SubmittalsPageTest.java:379)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+</pre></div></td>
+<td>31</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
 <td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalImport()'><b>verifySubmittalImport</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //button[@class=&apos;ant-btn ant-btn-primary&apos;] (tried for 20 second(s) with 2000 milliseconds interval)
 Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
@@ -85,13 +163,13 @@ Driver info: driver.version: unknown
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
 	at com.product001.Factories.FluentWaitFactory.performFluentWaitForClick(FluentWaitFactory.java:45)
 	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:44)
-	at com.product001.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:675)
+	at com.product001.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:681)
 	at com.product001.testcases.SubmittalsPageTest.verifySubmittalImport(SubmittalsPageTest.java:549)
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1906533184", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1906533184'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //button[@class=&apos;ant-btn ant-btn-primary&apos;] (tried for 20 second(s) with 2000 milliseconds interval)
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1051634120", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1051634120'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //button[@class=&apos;ant-btn ant-btn-primary&apos;] (tried for 20 second(s) with 2000 milliseconds interval)
 Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
 System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
 Driver info: driver.version: unknown
@@ -99,7 +177,7 @@ Driver info: driver.version: unknown
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
 	at com.product001.Factories.FluentWaitFactory.performFluentWaitForClick(FluentWaitFactory.java:45)
 	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:44)
-	at com.product001.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:675)
+	at com.product001.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:681)
 	at com.product001.testcases.SubmittalsPageTest.verifySubmittalImport(SubmittalsPageTest.java:549)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
@@ -112,42 +190,19 @@ Driver info: driver.version: unknown
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1570)
 </pre></div></td>
-<td>35</td>
+<td>33</td>
 <td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMaterialExport()'><b>verifyMaterialExport</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material export functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialExport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
-<td><div><pre>org.junit.ComparisonFailure: expected:&lt;[&quot;M[2&quot;, &quot;M3&quot;, &quot;M4&quot;, &quot;TestMaterial]&quot;]&gt; but was:&lt;[&quot;M[1&quot;, &quot;M2&quot;, &quot;M3&quot;, &quot;M4&quot;, &quot;M5&quot;, &quot;M6&quot;, &quot;M7]&quot;]&gt;
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialExport(MaterialsPageTest.java:518)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1841251052", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1841251052'><pre>org.junit.ComparisonFailure: expected:&lt;[&quot;M[2&quot;, &quot;M3&quot;, &quot;M4&quot;, &quot;TestMaterial]&quot;]&gt; but was:&lt;[&quot;M[1&quot;, &quot;M2&quot;, &quot;M3&quot;, &quot;M4&quot;, &quot;M5&quot;, &quot;M6&quot;, &quot;M7]&quot;]&gt;
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialExport(MaterialsPageTest.java:518)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-</pre></div></td>
-<td>10</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
-<tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat()'><b>verifyInlineEditMaterialFloat</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material Float<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
-<td><div><pre>org.openqa.selenium.InvalidElementStateException: invalid element state: Element is not currently interactable and may not be manipulated
-  (Session info: chrome=136.0.7103.48)
+<td title='com.product001.testcases.ProjectPageTest.verifyNewProjectCreation()'><b>verifyNewProjectCreation</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify new project creation functionality<br>Parameters: {Project Name=NA, TestName=verifyNewProjectCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=WORKFLOW MODE, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td><div><pre>org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;span&gt;...&lt;/span&gt; is not clickable at point (1475, 73). Other element would receive the click: &lt;button title=&quot;You do not have permission to take this action.&quot; type=&quot;button&quot; class=&quot;ant-btn ant-btn-default&quot; disabled=&quot;&quot;&gt;...&lt;/button&gt;
+  (Session info: chrome=136.0.7103.93)
 Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
 System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [7e6e57605d5e7486ea9530cb60c77e58, clearElement {id=f.143F93E0C09DF42E22AB7D12D0B8E68D.d.934B2F447F216473BDAEA6B15DE3D3A5.e.200}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.48, chrome: {chromedriverVersion: 136.0.7103.49 (031848bc6ad0..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60823}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60823/devtoo..., se:cdpVersion: 136.0.7103.48, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (7e6e57605d5e7486ea9530cb60c77e58)] -&gt; xpath: //input[@placeholder=&apos;Search Materials&apos;]]
-Session ID: 7e6e57605d5e7486ea9530cb60c77e58
+Command: [24618133e77c117f85f7e8926e8fe785, clickElement {id=f.A9C354E45864B72B084A0696755C435F.d.1C02783E80DE51DBEA155878303D8DA6.e.36}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.92 (cb81a4cc5087..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58218}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58218/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (24618133e77c117f85f7e8926e8fe785)] -&gt; xpath: //span[normalize-space()=&apos;Add Project&apos;]]
+Session ID: 24618133e77c117f85f7e8926e8fe785
 	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
 	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
 	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
@@ -156,23 +211,23 @@ Session ID: 7e6e57605d5e7486ea9530cb60c77e58
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
 	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
 	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
-	at org.openqa.selenium.remote.RemoteWebElement.clear(RemoteWebElement.java:129)
-	at com.product001.pageobjects.BasePage.doInput(BasePage.java:61)
-	at com.product001.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:494)
-	at com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat(MaterialsPageTest.java:452)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:45)
+	at com.product001.pageobjects.ProjectPage.createProject(ProjectPage.java:105)
+	at com.product001.testcases.ProjectPageTest.verifyNewProjectCreation(ProjectPageTest.java:111)
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 10 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace275673691", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace275673691'><pre>org.openqa.selenium.InvalidElementStateException: invalid element state: Element is not currently interactable and may not be manipulated
-  (Session info: chrome=136.0.7103.48)
+... Removed 10 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace43238111", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace43238111'><pre>org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;span&gt;...&lt;/span&gt; is not clickable at point (1475, 73). Other element would receive the click: &lt;button title=&quot;You do not have permission to take this action.&quot; type=&quot;button&quot; class=&quot;ant-btn ant-btn-default&quot; disabled=&quot;&quot;&gt;...&lt;/button&gt;
+  (Session info: chrome=136.0.7103.93)
 Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
 System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
 Driver info: org.openqa.selenium.chrome.ChromeDriver
-Command: [7e6e57605d5e7486ea9530cb60c77e58, clearElement {id=f.143F93E0C09DF42E22AB7D12D0B8E68D.d.934B2F447F216473BDAEA6B15DE3D3A5.e.200}]
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.48, chrome: {chromedriverVersion: 136.0.7103.49 (031848bc6ad0..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60823}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60823/devtoo..., se:cdpVersion: 136.0.7103.48, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Element: [[ChromeDriver: chrome on windows (7e6e57605d5e7486ea9530cb60c77e58)] -&gt; xpath: //input[@placeholder=&apos;Search Materials&apos;]]
-Session ID: 7e6e57605d5e7486ea9530cb60c77e58
+Command: [24618133e77c117f85f7e8926e8fe785, clickElement {id=f.A9C354E45864B72B084A0696755C435F.d.1C02783E80DE51DBEA155878303D8DA6.e.36}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.93, chrome: {chromedriverVersion: 136.0.7103.92 (cb81a4cc5087..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:58218}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:58218/devtoo..., se:cdpVersion: 136.0.7103.93, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (24618133e77c117f85f7e8926e8fe785)] -&gt; xpath: //span[normalize-space()=&apos;Add Project&apos;]]
+Session ID: 24618133e77c117f85f7e8926e8fe785
 	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
 	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
 	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
@@ -184,10 +239,10 @@ Session ID: 7e6e57605d5e7486ea9530cb60c77e58
 	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
 	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
 	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
-	at org.openqa.selenium.remote.RemoteWebElement.clear(RemoteWebElement.java:129)
-	at com.product001.pageobjects.BasePage.doInput(BasePage.java:61)
-	at com.product001.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:494)
-	at com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat(MaterialsPageTest.java:452)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:45)
+	at com.product001.pageobjects.ProjectPage.createProject(ProjectPage.java:105)
+	at com.product001.testcases.ProjectPageTest.verifyNewProjectCreation(ProjectPageTest.java:111)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
@@ -199,90 +254,8 @@ Session ID: 7e6e57605d5e7486ea9530cb60c77e58
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1570)
 </pre></div></td>
-<td>29</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
-<tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMaterialEarlyStart()'><b>verifyMaterialEarlyStart</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material early start functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialEarlyStart, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
-<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //div[contains(@class,&apos;min-w-0 pl-1 items-center flex&apos;)] (tried for 10 second(s) with 500 milliseconds interval)
-Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.48, chrome: {chromedriverVersion: 136.0.7103.49 (031848bc6ad0..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60859}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60859/devtoo..., se:cdpVersion: 136.0.7103.48, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 4eb979a832fe370205e31c140a1109bd
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at com.product001.Factories.ExplicitWaitFactory.performExplicitWait(ExplicitWaitFactory.java:41)
-	at com.product001.pageobjects.BasePage.doClick(BasePage.java:37)
-	at com.product001.pageobjects.MaterialsPage.materialEarlyStart(MaterialsPage.java:541)
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialEarlyStart(MaterialsPageTest.java:466)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1837984571", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1837984571'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //div[contains(@class,&apos;min-w-0 pl-1 items-center flex&apos;)] (tried for 10 second(s) with 500 milliseconds interval)
-Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
-Driver info: org.openqa.selenium.chrome.ChromeDriver
-Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 136.0.7103.48, chrome: {chromedriverVersion: 136.0.7103.49 (031848bc6ad0..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60859}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60859/devtoo..., se:cdpVersion: 136.0.7103.48, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
-Session ID: 4eb979a832fe370205e31c140a1109bd
-	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at com.product001.Factories.ExplicitWaitFactory.performExplicitWait(ExplicitWaitFactory.java:41)
-	at com.product001.pageobjects.BasePage.doClick(BasePage.java:37)
-	at com.product001.pageobjects.MaterialsPage.materialEarlyStart(MaterialsPage.java:541)
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialEarlyStart(MaterialsPageTest.java:466)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-</pre></div></td>
-<td>23</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
-<tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments()'><b>verifySubmittalAttachments</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal attachment<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
-<td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //span[@aria-label=&apos;delete&apos;] (tried for 20 second(s) with 2000 milliseconds interval)
-Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
-Driver info: driver.version: unknown
-	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at com.product001.Factories.FluentWaitFactory.performFluentWaitForClick(FluentWaitFactory.java:45)
-	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:44)
-	at com.product001.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:662)
-	at com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:535)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1845158099", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1845158099'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for element to be clickable: By.xpath: //span[@aria-label=&apos;delete&apos;] (tried for 20 second(s) with 2000 milliseconds interval)
-Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
-System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
-Driver info: driver.version: unknown
-	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
-	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
-	at com.product001.Factories.FluentWaitFactory.performFluentWaitForClick(FluentWaitFactory.java:45)
-	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:44)
-	at com.product001.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:662)
-	at com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:535)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-</pre></div></td>
-<td>38</td>
-<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<td>4</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
 <tr>
 <td title='com.product001.testcases.MaterialsPageTest.verifyMaterialImport()'><b>verifyMaterialImport</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td><div><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //div[@class=&apos;w-18 font-semibold&apos;][contains(text(),&apos;Materials Added&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
@@ -293,13 +266,13 @@ Driver info: driver.version: unknown
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
 	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
 	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
-	at com.product001.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:583)
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:498)
+	at com.product001.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:605)
+	at com.product001.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:500)
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1570)
-... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1996125124", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1996125124'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //div[@class=&apos;w-18 font-semibold&apos;][contains(text(),&apos;Materials Added&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1254685044", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1254685044'><pre>org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.xpath: //div[@class=&apos;w-18 font-semibold&apos;][contains(text(),&apos;Materials Added&apos;)] (tried for 20 second(s) with 2000 milliseconds interval)
 Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
 System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;22.0.2&apos;
 Driver info: driver.version: unknown
@@ -307,8 +280,8 @@ Driver info: driver.version: unknown
 	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
 	at com.product001.Factories.FluentWaitFactory.performFluentWaitForVisibility(FluentWaitFactory.java:30)
 	at com.product001.pageobjects.BasePage.checkFluentVisibilty(BasePage.java:158)
-	at com.product001.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:583)
-	at com.product001.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:498)
+	at com.product001.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:605)
+	at com.product001.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:500)
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
 	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
@@ -332,40 +305,395 @@ Driver info: driver.version: unknown
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMStatusFilter()'><b>verifyMStatusFilter</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify filter of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMStatusFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.LoginPageTest.verifyEmailFieldVisibility()'><b>verifyEmailFieldVisibility</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify the presence of email field<br>Parameters: {Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>12</td>
+<td>0</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDurationsLanding()'><b>verifySBulkEditDurationsLanding</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the landing on Bulk edit Duration page on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat()'><b>verifyInlineEditMaterialFloat</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material Float<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>26</td>
 <td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMIDSort()'><b>verifyMIDSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material ID column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMIDSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.ProjectPageTest.verifyProjectsLinkPresence()'><b>verifyProjectsLinkPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Projects link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySStatusSort()'><b>verifySStatusSort</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySStatusSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
 <td>8</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle()'><b>verifyInlineEditMaterialTitle</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material title<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditSubmittalRC()'><b>verifySBulkEditSubmittalRC</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of RC for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditSubmittalRC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>19</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<td>27</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMViewSelection()'><b>verifyMViewSelection</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify saving view on Material log page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMViewSelection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySViewSelection()'><b>verifySViewSelection</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify saving view on submittals log page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySViewSelection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>18</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<td>14</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMStatusSort()'><b>verifyMStatusSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMStatusSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.LoginPageTest.loginTestWithValidCredentials()'><b>loginTestWithValidCredentials</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify Login with valid credentials<br>Parameters: {Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>9</td>
-<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<td>5</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMnextDeadlineSort()'><b>verifyMnextDeadlineSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material Next deadline column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMnextDeadlineSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditResponsibleContractor()'><b>verifyMBulkEditResponsibleContractor</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Responsible contractor<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
 <td>25</td>
 <td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
 <tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDMaterialsLinkPresence()'><b>verifyDMaterialsLinkPresence</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify the presence of Materials link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>5</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle()'><b>verifyInlineEditMaterialTitle</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material title<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifyAddProjectBtnPresence()'><b>verifyAddProjectBtnPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Add Project button<br>Parameters: {Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditQuantity()'><b>verifyMBulkEditQuantity</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Quantity and Unit<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditQuantity, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>28</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditSpecifications()'><b>verifySBulkEditSpecifications</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal specification for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>30</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg()'><b>verifyForgotPasswordSuccessMsg</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with valid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>2</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMaterialEarlyStart()'><b>verifyMaterialEarlyStart</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material early start functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialEarlyStart, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>26</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMIDSort()'><b>verifyMIDSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material ID column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMIDSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
 <td title='com.product001.testcases.MaterialsPageTest.verifyMaterialDetailsGIspecSection()'><b>verifyMaterialDetailsGIspecSection</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the update of Material spec section from materials details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialDetailsGIspecSection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>22</td>
+<td>16</td>
 <td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditAssignee()'><b>verifyMBulkEditAssignee</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Assignee<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditAssignee, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>25</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyForgotPasswordVisibilty()'><b>verifyForgotPasswordVisibilty</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify the presence of Forgot password link<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>0</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalPrepDuration()'><b>verifySBulkEditForSubmittalPrepDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Prep Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditType()'><b>verifySBulkEditType</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal type for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditType, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditDurationsLanding()'><b>verifyMBulkEditDurationsLanding</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the landing on Bulk edit Duration page on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditDurationForCompletedMaterial()'><b>verifyMBulkEditDurationForCompletedMaterial</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify bulk Duration update is unavailable for Completed materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditDurationForCompletedMaterial, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgB()'><b>verifyForgotPasswordErrorMsgB</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with invalid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordErrorMsgB, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditForMaterialPrepDuration()'><b>verifyMBulkEditForMaterialPrepDuration</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Material Prep Duration for materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditForMaterialPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>29</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMStatusFilter()'><b>verifyMStatusFilter</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify filter of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMStatusFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifyProjectPresence()'><b>verifyProjectPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify if the project is listed<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyProjectPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySIDSort()'><b>verifySIDSort</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal ID column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySIDSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMnextDeadlineSort()'><b>verifyMnextDeadlineSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material Next deadline column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMnextDeadlineSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>20</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDurationsPresence()'><b>verifySBulkEditDurationsPresence</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit duration button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySnextDeadlineSort()'><b>verifySnextDeadlineSort</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal Next deadline column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySnextDeadlineSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>15</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySStatusFilter()'><b>verifySStatusFilter</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify filter of Submittal status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySStatusFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>12</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyPasswordFieldVisibility()'><b>verifyPasswordFieldVisibility</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify the presence of password field<br>Parameters: {Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>0</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditGC()'><b>verifySBulkEditGC</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of GC reviewer for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>26</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDSubmittalsPageNavigation()'><b>verifyDSubmittalsPageNavigation</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify user landed on Submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForCompletedSubmittals()'><b>verifySBulkEditForCompletedSubmittals</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify bulk update is unavailable for Completed submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForCompletedSubmittals, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>19</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalFloatDuration()'><b>verifySBulkEditForSubmittalFloatDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Float Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>28</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDMaterialsPageNavigation()'><b>verifyDMaterialsPageNavigation</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify user landed on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDMaterialsPageNavigation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>6</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalDetailsGInumber()'><b>verifySubmittalDetailsGInumber</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the update of Submittal number from submittal details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalDetailsGInumber, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>21</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditForMaterialFloatDuration()'><b>verifyMBulkEditForMaterialFloatDuration</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Material Float Duration for materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditForMaterialFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>28</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMViewSelection()'><b>verifyMViewSelection</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify saving view on Material log page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMViewSelection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>14</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.loginTestWithInvalidPassword()'><b>loginTestWithInvalidPassword</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify Login with invalid password<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditDetailsLanding()'><b>verifyMBulkEditDetailsLanding</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the landing on Bulk edit details page on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifySettingsLinkPresence()'><b>verifySettingsLinkPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Settings link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDReportsLinkPresence()'><b>verifyDReportsLinkPresence</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify the presence of Reports link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>5</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditSubmitter()'><b>verifySBulkEditSubmitter</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submitter for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditSubmitter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifyDateBlockWhenWorkflowNotStarted()'><b>verifyDateBlockWhenWorkflowNotStarted</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal date block<br>Parameters: {Project Name=UIAutomation_Project_DateBlock, TestName=verifyDateBlockWhenWorkflowNotStarted, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>18</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifyProjectSearchPresence()'><b>verifyProjectSearchPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Search on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifyNewSubmittalCreation()'><b>verifyNewSubmittalCreation</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify new Submittal creation functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyNewSubmittalCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>19</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditDetailsPresence()'><b>verifyMBulkEditDetailsPresence</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit details button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>14</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDSchedulesLinkPresence()'><b>verifyDSchedulesLinkPresence</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify the presence of Schedules link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>5</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDesignReviewer()'><b>verifySBulkEditDesignReviewer</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Design reviewer for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalDetailsGIspecSection()'><b>verifySubmittalDetailsGIspecSection</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the update of Submittal spec section from submittal details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalDetailsGIspecSection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditGC()'><b>verifyMBulkEditGC</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials GC<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>28</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalExport()'><b>verifySubmittalExport</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal export functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalExport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>10</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifyInlineEditSubmittalTitle()'><b>verifyInlineEditSubmittalTitle</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify inline edit of Submittal title<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditSubmittalTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>19</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMaterialExport()'><b>verifyMaterialExport</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material export functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialExport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditDurationsPresence()'><b>verifyMBulkEditDurationsPresence</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit duration button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>14</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditMaterialTemplate()'><b>verifyMBulkEditMaterialTemplate</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Template<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditMaterialTemplate, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>27</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalGCDuration()'><b>verifySBulkEditForSubmittalGCDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal GC Review Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>26</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyForgotPasswordErrorMsgA()'><b>verifyForgotPasswordErrorMsgA</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with invalid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordErrorMsgA, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>4</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifyInlineEditSubmittalFloat()'><b>verifyInlineEditSubmittalFloat</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify inline edit of Submittal Float<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditSubmittalFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>19</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.loginTestWithInvalidUsername()'><b>loginTestWithInvalidUsername</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify Login with invalid username<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDSettingsLinkPresence()'><b>verifyDSettingsLinkPresence</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify the presence of Settings link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>5</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyNewMaterialCreation()'><b>verifyNewMaterialCreation</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify new Material creation functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>29</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.DashboardPageTest.verifyDSubmittalsLinkPresence()'><b>verifyDSubmittalsLinkPresence</b><br>Test class: com.product001.testcases.DashboardPageTest<br>Test method: To verify the presence of Submittals link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>5</td>
+<td>com.product001.testcases.DashboardPageTest@194fad1</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDetailsLanding()'><b>verifySBulkEditDetailsLanding</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the landing on Bulk edit details page on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditPresence()'><b>verifySBulkEditPresence</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>13</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditSpecifications()'><b>verifyMBulkEditSpecifications</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials specification<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>29</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyLoginPageTitle()'><b>verifyLoginPageTitle</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify login page title<br>Parameters: {Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>0</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDetailsPresence()'><b>verifySBulkEditDetailsPresence</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit details button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>15</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMStatusSort()'><b>verifyMStatusSort</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMStatusSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>7</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.LoginPageTest.verifyLoginButtonVisibility()'><b>verifyLoginButtonVisibility</b><br>Test class: com.product001.testcases.LoginPageTest<br>Test method: To verify the presence of Login button<br>Parameters: {Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>0</td>
+<td>com.product001.testcases.LoginPageTest@73eb439a</td></tr>
+<tr>
+<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDurationForCompletedSubmittal()'><b>verifySBulkEditDurationForCompletedSubmittal</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify bulk Duration update is unavailable for Completed submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDurationForCompletedSubmittal, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.SubmittalsPageTest@26abb146</td></tr>
+<tr>
+<td title='com.product001.testcases.MaterialsPageTest.verifyMBulkEditPresence()'><b>verifyMBulkEditPresence</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>13</td>
+<td>com.product001.testcases.MaterialsPageTest@72c8e7b</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifyCompaniesLinkPresence()'><b>verifyCompaniesLinkPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Companies link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
+<tr>
+<td title='com.product001.testcases.ProjectPageTest.verifyUsersLinkPresence()'><b>verifyUsersLinkPresence</b><br>Test class: com.product001.testcases.ProjectPageTest<br>Test method: To verify the presence of Users link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>3</td>
+<td>com.product001.testcases.ProjectPageTest@f1da57d</td></tr>
 </table><p>
 </body>
 </html>

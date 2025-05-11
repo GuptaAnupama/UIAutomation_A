@@ -27,4 +27,6 @@ public final class ScreenshotUtils {
 		return ((TakesScreenshot)DriverManager.getDriver()).getScreenshotAs(OutputType.BASE64);
 	}
 
+
+
 }

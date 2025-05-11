@@ -15,14 +15,13 @@ public final class LoginPage extends BasePage {
 	private final By forgetPassword = By.linkText("Forgot password?");
 	private final By loginLabel = By.xpath("//h3[contains(text(),'Login')]");
 	private final By unSignedUserErrMsgB = By.xpath("//*[contains(text(),'User does not exist')]");
-	private final By unSignedUserErrMsgA = By.xpath("//*[contains(text(),'User not signed up. Please setup account using the link sent to your email')]");
-	private final By successEmailMsg = By.xpath("//*[contains(text(),'An email with a link to reset your password, has b')]");
+	private final By unSignedUserErrMsgA = By.xpath("//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]");
+	private final By successEmailMsg = By.xpath("//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]");
 	private final By subscrptionSearch = By.xpath("//span[@title='Integration']");
 	private final By subscriptionDropdwn = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By continueButton = By.xpath("//*[contains(text(),'Continue')]");
 	private final By invalidUsername = By.xpath("//div[@class='ant-modal-confirm-content']");
-	private final By invalidPassword = By.xpath("//div[@class='ant-modal-confirm-content']");
-	
+	private final By okButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]");
 	
 	
 //============================================= PAGE METHODS ===========================================// 
@@ -35,47 +34,47 @@ public final class LoginPage extends BasePage {
 	
 	public LoginPage enterPassword(String password) throws InterruptedException {
 		doInput(textboxPassword, DecodeUtils.getDecodedString(password), WaitStrategy.PRESENCE, "Password");
-		//doInput(textboxPassword, password, WaitStrategy.PRESENCE, "Password");
 		return this;
 	}
 	
 	public LoginPage clickLoginBtn() throws InterruptedException {
-		doClick(buttonLogin, WaitStrategy.CLICKABLE, "Login Button");
-		Thread.sleep(2000);
+		doFluentClick(buttonLogin, "Login Button");
 		return this;
 	}
 	
 	public boolean checkEmailPresence() throws InterruptedException {
-		checkPresence(textboxUsername, WaitStrategy.VISIBLE, "Email field");
-		return true;
+		boolean b = checkFluentVisibilty(textboxUsername,"Email field");
+		return b;
 		
 	}
 	
 	public boolean checkPasswordPresence() throws InterruptedException {
-		checkPresence(forgetPassword, WaitStrategy.VISIBLE, "Password field");
-		return true;
+		boolean b = checkFluentVisibilty(forgetPassword,"Password field");
+		return b;
 	}
 	
 	
 	public boolean checkLoginButtonPresence() throws InterruptedException {
-		checkPresence(buttonLogin, WaitStrategy.VISIBLE, "Login Button");
-		return true;
+		boolean b = checkFluentVisibilty(buttonLogin,"Login Button");
+		return b;
 	}
 	
 	
 	public boolean checkForgotPasswordPresence() throws InterruptedException {
 		checkPresence(forgetPassword, WaitStrategy.VISIBLE, "ForgotPassword Link");
-		return true;
+		boolean b = checkFluentVisibilty(forgetPassword,"ForgotPassword Link");
+		return b;
 	}
 	
 	public LoginPage clickForgotPasswordLink() {
-		doClick(forgetPassword, WaitStrategy.CLICKABLE, "ForgotPassword Link");
+		checkFluentVisibilty(forgetPassword,"ForgotPassword Link");
+		doFluentClick(forgetPassword, "ForgotPassword Link");
 		return this;
 	}
 	
 	public void clickContinueBtn() throws InterruptedException {
-		doClick(continueButton, WaitStrategy.CLICKABLE, "Continue Button");
-		Thread.sleep(1000);
+		checkFluentVisibilty(continueButton,"Continue Button");
+		doFluentClick(continueButton, "Continue Button");
 	}
 	
 	public LoginPage clickSubscriptionDropdwn(String subscription) throws InterruptedException {
@@ -90,16 +89,19 @@ public final class LoginPage extends BasePage {
 	
 		
 	public String errorMsgUserNotSigned() throws InterruptedException {
+		checkFluentVisibilty(unSignedUserErrMsgA,"Message");
 		return fetchText(unSignedUserErrMsgA, WaitStrategy.VISIBLE, "Error Message - User not signed up");
 	}
 	
 	
 	public String errorMsgUserNotExist() throws InterruptedException {
+		checkFluentVisibilty(unSignedUserErrMsgB,"Message");
 		return fetchText(unSignedUserErrMsgB, WaitStrategy.VISIBLE, "Error Message - User does not exists");
 	}
 	
 	
 	public String successMsg() throws InterruptedException {
+		checkFluentVisibilty(successEmailMsg,"Message");
 		return fetchText(successEmailMsg, WaitStrategy.VISIBLE, "An email with a link to reset your password, has been sent");
 	}
 	
@@ -109,13 +111,11 @@ public final class LoginPage extends BasePage {
 	}
 	
 	public String errorMsgInvalidUsername() throws InterruptedException {
+		checkFluentVisibilty(invalidUsername,"Message");
+		doFluentClick(okButton,"Ok button is clicked");
 		return fetchText(invalidUsername, WaitStrategy.VISIBLE, "Error Message - Invalid username");
 	}
 	
-	
-	public String errorMsgInvalidPassword() throws InterruptedException {
-		return fetchText(invalidPassword, WaitStrategy.VISIBLE, "Error Message - Invalid Password");
-	}
 	
 	
 }
