@@ -3,12 +3,17 @@ package com.product001.Utils;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.CellValue;
 import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFFormulaEvaluator;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -78,11 +83,12 @@ public final class ExcelUtils {
 		try(FileInputStream fis = new FileInputStream(FrameworkConstants.getDateBlockExcelPath());
 				XSSFWorkbook workbook = new XSSFWorkbook(fis);) {
 				XSSFCell cell = workbook.getSheet(sheetName).getRow(rowNum).getCell(cellNum);
-				
+
 				XSSFFormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
 				DataFormatter df = new DataFormatter();
 				
-				value = df.formatCellValue(cell, evaluator);
+				value = df.formatCellValue(cell,evaluator).replace("/", "-");
+
 			} 
 		catch (FileNotFoundException e) {
 			throw new InvalidExcelPathException("Test data Excel file not found!!!!");
@@ -94,4 +100,40 @@ public final class ExcelUtils {
 	}
 
 
+	public static String getExcelCachedValue(String sheetName, int rowNum, int cellNum) {
+		String dateStr = "";		
+		try(FileInputStream fis = new FileInputStream(FrameworkConstants.getDateBlockExcelPath());
+				XSSFWorkbook workbook = new XSSFWorkbook(fis);) {
+				XSSFCell cell = workbook.getSheet(sheetName).getRow(rowNum).getCell(cellNum);
+				
+				/*if(cell.getCellType()==CellType.FORMULA) {
+					switch(cell.getCachedFormulaResultType()) {
+					case STRING: value=cell.getStringCellValue();
+					default:value="unsupported result type";
+						break;
+					}
+				}*/
+				
+				if (cell != null && cell.getCellType() == CellType.FORMULA) {
+	                if (cell.getCachedFormulaResultType() == CellType.NUMERIC && DateUtil.isCellDateFormatted(cell)) {
+	                    Date date = cell.getDateCellValue();  
+	                    SimpleDateFormat sdf = new SimpleDateFormat("MM-dd-yyyy");
+	                    dateStr = sdf.format(date);
+	                }
+	                else {
+	                	dateStr = String.valueOf((int) cell.getNumericCellValue());;
+	                	
+	                }
+				}
+		}
+		catch (FileNotFoundException e) {
+			throw new InvalidExcelPathException("Test data Excel file not found!!!!");
+			} 
+		catch (IOException e) {
+			throw new FrameworkExceptions("IO Excepton occured while reading test data excel file");
+			}		
+		return dateStr;
+	}
+
+	
 }

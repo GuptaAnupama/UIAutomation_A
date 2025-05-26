@@ -59,43 +59,43 @@ public final class ProjectPage extends BasePage  {
 	
 	
 	public boolean checkUserMenuPresence() throws InterruptedException {
-		checkPresence(usersMenu, WaitStrategy.CLICKABLE, "User menu is present");
+		checkFluentElementDisplay(usersMenu, "User menu is present");
 		return true;
 	}
 	
 	public boolean checkCompaniesMenuPresence() throws InterruptedException {
-		checkPresence(companiesMenu, WaitStrategy.CLICKABLE, "Companies menu is present");
+		checkFluentElementDisplay(companiesMenu, "Companies menu is present");
 		return true;
 	}
 	
 	public boolean checkProjectMenuPresence() throws InterruptedException {
-		checkPresence(projectsMenu, WaitStrategy.CLICKABLE, "Projects menu is present");
+		checkFluentElementDisplay(projectsMenu, "Projects menu is present");
 		return true;
 	}
 	
 	public boolean checkSettingsMenuPresence() throws InterruptedException {
-		checkPresence(settingsMenu, WaitStrategy.CLICKABLE, "Settings menu is present");
+		checkFluentElementDisplay(settingsMenu, "Settings menu is present");
 		return true;
 	}
 	
 	public boolean checkProjectSearchPresence() throws InterruptedException {
-		checkPresence(searchProjects, WaitStrategy.CLICKABLE, "Project Search is present");
+		checkFluentElementDisplay(searchProjects, "Project Search is present");
 		return true;
 	}
 	
 	public boolean checkAddProjectBtnPresence() throws InterruptedException {
-		checkPresence(addProjectButton, WaitStrategy.CLICKABLE, "Add Project button is present");
+		checkFluentElementDisplay(addProjectButton, "Add Project button is present");
 		return true;
 	}
 	
 	public String performNewProjectSearch() throws InterruptedException {
-		doInput(searchProjects, nameOfProject, WaitStrategy.VISIBLE, "Search");
+		doInputWithClear(searchProjects, nameOfProject, WaitStrategy.VISIBLE, "Search");
 		doSelectFromDropdownList(listOfProjects, nameOfProject, WaitStrategy.VISIBLE,"Project is present");
 		return nameOfProject;
 	}
 	
 	public String performExistingProjectSearch(String project) throws InterruptedException {
-		doSelectFromMultipleLinks(listOfProjects, project, WaitStrategy.CLICKABLE,"Project is present");
+		doSelectFromDropdownWithBreak(listOfProjects, project, WaitStrategy.CLICKABLE,"Project is present");
 		return project;
 	}
 	
@@ -103,36 +103,36 @@ public final class ProjectPage extends BasePage  {
 	public String createProject(String submittalMode) throws InterruptedException {
 		Thread.sleep(2000);
 		doFluentClick(addProjectButton, "Add project button is clicked");
-		doInput(projectName, nameOfProject, WaitStrategy.CLICKABLE, "Project Number");
-		doInput(projectDetails, "Test Project", WaitStrategy.CLICKABLE, "Project Details");	
+		doInputWithClear(projectName, nameOfProject, WaitStrategy.CLICKABLE, "Project Number");
+		doInputWithClear(projectDetails, "Test Project", WaitStrategy.CLICKABLE, "Project Details");	
 		doRandomInput(projectNumber, WaitStrategy.CLICKABLE, "Project Number");
 		doSelectFromDropdownList(managementMode,submittalMode,WaitStrategy.CLICKABLE,"Submittal Management Mode select");
 		doClick(timeZone, WaitStrategy.VISIBLE, "Time zone dropdown is clicked");
-		checkFluentVisibilty(timeZoneValue,"Add project button is visible");
+		checkFluentElementDisplay(timeZoneValue,"Add project button is visible");
 		doSelectFromDropdownList(timeZoneValue,"Alaska Time",WaitStrategy.CLICKABLE,"Time zone value is selected");
 		doFluentClick(createProjectButton, "Create Project button");
-		checkFluentVisibilty(inviteUserButton,"Add project button is visible");
+		checkFluentElementDisplay(inviteUserButton,"Add project button is visible");
 		return nameOfProject;		
 	}
 	
 	public String deleteProject(String projectName) throws InterruptedException {
-		checkFluentVisibilty(addProjectButton,"Add project button is visible");
-		doInput(searchProjects, projectName, WaitStrategy.CLICKABLE, "Search Project");
+		checkFluentElementDisplay(addProjectButton,"Add project button is visible");
+		doInputWithClear(searchProjects, projectName, WaitStrategy.CLICKABLE, "Search Project");
 		doClick(deleteProjectIcon, WaitStrategy.CLICKABLE, "Create Project button");
 		doClick(deleteProjectButton, WaitStrategy.CLICKABLE, "Create Project button");
-		checkFluentVisibilty(projectDeleteMessage,"Project Delete message is visible");
+		checkFluentElementDisplay(projectDeleteMessage,"Project Delete message is visible");
 		return fetchText(projectDeleteMessage, WaitStrategy.PRESENCE, "Project Name");		
 	}
 		
 	public ProjectPage clickOnLoggedinUserIcon() {
 		doFluentClick(userIcon,"User Icon");
-		checkFluentVisibilty(logout,"Logout is visible");
+		checkFluentElementDisplay(logout,"Logout is visible");
 		return this;
 	}
 
 	public LoginPage clickOnLogout() throws InterruptedException {
 		doFluentClick(logout, "Logout Button");
-		checkFluentVisibilty(loginLabel,"Label is visible");
+		checkFluentElementDisplay(loginLabel,"Label is visible");
 		return new LoginPage();
 	}
 
@@ -144,35 +144,35 @@ public final class ProjectPage extends BasePage  {
 	public String addACCIntegration() throws InterruptedException {
 		doFluentClick(settingsMenu, "Under Settings, Integration tab is clicked");
 		doFluentClick(integrationsTab, "Under Settings, Integration tab is clicked");
-		checkFluentVisibilty(addIntegrationButton, "Add Integration button is visible");
+		checkFluentElementDisplay(addIntegrationButton, "Add Integration button is visible");
 		doFluentClick(addIntegrationButton, "Under Settings, Integration tab is clicked");
-		doInput(integrationName, "ACC Integration", WaitStrategy.CLICKABLE, "Integration name is entered");
+		doInputWithClear(integrationName, "ACC Integration", WaitStrategy.CLICKABLE, "Integration name is entered");
 		doClick(sourceApplicationDropdown, WaitStrategy.CLICKABLE, "Source application dropdown is clicked");
 		doFluentClick(accSourceIntegration, "ACC integration is clicked");
 		doFluentClick(accAPIintegrationMethod, "API based is clicked");
 		doFluentClick(nextButton, "Next button is clicked");
 		Thread.sleep(5000);
 		switchWindowHandle(1);
-		checkFluentVisibilty(accUsername, "ACC username field is visible");
-		doInput(accUsername, "anupama@constructiviq.com", WaitStrategy.CLICKABLE, "ACC username is entered");
+		checkFluentElementDisplay(accUsername, "ACC username field is visible");
+		doInputWithClear(accUsername, "anupama@constructiviq.com", WaitStrategy.CLICKABLE, "ACC username is entered");
 		Thread.sleep(1000);
 		doFluentClick(accNextButton, "Next button is clicked");
-		doInput(accPassword, "Test@12345678", WaitStrategy.CLICKABLE, "ACC password is entered");
+		doInputWithClear(accPassword, "Test@12345678", WaitStrategy.CLICKABLE, "ACC password is entered");
 		doFluentClick(accSignInButton, "SignIn button is clicked");
-		checkFluentVisibilty(accAllowButton, "ACC allow button is visible");
+		checkFluentElementDisplay(accAllowButton, "ACC allow button is visible");
 		doFluentClick(accAllowButton, "Allow button is clicked");
 		Thread.sleep(2000);
 		switchWindowHandle(0);
-		checkFluentVisibilty(accAccountNameLabel, "ACC account name field is visible");
-		doInput(accAccountName, "Constructiviq", WaitStrategy.CLICKABLE, "ACC account name is entered");
-		doEnter(accAccountName, WaitStrategy.CLICKABLE, "ACC account name is added");
+		checkFluentElementDisplay(accAccountNameLabel, "ACC account name field is visible");
+		doInputWithClear(accAccountName, "Constructiviq", WaitStrategy.CLICKABLE, "ACC account name is entered");
+		doPressEnterKey(accAccountName, WaitStrategy.CLICKABLE, "ACC account name is added");
 		Thread.sleep(2000);
-		doInput(accProjectName, "Blue Ridge Conclave", WaitStrategy.CLICKABLE, "ACC project name is entered");
-		doEnter(accProjectName, WaitStrategy.CLICKABLE, "ACC project name is added");
-		doInput(accNotificationRecipient, "ragini@constructiviq.com", WaitStrategy.CLICKABLE, "ACC project name is entered");
+		doInputWithClear(accProjectName, "Blue Ridge Conclave", WaitStrategy.CLICKABLE, "ACC project name is entered");
+		doPressEnterKey(accProjectName, WaitStrategy.CLICKABLE, "ACC project name is added");
+		doInputWithClear(accNotificationRecipient, "ragini@constructiviq.com", WaitStrategy.CLICKABLE, "ACC project name is entered");
 		doFluentClick(accSaveButton, "Save button is clicked");
 		doFluentClick(accSaveButton, "Save button is clicked");
-		checkFluentVisibilty(accIntegrationSuccessMessage, "ACC allow button is visible");
+		checkFluentElementDisplay(accIntegrationSuccessMessage, "ACC allow button is visible");
 		return fetchText(accIntegrationSuccessMessage, WaitStrategy.PRESENCE, "Integration Name");			
 	}
 	

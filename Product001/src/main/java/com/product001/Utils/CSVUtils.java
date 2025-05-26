@@ -26,9 +26,7 @@ public final class CSVUtils {
 	
 	@SuppressWarnings("resource")
 	public static ArrayList<String> csvColumnReader(int column, String filepath, String delimiter) {
-	      
-		ArrayList<String> columnData = new ArrayList<String>();
-	      
+		ArrayList<String> columnData = new ArrayList<String>();	      
 	      try {
 	    	  BufferedReader bufferReader = new BufferedReader(new FileReader(filepath));
 	    	  String line;
@@ -45,7 +43,7 @@ public final class CSVUtils {
 				throw new InvalidExcelPathException("File not found!!!!");
 			} 
 	      catch (IOException e) {
-				throw new FrameworkExceptions("IO Excepton occured while reading file");
+				throw new FrameworkExceptions("IO Exception occured while reading file");
 	      }
 	      
 	      return columnData;

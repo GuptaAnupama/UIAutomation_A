@@ -1,6 +1,7 @@
 package com.product001.pageobjects;
 
 import java.awt.AWTException;
+import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.time.LocalDate;
@@ -41,11 +42,12 @@ public final class MaterialsPage extends BasePage   {
 	private final By mBulkEditDurationButton = By.xpath("//span[contains(text(),'Bulk Edit Durations')]");
 	private final By mBulkEditDetailsTitle = By.xpath("//div[@class='ant-modal-title']");
 	private final By materialStatus = By.xpath("//div[@col-id='status']//child::span[@class='ag-cell-value']");
-	private final By materialCheckbox = By.xpath("//input[contains(@aria-label,'Press Space')][@type='checkbox']");
-	private final By allMaterialCheckbox = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]//preceding::input[@type='checkbox']");
+	private final By materialCheckbox = By.xpath("//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']");
+	private final By allMaterialCheckbox = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]//preceding::div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']");
 	private final By nextDeadlineDates = By.xpath("//div[@col-id='next_planned_deadline']//div[contains(@class,'truncated-text-container truncate max-w-full w-full')]");
 	private final By editMaterialName = By.xpath("//span[@class='anticon anticon-edit cell-edit-icon px-1']");
 	private final By updateMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']//span[2]");
+	
 	private final By inlineEditMaterialName = By.xpath("//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]");
 	private final By materialFloatColumn = By.xpath("//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By editMaterialFloat = By.xpath("//div[@col-id='planned_float']//span[@class='anticon anticon-edit cell-edit-icon']");
@@ -65,12 +67,18 @@ public final class MaterialsPage extends BasePage   {
 	private final By successNotification = By.xpath("//span[@class='notification-title']");
 	private final By notificationClose = By.xpath("//span[@aria-label='close']");
 	
-	private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
-	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");	
-	private final By columnCheckboxes = By.xpath("//div[contains(@class,'ag-column-select-checkbox')]//child::input[contains(@class,'ag-checkbox-input')]");
-	private final By colHeaderCheckbox = By.xpath("//div[@ref='eSelect']//input");
-	private final By allColumnSelect = By.xpath("//input[@aria-label='Toggle Select All Columns']");
+	//private final By allMaterialCheckbox = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]//preceding::input[@type='checkbox']");
+	//private final By searchColumnsButton = By.xpath("//button[@class='ag-side-button-button']");
+	//private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");
+	//private final By columnCheckboxes = By.xpath("//div[contains(@class,'ag-column-select-checkbox')]//child::input[contains(@class,'ag-checkbox-input')]");
+	//private final By colHeaderCheckbox = By.xpath("//div[@ref='eSelect']//input");
+	//private final By allColumnSelect = By.xpath("//input[@aria-label='Toggle Select All Columns']");
 	
+	private final By searchColumnsButton = By.xpath("//div[@class='ag-side-button-icon-wrapper'][@data-ref='eIconWrapper']");	
+	private final By searchColumnCheckboxes = By.xpath("//div[@data-ref='eFilterTextField']//input[@placeholder='Search...']");	
+	private final By columnCheckboxes = By.xpath("//div[@role='treeitem']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']");
+	private final By colHeaderCheckbox = By.xpath("//div[@role='treeitem']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']");
+	private final By allColumnSelect = By.xpath("//div[@data-ref='primaryColsHeaderPanel']//div[contains(@class,'ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper')]");
 	private final By materialId = By.xpath("//a[@class='gridIdLink']");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
 	private final By materialSpecification = By.xpath("//div[contains(@class,'grow truncate  items-center')]");
@@ -152,7 +160,7 @@ public final class MaterialsPage extends BasePage   {
 	
 	
 	public boolean checkMaterialSearchBoxPresence() throws InterruptedException {
-		checkPresence(materialSearch, WaitStrategy.VISIBLE, "Material is present");
+		checkElementDisplay(materialSearch, WaitStrategy.VISIBLE, "Material is present");
 		return true;
 	}
 	
@@ -163,24 +171,24 @@ public final class MaterialsPage extends BasePage   {
 	
 	public void clickMaterialsMenu() throws InterruptedException {
 		doClick(materialsLink, WaitStrategy.CLICKABLE, "Bulk Edit button is clicked");
-		checkFluentVisibilty(createMaterialButton, "Create material button is visible");
+		checkFluentElementDisplay(createMaterialButton, "Create material button is visible");
 	}
 	public boolean mBulkEditButtonPresence() {
-		checkPresence(mBulkEditButton, WaitStrategy.VISIBLE, "Bulk Edit button is present");
+		checkElementDisplay(mBulkEditButton, WaitStrategy.VISIBLE, "Bulk Edit button is present");
 		return true;	
 	}
 	
 	public boolean mBulkEditDetailsButtonPresence() throws InterruptedException {
 		doClick(mBulkEditButton, WaitStrategy.CLICKABLE, "Click Edit button");
 		Thread.sleep(1000);
-		checkPresence(mBulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit details button is present");
+		checkElementDisplay(mBulkEditDetailsButton, WaitStrategy.VISIBLE, "Bulk Edit details button is present");
 		return true;	
 	}
 	
 	public boolean mBulkEditDurationsButtonPresence() throws InterruptedException {
 		doClick(mBulkEditButton, WaitStrategy.CLICKABLE, "Click Edit button");
 		Thread.sleep(1000);
-		checkPresence(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Durations button is present");
+		checkElementDisplay(mBulkEditDurationButton, WaitStrategy.VISIBLE, "Bulk Edit Durations button is present");
 		return true;	
 	}
 	
@@ -203,6 +211,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public void selectMaterialGridColumn(String columnName) throws InterruptedException {
+		checkFluentElementDisplay(searchColumnsButton, "Column button is visible");
 		doFluentClick(searchColumnsButton, "Column button is clicked");
 		Thread.sleep(1000);
 		WebElement allcheckbox = DriverManager.getDriver().findElement(allColumnSelect);
@@ -210,7 +219,7 @@ public final class MaterialsPage extends BasePage   {
 				allcheckbox.click();
 			}
 		
-		doInput(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
+		doInputWithClear(searchColumnCheckboxes, columnName, WaitStrategy.VISIBLE, "Column name searched");
 		Thread.sleep(1000);
 		WebElement checkbox = DriverManager.getDriver().findElement(columnCheckboxes);
 			if(!(checkbox.isSelected())) {
@@ -241,11 +250,11 @@ public final class MaterialsPage extends BasePage   {
 	public void bulkEditMaterialQuantity(String quantity, String unit ) throws InterruptedException {
 		doClear(bulkEditQuantity,WaitStrategy.VISIBLE, "Quantity field is cleared");
 		Thread.sleep(1000);
-		doInputValue(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
+		doInputWithoutClear(bulkEditQuantity, quantity, WaitStrategy.VISIBLE, "Material Quantity Entered");
 		doClick(bulkEditQuantityUnit,WaitStrategy.VISIBLE, "Quantity Field is clicked");
-		doSelectFromMultipleLinks(quantityUnitList,unit, WaitStrategy.VISIBLE, "Quantity unit is selected");
+		doSelectFromDropdownWithBreak(quantityUnitList,unit, WaitStrategy.VISIBLE, "Quantity unit is selected");
 		Thread.sleep(1000);
-		doMove(applyButton, WaitStrategy.VISIBLE);
+		doMovetoElement(applyButton, WaitStrategy.VISIBLE);
 		doClick(applyButton,WaitStrategy.VISIBLE, "Apply is clicked");
 		Thread.sleep(1000);
 		pageRefresh();
@@ -364,7 +373,7 @@ public final class MaterialsPage extends BasePage   {
 	public boolean checkMaterialTemplatePresence() throws InterruptedException {		
 		boolean flag;
 		try {
-			checkPresence(materialTemplateLabel, WaitStrategy.VISIBLE, "Element is Present");
+			checkElementDisplay(materialTemplateLabel, WaitStrategy.VISIBLE, "Element is Present");
 			flag = false;
 			} 
 		catch (NoSuchElementException e) {
@@ -386,7 +395,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(durationArrow, WaitStrategy.VISIBLE, "Arrow is clicked");
 		doClick(materialOrderEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
 		Thread.sleep(1000);
-		doInput(materialOrderBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
+		doInputWithClear(materialOrderBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
 		doClick(materialOrderCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
 		Thread.sleep(1000);
 		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
@@ -405,7 +414,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(durationArrow, WaitStrategy.VISIBLE, "Arrow is clicked");
 		doClick(materialFloatEdit, WaitStrategy.VISIBLE, "Edit Button is clicked");
 		Thread.sleep(1000);
-		doInput(materialFloatBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
+		doInputWithClear(materialFloatBox, prep, WaitStrategy.VISIBLE, "Order duration value entered");
 		doClick(materialFloatCheck, WaitStrategy.VISIBLE, "Check Button is clicked");
 		Thread.sleep(1000);
 		doClick(durationSaveButton, WaitStrategy.VISIBLE, "Save Button is clicked");
@@ -421,36 +430,38 @@ public final class MaterialsPage extends BasePage   {
 	
 	public void filterForStatusClosed() throws InterruptedException {
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
-		checkFluentVisibilty(statusFilterIcon,"Filter icon is visible");
+		checkFluentElementDisplay(statusFilterIcon,"Filter icon is visible");
 		doFluentClick(statusFilterIcon, "Status filter is clicked");
 		doFluentClick(statusFilterAll, "Status filter is clicked");	
+		Thread.sleep(1000);
 		doFluentClick(statusFilterMaterialDelievered, "Status filter is clicked");
 		doFluentClick(statusFilterImg, "Status filter is clicked");
-		checkFluentVisibilty(filterButton, "Filter button is visible");
+		checkFluentElementDisplay(filterButton, "Filter button is visible");
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
 		doMouseHover(statusColumnLabel, WaitStrategy.VISIBLE);
-		checkFluentVisibilty(statusFilterIcon,"Filter icon is visible");
+		checkFluentElementDisplay(statusFilterIcon,"Filter icon is visible");
 		doFluentClick(statusFilterIcon, "Status filter is clicked");	
 		doFluentClick(statusFilterMaterialDelievered, "Status filter is clicked");
 		doFluentClick(statusFilterImg, "Status filter is clicked");
 	}
 	
 	public void clearFilter() throws InterruptedException {
-		Thread.sleep(1000);
+		checkFluentElementDisplay(filterButton,"Filter button is visible");
 		doFluentClick(filterButton, "Filter button is clicked");
+		checkFluentElementDisplay(filterClearButton,"Filter clear button is visible");
 		doFluentClick(filterClearButton, "Filter is cleared");
-		Thread.sleep(4000);
+		Thread.sleep(1000);
 	}
 	
 	public String viewSelection() throws InterruptedException {
-		checkFluentVisibilty(viewButton, "Search is visible");
+		checkFluentElementDisplay(viewButton, "Search is visible");
 		doFluentClick(viewButton, "View button is clicked");
 		doFluentClick(saveView, "Save view button is clicked");
-		doInput(viewName,"myView",WaitStrategy.VISIBLE, "View name is entered");
+		doInputWithClear(viewName,"myView",WaitStrategy.VISIBLE, "View name is entered");
 		doFluentClick(viewSave, "View name is saved");	
-		checkFluentVisibilty(viewSuccessMessage, "View success message");
+		checkFluentElementDisplay(viewSuccessMessage, "View success message");
 		return fetchText(viewSuccessMessage, WaitStrategy.VISIBLE, "View success message");		
 	}
 	
@@ -459,7 +470,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(viewButton, WaitStrategy.VISIBLE, "View button is clicked");
 		doClick(viewDelete, WaitStrategy.VISIBLE, "View delete button is clicked");
 		doClick(viewDeleteOk, WaitStrategy.VISIBLE, "View button is clicked");	
-		checkFluentVisibilty(viewRemoveMessage, "Removed view message");
+		checkFluentElementDisplay(viewRemoveMessage, "Removed view message");
 	}
 	
 	public void clickMaterialTitleColumn() throws InterruptedException {
@@ -489,24 +500,23 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String newMaterialCreation() throws InterruptedException {
-		checkFluentVisibilty(newMaterialButton, "New Material button is visible");
+		checkFluentElementDisplay(newMaterialButton, "New Material button is visible");
 		Thread.sleep(2000);
 		doFluentClick(newMaterialButton, "New Material button is clicked");
-		doInput(newMaterialTitle,materialTitle,WaitStrategy.VISIBLE, "Name is entered");
-		doInput(newMaterialDiscription,"Test new material",WaitStrategy.VISIBLE, "New Material description is entered");
+		doInputWithClear(newMaterialTitle,materialTitle,WaitStrategy.VISIBLE, "Name is entered");
+		doInputWithClear(newMaterialDiscription,"Test new material",WaitStrategy.VISIBLE, "New Material description is entered");
 		doScrollView(createMaterialButton,WaitStrategy.VISIBLE);
 		doClick(createMaterialButton,WaitStrategy.CLICKABLE, "Create Material button is clicked");
-		checkFluentVisibilty(successNotification, "Notification is visible");
+		checkFluentElementDisplay(successNotification, "Notification is visible");
 		doFluentClick(notificationClose, "Notification close is clicked");
-		pageRefresh();
-		
+		//pageRefresh();
 		return materialTitle;			
 	}
 	
 	public String searchMaterial(String material) throws InterruptedException {
 		Thread.sleep(3000);
 		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
-		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
 		String materialName = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return materialName;		
 	}
@@ -533,10 +543,10 @@ public final class MaterialsPage extends BasePage   {
 		doMouseHover(materialTitleColumn, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
 		doFluentClick(editMaterialName, "Inline edit of Material name is clicked");
-		doInputValue(inlineEditMaterialName, Title, WaitStrategy.VISIBLE, "Material Title is entered");
-		doEnter(inlineEditMaterialName, WaitStrategy.VISIBLE, "Material Title is entered");
+		doInputWithoutClear(inlineEditMaterialName, Title, WaitStrategy.VISIBLE, "Material Title is entered");
+		doPressEnterKey(inlineEditMaterialName, WaitStrategy.VISIBLE, "Material Title is entered");
 		Thread.sleep(1000);
-		checkFluentVisibilty(updateMessage, "Success message is visible");
+		checkFluentElementDisplay(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;		
 	}
@@ -547,24 +557,24 @@ public final class MaterialsPage extends BasePage   {
 		Thread.sleep(1000);
 		doFluentClick(editMaterialFloat,"Inline edit of Material Float is clicked");
 		doClear(inlineEditMaterialFloat,WaitStrategy.VISIBLE, "Float field is cleared");
-		doInputValue(inlineEditMaterialFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
-		doEnter(inlineEditMaterialFloat, WaitStrategy.VISIBLE, "Material Float is entered");
+		doInputWithoutClear(inlineEditMaterialFloat, Title, WaitStrategy.VISIBLE, "Material Float is entered");
+		doPressEnterKey(inlineEditMaterialFloat, WaitStrategy.VISIBLE, "Material Float is entered");
 		Thread.sleep(1000);
-		checkFluentVisibilty(updateMessage, "Success message is visible");
+		checkFluentElementDisplay(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;		
 	}
 	
 	public String materialEarlyStart(String material) throws InterruptedException {
 		Thread.sleep(2000);
-		doInput(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		//doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
 		doFluentClick(materialTitleColumn, "Material is clicked");
 		doFluentClick(materialEarlyStartIcon, "Early start icon is clicked");
-		doInput(earlyStartReason,"Material workflow starting early",WaitStrategy.VISIBLE, "Early start reason entered");
+		doInputWithClear(earlyStartReason,"Material workflow starting early",WaitStrategy.VISIBLE, "Early start reason entered");
 		doFluentClick(earlyCalendar, "Calendar icon is clicked");
 		doFluentClick(selectDate, "Date is clicked");
 		doFluentClick(confirmButton, "Confirm button is clicked");
-		checkFluentVisibilty(updateMessage, "Success message is visible");
+		checkFluentElementDisplay(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;		
 	}
@@ -573,9 +583,9 @@ public final class MaterialsPage extends BasePage   {
 		pageRefresh();
 		Thread.sleep(2000);
 		doFluentClick(actualCalendar, "Calendar icon is clicked");
-		checkFluentVisibilty(clearButton, "Calendar is visible");
+		checkFluentElementDisplay(clearButton, "Calendar is visible");
 		doFluentClick(clearButton, "Clear All button is clicked");
-		checkFluentVisibilty(updateMessage, "Calendar is visible");
+		checkFluentElementDisplay(updateMessage, "Calendar is visible");
 	}
 	
 	public String materialSpecSection() throws InterruptedException {
@@ -590,7 +600,7 @@ public final class MaterialsPage extends BasePage   {
 					break;
 				}				
 			}
-		checkFluentVisibilty(updateMessage, "Success message is visible");
+		checkFluentElementDisplay(updateMessage, "Success message is visible");
 		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
 		return successMessage;
 	}
@@ -600,9 +610,10 @@ public final class MaterialsPage extends BasePage   {
 		doFluentClick(materialImportLogButton, "Material import log button is clicked");
 		doFluentClick(importUpload, "Material import log is uploaded");
 		Thread.sleep(1000);
-		doUpload(FrameworkConstants.getMaterialImportCSVPath());
+		doUploadFile(FrameworkConstants.getMaterialImportCSVPath());
+		Thread.sleep(1000);
 		doClick(materialImport, WaitStrategy.VISIBLE, "Material import log button is clicked");
-		checkFluentVisibilty(materialAddedText, "Text is visible");
+		checkFluentElementDisplay(materialAddedText, "Text is visible");
 		doClick(durationXbutton, WaitStrategy.VISIBLE, "Material import modal is closed" );
 		String materialTitle = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Material title is fetched" );
 		return materialTitle;				
@@ -610,24 +621,22 @@ public final class MaterialsPage extends BasePage   {
 	
 	
 	public String readMaterialImportCSV() {
-		String materialName = CSVUtils.readDataFromCSV("C:\\Users\\Ragini\\Material_Log.csv", "Material Title");
+		String materialName = CSVUtils.readDataFromCSV(FrameworkConstants.getMaterialImportCSVPath(), "Material Title");
 		return materialName;
 	}
 	
 	public void deleteMaterial(String materialName) throws InterruptedException {
-		Thread.sleep(2000);
-		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
-		doInput(materialSearch,materialName,WaitStrategy.VISIBLE, "Search text is entered");
-		doFluentClick(materialCheckbox, "Material checkbox is clicked");
+		Thread.sleep(1000);
+		doFluentClick(materialCheckbox, "Material Delete button is clicked");
 		doFluentClick(materialDelete, "Material Delete button is clicked");
-		checkFluentVisibilty(modalTitle, "Material Delete button is visible");
+		checkFluentElementDisplay(modalTitle, "Material Delete button is visible");
 		doFluentClick(yesModalButton, "Material Delete button is clicked");
-		checkFluentVisibilty(materialDeleteSuccessfully, "Deleted successfully");		
+		checkFluentElementDisplay(materialDeleteSuccessfully, "Deleted successfully");		
 	}
 	
 	public List<String> exportMaterial() throws InterruptedException {
-		checkFluentVisibilty(materialSearch, "Search is visible");
-		List<WebElement> elements = doStoreList(materialTitleColumn, WaitStrategy.VISIBLE);
+		checkFluentElementDisplay(materialSearch, "Search is visible");
+		List<WebElement> elements = doStoreElementList(materialTitleColumn, WaitStrategy.VISIBLE);
 		List<String> textList = new ArrayList<>();
 		for(WebElement item : elements) {
 			String text = item.getText();
@@ -640,13 +649,21 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public List<String> readMaterialExportCSV() {
-		List<String> materialNames = CSVUtils.csvColumnReader(1,"C:\\Users\\Ragini\\Downloads\\Material log_UIAutomation_Project01.csv", ",");
+		List<String> materialNames = CSVUtils.csvColumnReader(1,FrameworkConstants.DOWNLOAD_FILE_PATH+"Material log_UIAutomation_Project01.csv", ",");
 		List<String> textList = new ArrayList<>();
 		for(String item : materialNames) {
 			String text = item.replace("\"", "");
 			textList.add(text);
 		}		
 		return textList.stream().sorted().collect(Collectors.toList());
+	}
+	
+	public void cleanDownloadFolder() throws InterruptedException {
+		Thread.sleep(2000);
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FILE_PATH);
+	    for (File file : folder.listFiles()) {
+	        file.delete();
+	    }
 	}
 	
 	public String materialGISpecSection() throws InterruptedException {

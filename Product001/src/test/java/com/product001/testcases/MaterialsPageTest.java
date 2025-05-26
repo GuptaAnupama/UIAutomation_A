@@ -392,10 +392,11 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		String materialTitle = new MaterialsPage().newMaterialCreation();
 		
-		Assertions.assertThat(materialTitle).isEqualTo(new MaterialsPage().searchMaterial(materialTitle));
-		new MaterialsPage().deleteMaterial(materialTitle);
+		MaterialsPage materialPage = new MaterialsPage();
+		String materialTitle = materialPage.newMaterialCreation();		
+		Assertions.assertThat(materialTitle).isEqualTo(materialPage.searchMaterial(materialTitle));
+		materialPage.deleteMaterial(materialTitle);
 	}
 	
 	
@@ -428,9 +429,9 @@ public final class MaterialsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
 		new MaterialsPage().searchMaterial("M1");
-		String message = new MaterialsPage().inlineEditMaterialTitle("TestMaterial");
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		String message = new MaterialsPage().inlineEditMaterialTitle("TestMaterial");		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");		
 		
 		new MaterialsPage().searchMaterial("TestMaterial");
 		new MaterialsPage().inlineEditMaterialTitle("M1");
@@ -447,8 +448,8 @@ public final class MaterialsPageTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		new MaterialsPage().selectMaterialGridColumn("MATERIAL PLANNED FLOAT");
 		new MaterialsPage().searchMaterial("M1");
-		String message = new MaterialsPage().inlineEditMaterialFloat("10");
 		
+		String message = new MaterialsPage().inlineEditMaterialFloat("10");
 		Assertions.assertThat(message).isEqualTo("Updated successfully");
 		
 		new MaterialsPage().searchMaterial("M1");
@@ -465,10 +466,9 @@ public final class MaterialsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
 		new MaterialsPage().searchMaterial("M1");
-		String message = new MaterialsPage().materialEarlyStart("M1");
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully!");
-		
+		String message = new MaterialsPage().materialEarlyStart("M1");	
+		Assertions.assertThat(message).isEqualTo("Updated successfully!");		
 		new MaterialsPage().clearCalendardate();
 	}
 	
@@ -483,8 +483,8 @@ public final class MaterialsPageTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		new MaterialsPage().selectMaterialGridColumn("SPEC SECTION");
 		new MaterialsPage().searchMaterial("M4");
-		String message = new MaterialsPage().materialSpecSection();
 		
+		String message = new MaterialsPage().materialSpecSection();		
 		Assertions.assertThat(message).isEqualTo("Updated successfully");
 	}
 	
@@ -500,8 +500,7 @@ public final class MaterialsPageTest extends BaseTest {
 		String materialNameA = new MaterialsPage().importMaterial();
 		String materialNameB = new MaterialsPage().readMaterialImportCSV();
 		
-		Assertions.assertThat(materialNameA).isEqualTo(materialNameB);
-		
+		Assertions.assertThat(materialNameA).isEqualTo(materialNameB);		
 		new MaterialsPage().deleteMaterial(materialNameA);
 	}
 	
@@ -514,10 +513,12 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		
 		List<String> listA = new MaterialsPage().exportMaterial().stream().sorted().collect(Collectors.toList());
 		List<String> listB = new MaterialsPage().readMaterialExportCSV().stream().sorted().collect(Collectors.toList());
 		
 		Assertions.assertThat(listA).isEqualTo(listB);
+		new MaterialsPage().cleanDownloadFolder();
 	}
 
 	

@@ -27,6 +27,7 @@ com\product001\pageobjects\ProjectPage.class
 com\product001\Exceptions\FrameworkExceptions.class
 com\product001\Utils\JsonReaderUtils$1.class
 com\product001\Utils\CSVUtils.class
+com\product001\pageobjects\DateBlockPage.class
 com\product001\Reports\ExtentReport.class
 com\product001\Utils\JsonReaderUtils.class
 com\product001\pageobjects\LoginPage.class

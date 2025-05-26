@@ -33,12 +33,12 @@ public class BasePage {
 	 * @param waitStrategy : Strategy to find webelement. Known  strategies
 	 * @param elementName : Name of the element that needs to be logged in the report.
 	 */
+	
 	protected void doClick(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.click();
 		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
-
 	
 	protected void doFluentClick(By locator, String elementName) {
 		WebElement elem = FluentWaitFactory.performFluentWaitForClick(locator,20,2);
@@ -46,50 +46,19 @@ public class BasePage {
 		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 	
-	/**
-	 * Locates element by given wait strategy, sends the value to located webelement and
-	 * writes the pass even to the extent report.
-	 * 
-	 * @param locator : By Locator of the webelement
-	 * @param inputText : value to be send the text box
-	 * @param waitStrategy : Strategy to find webelement.
-	 * @param elementName : Name of the element that needs to be logged in the report.
-	 * @throws InterruptedException 
-	 */
-	protected void doInput(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+	protected void doInputWithClear(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.clear();
-		elem.sendKeys(inputText);
-			ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
-	}
-	
-	
-	/**
-	 * Locates element by given wait strategy, sends the value to located webelement and
-	 * writes the pass even to the extent report.
-	 * 
-	 * @param locator : By Locator of the webelement
-	 * @param inputText : value to be send the text box
-	 * @param waitStrategy : Strategy to find webelement.
-	 * @param elementName : Name of the element that needs to be logged in the report.
-	 * @throws InterruptedException 
-	 */
-	protected void doInputValue(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.sendKeys(inputText);
 		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
-	
-	/**
-	 * Clears element by given wait strategy
-	 * writes the pass even to the extent report.
-	 * 
-	 * @param locator : By Locator of the webelement
-	 * @param inputText : value to be send the text box
-	 * @param waitStrategy : Strategy to find webelement.
-	 * @param elementName : Name of the element that needs to be logged in the report.
-	 */	
+	protected void doInputWithoutClear(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
+		elem.sendKeys(inputText);
+		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+	}
+		
 	@SuppressWarnings("deprecation")
 	protected void doClear(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
@@ -99,38 +68,28 @@ public class BasePage {
 			ExtentLogger.pass("Text '" + "' is successfully cleared of "+ elementName, true);
 	}
 	
-
-	/**
-	 * Return page title of webpage in String
-	 * @return Page title of the webpage where the selenium is currently interacting.
-	 */
 	protected String getPageTitle() {
 		return DriverManager.getDriver().getTitle();
 	}
 	
-	/**
-	 * Return current page url as String
-	 * @return Page URL of the webpage where the selenium is currently interacting.
-	 */
-	protected String getPageUrl() {
+	protected String getPageURL() {
 		return DriverManager.getDriver().getCurrentUrl();
 	}
-
 	
 	protected void doSelectFromDropdownList (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
-			for(WebElement elm: subOptions) {
+			for(WebElement elm: subOptions) {				
 				if(elm.getText().contains(inputText)) {
 					Thread.sleep(2000);
 					elm.click();
-				}
+				}			
 			}
 		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
-	
-	
-	protected void doSelectFromMultipleLinks (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		
+	protected void doSelectFromDropdownWithBreak (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
+		Thread.sleep(1000);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().contains(inputText)) {
 					Thread.sleep(1000);
@@ -142,7 +101,7 @@ public class BasePage {
 	}
 	
 	
-	protected boolean checkPresence(By locator, WaitStrategy waitStrategy, String elementName) {
+	protected boolean checkElementDisplay(By locator, WaitStrategy waitStrategy, String elementName) {
 		try{
 			DriverManager.getDriver().findElement(locator).isDisplayed();
 			return true;
@@ -151,9 +110,8 @@ public class BasePage {
 		return false;
 		}
 	}
-	
-	
-	protected boolean checkFluentVisibilty(By locator, String elementName) {
+		
+	protected boolean checkFluentElementDisplay(By locator, String elementName) {
 		try{
 			WebElement element = FluentWaitFactory.performFluentWaitForVisibility(locator, 20, 2);
 			element.isDisplayed();
@@ -163,18 +121,17 @@ public class BasePage {
 			return false;
 			}		
 	}
-	
-	
-	protected void checkPresenceFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		boolean flag = false;
+		
+	protected void checkElementDisplayFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		//boolean flag = false;
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().equalsIgnoreCase(inputText)) {
 					Thread.sleep(1000);
-					flag = true;
+					//flag = true;
 				}
 			}
-		ExtentLogger.pass(elementName +" is displayed", flag);
+		//ExtentLogger.pass(elementName +" is displayed", flag);
 	}
 	
 	
@@ -205,9 +162,9 @@ public class BasePage {
 	 * ExtentLogger.pass(elementName +" is checked", true); }
 	 */
 	
-	protected void doSelectCheckboxeswithConditions(By locator, By locator1, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		List<WebElement> status = DriverManager.getDriver().findElements(locator);
-		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator1);
+	protected void doSelectCheckboxeswithConditions(By locatorA, By locatorB, String condition, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
+		List<WebElement> status = DriverManager.getDriver().findElements(locatorA);
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locatorB);
 		int counter=0;
 		for(int i=0;i<status.size();i++) {	
 			if((status.get(i).getText().contains(condition)) && counter<3) {
@@ -239,11 +196,9 @@ public class BasePage {
 		}
 		return hm;	
 	}
-	
-		
+			
 	protected void doSelectCheckboxes(By locator, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator);
-		
+		List<WebElement> checkboxes = DriverManager.getDriver().findElements(locator);		
 		int counter = 0;
 		for(WebElement elm: checkboxes) {	
 			if(!elm.isSelected() && counter<3) {
@@ -272,21 +227,20 @@ public class BasePage {
 		WebElement element = DriverManager.getDriver().findElement(locator);
 		js.executeScript("arguments[0].scrollIntoView(true);", element);		
 	}
-	
-	
+		
 	protected void doZoom() {
 		JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
 		js.executeScript("document.body.style.zoom='90%'");		
 	}
 	
-	protected void doMove(By locator, WaitStrategy waitStrategy) throws InterruptedException {
+	protected void doMovetoElement(By locator, WaitStrategy waitStrategy) throws InterruptedException {
 		Actions action = new Actions(DriverManager.getDriver());
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		action.moveToElement(element).click();
 		Thread.sleep(1000);		
 	}
 	
-	protected List<WebElement> doStoreList(By locator,WaitStrategy waitStrategy) {
+	protected List<WebElement> doStoreElementList(By locator,WaitStrategy waitStrategy) {
 		List<WebElement> element = DriverManager.getDriver().findElements(locator);
 		return element;
 	}
@@ -297,21 +251,21 @@ public class BasePage {
 		return filteredList;
 	}
 	
-	protected List<String> textList(By locator,WaitStrategy waitStrategy, String value){
+	protected List<String> doStoreElementsTextList(By locator,WaitStrategy waitStrategy, String value){
 		List<WebElement> element = DriverManager.getDriver().findElements(locator);
 		List<String> ls = new ArrayList<String>();
 		for(WebElement e : element) {
 			ls.add(e.getText());
 		}
-		return ls;	
+			return ls;	
 	}
 	
-	protected void doEnter(By locator, WaitStrategy waitStrategy, String elementName) {
+	protected void doPressEnterKey(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		element.sendKeys(Keys.ENTER);
 	}
 	
-	protected void doUpload(String fileInputStream) throws AWTException, InterruptedException {
+	protected void doUploadFile(String fileInputStream) throws AWTException, InterruptedException {
 		Robot rb = new Robot();
 		StringSelection str = new StringSelection(fileInputStream);
 	    Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);

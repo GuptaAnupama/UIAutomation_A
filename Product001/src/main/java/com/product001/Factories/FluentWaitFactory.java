@@ -4,9 +4,12 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
+
 import com.product001.Driver.DriverManager;
 
 	/**
@@ -40,8 +43,8 @@ import com.product001.Driver.DriverManager;
 		
 		@SuppressWarnings({ "unchecked", "rawtypes" })
 		public static WebElement performFluentWaitForClick(By locator, int timeOut, int pollingTime) {
-			FluentWait element = new FluentWait(DriverManager.getDriver()).withTimeout(Duration.ofSeconds(timeOut))
+			FluentWait element = new FluentWait<WebDriver>(DriverManager.getDriver()).withTimeout(Duration.ofSeconds(timeOut))
 						.pollingEvery(Duration.ofSeconds(pollingTime)).ignoring(NoSuchElementException.class, StaleElementReferenceException.class);
-			return (WebElement) element.until(ExpectedConditions.elementToBeClickable(locator));					
+			return (WebElement) element.until(ExpectedConditions.elementToBeClickable(locator));	
 		} 
 	}

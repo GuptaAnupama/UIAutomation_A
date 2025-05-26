@@ -13,6 +13,7 @@ import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
+import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
 import com.product001.pageobjects.SubmittalsPage;
 
@@ -165,7 +166,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().selectRCColumn("RESPONSIBLE CONTRACTOR");
+		new SubmittalsPage().selectSubmittalGridColumn("RESPONSIBLE CONTRACTOR");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalRC();
 		new SubmittalsPage().clickSBulkEditDetails();
 		String RC = new SubmittalsPage().bulkEditSubmittalResponsibleContractor();
@@ -568,38 +569,8 @@ public final class SubmittalsPageTest extends BaseTest {
 		List<String> listA = new SubmittalsPage().exportSubmittal().stream().sorted().collect(Collectors.toList());
 		List<String> listB = new SubmittalsPage().readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
 		Assertions.assertThat(listA).isEqualTo(listB);
-	}
-	
-	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 31, groups = { "Functional", "DateBlock" })
-	public void verifyDateBlockWhenWorkflowNotStarted(Map<String, String> data) throws InterruptedException, AWTException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
 		
-		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
-		new DashboardPage().clickOnSubmittalsMenu();
-		
-		SubmittalsPage submittalPage = new SubmittalsPage();		
-
-		submittalPage.selectDatefromDatePicker("S1",20);
-		
-		List<String> uiSubmittalPlannedDates = submittalPage.submittalPlannedDates();
-		List<String> excelSubmittalPlannedDates = submittalPage.validateExcelDates(5);
-		
-		List<String> uiSubmittalProjectedDates = submittalPage.submittalPlannedDates();
-		List<String> excelSubmittalProjectedDates = submittalPage.validateExcelDates(5);
-		
-		List<String> uiMaterialPlannedDates = submittalPage.submittalPlannedDates();
-		List<String> excelMaterialPlannedDates = submittalPage.validateExcelDates(5);
-		
-		List<String> uiMaterialProjectedDates = submittalPage.submittalPlannedDates();
-		List<String> excelMaterialProjectedDates = submittalPage.validateExcelDates(5);
-		
-		Assertions.assertThat(uiSubmittalPlannedDates).isEqualTo(excelSubmittalPlannedDates);	
-		Assertions.assertThat(uiSubmittalProjectedDates).isEqualTo(excelSubmittalProjectedDates);	
-		Assertions.assertThat(uiMaterialPlannedDates).isEqualTo(excelMaterialPlannedDates);
-		Assertions.assertThat(uiMaterialProjectedDates).isEqualTo(excelMaterialProjectedDates);
+		new SubmittalsPage().cleanDownloadFolder();
 	}
 	
 	

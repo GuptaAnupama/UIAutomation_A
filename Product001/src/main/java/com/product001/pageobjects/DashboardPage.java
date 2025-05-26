@@ -22,48 +22,49 @@ public final class DashboardPage extends BasePage {
 
 	
 	public String checkProjectName() throws InterruptedException {
+		//checkElementDisplay(submittalsMenu, WaitStrategy.PRESENCE, "Submittal menu is present");
 		Thread.sleep(2000);
 		return fetchText(projectNameLabel, WaitStrategy.CLICKABLE, "Project Name");
 	}
 	
 	public boolean checkSubmittalsMenuPresence() throws InterruptedException {
-		checkPresence(submittalsMenu, WaitStrategy.PRESENCE, "User menu is present");
+		checkElementDisplay(submittalsMenu, WaitStrategy.PRESENCE, "Submittal menu is present");
 		return true;
 	}
 	
 	public boolean checkMaterialsMenuPresence() throws InterruptedException {
-		checkPresence(materialsMenu, WaitStrategy.PRESENCE, "User menu is present");
+		checkElementDisplay(materialsMenu, WaitStrategy.PRESENCE, "Material menu is present");
 		return true;
 	}
 
 	public boolean checkSchedulesMenuPresence() throws InterruptedException {
-		checkPresence(schedulesMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkElementDisplay(schedulesMenu, WaitStrategy.VISIBLE, "Schedule menu is present");
 		return true;
 	}
 	
 	public boolean checkReportsMenuPresence() throws InterruptedException {
-		checkPresence(reportsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkElementDisplay(reportsMenu, WaitStrategy.VISIBLE, "Reports menu is present");
 		return true;
 	}
 	
 	public boolean checkSettingsMenuPresence() throws InterruptedException {
-		checkPresence(settingsMenu, WaitStrategy.VISIBLE, "User menu is present");
+		checkElementDisplay(settingsMenu, WaitStrategy.VISIBLE, "Settings menu is present");
 		return true;
 	}
 	
 	public SubmittalsPage clickOnSubmittalsMenu() throws InterruptedException {
-		doClick(submittalsMenu, WaitStrategy.CLICKABLE, "Submittal Menu");
+		doFluentClick(submittalsMenu, "Submittal Menu");
 		return new SubmittalsPage();
 	}
 	
 	public MaterialsPage clickOnMaterialsMenu() throws InterruptedException {
-		doClick(materialsMenu, WaitStrategy.CLICKABLE, "Materials Menu");
+		doFluentClick(materialsMenu, "Materials Menu");
 		Thread.sleep(1000);
 		return new MaterialsPage();
 	}
 	
 	public SubmittalsPage clickOnSettingsMenu() throws InterruptedException {
-		doClick(settingsMenu, WaitStrategy.CLICKABLE, "Materials Menu");
+		doFluentClick(settingsMenu, "Settings Menu");
 		return new SubmittalsPage();
 	}
 }

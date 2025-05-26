@@ -3,6 +3,9 @@ package com.product001.Factories;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -13,6 +16,7 @@ import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
 import com.product001.enums.ConfigProperties;
+import com.product001.Constants.FrameworkConstants;
 import com.product001.Utils.PropertyUtils;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -49,8 +53,13 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 			}
 			else {
 				WebDriverManager.chromedriver().setup();
+				Map<String, Object> prefs = new HashMap<>();
+		        prefs.put("download.default_directory", FrameworkConstants.DOWNLOAD_FILE_PATH);
+		        prefs.put("download.prompt_for_download", false);
+		        prefs.put("safebrowsing.enabled", true);
 				ChromeOptions options = new ChromeOptions();
 				options.addArguments("--headless");
+				options.setExperimentalOption("prefs", prefs);
 				driver = new ChromeDriver(options);
 			}
 		} 
