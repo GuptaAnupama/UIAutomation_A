@@ -1,4 +1,4 @@
-name: execute-ui-automation
+name: execute_ubuntu-ui-automation
 on:
   schedule:
     - cron: '30 16 * * 1-5'
