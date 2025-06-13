@@ -1,6 +1,7 @@
 package com.product001.Utils;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
@@ -26,9 +27,11 @@ public final class CSVUtils {
 	
 	@SuppressWarnings("resource")
 	public static ArrayList<String> csvColumnReader(int column, String filepath, String delimiter) {
-		ArrayList<String> columnData = new ArrayList<String>();	      
+		ArrayList<String> columnData = new ArrayList<String>();	
+		
+		File file = new File(filepath);
 	      try {
-	    	  BufferedReader bufferReader = new BufferedReader(new FileReader(filepath));
+	    	  BufferedReader bufferReader = new BufferedReader(new FileReader(file.getAbsoluteFile().toString()));
 	    	  String line;
 	    	  bufferReader.readLine();
 	    	  while((line = bufferReader.readLine()) !=null) {	  

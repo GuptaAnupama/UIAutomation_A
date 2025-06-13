@@ -2,6 +2,7 @@ package com.product001.pageobjects;
 
 import java.awt.AWTException;
 import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.format.DateTimeFormatter;
@@ -37,7 +38,7 @@ public final class SubmittalsPage extends BasePage {
 	private final By durationXbutton = By.xpath("//span[@class='anticon anticon-close ant-modal-close-icon']");
 	private final By submittalStatus = By.xpath("//div[@col-id='status']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By submittalState = By.xpath("//div[@col-id='state']//span[@class='ag-cell-value']");
-	private final By newSubmittalButton = By.xpath("//button[@data-testid='new-submittal-button']");
+	private final By newSubmittalButton = By.xpath("//button[@data-testid='new-submittal-button']//span");
 	private final By newSubmittalTitle = By.xpath("//input[@placeholder='Enter Submittal title']");
 	private final By newSubmittalDiscription = By.xpath("//textarea[@placeholder='Fill the Description']");
 	private final By createSubmittalButton = By.xpath("//button[@type='submit']");
@@ -61,13 +62,13 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalDesignDuration = By.xpath("//div[@col-id='offset_3']//child::span[@class='ag-cell-value']");
 	private final By submittalPlannedFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div[@class='grow overflow-hidden truncate']");
 		
-	private final By bulkEditSpecification = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
-	private final By bulkEditType = By.xpath("//label[@title='TYPE']//following::div[1]");
-	private final By bulkEditRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
-	private final By bulkEditSubmitterValue = By.xpath("//label[@title='SUBMITTER']//following::div[3]//div//div//span[2]//div[1]");
-	private final By bulkEditSubmitter = By.xpath("//label[@title='SUBMITTER']//following::div[3]");
-	private final By bulkEditGC = By.xpath("//label[@title='GC REVIEWER']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
-	private final By bulkEditDesignReviewer = By.xpath("//label[@title='DESIGN REVIEWER']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
+	private final By bulkEditSpecification = By.xpath("//label[@title='Spec Section']//following::div[3]");
+	private final By bulkEditType = By.xpath("//label[@title='Type']//following::div[1]");
+	private final By bulkEditRC = By.xpath("//label[@title='Responsible Contractor']//following::div[3]");
+	private final By bulkEditSubmitterValue = By.xpath("//label[@title='Submitter']//following::div[3]//div//div//span[2]//div[1]");
+	private final By bulkEditSubmitter = By.xpath("//label[@title='Submitter']//following::div[3]");
+	private final By bulkEditGC = By.xpath("//label[@title='GC Reviewer']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
+	private final By bulkEditDesignReviewer = By.xpath("//label[@title='Design Reviewer']//following::div[3]//child::span[@class='ant-select-selection-item']//div[1]");
 	
 	private final By specificationsList = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By newSpecificationsList = By.xpath("//span[@class='ant-select-item-option-state']//preceding::div[1][contains(@class,'ant-select-item-option-content')]");
@@ -100,6 +101,8 @@ public final class SubmittalsPage extends BasePage {
 	//private final By columnCheckboxes = By.xpath("//span[contains(@class,'ag-column-select-column-drag-handle')]//following::input[@type='checkbox']");
 	//private final By colHeaderCheckbox = By.xpath("//div[@ref='eSelect']//input");
 	//private final By allColumnSelect = By.xpath("//input[@aria-label='Toggle Select All Columns']");
+	//private final By stateFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'(Select')]");
+	//private final By stateFilterImg = By.xpath("//span[@aria-label='filter']//span");
 	
 	private final By searchColumnsButton = By.xpath("//div[@class='ag-side-button-icon-wrapper']");
 	private final By searchColumnCheckboxes = By.xpath("//input[@placeholder='Search...']");
@@ -108,19 +111,17 @@ public final class SubmittalsPage extends BasePage {
 	private final By submitterCheckbox = By.xpath("//div[@aria-label='SUBMITTER Column']//child::div[1]//child::div[2]//input[@type='checkbox']");
 	private final By allColumnSelect = By.xpath("//div[@class='ag-column-select-header-checkbox ag-labeled ag-label-align-right ag-checkbox ag-input-field']//div[contains(@class,'ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper')]");
 
-	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");
+	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Status')]");
 	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
-	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
+	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'(Select')]");
 	private final By statusFilterClosedDistributed = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Closed')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
-	private final By filterButton = By.xpath("//div[contains(@class,'custom-filter-bar')]");
-	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear')]");
-	
-	private final By stateColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATE')]");
+	private final By filterButton = By.xpath("//button[contains(@class,'custom-filter-bar')]//span[contains(text(),'Filter')]");
+	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']/span[contains(text(),'Clear')]");
+	private final By stateColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'State')]");
 	private final By stateFilterIcon = By.xpath("//div[@col-id='state']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
-	private final By stateFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
 	private final By stateFilterOpen = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Open')]");
-	private final By stateFilterImg = By.xpath("//span[@aria-label='filter']//span");
+	
 	
 	private final By viewButton = By.xpath("//span[contains(text(),'Views')]");
 	private final By saveView = By.xpath("//span[contains(text(),'Save Current View')]");
@@ -131,30 +132,29 @@ public final class SubmittalsPage extends BasePage {
 	private final By viewDeleteOk = By.xpath("//span[contains(text(),'OK')]");
 	private final By viewRemoveMessage = By.xpath("//span[contains(text(),'Successfully removed')]");
 	
-	private final By submittalTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'SUBMITTAL TITLE')]");
+	private final By submittalTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Submittal Title')]");
 	private final By submittalIdHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]");
-	private final By gIsubmittalNumber = By.xpath("//label[@title='SUBMITTAL NUMBER']/following::div[1]//input[@type='text']");
-	private final By gIsubmittalNumberLabel = By.xpath("//label[@title='SUBMITTAL NUMBER']");
-	private final By submittalMenu = By.xpath("//div[@class='flex items-center ml-4 border-solid border-[black] border-x-0 border-t-0 border-b-2 font-semibold'][contains(text(),'Submittals')]");
-	private final By gIspecSection = By.xpath("//div[contains(text(),'SPEC SECTION')]//following::div[1]");
-	private final By descriptionLabel = By.xpath("//label[@title='DESCRIPTION']");
-	private final By workflowHistoryLabel = By.xpath("//div[@class='uppercase text-xs font-bold tracking-wider pb-2'][contains(text(),'WORKFLOW HISTORY')]");
+	private final By gIsubmittalNumber = By.xpath("//label[@title='Submittal Number']/following::div[1]//input[@type='text']");
+	private final By gIsubmittalNumberLabel = By.xpath("//label[@title='Submittal Number']");
+	private final By submittalMenu = By.xpath("//div[@class='flex items-center space-x-2']/div[contains(text(),'Submittals')]");
+	private final By gIspecSection = By.xpath("//div[contains(text(),'Spec Section')]//following::div[1]");
+	private final By descriptionLabel = By.xpath("//label[@title='Description']");
+	private final By workflowHistoryLabel = By.xpath("//div[@class='ant-card-head-title'][contains(text(),'Workflow History')]");
 	
-	private final By attachmentsTab = By.xpath("//div[@role='tab'][contains(text(),'Attachments')]");
-	private final By submittalDetailsTab = By.xpath("//div[@role='tab'][contains(text(),'Submittal Details')]");
-	private final By attachmentAddButton = By.xpath("//button[@class='ant-btn ant-btn-default ant-btn-block']");
+	private final By attachmentsTab = By.xpath("//div[@class='ant-segmented-item-label'][contains(text(),'Attachments')]");
+	private final By submittalDetailsTab = By.xpath("//div[@class='ant-segmented-item-label'][contains(text(),'Details')]");
+	private final By attachmentAddButton = By.xpath("//input[@type='file']");
 	private final By attachmentDeleteButton = By.xpath("//span[@aria-label='delete']");
 	private final By newVersionButton = By.xpath("//span[contains(text(),'+ New version')]");
 	private final By userName = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='font-semibold'][1]");
 	private final By userId = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='text-neutral-600 text-xs']");
 	private final By attachmentTitle = By.xpath("//div[@class='w-full mb-1 border border-solid border-[#00000033] text-three !text-black  px-2 py-2 bg-white'][1]//child::span[@class='font-semibold'][2]");
 	
-	private final By submittalImportLogButton = By.xpath("//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']");
-	private final By submittalExportButton = By.xpath("//button[@data-testid='export-button']");
-	private final By submittalImportUpload = By.xpath("//span[@class='anticon anticon-inbox']");
-	private final By submittalImport = By.xpath("//button[@class='ant-btn ant-btn-primary']");
+	private final By submittalImportLogButton = By.xpath("//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Import Log')]");
+	private final By submittalExportButton = By.xpath("//button[@data-testid='export-button']/span[contains(text(),'Export')]");
+	private final By submittalImport = By.xpath("//button[@class='ant-btn ant-btn-primary']/span[contains(text(),'Import CSV')]");
 	private final By submittalImportedText = By.xpath("//thead[@class='ant-table-thead']//th[contains(text(),'Import status')]");
-	private final By submittalDelete = By.xpath("//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']");
+	private final By submittalDelete = By.xpath("//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']/span[contains(text(),'Delete')]");
 	private final By modalTitle = By.xpath("//span[@class='ant-modal-confirm-title'][contains(text(),'delete the selected submittal(s)?')]");
 	private final By yesModalButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'Yes')]");
 	private final By submittalDeleteSuccessfully = By.xpath("//span[contains(text(),'Deleted successfully')]");
@@ -490,9 +490,9 @@ public final class SubmittalsPage extends BasePage {
 		doMouseHover(stateColumnLabel, WaitStrategy.VISIBLE);
 		checkFluentElementDisplay(stateFilterIcon, "Filter icon is visible");
 		doFluentClick(stateFilterIcon, "State filter icon is clicked");
-		doFluentClick(stateFilterAll, "State filter All is clicked");
+		doFluentClick(statusFilterAll, "State filter All is clicked");
 		doFluentClick(stateFilterOpen, "State filter Open is clicked");
-		doFluentClick(stateFilterImg, "State filter image is clicked");
+		doFluentClick(statusFilterImg, "State filter image is clicked");
 		Thread.sleep(1000);	
 	}
 	
@@ -636,7 +636,6 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void clickSubmittalMenu() throws InterruptedException {
-		doScrollView(submittalMenu, WaitStrategy.VISIBLE);
 		Thread.sleep(1000);
 		doClick(submittalMenu, WaitStrategy.CLICKABLE, "Submittal menu is clicked");
 	}
@@ -658,15 +657,12 @@ public final class SubmittalsPage extends BasePage {
 		return successMessage;
 	}
 	
-	public String submittalHistory() throws InterruptedException, AWTException {
+	public String submittalHistory() throws InterruptedException, AWTException, IOException {
 		checkFluentElementDisplay(submittalTitleColumn, "Add button is visible");
 		doFluentClick(submittalTitleColumn, "Submittal title is clicked");
 		doFluentClick(attachmentsTab, "Attachments tab is clicked");
-		checkFluentElementDisplay(attachmentAddButton, "Add button is visible");
-		doFluentClick(attachmentAddButton, "Add button is clicked");
+		doUpload(FrameworkConstants.getAttachmentPath(), attachmentAddButton);
 		Thread.sleep(1000);
-		doUploadFile(FrameworkConstants.getAttachmentPath());
-		Thread.sleep(4000);
 		pageRefresh();
 		checkFluentElementDisplay(newVersionButton, "New Version button is visible");
 		doFluentClick(submittalDetailsTab, "Submittal details tab is clicked");
@@ -683,12 +679,10 @@ public final class SubmittalsPage extends BasePage {
 		return history;		
 	}
 	
-	public String importSubmittal() throws InterruptedException, AWTException {
+	public String importSubmittal() throws InterruptedException, AWTException, IOException {
 		Thread.sleep(3000);
 		doFluentClick(submittalImportLogButton, "Submittal import log is clicked");
-		doFluentClick(submittalImportUpload, "File upload button clicked");
-		Thread.sleep(1000);
-		doUploadFile(FrameworkConstants.getSubmittalImportCSVPath());
+		doUpload(FrameworkConstants.getSubmittalImportCSVPath(),attachmentAddButton);
 		Thread.sleep(1000);
 		doFluentClick(submittalImport, "Submittal import log is uploaded");
 		checkFluentElementDisplay(submittalImportedText, "Submittal are added");
@@ -704,12 +698,11 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void deleteSubmittal(String submittalName) throws InterruptedException {
-		//doClear(submittalSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
-		//doInputWithClear(submittalSearch,submittalName,WaitStrategy.VISIBLE, "Search text is entered");
 		checkFluentElementDisplay(submittalSearch, "Deleted successfully");
 		doFluentClick(submittalCheckbox, "Submittal checkbox is clicked");
+		Thread.sleep(2000);
 		doFluentClick(submittalDelete, "Submittal Delete button is clicked");
-		checkFluentElementDisplay(modalTitle, "Submittal Delete button is visible");
+		checkFluentElementDisplay(modalTitle, "Modal title is visible");
 		doFluentClick(yesModalButton, "Submittal Delete button is clicked");
 		checkFluentElementDisplay(submittalDeleteSuccessfully, "Deleted successfully");		
 	}
@@ -729,7 +722,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public List<String> readSubmittalExportCSV() {
-		List<String> submittalNames = CSVUtils.csvColumnReader(2,FrameworkConstants.DOWNLOAD_FILE_PATH +"Submittal log_UIAutomation_Project01.csv", ",");
+		List<String> submittalNames = CSVUtils.csvColumnReader(2,FrameworkConstants.DOWNLOAD_FOLDER_PATH +"Submittal log_UIAutomation_Project01.csv", ",");
 		List<String> doStoreElementsTextList = new ArrayList<>();
 		for(String item : submittalNames) {
 			String text = item.replace("\"", "");
@@ -739,12 +732,13 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void cleanDownloadFolder() throws InterruptedException {
-		Thread.sleep(2000);
-	    File folder = new File(FrameworkConstants.DOWNLOAD_FILE_PATH);
-	    for (File file : folder.listFiles()) {
-	        file.delete();
-	    }
-	}
+	    File folder = new File(FrameworkConstants.getDownloadPath());
+	    if (folder.exists()) {
+            for (File file : folder.listFiles()) {
+                    file.delete();
+                }
+            }
+    }
 	
 	public void clickSubmittalTitle(String submittalName) throws InterruptedException {
 		checkFluentElementDisplay(submittalSearch, "Search is visible");

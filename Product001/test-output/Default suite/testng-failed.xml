@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.product001.testcases.MaterialsPageTest">
+      <class name="com.product001.testcases.ProjectPageTest">
         <methods>
-          <include name="verifyNewMaterialCreation"/>
           <include name="setUp"/>
+          <include name="verifyNewProjectCreation"/>
           <include name="tearDown"/>
         </methods>
-      </class> <!-- com.product001.testcases.MaterialsPageTest -->
+      </class> <!-- com.product001.testcases.ProjectPageTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

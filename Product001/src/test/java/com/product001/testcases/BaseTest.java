@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Map;
 
@@ -29,10 +30,11 @@ public class BaseTest {
 	 * @param data Have all the data feeded to the corresponding test method from data provider.
 	 * In our case,it is a hashmap containing all the values from the excel sheet.
 	 * @throws URISyntaxException 
+	 * @throws IOException 
 	 */
 	@SuppressWarnings("unchecked")
 	@BeforeMethod
-	protected void setUp(Object[] data) throws URISyntaxException {
+	protected void setUp(Object[] data) throws URISyntaxException, IOException {
 		Map<String, String> map = (Map<String, String>)data[0];
 		Drivers.initDriver(map.get("Browser"));
 	}
@@ -47,6 +49,7 @@ public class BaseTest {
 	/**
 	 * Terminates the browser instance
 	 */
+	
 	@AfterMethod
 	protected void tearDown() {
 		Drivers.quitDriver();

@@ -1,6 +1,7 @@
 package com.product001.testcases;
 
 import java.awt.AWTException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -80,7 +81,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		String text = new MaterialsPage().clickMBulkEditDetails();
 		
-		Assertions.assertThat(text).isEqualTo("BULK EDIT DETAILS");
+		Assertions.assertThat(text).isEqualTo("Bulk Edit Details");
 	}
 	
 	
@@ -110,7 +111,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		String text = new MaterialsPage().clickMBulkEditDurations();
 		
-		Assertions.assertThat(text).isEqualTo("BULK EDIT DURATIONS");
+		Assertions.assertThat(text).isEqualTo("Bulk Edit Durations");
 	}
 	
 	
@@ -491,7 +492,25 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 25, groups = { "Functional" })
-	public void verifyMaterialImport(Map<String, String> data) throws InterruptedException, AWTException {
+	public void verifyMaterialDetailsPurchaseOrder(Map<String, String> data) throws Exception {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		MaterialsPage mp = new MaterialsPage();
+		mp.selectMaterialGridColumn("Purchase Order");
+		mp.searchMaterial("M4");
+		
+		String message = mp.materialGIPurchaseOrder();		
+		Assertions.assertThat(message).isEqualTo("Updated successfully");
+
+		Assertions.assertThat(mp.materialLogPurchaseOrder("M4")).isEqualTo(mp.materialTitle);
+	}
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 26, groups = { "Functional" })
+	public void verifyMaterialImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -506,7 +525,7 @@ public final class MaterialsPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 26, groups = { "Functional" })
+	@Test(priority = 27, groups = { "Functional" })
 	public void verifyMaterialExport(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();

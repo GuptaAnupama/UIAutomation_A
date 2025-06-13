@@ -2,6 +2,7 @@ package com.product001.pageobjects;
 
 import java.awt.AWTException;
 import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.time.LocalDate;
@@ -34,7 +35,7 @@ public final class MaterialsPage extends BasePage   {
 	
 //============================================= PAGE LOCATORS ===========================================// 
 	
-	String materialTitle = randomValues();
+	public String materialTitle = randomValues();
 	private final By materialSearch = By.xpath("//input[@placeholder='Search Materials']");
 	private final By newMaterialButton = By.xpath("//button[@data-testid='new-material-button']");
 	private final By mBulkEditButton = By.xpath("//button[@title='Actions']");
@@ -82,31 +83,31 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialId = By.xpath("//a[@class='gridIdLink']");
 	private final By applyButton = By.xpath("//span[contains(text(),'Apply')]");
 	private final By materialSpecification = By.xpath("//div[contains(@class,'grow truncate  items-center')]");
-	private final By bulkEditSpecification = By.xpath("//label[@title='SPEC SECTION']//following::div[3]");
+	private final By bulkEditSpecification = By.xpath("//label[@title='Spec Section']//following::div[3]");
 	private final By specificationsList = By.xpath("//div[contains(@class,'ant-select-item-option-content')]");
 	private final By materialQuantity = By.xpath("//div[@class='grow overflow-hidden truncate h-[40px]']");
 	private final By bulkEditQuantity = By.xpath("//input[@placeholder='Enter Quantity']");
-	private final By bulkEditQuantityUnit = By.xpath("//label[@title='QUANTITY UNIT']//following::div[3]");
+	private final By bulkEditQuantityUnit = By.xpath("//label[@title='Quantity Unit']//following::div[3]");
 	private final By quantityUnitList = By.xpath("//span[@class='ant-select-tree-title']");
 	private final By materialRC = By.xpath("//div[@col-id='trade_partner']//child::div//span//button//div[@class='grow truncate']");
-	private final By bulkEditMRC = By.xpath("//label[@title='RESPONSIBLE CONTRACTOR']//following::div[3]");
+	private final By bulkEditMRC = By.xpath("//label[@title='Responsible Contractor']//following::div[3]");
 	private final By mrcList = By.xpath("//div[contains(@class,'ant-select-item')]//child::div[1]");
 	private final By materialAssignee = By.xpath("//div[@col-id='assignee']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
-	private final By bulkEditAssignee = By.xpath("//label[@title='ASSIGNEE']//following::div[3]");
-	private final By bulkEditAssigneeValue = By.xpath("//label[@title='ASSIGNEE']//following::div[3]//div//div//span[2]//div[1]");
+	private final By bulkEditAssignee = By.xpath("//label[@title='Assignee']//following::div[3]");
+	private final By bulkEditAssigneeValue = By.xpath("//label[@title='Assignee']//following::div[3]//div//div//span[2]//div[1]");
 	private final By assigneeList = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By materialGC = By.xpath("//div[@col-id='gc_representative']//child::div//span//button//div[@class='grow']//p[@class='colFirstValue']");
-	private final By bulkEditGCValue = By.xpath("//label[@title='GC REPRESENTATIVE']//following::div[3]//div//div//span[2]//div[1]");
-	private final By bulkEditGC = By.xpath("//label[@title='GC REPRESENTATIVE']//following::div[3]");
+	private final By bulkEditGCValue = By.xpath("//label[@title='GC Representative']//following::div[3]//div//div//span[2]//div[1]");
+	private final By bulkEditGC = By.xpath("//label[@title='GC Representative']//following::div[3]");
 	private final By gcList = By.xpath("//div[contains(@class,'ant-select-item-option')]//child::div[@class='ant-select-item-option-content']//child::div[1]");
 	private final By materialtemplate = By.xpath("//div[@col-id='date_block_template_name']//div[@class='grow overflow-hidden truncate h-[40px]']");
-	private final By materialTemplateLabel = By.xpath("//label[@title='MATERIAL TEMPLATE']");
-	private final By bulkEditMaterialTemplate = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[3]");
+	private final By materialTemplateLabel = By.xpath("//label[@title='Material Template']");
+	private final By bulkEditMaterialTemplate = By.xpath("//label[@title='Material Template']//following::div[3]");
 	private final By materialTemplateList = By.xpath("//div[@class='rc-virtual-list-holder-inner']//div//div[contains(@class,'ant-select-item-option-content')]");
-	private final By bulkEditTemplateValue = By.xpath("//label[@title='MATERIAL TEMPLATE']//following::div[1]//div/div/div/div/span[2]");
+	private final By bulkEditTemplateValue = By.xpath("//label[@title='Material Template']//following::div[1]//div/div/div/div/span[2]");
 	private final By materialOrderDuration = By.xpath("//div[@col-id='offset_1']//child::span[@class='ag-cell-value']");
 	private final By materialFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div//span[@class='ag-cell-value']");
-	private final By manufacturerLabel = By.xpath("//label[@title='MANUFACTURER']");
+	private final By manufacturerLabel = By.xpath("//label[@title='Manufacturer']");
 
 	private final By durationEditButton = By.xpath("//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']");
 	private final By durationSaveButton = By.xpath("//span[contains(text(),'Save')]");
@@ -120,14 +121,14 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialFloatCheck = By.xpath("//span[@aria-label='Material Planned Float']//following::span[@aria-label='check'][1]");
 	private final By completeMaterialDurationText = By.xpath("//div[contains(text(),'Durations cannot be edited as all the selected materials are closed.')]");
 	
-	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'STATUS')]");
+	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Status')]");
 	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
 	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
 	private final By statusFilterMaterialDelievered = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Material Delivered')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
-	private final By filterButton = By.xpath("//div[contains(@class,'custom-filter-bar')]");
+	private final By filterButton = By.xpath("//button[contains(@class,'custom-filter-bar')]/span[contains(text(),'Filter')]");
 	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear')]");
-	private final By materialTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'MATERIAL TITLE')]");
+	private final By materialTitleHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Material Title')]");
 	private final By materialIdHeader = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'ID')]");
 	
 	private final By viewButton = By.xpath("//span[contains(text(),'Views')]");
@@ -139,21 +140,25 @@ public final class MaterialsPage extends BasePage   {
 	private final By viewDeleteOk = By.xpath("//span[contains(text(),'OK')]");
 	private final By viewRemoveMessage = By.xpath("//span[contains(text(),'Successfully removed')]");
 	
-	private final By materialTag = By.xpath("//label[@title='MATERIAL TAG']");
-	private final By materialImportLogButton = By.xpath("//button[@data-testid='import-button'][@class='ant-btn ant-btn-default']");
-	private final By materialExportButton = By.xpath("//button[@data-testid='material-export-button'][@class='ant-btn ant-btn-default']");
-	private final By importUpload = By.xpath("//span[@class='anticon anticon-inbox']");
-	private final By materialImport = By.xpath("//button[@class='ant-btn ant-btn-primary']");
+	private final By materialTag = By.xpath("//label[@title='Material Tag']");
+	private final By materialImportLogButton = By.xpath("//button[@data-testid='import-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Import')]");
+	private final By materialExportButton = By.xpath("//button[@data-testid='material-export-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Export')]");
+	private final By importUpload = By.xpath("//input[@type='file']");
+	private final By materialImport = By.xpath("//div[@class='flex justify-center']//button[@class='ant-btn ant-btn-primary']/span");
 	private final By materialAddedText = By.xpath("//div[@class='w-18 font-semibold'][contains(text(),'Materials Added')]");
 	private final By materialDelete = By.xpath("//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']");
 	private final By modalTitle = By.xpath("//span[@class='ant-modal-confirm-title'][contains(text(),'delete the selected material(s)?')]");
 	private final By yesModalButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'Yes')]");
 	private final By materialDeleteSuccessfully = By.xpath("//span[contains(text(),'Deleted successfully')]");	
 	
-	private final By gIspecSection = By.xpath("//label[@title='SPEC SECTION']//following::div[1]");
-	private final By descriptionLabel = By.xpath("//label[@title='MATERIAL DESCRIPTION']");
+	private final By gIspecSection = By.xpath("//label[@title='Spec Section']//following::div[1]");
+	private final By descriptionLabel = By.xpath("//label[@title='Material Description']");
 	private final By submittalsLink = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Submittals')]");
 	private final By materialsLink = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Materials')]");
+	private final By giPurchaseOrder = By.xpath("//input[@placeholder='Enter Purchase Order'][@class='ant-input']");
+	private final By logPurchaseOrder = By.xpath("//div[@col-id='purchase_order']//div[@class='w-full max-w-full flex items-center']");
+	private final By materialDetailsHeader = By.xpath("//div[@class='text-xl font-semibold'][contains(text(),'Material Details')]");
+	private final By backToMaterialLog = By.xpath("//button[@data-testid='back-button-materials-details']/span");
 	
 	
 //============================================= PAGE METHODS ===========================================// 
@@ -514,9 +519,10 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String searchMaterial(String material) throws InterruptedException {
-		Thread.sleep(3000);
+		Thread.sleep(2000);
 		doClear(materialSearch, WaitStrategy.VISIBLE, "Search Textbox is cleared");
 		doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		Thread.sleep(1000);
 		String materialName = fetchText(materialTitleColumn, WaitStrategy.VISIBLE, "Text" );	
 		return materialName;		
 	}
@@ -605,12 +611,10 @@ public final class MaterialsPage extends BasePage   {
 		return successMessage;
 	}
 	
-	public String importMaterial() throws InterruptedException, AWTException {
+	public String importMaterial() throws InterruptedException, AWTException, IOException {
 		Thread.sleep(3000);
 		doFluentClick(materialImportLogButton, "Material import log button is clicked");
-		doFluentClick(importUpload, "Material import log is uploaded");
-		Thread.sleep(1000);
-		doUploadFile(FrameworkConstants.getMaterialImportCSVPath());
+		doUpload(FrameworkConstants.getMaterialImportCSVPath(),importUpload);
 		Thread.sleep(1000);
 		doClick(materialImport, WaitStrategy.VISIBLE, "Material import log button is clicked");
 		checkFluentElementDisplay(materialAddedText, "Text is visible");
@@ -649,7 +653,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public List<String> readMaterialExportCSV() {
-		List<String> materialNames = CSVUtils.csvColumnReader(1,FrameworkConstants.DOWNLOAD_FILE_PATH+"Material log_UIAutomation_Project01.csv", ",");
+		List<String> materialNames = CSVUtils.csvColumnReader(1,FrameworkConstants.DOWNLOAD_FOLDER_PATH+"Material log_UIAutomation_Project01.csv", ",");
 		List<String> textList = new ArrayList<>();
 		for(String item : materialNames) {
 			String text = item.replace("\"", "");
@@ -660,7 +664,7 @@ public final class MaterialsPage extends BasePage   {
 	
 	public void cleanDownloadFolder() throws InterruptedException {
 		Thread.sleep(2000);
-	    File folder = new File(FrameworkConstants.DOWNLOAD_FILE_PATH);
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
 	    for (File file : folder.listFiles()) {
 	        file.delete();
 	    }
@@ -684,6 +688,26 @@ public final class MaterialsPage extends BasePage   {
 		return successMessage;
 	}
 	
+	public String materialGIPurchaseOrder() throws InterruptedException {
+		doClick(materialTitleColumn, WaitStrategy.CLICKABLE, "Material title is clicked");
+		doScrollView(descriptionLabel, WaitStrategy.VISIBLE);
+		doInputWithClear(giPurchaseOrder, materialTitle,WaitStrategy.CLICKABLE, "Purchase order is entered");
+		doClick(descriptionLabel, WaitStrategy.CLICKABLE, "Material title is clicked");
+		Thread.sleep(1000);
+		String successMessage = fetchText(updateMessage, WaitStrategy.VISIBLE, "Success message is visible" );
+		return successMessage;
+	}
+	
+	public String materialLogPurchaseOrder(String material) throws Exception {
+		doScrollView(materialDetailsHeader, WaitStrategy.VISIBLE);
+		Thread.sleep(1000);
+		doFluentClick(backToMaterialLog, "Back to log page button is clicked");
+		Thread.sleep(1000);
+		doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		Thread.sleep(1000);
+		return fetchText(logPurchaseOrder,WaitStrategy.VISIBLE, "Purchase order text is fetched");
+	}
+
 	
 /*//************************************************************************
 	@Override

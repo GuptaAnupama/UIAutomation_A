@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.openqa.selenium.By;
 import com.product001.enums.WaitStrategy;
+import com.product001.Constants.FrameworkConstants;
 import com.product001.Utils.ExcelUtils;
 
 
@@ -24,9 +25,10 @@ public final class DateBlockPage extends BasePage {
 	private final By submittalPlannedDates = By.xpath("//div[@class='pr-4']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1']/span");
 	private final By materialPlannedDates = By.xpath("//div[@class='pr-2']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1']/span");
 	private final By submittalProjectedDates = By.xpath("//div[@class='pr-4']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1 pt-2']/span");
-	private final By submittalActualDates = By.xpath("//div[@class='pr-4']//div[@class=\"flex-1 pt-2 flex justify-between\"]/child::div/span");
+	private final By submittalActualDates = By.xpath("//div[@class='pr-4']//div[@class='flex-1 pt-2 flex justify-between']/child::div/span");
+	private final By materialActualDates = By.xpath("//div[@class='pr-2']//div[@class='flex-1 pt-2 flex justify-between']/child::div/span");
 	private final By materialProjectedDates = By.xpath("//div[@class='pr-2']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1 pt-2']/span");
-	private final By submittalSchedule = By.xpath("//div[@class='uppercase text-xs font-bold tracking-wider h-8 flex items-center']");
+	private final By submittalSchedule = By.xpath("//div[@class='duration-box bl-above-text-div']/div[contains(text(),'SC Submittal Prep')]");
 	private final By clearDate = By.xpath("//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear Date')]");
 	private final By materialOnsiteStorage = By.xpath("//div[@class='duration-box bl-above-text-div']//div[contains(text(),'On-site Storage')]");
 	private final By materialDeadlineDate = By.xpath("//div[@class='pr-2']//div[@class='font-semibold flex space-x-1 items-center']/div[1]");
@@ -111,6 +113,11 @@ public final class DateBlockPage extends BasePage {
 		return submittalActualDateList;		
 	}
 	
+	public List<String> materialActualDate() {
+		List<String> materialActualDateList = doStoreElementsTextList(materialActualDates, WaitStrategy.VISIBLE, "List of Material Actual dates are stored");
+		return materialActualDateList;		
+	}
+	
 	public void clearCalanderDate() throws InterruptedException {
 			doFluentClick(materialCalendarIcon, "Material calendar icon is clicked");
 			doFluentClick(clearDate, "Clear Button is clicked");
@@ -138,6 +145,11 @@ public final class DateBlockPage extends BasePage {
 
 	
 //*********************************************************************************************************************************************
+	
+	public void excelRefresh() throws InterruptedException {
+		ExcelUtils.batExecutor();
+		//Thread.sleep(10000);
+	}
 	
 	public List<String> validateSubmittalExcelDates(int rowNum) throws InterruptedException {
 		List<String> excelSubmittalDateList = new ArrayList<String>();

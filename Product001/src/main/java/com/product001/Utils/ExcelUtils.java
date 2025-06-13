@@ -1,7 +1,9 @@
 package com.product001.Utils;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -11,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.poi.ss.usermodel.CellType;
-import org.apache.poi.ss.usermodel.CellValue;
 import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.xssf.usermodel.XSSFCell;
@@ -134,6 +135,18 @@ public final class ExcelUtils {
 			}		
 		return dateStr;
 	}
-
 	
+
+	public static void batExecutor() {
+		try {
+            File projectRoot = new File(".").getCanonicalFile();
+            String batchFilePath = new File(projectRoot, "src/test/resources/RefreshDateBlockExcel.bat").getAbsolutePath();
+            ProcessBuilder pb = new ProcessBuilder("cmd.exe", "/c", batchFilePath);
+            Process process = pb.start();
+            process.waitFor();
+			} 
+		catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+       }
+	}
 }

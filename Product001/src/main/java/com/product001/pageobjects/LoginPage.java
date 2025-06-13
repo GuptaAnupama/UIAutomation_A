@@ -1,27 +1,11 @@
 package com.product001.pageobjects;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 import org.openqa.selenium.By;
-import org.testng.IAnnotationTransformer;
-import org.testng.IMethodInstance;
-import org.testng.IMethodInterceptor;
-import org.testng.ITestContext;
-import org.testng.annotations.ITestAnnotation;
 
-import com.product001.enums.WaitStrategy;
-import com.product001.Constants.FrameworkConstants;
-import com.product001.Listeners.RetryFailedTests;
-import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.DecodeUtils;
-import com.product001.Utils.ExcelUtils;
+import com.product001.enums.WaitStrategy;
 
 public final class LoginPage extends BasePage {
-//public final class LoginPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer  {
 	
 	
 //============================================= PAGE LOCATORS ===========================================// 
@@ -39,7 +23,6 @@ public final class LoginPage extends BasePage {
 	private final By continueButton = By.xpath("//*[contains(text(),'Continue')]");
 	private final By invalidUsername = By.xpath("//div[@class='ant-modal-confirm-content']");
 	private final By okButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]");
-	private final By subscriptionIntegration = By.xpath("//div[@class='ant-select-item-option-content'][contains(text(),'Integration')]");
 	
 //============================================= PAGE METHODS ===========================================// 
 	
@@ -130,32 +113,5 @@ public final class LoginPage extends BasePage {
 	}
 	
 	
-	//********************************************************************************************
-	
-	
-	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
-			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
-			List<IMethodInstance> result = new ArrayList<>();
-
-			for(int i=0; i<methods.size(); i++) {
-				for(int j=0; j<list.size(); j++) {
-					if(methods.get(i).getMethod().getMethodName().equalsIgnoreCase(list.get(j).get("TestName")) && 
-							list.get(j).get("Execute").equalsIgnoreCase("yes")) {
-						methods.get(i).getMethod().setDescription(list.get(j).get("TestDescription"));
-						methods.get(i).getMethod().setInvocationCount(Integer.parseInt(list.get(j).get("Count")));
-						methods.get(i).getMethod().setPriority(Integer.parseInt(list.get(j).get("Priority")));
-						result.add(methods.get(i));
-					}
-				}
-			}
-			return result;
-		}
-
-	@SuppressWarnings("rawtypes")
-	public void transform(ITestAnnotation annotation, Class testClass, Constructor testConstructor, Method testMethod) {
-		annotation.setDataProvider("getData");
-		annotation.setDataProviderClass(DataProviderUtils.class);
-		annotation.setRetryAnalyzer(RetryFailedTests.class);
-	}
 	
 }

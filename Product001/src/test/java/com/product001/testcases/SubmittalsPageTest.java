@@ -1,6 +1,7 @@
 package com.product001.testcases;
 
 import java.awt.AWTException;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +14,6 @@ import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
-import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
 import com.product001.pageobjects.SubmittalsPage;
 
@@ -81,7 +81,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		String text = new SubmittalsPage().clickSBulkEditDetails();
-		Assertions.assertThat(text).isEqualTo("BULK EDIT DETAILS");
+		Assertions.assertThat(text).isEqualTo("Bulk Edit Details");
 	}
 	
 	
@@ -111,7 +111,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickPendingSubmittalCheckbox();
 		
 		String text = new SubmittalsPage().clickSBulkEditDurations();
-		Assertions.assertThat(text).isEqualTo("BULK EDIT DURATIONS");
+		Assertions.assertThat(text).isEqualTo("Bulk Edit Durations");
 	}
 	
 	
@@ -526,7 +526,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 28, groups = { "Functional" })
-	public void verifySubmittalAttachments(Map<String, String> data) throws InterruptedException, AWTException {
+	public void verifySubmittalAttachments(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -541,7 +541,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 29, groups = { "Functional" })
-	public void verifySubmittalImport(Map<String, String> data) throws InterruptedException, AWTException {
+	public void verifySubmittalImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -564,13 +564,14 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
+		SubmittalsPage sp = new SubmittalsPage();
+		sp.selectSubmittalGridColumn("SPEC SECTION");
 		
-		List<String> listA = new SubmittalsPage().exportSubmittal().stream().sorted().collect(Collectors.toList());
-		List<String> listB = new SubmittalsPage().readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
-		Assertions.assertThat(listA).isEqualTo(listB);
-		
-		new SubmittalsPage().cleanDownloadFolder();
+		List<String> listA = sp.exportSubmittal().stream().sorted().collect(Collectors.toList());
+		List<String> listB = sp.readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
+
+		Assertions.assertThat(listA).isEqualTo(listB);		
+		sp.cleanDownloadFolder();
 	}
 	
 	

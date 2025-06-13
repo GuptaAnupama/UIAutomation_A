@@ -1,5 +1,6 @@
 package com.product001.Constants;
 
+import java.nio.file.Paths;
 import java.time.Duration;
 
 import com.product001.Utils.PropertyUtils;
@@ -26,10 +27,11 @@ public final class FrameworkConstants {
 	private static final String EXTENT_REPORT_FOLDER_PATH = System.getProperty("user.dir")+"/extent-output/";
 	private static final String RUNNER_MANAGER_SHEET_NAME = "RUNNERMANAGER";
 	private static final String ITERATION_DATA_SHEET_NAME = "DATA";
-	private static final String MATERIAL_IMPORT_CSV_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Material_Log.csv";
-	private static final String SUBMITTAL_IMPORT_CSV_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Submittal_Log.csv";
-	private static final String ATTACHMENT_FILE_PATH = System.getProperty("user.dir")+"\\src\\test\\resources\\CSV\\Sample.pdf";
-	public static final String DOWNLOAD_FILE_PATH = System.getProperty("user.dir")+"\\download\\";
+	private static final String MATERIAL_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Material_Log.csv";
+	private static final String SUBMITTAL_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Submittal_Log.csv";
+	private static final String ATTACHMENT_FILE_PATH = RESOURCES_FOLDER_PATH+"/Sample.pdf";
+	public static final String DOWNLOAD_FOLDER_PATH = System.getProperty("user.dir")+"/download/";
+	public static final String BATCH_FILE_PATH = RESOURCES_FOLDER_PATH+"/RefreshDateBlockExcel.bat";
 	
 	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(10);
 	private static String extentReporFilePath = "";
@@ -75,7 +77,11 @@ public final class FrameworkConstants {
 	}
 	
 	public static String getDownloadPath() {
-		return DOWNLOAD_FILE_PATH;
+		return (Paths.get(DOWNLOAD_FOLDER_PATH).toAbsolutePath().toString());
+	}
+	
+	public static String getBatchFilePath() {
+		return (Paths.get(BATCH_FILE_PATH).toAbsolutePath().toString());
 	}
 	
 	/**

@@ -1,6 +1,6 @@
 package com.product001.Factories;
 
-import java.net.MalformedURLException;
+import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.HashMap;
@@ -35,11 +35,10 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 	/**
 	 * @param browser : pass the desired browser and return the webdriver for the same
 	 * @return WebDriver varible based on run mode provided in {@link com.testnepal.enums.ConfigProperties}
-	 * @throws MalformedURLException  : Thrown to indicate that a malformed URL has occurred.
-	 * Either nolegal protocol could be found in a specification string or thestring could not be parsed.
 	 * @throws URISyntaxException 
+	 * @throws IOException 
 	 */
-	public static WebDriver getDriver(String browser) throws MalformedURLException, URISyntaxException {
+	public static WebDriver getDriver(String browser) throws URISyntaxException, IOException {
 		String runmode = PropertyUtils.getValue(ConfigProperties.RUNMODE);
 		String remoteHubURL = "http://localhost:4444/wd/hub";
 		WebDriver driver = null;
@@ -54,11 +53,13 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 			else {
 				WebDriverManager.chromedriver().setup();
 				Map<String, Object> prefs = new HashMap<>();
-		        prefs.put("download.default_directory", FrameworkConstants.DOWNLOAD_FILE_PATH);
+		        prefs.put("download.default_directory", FrameworkConstants.getDownloadPath());
 		        prefs.put("download.prompt_for_download", false);
+		        prefs.put("download.directory_upgrade", true);
 		        prefs.put("safebrowsing.enabled", true);
 				ChromeOptions options = new ChromeOptions();
 				options.addArguments("--headless");
+				options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
 				options.setExperimentalOption("prefs", prefs);
 				driver = new ChromeDriver(options);
 			}

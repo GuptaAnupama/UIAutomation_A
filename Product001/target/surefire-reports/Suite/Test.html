@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>9/0/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>15/1/0</td>
 </tr><tr>
-<td>Started on:</td><td>Mon May 26 15:51:18 IST 2025</td>
+<td>Started on:</td><td>Fri Jun 13 13:57:40 IST 2025</td>
 </tr>
-<tr><td>Total time:</td><td>282 seconds (282556 ms)</td>
+<tr><td>Total time:</td><td>360 seconds (360408 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -67,6 +67,38 @@ function toggleAllBoxes() {
 </tr>
 </table><p/>
 <small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed()'><b>verifyDateBlockWhenMM4Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 45 - Planned & Projected Date Computations when MM4 completed ( CD not available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td><div><pre>org.junit.ComparisonFailure: expected:&lt;&quot;0[6-18]-2025&quot;&gt; but was:&lt;&quot;0[5-16]-2025&quot;&gt;
+	at com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed(DateBlockTest.java:441)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1331947334", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1331947334'><pre>org.junit.ComparisonFailure: expected:&lt;&quot;0[6-18]-2025&quot;&gt; but was:&lt;&quot;0[5-16]-2025&quot;&gt;
+	at com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed(DateBlockTest.java:441)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+</pre></div></td>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+</table><p>
 <table width='100%' border='1' class='invocation-passed'>
 <tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
 <tr><td><b>Test method</b></td>
@@ -76,50 +108,80 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalFloatDuration()'><b>verifySBulkEditForSubmittalFloatDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Float Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenWorkflowNotStarted()'><b>verifyDateBlockWhenWorkflowNotStarted</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 31 - Planned & Projected Date Computations when Workflow is not started (CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowNotStarted, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>30</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>17</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalImport()'><b>verifySubmittalImport</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM5Completed()'><b>verifyDateBlockWhenSM5Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 38 - Planned & Projected Date Computations when SM5 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>21</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>15</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySStateFilter()'><b>verifySStateFilter</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify filter of Submittal state column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM1Completed()'><b>verifyDateBlockWhenSM1Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 32 - Planned & Projected Date Computations when SM1 completed<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>18</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalGCDuration()'><b>verifySBulkEditForSubmittalGCDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal GC Review Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM3Completed()'><b>verifyDateBlockWhenSM3Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 34 - Planned & Projected Date Computations when SM3 completed ( CD not available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>28</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>17</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyNewMaterialCreation()'><b>verifyNewMaterialCreation</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify new Material creation functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM1Completed()'><b>verifyDateBlockWhenMM1Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 41 - Planned & Projected Date Computations when MM1 completed ( CD not available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>26</td>
-<td>com.product001.testcases.MaterialsPageTest@5fb759d6</td></tr>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.MaterialsPageTest.verifyMaterialImport()'><b>verifyMaterialImport</b><br>Test class: com.product001.testcases.MaterialsPageTest<br>Test method: To verify Material import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM1CompletedwithCD()'><b>verifyDateBlockWhenMM1CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 42 - Planned & Projected Date Computations when MM1 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>25</td>
-<td>com.product001.testcases.MaterialsPageTest@5fb759d6</td></tr>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditDesignReviewer()'><b>verifySBulkEditDesignReviewer</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Design reviewer for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM3CompletedwithCD()'><b>verifyDateBlockWhenMM3CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 44 - Planned & Projected Date Computations when MM3 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>27</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySBulkEditForSubmittalPrepDuration()'><b>verifySBulkEditForSubmittalPrepDuration</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Prep Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.RefreshExcel()'><b>RefreshExcel</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Refresh Date block excel<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>30</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>64</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 <tr>
-<td title='com.product001.testcases.SubmittalsPageTest.verifySubmittalAttachments()'><b>verifySubmittalAttachments</b><br>Test class: com.product001.testcases.SubmittalsPageTest<br>Test method: To verify Submittal attachment<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM4Completed()'><b>verifyDateBlockWhenSM4Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 36 - Planned & Projected Date Computations when SM4 completed ( CD not available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
 <td></td>
-<td>27</td>
-<td>com.product001.testcases.SubmittalsPageTest@57bc27f5</td></tr>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM3CompletedwithCD()'><b>verifyDateBlockWhenSM3CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 35 - Planned & Projected Date Computations when SM3 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>15</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM4CompletedwithCD()'><b>verifyDateBlockWhenSM4CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 37 - Planned & Projected Date Computations when SM4 completed ( CD available, Duration Changes)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM2Completed()'><b>verifyDateBlockWhenSM2Completed</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 33 - Planned & Projected Date Computations when SM2 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM5Completedwith()'><b>verifyDateBlockWhenSM5Completedwith</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 40 - Planned & Projected Date Computations when SM5 completed ( CD not available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Completedwith, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>17</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM5CompletedwithCD()'><b>verifyDateBlockWhenSM5CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 39 - Planned & Projected Date Computations when SM5 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>15</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
+<tr>
+<td title='com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM2CompletedwithCD()'><b>verifyDateBlockWhenMM2CompletedwithCD</b><br>Test class: com.product001.testcases.DateBlockTest<br>Test method: Scenario 43 - Planned & Projected Date Computations when MM2 completed ( CD available)<br>Parameters: {Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}</td>
+<td></td>
+<td>16</td>
+<td>com.product001.testcases.DateBlockTest@3feb2dda</td></tr>
 </table><p>
 </body>
 </html>

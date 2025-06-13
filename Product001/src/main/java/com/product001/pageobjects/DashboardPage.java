@@ -9,12 +9,12 @@ public final class DashboardPage extends BasePage {
 	
 //============================================= PAGE LOCATORS ===========================================// 	
 	
-	private final By projectNameLabel = By.xpath("//a[contains(@href,'projects')]//following::span[2]");
-	private final By submittalsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Submittals')]");
-	private final By materialsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Materials')]");
-	private final By schedulesMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Schedules')]");
-	private final By reportsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Reports')]");
-	private final By settingsMenu = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Settings')]");
+	private final By projectNameLabel = By.xpath("//div[@class='truncated-text-container truncate max-w-full w-full ']");
+	private final By submittalsMenu = By.xpath("//div[@class='font-medium'][contains(text(),'Submittals')]");
+	private final By materialsMenu = By.xpath("//div[@class='font-medium'][contains(text(),'Materials')]");
+	private final By schedulesMenu = By.xpath("//div[@class='font-medium'][contains(text(),'Schedules')]");
+	private final By reportsMenu = By.xpath("//div[@class='pl-1'][contains(text(),'Reports')]");
+	private final By settingsMenu = By.xpath("//div[@class='pl-1'][contains(text(),'Settings')]");
 	
 	
 	
@@ -22,7 +22,6 @@ public final class DashboardPage extends BasePage {
 
 	
 	public String checkProjectName() throws InterruptedException {
-		//checkElementDisplay(submittalsMenu, WaitStrategy.PRESENCE, "Submittal menu is present");
 		Thread.sleep(2000);
 		return fetchText(projectNameLabel, WaitStrategy.CLICKABLE, "Project Name");
 	}

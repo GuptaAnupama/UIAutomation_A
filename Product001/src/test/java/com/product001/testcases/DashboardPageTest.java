@@ -1,5 +1,6 @@
 package com.product001.testcases;
 
+import java.io.IOException;
 import java.util.Map;
 
 import org.assertj.core.api.Assertions;
@@ -33,7 +34,9 @@ public final class DashboardPageTest extends BaseTest {
 	 * 
 	 * @param data HashMap containing all the values of test data needed to run the tests
 	 * @throws InterruptedException 
+	 * @throws IOException 
 	 */
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })

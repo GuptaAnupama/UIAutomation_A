@@ -1,46 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-05-16T12:18:43 IST" name="Default suite" finished-at="2025-05-16T12:19:32 IST" duration-ms="48747">
+  <suite started-at="2025-06-02T13:54:55 IST" name="Default suite" finished-at="2025-06-02T13:55:22 IST" duration-ms="26915">
     <groups>
-      <group name="Functional">
-        <method signature="MaterialsPageTest.verifyNewMaterialCreation()[pri:19, instance:com.product001.testcases.MaterialsPageTest@792b749c]" name="verifyNewMaterialCreation" class="com.product001.testcases.MaterialsPageTest"/>
-      </group> <!-- Functional -->
-      <group name="BulkEdit">
-        <method signature="MaterialsPageTest.verifyMBulkEditDetailsLanding()[pri:3, instance:com.product001.testcases.MaterialsPageTest@792b749c]" name="verifyMBulkEditDetailsLanding" class="com.product001.testcases.MaterialsPageTest"/>
-      </group> <!-- BulkEdit -->
       <group name="UITest">
-        <method signature="MaterialsPageTest.verifyMBulkEditDetailsLanding()[pri:3, instance:com.product001.testcases.MaterialsPageTest@792b749c]" name="verifyMBulkEditDetailsLanding" class="com.product001.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifyNewProjectCreation()[pri:7, instance:com.product001.testcases.ProjectPageTest@6d60fe40]" name="verifyNewProjectCreation" class="com.product001.testcases.ProjectPageTest"/>
       </group> <!-- UITest -->
     </groups>
-    <test started-at="2025-05-16T12:18:43 IST" name="Default test" finished-at="2025-05-16T12:19:32 IST" duration-ms="48747">
-      <class name="com.product001.testcases.MaterialsPageTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:18:43 IST" name="setUp" finished-at="2025-05-16T12:18:46 IST" duration-ms="3620" status="PASS">
+    <test started-at="2025-06-02T13:54:55 IST" name="Default test" finished-at="2025-06-02T13:55:22 IST" duration-ms="26915">
+      <class name="com.product001.testcases.ProjectPageTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.ProjectPageTest@6d60fe40]" started-at="2025-06-02T13:54:55 IST" name="setUp" finished-at="2025-06-02T13:54:59 IST" duration-ms="3507" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMBulkEditDetailsLanding()[pri:3, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:18:46 IST" name="verifyMBulkEditDetailsLanding" finished-at="2025-05-16T12:19:02 IST" duration-ms="15183" status="PASS">
+        <test-method signature="verifyNewProjectCreation()[pri:7, instance:com.product001.testcases.ProjectPageTest@6d60fe40]" started-at="2025-06-02T13:54:59 IST" name="verifyNewProjectCreation" finished-at="2025-06-02T13:55:22 IST" duration-ms="23113" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMBulkEditDetailsLanding -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:19:02 IST" name="tearDown" finished-at="2025-05-16T12:19:02 IST" duration-ms="205" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:19:02 IST" name="setUp" finished-at="2025-05-16T12:19:04 IST" duration-ms="2288" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyNewMaterialCreation()[pri:19, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:19:04 IST" name="verifyNewMaterialCreation" finished-at="2025-05-16T12:19:31 IST" duration-ms="27267" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyNewMaterialCreation -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.MaterialsPageTest@792b749c]" started-at="2025-05-16T12:19:31 IST" name="tearDown" finished-at="2025-05-16T12:19:32 IST" duration-ms="140" status="PASS">
+        </test-method> <!-- verifyNewProjectCreation -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.product001.testcases.ProjectPageTest@6d60fe40]" started-at="2025-06-02T13:55:22 IST" name="tearDown" finished-at="2025-06-02T13:55:22 IST" duration-ms="249" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- com.product001.testcases.MaterialsPageTest -->
+      </class> <!-- com.product001.testcases.ProjectPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -39,7 +39,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-Suite" class="navigator-link">
-              <span class="suite-name border-passed">Suite</span>
+              <span class="suite-name border-failed">Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -92,7 +92,21 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">9 methods,   9 passed</span>
+                    <span class="method-stats">16 methods, 1 failed,   15 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-Suite" class="hide-methods failed suite-Suite"> (hide)</a> <!-- hide-methods failed suite-Suite -->
+                      <a href="#" panel-name="suite-Suite" class="show-methods failed suite-Suite"> (show)</a> <!-- show-methods failed suite-Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenMM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Comple...)">verifyDateBlockWhenMM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-Suite -->
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -103,47 +117,77 @@
                     <div class="method-list-content passed suite-Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.MaterialsPageTest" class="method navigator-link" hash-for-method="verifyMaterialImport({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@co...)">verifyMaterialImport({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@co...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="RefreshExcel({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, U...)">RefreshExcel({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, U...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.MaterialsPageTest" class="method navigator-link" hash-for-method="verifyNewMaterialCreation({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragi...)">verifyNewMaterialCreation({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragi...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenMM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)">verifyDateBlockWhenMM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySBulkEditDesignReviewer({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=...)">verifySBulkEditDesignReviewer({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenMM1CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)">verifyDateBlockWhenMM1CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySBulkEditForSubmittalFloatDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes...)">verifySBulkEditForSubmittalFloatDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenMM2CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Comple...)">verifyDateBlockWhenMM2CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySBulkEditForSubmittalGCDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, U...)">verifySBulkEditForSubmittalGCDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, U...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenMM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Comple...)">verifyDateBlockWhenMM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySBulkEditForSubmittalPrepDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes,...)">verifySBulkEditForSubmittalPrepDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes,...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Comple...)">verifyDateBlockWhenSM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySStateFilter({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@cons...)">verifySStateFilter({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@cons...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM2Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Comple...)">verifyDateBlockWhenSM2Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySubmittalAttachments({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=rag...)">verifySubmittalAttachments({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=rag...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM3Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)">verifyDateBlockWhenSM3Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySubmittalImport({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@c...)">verifySubmittalImport({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@c...)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)">verifyDateBlockWhenSM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)">verifyDateBlockWhenSM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM4CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)">verifyDateBlockWhenSM4CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM5Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">verifyDateBlockWhenSM5Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM5Completedwith({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">verifyDateBlockWhenSM5Completedwith({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenSM5CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">verifyDateBlockWhenSM5CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="com.product001.testcases.DateBlockTest" class="method navigator-link" hash-for-method="verifyDateBlockWhenWorkflowNotStarted({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowN...)">verifyDateBlockWhenWorkflowNotStarted({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowN...)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Suite -->
@@ -158,108 +202,185 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-Suite" class="panel Suite">
-          <div class="suite-Suite-class-passed">
+          <div class="suite-Suite-class-failed">
             <div class="main-panel-header rounded-window-top">
-              <img src="passed.png"/>
-              <span class="class-name">com.product001.testcases.SubmittalsPageTest</span>
+              <img src="failed.png"/>
+              <span class="class-name">com.product001.testcases.DateBlockTest</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="verifySBulkEditDesignReviewer({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=...)">
-                  </a> <!-- verifySBulkEditDesignReviewer({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=...) -->
-                  <span class="method-name">verifySBulkEditDesignReviewer</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <a name="verifyDateBlockWhenMM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Comple...)">
+                  </a> <!-- verifyDateBlockWhenMM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenMM4Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <div class="stack-trace">org.junit.ComparisonFailure: expected:&lt;&quot;0[6-18]-2025&quot;&gt; but was:&lt;&quot;0[5-16]-2025&quot;&gt;
+	at com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed(DateBlockTest.java:441)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+... Removed 7 stack frames
+</div> <!-- stack-trace -->
                   <em>
-(To verify the bulk update of Design reviewer for submittals)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySBulkEditForSubmittalFloatDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes...)">
-                  </a> <!-- verifySBulkEditForSubmittalFloatDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes...) -->
-                  <span class="method-name">verifySBulkEditForSubmittalFloatDuration</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify the bulk update of Submittal Float Duration for submittals)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySBulkEditForSubmittalGCDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, U...)">
-                  </a> <!-- verifySBulkEditForSubmittalGCDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, U...) -->
-                  <span class="method-name">verifySBulkEditForSubmittalGCDuration</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify the bulk update of Submittal GC Review Duration for submittals)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySBulkEditForSubmittalPrepDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes,...)">
-                  </a> <!-- verifySBulkEditForSubmittalPrepDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes,...) -->
-                  <span class="method-name">verifySBulkEditForSubmittalPrepDuration</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify the bulk update of Submittal Prep Duration for submittals)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySStateFilter({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@cons...)">
-                  </a> <!-- verifySStateFilter({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@cons...) -->
-                  <span class="method-name">verifySStateFilter</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify filter of Submittal state column)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySubmittalAttachments({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=rag...)">
-                  </a> <!-- verifySubmittalAttachments({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=rag...) -->
-                  <span class="method-name">verifySubmittalAttachments</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify Submittal attachment)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="verifySubmittalImport({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@c...)">
-                  </a> <!-- verifySubmittalImport({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@c...) -->
-                  <span class="method-name">verifySubmittalImport</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
-                  <em>
-(To verify Submittal import functionality)                  </em>
+(Scenario 45 - Planned & Projected Date Computations when MM4 completed ( CD not available))                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
-          </div> <!-- suite-Suite-class-passed -->
+          </div> <!-- suite-Suite-class-failed -->
           <div class="suite-Suite-class-passed">
             <div class="main-panel-header rounded-window-top">
               <img src="passed.png"/>
-              <span class="class-name">com.product001.testcases.MaterialsPageTest</span>
+              <span class="class-name">com.product001.testcases.DateBlockTest</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="verifyMaterialImport({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@co...)">
-                  </a> <!-- verifyMaterialImport({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@co...) -->
-                  <span class="method-name">verifyMaterialImport</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <a name="RefreshExcel({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, U...)">
+                  </a> <!-- RefreshExcel({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, U...) -->
+                  <span class="method-name">RefreshExcel</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
                   <em>
-(To verify Material import functionality)                  </em>
+(Refresh Date block excel)                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="verifyNewMaterialCreation({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragi...)">
-                  </a> <!-- verifyNewMaterialCreation({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragi...) -->
-                  <span class="method-name">verifyNewMaterialCreation</span>
-                  <span class="parameters">({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <a name="verifyDateBlockWhenMM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)">
+                  </a> <!-- verifyDateBlockWhenMM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenMM1Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
                   <em>
-(To verify new Material creation functionality)                  </em>
+(Scenario 41 - Planned & Projected Date Computations when MM1 completed ( CD not available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenMM1CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)">
+                  </a> <!-- verifyDateBlockWhenMM1CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenMM1CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 42 - Planned & Projected Date Computations when MM1 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenMM2CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Comple...)">
+                  </a> <!-- verifyDateBlockWhenMM2CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenMM2CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 43 - Planned & Projected Date Computations when MM2 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenMM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Comple...)">
+                  </a> <!-- verifyDateBlockWhenMM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenMM3CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 44 - Planned & Projected Date Computations when MM3 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM1Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 32 - Planned & Projected Date Computations when SM1 completed)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM2Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM2Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM2Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 33 - Planned & Projected Date Computations when SM2 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM3Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM3Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM3Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 34 - Planned & Projected Date Computations when SM3 completed ( CD not available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM3CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 35 - Planned & Projected Date Computations when SM3 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM4Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 36 - Planned & Projected Date Computations when SM4 completed ( CD not available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM4CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM4CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM4CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 37 - Planned & Projected Date Computations when SM4 completed ( CD available, Duration Changes))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM5Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM5Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM5Completed</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 38 - Planned & Projected Date Computations when SM5 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM5Completedwith({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM5Completedwith({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM5Completedwith</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Completedwith, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 40 - Planned & Projected Date Computations when SM5 completed ( CD not available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenSM5CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)">
+                  </a> <!-- verifyDateBlockWhenSM5CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...) -->
+                  <span class="method-name">verifyDateBlockWhenSM5CompletedwithCD</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5CompletedwithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 39 - Planned & Projected Date Computations when SM5 completed ( CD available))                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="verifyDateBlockWhenWorkflowNotStarted({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowN...)">
+                  </a> <!-- verifyDateBlockWhenWorkflowNotStarted({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowN...) -->
+                  <span class="method-name">verifyDateBlockWhenWorkflowNotStarted</span>
+                  <span class="parameters">({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowNotStarted, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4})</span>
+                  <em>
+(Scenario 31 - Planned & Projected Date Computations when Workflow is not started (CD available))                  </em>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -311,46 +432,74 @@
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="test-group">
-              <span class="test-group-name">BulkEdit</span>
+              <span class="test-group-name">DateBlock</span>
               <br/>
               <div class="method-in-group">
-                <span class="method-in-group-name">verifySBulkEditDesignReviewer</span>
+                <span class="method-in-group-name">verifyDateBlockWhenMM1Completed</span>
                 <br/>
               </div> <!-- method-in-group -->
               <div class="method-in-group">
-                <span class="method-in-group-name">verifySBulkEditForSubmittalFloatDuration</span>
+                <span class="method-in-group-name">verifyDateBlockWhenMM1CompletedwithCD</span>
                 <br/>
               </div> <!-- method-in-group -->
               <div class="method-in-group">
-                <span class="method-in-group-name">verifySBulkEditForSubmittalGCDuration</span>
+                <span class="method-in-group-name">verifyDateBlockWhenMM2CompletedwithCD</span>
                 <br/>
               </div> <!-- method-in-group -->
               <div class="method-in-group">
-                <span class="method-in-group-name">verifySBulkEditForSubmittalPrepDuration</span>
+                <span class="method-in-group-name">verifyDateBlockWhenMM3CompletedwithCD</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenMM4Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM1Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM2Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM3Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM3CompletedwithCD</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM4Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM4CompletedwithCD</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM5Completed</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM5Completedwith</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenSM5CompletedwithCD</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifyDateBlockWhenWorkflowNotStarted</span>
                 <br/>
               </div> <!-- method-in-group -->
             </div> <!-- test-group -->
             <div class="test-group">
-              <span class="test-group-name">Functional</span>
+              <span class="test-group-name">UITest</span>
               <br/>
               <div class="method-in-group">
-                <span class="method-in-group-name">verifyMaterialImport</span>
-                <br/>
-              </div> <!-- method-in-group -->
-              <div class="method-in-group">
-                <span class="method-in-group-name">verifyNewMaterialCreation</span>
-                <br/>
-              </div> <!-- method-in-group -->
-              <div class="method-in-group">
-                <span class="method-in-group-name">verifySStateFilter</span>
-                <br/>
-              </div> <!-- method-in-group -->
-              <div class="method-in-group">
-                <span class="method-in-group-name">verifySubmittalAttachments</span>
-                <br/>
-              </div> <!-- method-in-group -->
-              <div class="method-in-group">
-                <span class="method-in-group-name">verifySubmittalImport</span>
+                <span class="method-in-group-name">RefreshExcel</span>
                 <br/>
               </div> <!-- method-in-group -->
             </div> <!-- test-group -->
@@ -370,48 +519,76 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(9);
+data.addRows(16);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'verifySBulkEditForSubmittalFloatDuration')
-data.setCell(0, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(0, 3, 30718);
+data.setCell(0, 1, 'RefreshExcel')
+data.setCell(0, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(0, 3, 64754);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'verifySBulkEditForSubmittalPrepDuration')
-data.setCell(1, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(1, 3, 30205);
+data.setCell(1, 1, 'verifyDateBlockWhenSM5Completedwith')
+data.setCell(1, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(1, 3, 17394);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'verifySBulkEditForSubmittalGCDuration')
-data.setCell(2, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(2, 3, 28950);
+data.setCell(2, 1, 'verifyDateBlockWhenWorkflowNotStarted')
+data.setCell(2, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(2, 3, 17299);
 data.setCell(3, 0, 3)
-data.setCell(3, 1, 'verifySBulkEditDesignReviewer')
-data.setCell(3, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(3, 3, 27790);
+data.setCell(3, 1, 'verifyDateBlockWhenSM3Completed')
+data.setCell(3, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(3, 3, 17069);
 data.setCell(4, 0, 4)
-data.setCell(4, 1, 'verifySubmittalAttachments')
-data.setCell(4, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(4, 3, 27137);
+data.setCell(4, 1, 'verifyDateBlockWhenMM1Completed')
+data.setCell(4, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(4, 3, 16943);
 data.setCell(5, 0, 5)
-data.setCell(5, 1, 'verifyNewMaterialCreation')
-data.setCell(5, 2, 'com.product001.testcases.MaterialsPageTest')
-data.setCell(5, 3, 26481);
+data.setCell(5, 1, 'verifyDateBlockWhenMM2CompletedwithCD')
+data.setCell(5, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(5, 3, 16933);
 data.setCell(6, 0, 6)
-data.setCell(6, 1, 'verifyMaterialImport')
-data.setCell(6, 2, 'com.product001.testcases.MaterialsPageTest')
-data.setCell(6, 3, 25800);
+data.setCell(6, 1, 'verifyDateBlockWhenMM1CompletedwithCD')
+data.setCell(6, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(6, 3, 16859);
 data.setCell(7, 0, 7)
-data.setCell(7, 1, 'verifySubmittalImport')
-data.setCell(7, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(7, 3, 21840);
+data.setCell(7, 1, 'verifyDateBlockWhenSM1Completed')
+data.setCell(7, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(7, 3, 16850);
 data.setCell(8, 0, 8)
-data.setCell(8, 1, 'verifySStateFilter')
-data.setCell(8, 2, 'com.product001.testcases.SubmittalsPageTest')
-data.setCell(8, 3, 18181);
+data.setCell(8, 1, 'verifyDateBlockWhenMM4Completed')
+data.setCell(8, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(8, 3, 16770);
+data.setCell(9, 0, 9)
+data.setCell(9, 1, 'verifyDateBlockWhenSM4CompletedwithCD')
+data.setCell(9, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(9, 3, 16558);
+data.setCell(10, 0, 10)
+data.setCell(10, 1, 'verifyDateBlockWhenMM3CompletedwithCD')
+data.setCell(10, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(10, 3, 16416);
+data.setCell(11, 0, 11)
+data.setCell(11, 1, 'verifyDateBlockWhenSM4Completed')
+data.setCell(11, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(11, 3, 16391);
+data.setCell(12, 0, 12)
+data.setCell(12, 1, 'verifyDateBlockWhenSM2Completed')
+data.setCell(12, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(12, 3, 16215);
+data.setCell(13, 0, 13)
+data.setCell(13, 1, 'verifyDateBlockWhenSM5CompletedwithCD')
+data.setCell(13, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(13, 3, 15938);
+data.setCell(14, 0, 14)
+data.setCell(14, 1, 'verifyDateBlockWhenSM5Completed')
+data.setCell(14, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(14, 3, 15646);
+data.setCell(15, 0, 15)
+data.setCell(15, 1, 'verifyDateBlockWhenSM3CompletedwithCD')
+data.setCell(15, 2, 'com.product001.testcases.DateBlockTest')
+data.setCell(15, 3, 15571);
 window.suiteTableData['Suite']= { tableData: data, tableDiv: 'times-div-Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 3 minutes</span>
+              <span class="suite-total-time">Total running time: 5 minutes</span>
               <div id="times-div-Suite">
               </div> <!-- times-div-Suite -->
             </div> <!-- times-div -->
@@ -437,117 +614,200 @@ return data;
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="chronological-class">
-              <div class="chronological-class-name">com.product001.testcases.SubmittalsPageTest</div> <!-- chronological-class-name -->
+              <div class="chronological-class-name">com.product001.testcases.DateBlockTest</div> <!-- chronological-class-name -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username...)</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, ...)</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySBulkEditDesignReviewer({Project Name=UIAutomation_Project01, TestName=verifySBulkEditDesignReviewer, Execute=yes, Username=...)</span>
-                <span class="method-start">3123 ms</span>
+                <span class="method-name">RefreshExcel({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=RefreshExcel, Execute=yes, U...)</span>
+                <span class="method-start">4136 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">30919 ms</span>
+                <span class="method-start">68897 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes...)</span>
-                <span class="method-start">31177 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflow...)</span>
+                <span class="method-start">69088 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySBulkEditForSubmittalPrepDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalPrepDuration, Execute=yes,...)</span>
-                <span class="method-start">33550 ms</span>
+                <span class="method-name">verifyDateBlockWhenWorkflowNotStarted({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenWorkflowN...)</span>
+                <span class="method-start">71310 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">63755 ms</span>
+                <span class="method-start">88610 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, ...)</span>
-                <span class="method-start">63905 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Compl...)</span>
+                <span class="method-start">88728 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySBulkEditForSubmittalGCDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalGCDuration, Execute=yes, U...)</span>
-                <span class="method-start">66403 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1Comple...)</span>
+                <span class="method-start">91024 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">95354 ms</span>
+                <span class="method-start">107875 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=ye...)</span>
-                <span class="method-start">95485 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Compl...)</span>
+                <span class="method-start">108007 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySBulkEditForSubmittalFloatDuration({Project Name=UIAutomation_Project01, TestName=verifySBulkEditForSubmittalFloatDuration, Execute=yes...)</span>
-                <span class="method-start">97802 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM2Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM2Comple...)</span>
+                <span class="method-start">110023 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">128520 ms</span>
+                <span class="method-start">126239 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@con...)</span>
-                <span class="method-start">128695 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Compl...)</span>
+                <span class="method-start">126396 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySStateFilter({Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@cons...)</span>
-                <span class="method-start">130951 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM3Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)</span>
+                <span class="method-start">128914 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">149132 ms</span>
+                <span class="method-start">145983 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ra...)</span>
-                <span class="method-start">149269 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Compl...)</span>
+                <span class="method-start">146136 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySubmittalAttachments({Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=rag...)</span>
-                <span class="method-start">172657 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM3Comple...)</span>
+                <span class="method-start">148779 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">199799 ms</span>
+                <span class="method-start">164352 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@...)</span>
-                <span class="method-start">200017 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Compl...)</span>
+                <span class="method-start">164489 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifySubmittalImport({Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@c...)</span>
-                <span class="method-start">202315 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)</span>
+                <span class="method-start">166774 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">224155 ms</span>
-              </div> <!-- configuration-method after -->
-            </div> <!-- chronological-class -->
-            <div class="chronological-class">
-              <div class="chronological-class-name">com.product001.testcases.MaterialsPageTest</div> <!-- chronological-class-name -->
-              <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=rag...)</span>
-                <span class="method-start">224300 ms</span>
-              </div> <!-- configuration-method before -->
-              <div class="test-method">
-                <span class="method-name">verifyNewMaterialCreation({Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragi...)</span>
-                <span class="method-start">226630 ms</span>
-              </div> <!-- test-method -->
-              <div class="configuration-method after">
-                <span class="method-name">tearDown</span>
-                <span class="method-start">253112 ms</span>
+                <span class="method-start">183165 ms</span>
               </div> <!-- configuration-method after -->
               <div class="configuration-method before">
-                <span class="method-name">setUp([{Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@c...)</span>
-                <span class="method-start">253259 ms</span>
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Compl...)</span>
+                <span class="method-start">183320 ms</span>
               </div> <!-- configuration-method before -->
               <div class="test-method">
-                <span class="method-name">verifyMaterialImport({Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@co...)</span>
-                <span class="method-start">255594 ms</span>
+                <span class="method-name">verifyDateBlockWhenSM4CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM4Comple...)</span>
+                <span class="method-start">185595 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-method after">
                 <span class="method-name">tearDown</span>
-                <span class="method-start">281395 ms</span>
+                <span class="method-start">202153 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Compl...)</span>
+                <span class="method-start">202284 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenSM5Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</span>
+                <span class="method-start">204510 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">220156 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Compl...)</span>
+                <span class="method-start">220301 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenSM5CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</span>
+                <span class="method-start">222805 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">238743 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Compl...)</span>
+                <span class="method-start">238910 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenSM5Completedwith({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM5Comple...)</span>
+                <span class="method-start">241164 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">258558 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Compl...)</span>
+                <span class="method-start">258772 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenMM1Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)</span>
+                <span class="method-start">261294 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">278238 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Compl...)</span>
+                <span class="method-start">278434 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenMM1CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM1Comple...)</span>
+                <span class="method-start">283754 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">300613 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Compl...)</span>
+                <span class="method-start">300766 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenMM2CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM2Comple...)</span>
+                <span class="method-start">303487 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">320421 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Compl...)</span>
+                <span class="method-start">320578 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">verifyDateBlockWhenMM3CompletedwithCD({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM3Comple...)</span>
+                <span class="method-start">323058 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">339474 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp([{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Compl...)</span>
+                <span class="method-start">339603 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <img src="failed.png">
+                </img>
+                <span class="method-name">verifyDateBlockWhenMM4Completed({Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Comple...)</span>
+                <span class="method-start">342408 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown</span>
+                <span class="method-start">359183 ms</span>
               </div> <!-- configuration-method after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

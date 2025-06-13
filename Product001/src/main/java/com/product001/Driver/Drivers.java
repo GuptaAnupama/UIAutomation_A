@@ -1,5 +1,6 @@
 package com.product001.Driver;
 
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.time.Duration;
@@ -34,9 +35,10 @@ public final class Drivers {
 	 * @param browser value will be passed from {@link com.product001.tests.BaseTest}.
 	 * Values can be chrome, firefox and edge.
 	 * @throws URISyntaxException 
+	 * @throws IOException 
 	 */
 	
-	public static void initDriver(String browser) throws URISyntaxException {
+	public static void initDriver(String browser) throws URISyntaxException, IOException {
 		if(Objects.isNull(DriverManager.getDriver())) {
 			try {
 				DriverManager.setDriver(DriverFactory.getDriver(browser));
