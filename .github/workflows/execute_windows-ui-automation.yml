@@ -1,0 +1,73 @@
+name: execute_windows-ui-automation
+
+on:
+  schedule:
+    - cron: '30 16 * * 1-5'  # 4:30 PM UTC on weekdays
+  workflow_dispatch:
+
+jobs:
+  execute-ui-automation-workflow-dispatch:
+    name: execute-ui-automation-workflow-dispatch
+    runs-on: windows-latest
+    environment: dev
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v2
+
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+
+    - name: Set up Maven (Pre-installed on Windows runners)
+      run: mvn -v
+
+    - name: Configure AWS Credentials
+      shell: pwsh
+      run: |
+        aws configure set aws_access_key_id "${{ secrets.AWS_ACCESS_KEY_ID }}"
+        aws configure set aws_secret_access_key "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+        aws configure set region "${{ vars.AWS_REGION }}"
+
+    - name: Run Maven TestNG Tests
+      shell: pwsh
+      run: |
+        # Clean up existing reports
+        Remove-Item -Path .\Product001\extent-output\*_index.html -ErrorAction SilentlyContinue
+
+        # Run the tests
+        mvn -q clean test -DsuiteXmlFile=testng.xml
+      working-directory: ./Product001
+
+    - name: Read HTML Report and Send Email
+      id: read-html
+      shell: pwsh
+      run: |
+        $reportFiles = Get-ChildItem -Path .\Product001\extent-output\*_index.html
+        if ($reportFiles.Count -gt 0) {
+          $reportFile = $reportFiles[0].FullName
+          python -m pip install boto3
+
+          # Send email with attachment
+          python .\py\email-report.py `
+            "ciq-alerts-non-prod@constructivIQ.com" `
+            "ciq-alerts-non-prod@constructivIQ.com" `
+            "UI automation test result" `
+            "Please see the attached test report of UI automation tests." `
+            "$reportFile"
+        }
+        else {
+          echo "No HTML report found."
+          aws ses send-email `
+            --from "ciq-alerts-non-prod@constructivIQ.com" `
+            --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" `
+            --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=<html><body><p>The UI automation run has failed, please check the workflow logs.</p></body></html>,Charset=UTF-8}}" `
+            --region us-east-1
+          exit 1
+        }
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        AWS_REGION: ${{ vars.AWS_REGION }}
