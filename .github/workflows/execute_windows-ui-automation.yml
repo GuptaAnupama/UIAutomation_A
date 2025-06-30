@@ -40,6 +40,7 @@ jobs:
         # Run the tests
         mvn -q clean test "-DsuiteXmlFile=testng.xml"
       working-directory: ./Product001
+      continue-on-error: true
 
     - name: Read HTML Report and Send Email
       id: read-html
