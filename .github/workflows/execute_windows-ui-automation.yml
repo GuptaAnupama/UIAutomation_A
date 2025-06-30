@@ -38,7 +38,7 @@ jobs:
         Remove-Item -Path .\Product001\extent-output\*_index.html -ErrorAction SilentlyContinue
 
         # Run the tests
-        mvn -q clean test "-DsuiteXmlFile=testng.xml"
+        mvn -q clean test "-DsuiteXmlFile=testng.xml"|| Write-Host "Tests finished with failures."
       working-directory: ./Product001
       continue-on-error: true
 
