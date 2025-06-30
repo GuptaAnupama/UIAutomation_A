@@ -3,7 +3,6 @@ package com.product001.Utils;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -122,9 +121,11 @@ public final class ExcelUtils {
 	                    dateStr = sdf.format(date);
 	                }
 	                else {
-	                	dateStr = String.valueOf((int) cell.getNumericCellValue());;
-	                	
+	                	dateStr = String.valueOf((int) cell.getNumericCellValue());	                	
 	                }
+				}
+				else if(cell != null && cell.getCellType() == CellType.NUMERIC) {
+					dateStr = String.valueOf((int) cell.getNumericCellValue());
 				}
 		}
 		catch (FileNotFoundException e) {
@@ -146,7 +147,7 @@ public final class ExcelUtils {
             process.waitFor();
 			} 
 		catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+			throw new InvalidExcelPathException("File not found!!!!");
        }
 	}
 }

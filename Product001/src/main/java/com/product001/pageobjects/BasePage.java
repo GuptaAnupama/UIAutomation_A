@@ -20,7 +20,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 
 import com.product001.Driver.DriverManager;
-import com.product001.Driver.Drivers;
 import com.product001.Factories.ExplicitWaitFactory;
 import com.product001.Factories.FluentWaitFactory;
 import com.product001.Reports.ExtentLogger;
@@ -40,26 +39,26 @@ public class BasePage {
 	protected void doClick(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.click();
-		//ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 	
 	protected void doFluentClick(By locator, String elementName) {
 		WebElement elem = FluentWaitFactory.performFluentWaitForClick(locator,20,2);
 		elem.click();
-		//ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
+		ExtentLogger.pass("Clicked on "+ elementName +" successfully", true);
 	}
 	
 	protected void doInputWithClear(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.clear();
 		elem.sendKeys(inputText);
-		//ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	protected void doInputWithoutClear(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.sendKeys(inputText);
-		//ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 		
 	@SuppressWarnings("deprecation")
@@ -68,7 +67,7 @@ public class BasePage {
 			while(!element.getAttribute("value").isEmpty()) {
 				element.sendKeys(Keys.BACK_SPACE);
 			}
-			//ExtentLogger.pass("Text '" + "' is successfully cleared of "+ elementName, true);
+			ExtentLogger.pass("Text '" + "' is successfully cleared of "+ elementName, true);
 	}
 	
 	protected String getPageTitle() {
@@ -87,7 +86,7 @@ public class BasePage {
 					elm.click();
 				}			
 			}
-		//ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 		
 	protected void doSelectFromDropdownWithBreak (By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -100,7 +99,7 @@ public class BasePage {
 					break;
 				}
 			}
-		//ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
+		ExtentLogger.pass("Selected '" + inputText + "' successfully in "+ elementName, true);
 	}
 	
 	
@@ -126,15 +125,15 @@ public class BasePage {
 	}
 		
 	protected void checkElementDisplayFromMultiple(By locator, String inputText, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
-		//boolean flag = false;
+		boolean flag = false;
 		List<WebElement> subOptions = DriverManager.getDriver().findElements(locator);
 			for(WebElement elm: subOptions) {
 				if(elm.getText().equalsIgnoreCase(inputText)) {
 					Thread.sleep(1000);
-					//flag = true;
+					flag = true;
 				}
 			}
-		//ExtentLogger.pass(elementName +" is displayed", flag);
+		ExtentLogger.pass(elementName +" is displayed", flag);
 	}
 	
 	
@@ -151,7 +150,7 @@ public class BasePage {
 	protected void doRandomInput(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement elem = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 		elem.sendKeys("Testdata" + "_" + (int)(Math.random()*10000));
-		//ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
+		ExtentLogger.pass("Entered random text"  + " successfully in "+ elementName, true);
 	}
 	
 	/*
@@ -180,7 +179,7 @@ public class BasePage {
 			} 
 
 		}
-		//ExtentLogger.pass(elementName +" is checked", true);	
+		ExtentLogger.pass(elementName +" is checked", true);	
 	}
 	
 	protected Map<String, String> doRetrieveValues(By status, By checkboxes, By Id, By column, String value, WaitStrategy waitStrategy, String elementName) throws InterruptedException {
@@ -210,7 +209,7 @@ public class BasePage {
 					counter++;
 				}
 			}
-		//ExtentLogger.pass(elementName +" is checked", true);
+		ExtentLogger.pass(elementName +" is checked", true);
 	}
 	
 	protected void pageRefresh() throws InterruptedException {

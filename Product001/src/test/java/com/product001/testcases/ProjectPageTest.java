@@ -153,6 +153,7 @@ public final class ProjectPageTest extends BaseTest {
 		
 		new ProjectPage().clickOnConstructivIQ();
 		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 

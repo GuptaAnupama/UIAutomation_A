@@ -3,9 +3,10 @@ package com.product001.pageobjects;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.openqa.selenium.By;
 import com.product001.enums.WaitStrategy;
-import com.product001.Constants.FrameworkConstants;
 import com.product001.Utils.ExcelUtils;
 
 
@@ -26,6 +27,10 @@ public final class DateBlockPage extends BasePage {
 	private final By materialPlannedDates = By.xpath("//div[@class='pr-2']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1']/span");
 	private final By submittalProjectedDates = By.xpath("//div[@class='pr-4']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1 pt-2']/span");
 	private final By submittalActualDates = By.xpath("//div[@class='pr-4']//div[@class='flex-1 pt-2 flex justify-between']/child::div/span");
+	private final By submittalDurations = By.xpath("//div[@class='pr-4']//div[@class='duration-value']");
+	private final By materialDurations = By.xpath("//div[@class='pr-2']//div[@class='duration-value']");
+	private final By submittalPlannedFloat = By.xpath("//div[@class='pr-4']//div[@class='font-semibold space-x-1 flex items-center']/div[1]");
+	private final By materialPlannedFloat = By.xpath("//div[@class='pr-2']//div[@class='font-semibold space-x-1 flex items-center']/div[1]");
 	private final By materialActualDates = By.xpath("//div[@class='pr-2']//div[@class='flex-1 pt-2 flex justify-between']/child::div/span");
 	private final By materialProjectedDates = By.xpath("//div[@class='pr-2']//div[@class='flex items-center relative pt-16']//div[@class='p-2 box-content']//child::div[@class='flex-1 pt-2']/span");
 	private final By submittalSchedule = By.xpath("//div[@class='duration-box bl-above-text-div']/div[contains(text(),'SC Submittal Prep')]");
@@ -118,6 +123,18 @@ public final class DateBlockPage extends BasePage {
 		return materialActualDateList;		
 	}
 	
+	public List<String> materialDuration() {
+		List<String> listDuration = doStoreElementsTextList(materialDurations, WaitStrategy.VISIBLE, "List of Material durations are stored");
+		List<String> mDurations = listDuration.stream().map(s -> s.replaceAll("[^0-9]", "")).collect(Collectors.toList());
+		return mDurations;		
+	}
+	
+	public List<String> submittalDuration() {
+		List<String> listDuration = doStoreElementsTextList(submittalDurations, WaitStrategy.VISIBLE, "List of Material durations are stored");
+		List<String> sDurations = listDuration.stream().map(s -> s.replaceAll("[^0-9]", "")).collect(Collectors.toList());
+		return sDurations;		
+	}
+	
 	public void clearCalanderDate() throws InterruptedException {
 			doFluentClick(materialCalendarIcon, "Material calendar icon is clicked");
 			doFluentClick(clearDate, "Clear Button is clicked");
@@ -137,6 +154,19 @@ public final class DateBlockPage extends BasePage {
 		return submittalDeadline;		
 	}
 	
+	public String materialPlannedFloatDuration() {
+		checkFluentElementDisplay(submittalSchedule, "Submittal schedule text is visible");	
+		doScrollView(materialCalendarIcon, WaitStrategy.VISIBLE);
+		String plannedFloat = fetchText(materialPlannedFloat,WaitStrategy.VISIBLE, "Material planned float duration is fetched").replaceAll("[^0-9]", "");
+		return plannedFloat;		
+	}
+	
+	public String submittalPlannedFloatDuration() {
+		checkFluentElementDisplay(submittalSchedule, "Submittal schedule text is visible");	
+		String plannedFloat = fetchText(submittalPlannedFloat,WaitStrategy.VISIBLE, "Submittal planned float duration is fetched").replaceAll("[^0-9]", "");
+		return plannedFloat;		
+	}
+		
 	public String currentDelay() {
 		checkFluentElementDisplay(submittalSchedule, "Submittal schedule text is visible");	
 		String currentDelayDays = fetchText(currentDelay,WaitStrategy.VISIBLE, "Current delay is fetched").replaceAll("[^0-9]", "");
@@ -170,8 +200,34 @@ public final class DateBlockPage extends BasePage {
 		return excelMaterialDateList;		
 	}
 	
+	public List<String> validateSubmittalExcelDuration(int rowNum) throws InterruptedException {
+		List<String> excelSubmittalDuration = new ArrayList<String>();
+		excelSubmittalDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 2));
+		excelSubmittalDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 4));
+		excelSubmittalDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 6));
+		excelSubmittalDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 8));
+		return excelSubmittalDuration;		
+	}
+	
+	public List<String> validateMaterialExcelDuration(int rowNum) throws InterruptedException {
+		List<String> excelMaterialDuration = new ArrayList<String>();
+		excelMaterialDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 12));
+		excelMaterialDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 14));
+		excelMaterialDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 16));
+		excelMaterialDuration.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 19));	
+		return excelMaterialDuration;		
+	}
+	
 	public String validateExcelMaterialDeadline(int rowNum) throws InterruptedException {
 		return (ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 20));
+	}
+	
+	public String validateExcelMaterialPlannedFloat(int rowNum) throws InterruptedException {
+		return (ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 18));
+	}
+	
+	public String validateExcelSubmittalPlannedFloat(int rowNum) throws InterruptedException {
+		return (ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 10));
 	}
 	
 	public String validateExcelSubmittalDeadline(int rowNum) throws InterruptedException {
@@ -187,11 +243,11 @@ public final class DateBlockPage extends BasePage {
 		List<String> excelActualDateList = new ArrayList<String>();
 		int cellNum = 1;
 		while(!((ExcelUtils.getExcelCachedValue("Date_Block", rowNum,cellNum)).isEmpty())) {
-		if(cellNum<20) {
+		if(cellNum<=20) {
 			excelActualDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum,cellNum));
 			}
 				cellNum+=2;
 		}
-		return excelActualDateList;
+			return excelActualDateList;
 	}
 }	

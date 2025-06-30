@@ -157,6 +157,7 @@ public final class MaterialsPage extends BasePage   {
 	private final By materialsLink = By.xpath("//div[@class='flex items-center ml-4'][contains(text(),'Materials')]");
 	private final By giPurchaseOrder = By.xpath("//input[@placeholder='Enter Purchase Order'][@class='ant-input']");
 	private final By logPurchaseOrder = By.xpath("//div[@col-id='purchase_order']//div[@class='w-full max-w-full flex items-center']");
+	//private final By logPurchaseOrder = By.xpath("//div[@col-id='purchase_order']//div[@class='truncated-text-container truncate max-w-full w-full ']");
 	private final By materialDetailsHeader = By.xpath("//div[@class='text-xl font-semibold'][contains(text(),'Material Details')]");
 	private final By backToMaterialLog = By.xpath("//button[@data-testid='back-button-materials-details']/span");
 	
@@ -703,9 +704,11 @@ public final class MaterialsPage extends BasePage   {
 		Thread.sleep(1000);
 		doFluentClick(backToMaterialLog, "Back to log page button is clicked");
 		Thread.sleep(1000);
-		doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");
+		doInputWithClear(materialSearch,material,WaitStrategy.VISIBLE, "Search text is entered");		
 		Thread.sleep(1000);
-		return fetchText(logPurchaseOrder,WaitStrategy.VISIBLE, "Purchase order text is fetched");
+		String text = fetchText(logPurchaseOrder,WaitStrategy.VISIBLE, "Purchase order text is fetched");
+		return text;
+		//return fetchText(logPurchaseOrder,WaitStrategy.VISIBLE, "Purchase order text is fetched");
 	}
 
 	

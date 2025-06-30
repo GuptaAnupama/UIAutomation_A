@@ -6,6 +6,7 @@ Write-Output "Opening Excel file: $ExcelPath"
 
 $excel = New-Object -ComObject Excel.Application
 $excel.Visible = $false
+$excel.DisplayAlerts = $false
 $workbook = $excel.Workbooks.Open($ExcelPath)
 Start-Sleep -Seconds 5
 $workbook.Save()

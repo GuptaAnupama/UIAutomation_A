@@ -1,18 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: TestSuite
 -------------------------------------------------------------------------------
-Tests run: 16, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 361.7 s <<< FAILURE! -- in TestSuite
-com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed[{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenMM4Completed, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDEyMzQ1Njc4}](1) -- Time elapsed: 16.78 s <<< FAILURE!
-org.junit.ComparisonFailure: expected:<"0[6-18]-2025"> but was:<"0[5-16]-2025">
-	at com.product001.testcases.DateBlockTest.verifyDateBlockWhenMM4Completed(DateBlockTest.java:441)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-	at java.base/java.lang.Thread.run(Thread.java:1570)
-
+Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 771.2 s -- in TestSuite

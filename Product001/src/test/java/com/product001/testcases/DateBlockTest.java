@@ -10,7 +10,6 @@ import java.util.stream.Stream;
 import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
-import com.product001.Constants.FrameworkConstants;
 import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.DashboardPage;
@@ -66,7 +65,7 @@ public final class DateBlockTest extends BaseTest {
 	
 
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 0, groups = { "UITest" })
+	@Test(priority = 1, groups = { "UITest" })
 	public void RefreshExcel(Map<String, String> data) throws InterruptedException, IOException {
 		DateBlockPage dateBlockPage = new DateBlockPage();
 		dateBlockPage.excelRefresh();		
@@ -74,7 +73,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 1, groups = { "DateBlock" })
+	@Test(priority = 2, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStarted(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -98,7 +97,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 2, groups = { "DateBlock" })
+	@Test(priority = 3, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -122,7 +121,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 3, groups = { "DateBlock" })
+	@Test(priority = 4, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM2Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -147,7 +146,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 4, groups = { "DateBlock" })
+	@Test(priority = 5, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM3Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -171,7 +170,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 5, groups = { "DateBlock" })
+	@Test(priority = 6, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM3CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -196,7 +195,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 6, groups = { "DateBlock" })
+	@Test(priority = 7, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -220,7 +219,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 7, groups = { "DateBlock" })
+	@Test(priority = 8, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM4CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -245,7 +244,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 8, groups = { "DateBlock" })
+	@Test(priority = 9, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -268,7 +267,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 9, groups = { "DateBlock" })
+	@Test(priority = 10, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -292,7 +291,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 10, groups = { "DateBlock" })
+	@Test(priority = 11, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5Completedwith(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -315,7 +314,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 11, groups = { "DateBlock" })
+	@Test(priority = 12, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM1Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -341,7 +340,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 12, groups = { "DateBlock" })
+	@Test(priority = 13, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM1CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -368,7 +367,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 13, groups = { "DateBlock" })
+	@Test(priority = 14, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM2CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -395,7 +394,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 14, groups = { "DateBlock" })
+	@Test(priority = 15, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM3CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -422,7 +421,7 @@ public final class DateBlockTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 15, groups = { "DateBlock" })
+	@Test(priority = 16, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
@@ -445,4 +444,89 @@ public final class DateBlockTest extends BaseTest {
 		Assertions.assertThat(UIActualDates).isEqualTo(dateBlockPage.validateExcelActualDate(191));		
 	}
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 16, groups = { "DateBlock" })
+	public void verifyDateBlockWhenWorkflowNotStartedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		
+		DateBlockPage dateBlockPage = new DateBlockPage();
+		dateBlockPage.clickSubmittalTitle("46");
+		
+		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(200));	
+		Assertions.assertThat(dateBlockPage.submittalProjectedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(202));
+		Assertions.assertThat(dateBlockPage.currentDelay()).isEqualTo(dateBlockPage.validateExcelCurrentDelay(206, 1));
+		Assertions.assertThat(dateBlockPage.submittalPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelSubmittalPlannedFloat(198));
+		Assertions.assertThat(dateBlockPage.submittalDuration()).isEqualTo(dateBlockPage.validateSubmittalExcelDuration(198));
+		
+		dateBlockPage.materialOnsiteStorageScroll();
+		
+		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(200));
+		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(202));	
+		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadline(202));
+		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloat(198));
+		Assertions.assertThat(dateBlockPage.materialDuration()).isEqualTo(dateBlockPage.validateMaterialExcelDuration(198));
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 17, groups = { "DateBlock" })
+	public void verifyDateBlockWhenSM1CompletedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		
+		DateBlockPage dateBlockPage = new DateBlockPage();
+		dateBlockPage.clickSubmittalTitle("47");
+		
+		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(225));	
+		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(227)).containsAll(dateBlockPage.submittalProjectedDate());
+		Assertions.assertThat(dateBlockPage.submittalActualDate()).containsAll(dateBlockPage.validateExcelActualDate(229));
+		Assertions.assertThat(dateBlockPage.currentDelay()).isEqualTo(dateBlockPage.validateExcelCurrentDelay(231, 3));
+		Assertions.assertThat(dateBlockPage.submittalPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelSubmittalPlannedFloat(223));
+		Assertions.assertThat(dateBlockPage.submittalDuration()).isEqualTo(dateBlockPage.validateSubmittalExcelDuration(223));
+		
+		dateBlockPage.materialOnsiteStorageScroll();
+		
+		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(225));
+		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(227));	
+		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadline(227));
+		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloat(223));
+		Assertions.assertThat(dateBlockPage.materialDuration()).isEqualTo(dateBlockPage.validateMaterialExcelDuration(223));
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 18, groups = { "DateBlock" })
+	public void verifyDateBlockWhenWorkflowNotStartedFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickSubscriptionDropdwn("Integration").clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		
+		DateBlockPage dateBlockPage = new DateBlockPage();
+		dateBlockPage.clickSubmittalTitle("48");
+		
+		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(225));	
+		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(227)).containsAll(dateBlockPage.submittalProjectedDate());
+		Assertions.assertThat(dateBlockPage.submittalActualDate()).containsAll(dateBlockPage.validateExcelActualDate(229));
+		Assertions.assertThat(dateBlockPage.currentDelay()).isEqualTo(dateBlockPage.validateExcelCurrentDelay(231, 3));
+		Assertions.assertThat(dateBlockPage.submittalPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelSubmittalPlannedFloat(223));
+		Assertions.assertThat(dateBlockPage.submittalDuration()).isEqualTo(dateBlockPage.validateSubmittalExcelDuration(223));
+		
+		dateBlockPage.materialOnsiteStorageScroll();
+		
+		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(225));
+		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(227));	
+		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadline(227));
+		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloat(223));
+		Assertions.assertThat(dateBlockPage.materialDuration()).isEqualTo(dateBlockPage.validateMaterialExcelDuration(223));
+	}
 }

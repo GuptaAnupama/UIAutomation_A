@@ -8,13 +8,13 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.product001.testcases.DateBlockTest">
+      <class name="com.product001.testcases.MaterialsPageTest">
         <methods>
+          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
           <include name="setUp"/>
-          <include name="verifyDateBlockWhenMM4Completed" invocation-numbers="0"/>
           <include name="tearDown"/>
         </methods>
-      </class> <!-- com.product001.testcases.DateBlockTest -->
+      </class> <!-- com.product001.testcases.MaterialsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->
