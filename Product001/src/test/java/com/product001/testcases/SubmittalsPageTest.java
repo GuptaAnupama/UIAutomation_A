@@ -123,16 +123,16 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
 		Map<String,String> map1 = new SubmittalsPage().validateSpecifications();
 		new SubmittalsPage().clickSBulkEditDetails();
-		new SubmittalsPage().bulkEditSubmittalSpecifications("83323 - OVERHEAD COILING DOORS");
+		String spec = new SubmittalsPage().bulkEditSubmittalSpecifications();
 		
 		Map<String,String> map2 = new SubmittalsPage().validateSpecifications();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			String value= "83323 - OVERHEAD COILING DOORS";
-			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(spec));
 		}		
 	}
 	
@@ -147,14 +147,13 @@ public final class SubmittalsPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalType();
 		new SubmittalsPage().clickSBulkEditDetails();
-		new SubmittalsPage().bulkEditSubmittalType("Quality Assurance");
+		String type = new SubmittalsPage().bulkEditSubmittalType();
 		
 		Map<String,String> map2 = new SubmittalsPage().validateSubmittalType();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
-			String value= "Quality Assurance";
-			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(value));
-		}		
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(type));
+		}
 	}
 	
 	
@@ -166,6 +165,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("RESPONSIBLE CONTRACTOR");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalRC();
 		new SubmittalsPage().clickSBulkEditDetails();
@@ -175,7 +175,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
-		}			
+		}
 	}
 	
 	
@@ -187,6 +187,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTER");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmitter();
 		new SubmittalsPage().clickSBulkEditDetails();
@@ -196,7 +197,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(submitter));
-		}	
+		}
 	}
 	
 	
@@ -208,6 +209,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("GC REVIEWER");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalGC();
 		new SubmittalsPage().clickSBulkEditDetails();
@@ -217,7 +219,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcReviewer));
-		}	
+		}
 	}
 	
 	
@@ -229,6 +231,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("DESIGN REVIEWER");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalDesignReviewer();
 		new SubmittalsPage().clickSBulkEditDetails();
@@ -238,7 +241,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(dReviewer));
-		}		
+		}
 	}
 	
 	
@@ -266,6 +269,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("DURATIONS");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalPrepDuration();
 		new SubmittalsPage().clickSBulkEditDurations();
@@ -275,7 +279,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(prepDuration));
-		}		
+		}	
 	}
 	
 	
@@ -287,6 +291,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("DURATIONS");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalGCDuration();
 		new SubmittalsPage().clickSBulkEditDurations();
@@ -296,7 +301,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
 			String key = entry.getKey();
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(gcDuration));
-		}		
+		}	
 	}
 	
 		
@@ -308,6 +313,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL PLANNED FLOAT");
 		Map<String,String> map1 = new SubmittalsPage().validateSubmittalFloatDuration();
 		new SubmittalsPage().clickSBulkEditDurations();
@@ -329,11 +335,12 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().clickCompletedSubmittalsCheckbox();
 		new SubmittalsPage().clickSBulkEditDurations();
 		String text = new SubmittalsPage().completedSubmittalsDurationText();
 		
-		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected submittals are closed.");
+		Assertions.assertThat(text).containsIgnoringCase("Durations for completed milestones will not be updated");
 	}
 	
 	
@@ -345,10 +352,10 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		String message = new SubmittalsPage().viewSelection();
-		new SubmittalsPage().viewDelete();
+		String message = new SubmittalsPage().viewCreate();		
 		
 		Assertions.assertThat(message).isEqualTo("Successfully added a view");
+		new SubmittalsPage().viewDelete();
 	}	
 	
 	
@@ -376,6 +383,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("STATE");
 		new SubmittalsPage().filterForStateOpen();
 		List<String> filteredList = new SubmittalsPage().FilteredStateElementsList();
@@ -425,7 +433,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		String submittalTitle = new SubmittalsPage().newSubmittalCreation("33000 - CAST-IN-PLACE CONCRETE");
+		String submittalTitle = new SubmittalsPage().newSubmittalCreation("101 - CONCRETE");
 		
 		Assertions.assertThat(submittalTitle).isEqualTo(new SubmittalsPage().searchSubmittal(submittalTitle));
 		new SubmittalsPage().deleteSubmittal(submittalTitle);
@@ -440,6 +448,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("NEXT DEADLINE");
 		new SubmittalsPage().clickSubmittalTitleColumn();
 		new SubmittalsPage().filterForStatusOpen();
@@ -459,13 +468,13 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("Submittal01");
+		new SubmittalsPage().searchSubmittal("S1");
 		String message = new SubmittalsPage().inlineEditSubmittalTitle("TestSubmittal");
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).isEqualToIgnoringCase("Updated successfully.");
 		
 		new SubmittalsPage().searchSubmittal("TestSubmittal");
-		new SubmittalsPage().inlineEditSubmittalTitle("Submittal01");
+		new SubmittalsPage().inlineEditSubmittalTitle("S1");
 	}
 	
 	
@@ -477,13 +486,14 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("PLANNED FLOAT");
-		new SubmittalsPage().searchSubmittal("Submittal02");
+		new SubmittalsPage().searchSubmittal("S2");
 		String message = new SubmittalsPage().inlineEditSubmittalFloat("10");
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).isEqualToIgnoringCase("Updated successfully.");
 		
-		new SubmittalsPage().searchSubmittal("Submittal02");
+		new SubmittalsPage().searchSubmittal("S2");
 		new SubmittalsPage().inlineEditSubmittalFloat("5");
 	}
 	
@@ -496,14 +506,15 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL NUMBER");
-		new SubmittalsPage().searchSubmittal("Submittal04");
+		new SubmittalsPage().searchSubmittal("S4");
 		String message = new SubmittalsPage().submittalNumber("1108");
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).isEqualTo("Updated successfully.");
 		
 		new SubmittalsPage().clickSubmittalMenu();
-		new SubmittalsPage().searchSubmittal("Submittal04");
+		new SubmittalsPage().searchSubmittal("S4");
 		new SubmittalsPage().submittalNumber("004");
 	}
 	
@@ -516,11 +527,12 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
 		new SubmittalsPage().selectSubmittalGridColumn("SPEC SECTION");
-		new SubmittalsPage().searchSubmittal("Submittal04");
+		new SubmittalsPage().searchSubmittal("S4");
 		String message = new SubmittalsPage().submittalSpecSection();
 		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).isEqualTo("Updated successfully.");
 	}
 	
 	
@@ -532,10 +544,10 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("Submittal03");
+		new SubmittalsPage().searchSubmittal("S3");
 		String history = new SubmittalsPage().submittalHistory();
 		
-		Assertions.assertThat(history).isEqualTo("Ragini Saxena(ragini@constructiviq.com) added Sample.pdf");
+		Assertions.assertThat(history).isEqualTo("Ragini Saxena (ragini@constructiviq.com) has added Sample.pdf");
 	}
 	
 	
@@ -565,13 +577,15 @@ public final class SubmittalsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
 		SubmittalsPage sp = new SubmittalsPage();
+		sp.viewSelect();
 		sp.selectSubmittalGridColumn("SPEC SECTION");
 		
 		List<String> listA = sp.exportSubmittal().stream().sorted().collect(Collectors.toList());
 		List<String> listB = sp.readSubmittalExportCSV().stream().sorted().collect(Collectors.toList());
 
-		Assertions.assertThat(listA).isEqualTo(listB);		
-		sp.cleanDownloadFolder();
+		Assertions.assertThat(listA).isEqualTo(listB);	
+		sp.viewSelect();
+		sp.cleanDownloadFolder();		
 	}
 	
 	

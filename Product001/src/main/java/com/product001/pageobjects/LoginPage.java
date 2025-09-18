@@ -21,6 +21,7 @@ public final class LoginPage extends BasePage {
 	private final By subscrptionSearch = By.xpath("//label[@title='Choose a subscription']//following::div[@class='ant-form-item-control-input']");
 	private final By subscriptionDropdwn = By.xpath("//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[contains(@class,'ant-select-item-option-content')]");
 	private final By continueButton = By.xpath("//*[contains(text(),'Continue')]");
+	//private final By continueButton = By.xpath("//button[@type='submit'][@class='ant-btn ant-btn-default w-full']");
 	private final By invalidUsername = By.xpath("//div[@class='ant-modal-confirm-content']");
 	private final By okButton = By.xpath("//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]");
 	

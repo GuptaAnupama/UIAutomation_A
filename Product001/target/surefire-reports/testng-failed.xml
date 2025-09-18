@@ -8,11 +8,27 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.product001.testcases.MaterialsPageTest">
+      <class name="com.product001.testcases.DateBlockTest">
         <methods>
-          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
+          <include name="verifyDateBlockSubmittalWhenSM5CompletedWithCD" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
+          <include name="verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- com.product001.testcases.DateBlockTest -->
+      <class name="com.product001.testcases.SubmittalsPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifySBulkEditSubmittalRC" invocation-numbers="0"/>
+          <include name="verifySStateFilter" invocation-numbers="0"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.product001.testcases.SubmittalsPageTest -->
+      <class name="com.product001.testcases.MaterialsPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="tearDown"/>
+          <include name="verifyMBulkEditResponsibleContractor" invocation-numbers="0"/>
         </methods>
       </class> <!-- com.product001.testcases.MaterialsPageTest -->
     </classes>

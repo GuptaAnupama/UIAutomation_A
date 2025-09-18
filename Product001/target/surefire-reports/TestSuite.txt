@@ -1,4 +1,113 @@
 -------------------------------------------------------------------------------
 Test set: TestSuite
 -------------------------------------------------------------------------------
-Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 771.2 s -- in TestSuite
+Tests run: 136, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 2811 s <<< FAILURE! -- in TestSuite
+com.product001.testcases.SubmittalsPageTest.verifySBulkEditSubmittalRC[{Project Name=UIAutomation_Project01, TestName=verifySBulkEditSubmittalRC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDg3NjU0MzIx}](1) -- Time elapsed: 43.45 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for element to be clickable: By.xpath: //button[@title='Actions'] (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 140.0.7339.128, chrome: {chromedriverVersion: 140.0.7339.82 (bc93617e21c3..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56971}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56971/devtoo..., se:cdpVersion: 140.0.7339.128, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 5201a77ddc188446991af1fb46a2b8d7
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.ExplicitWaitFactory.performExplicitWait(ExplicitWaitFactory.java:33)
+	at com.product001.pageobjects.BasePage.doClick(BasePage.java:40)
+	at com.product001.pageobjects.SubmittalsPage.clickSBulkEditDetails(SubmittalsPage.java:215)
+	at com.product001.testcases.SubmittalsPageTest.verifySBulkEditSubmittalRC(SubmittalsPageTest.java:171)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+com.product001.testcases.SubmittalsPageTest.verifySStateFilter[{Project Name=UIAutomation_Project01, TestName=verifySStateFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDg3NjU0MzIx}](1) -- Time elapsed: 36.94 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for element to be clickable: By.xpath: //div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Open')] (tried for 20 second(s) with 2000 milliseconds interval)
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.2'
+Driver info: driver.version: unknown
+	at org.openqa.selenium.support.ui.FluentWait.timeoutException(FluentWait.java:265)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.FluentWaitFactory.performFluentWaitForClick(FluentWaitFactory.java:48)
+	at com.product001.pageobjects.BasePage.doFluentClick(BasePage.java:46)
+	at com.product001.pageobjects.SubmittalsPage.filterForStateOpen(SubmittalsPage.java:541)
+	at com.product001.testcases.SubmittalsPageTest.verifySStateFilter(SubmittalsPageTest.java:388)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+com.product001.testcases.MaterialsPageTest.verifyMBulkEditResponsibleContractor[{Project Name=UIAutomation_Project01, TestName=verifyMBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDg3NjU0MzIx}](1) -- Time elapsed: 28.31 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for element to be clickable: By.xpath: //button[@title='Actions'] (tried for 10 second(s) with 500 milliseconds interval)
+Build info: version: '4.35.0', revision: '1c58e5028b'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 140.0.7339.128, chrome: {chromedriverVersion: 140.0.7339.185 (eeea00e459e..., userDataDir: C:\Users\Ragini\AppData\Loc...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64431}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64431/devtoo..., se:cdpVersion: 140.0.7339.128, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: a258e2449cfece4a20e6734329dd6532
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.product001.Factories.ExplicitWaitFactory.performExplicitWait(ExplicitWaitFactory.java:33)
+	at com.product001.pageobjects.BasePage.doClick(BasePage.java:40)
+	at com.product001.pageobjects.MaterialsPage.clickMBulkEditDetails(MaterialsPage.java:210)
+	at com.product001.testcases.MaterialsPageTest.verifyMBulkEditResponsibleContractor(MaterialsPageTest.java:181)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+com.product001.testcases.DateBlockTest.verifyDateBlockSubmittalWhenSM5CompletedWithCD[{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockSubmittalWhenSM5CompletedWithCD, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDg3NjU0MzIx}](1) -- Time elapsed: 16.90 s <<< FAILURE!
+org.junit.ComparisonFailure: expected:<"[09-11-2025]"> but was:<"[-]">
+	at com.product001.testcases.DateBlockTest.verifyDateBlockSubmittalWhenSM5CompletedWithCD(DateBlockTest.java:752)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+
+com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly[{Project Name=Date-Block Scenarios v 2.1 (DO NOT EDIT/DELETE), TestName=verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly, Execute=yes, Username=ragini@constructivIQ.com, Subscription=Integration, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDg3NjU0MzIx}](1) -- Time elapsed: 17.74 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting ArrayList:
+  ["09-11-2025"]
+to contain:
+  ["09-09-2025"]
+but could not find the following element(s):
+  ["09-09-2025"]
+
+	at com.product001.testcases.DateBlockTest.verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly(DateBlockTest.java:1106)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+

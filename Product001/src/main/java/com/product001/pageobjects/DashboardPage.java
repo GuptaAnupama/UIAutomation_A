@@ -27,23 +27,23 @@ public final class DashboardPage extends BasePage {
 	}
 	
 	public boolean checkSubmittalsMenuPresence() throws InterruptedException {
-		checkElementDisplay(submittalsMenu, WaitStrategy.PRESENCE, "Submittal menu is present");
-		return true;
+		boolean presence = checkFluentElementDisplay(submittalsMenu, "Submittal menu is present");
+		return presence;
 	}
 	
 	public boolean checkMaterialsMenuPresence() throws InterruptedException {
-		checkElementDisplay(materialsMenu, WaitStrategy.PRESENCE, "Material menu is present");
-		return true;
+		boolean presence = checkFluentElementDisplay(materialsMenu, "Material menu is present");
+		return presence;
 	}
 
 	public boolean checkSchedulesMenuPresence() throws InterruptedException {
-		checkElementDisplay(schedulesMenu, WaitStrategy.VISIBLE, "Schedule menu is present");
-		return true;
+		boolean presence = checkFluentElementDisplay(schedulesMenu, "Schedule menu is present");
+		return presence;
 	}
 	
 	public boolean checkReportsMenuPresence() throws InterruptedException {
-		checkElementDisplay(reportsMenu, WaitStrategy.VISIBLE, "Reports menu is present");
-		return true;
+		boolean presence = checkFluentElementDisplay(reportsMenu, "Reports menu is present");
+		return presence;
 	}
 	
 	public boolean checkSettingsMenuPresence() throws InterruptedException {

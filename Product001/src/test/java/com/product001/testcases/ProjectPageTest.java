@@ -104,7 +104,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 7, groups = { "UITest" })
-	public void verifyNewProjectCreation(Map<String, String> data) throws InterruptedException {
+	public void verifyNewProjectWithWorkflowMode(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
 		
@@ -116,9 +116,23 @@ public final class ProjectPageTest extends BaseTest {
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 	
-
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 8, groups = { "UITest" })
+	public void verifyNewProjectWithIntegrationMode(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
+		Assertions.assertThat(projectName).isEqualTo(new DashboardPage().checkProjectName());
+		
+		new ProjectPage().clickOnConstructivIQ();
+		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
+	}
+
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 9, groups = { "UITest" })
 	public void verifyProjectPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();
@@ -129,7 +143,7 @@ public final class ProjectPageTest extends BaseTest {
 	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 9, groups = { "UITest" })
+	@Test(priority = 10, groups = { "UITest" })
 	public void verifySyncACCIntegration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
 		.clickContinueBtn();

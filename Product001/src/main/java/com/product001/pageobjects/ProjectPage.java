@@ -39,7 +39,8 @@ public final class ProjectPage extends BasePage  {
 	private final By projectNumber = By.xpath("//input[@id='number']");
 	private final By managementMode = By.xpath("//span[@class='form-field-heading-2']");
 	private final By createProjectButton = By.xpath("//button[@type='submit']");
-	private final By listOfProjects = By.xpath("//div[@col-id='name']//a");
+	//private final By listOfProjects = By.xpath("//div[@col-id='name']//a");
+	private final By listOfProjects = By.xpath("//div[@col-id='name']//a//div");
 	private final By deleteProjectIcon = By.xpath("//span[@aria-label='delete']");
 	private final By deleteProjectButton = By.xpath("//span[normalize-space()='Delete']");
 	private final By projectDeleteMessage = By.xpath("//div[@class='ant-message-custom-content ant-message-success']");

@@ -101,41 +101,80 @@ public final class ExcelUtils {
 
 
 	public static String getExcelCachedValue(String sheetName, int rowNum, int cellNum) {
-		String dateStr = "";		
-		try(FileInputStream fis = new FileInputStream(FrameworkConstants.getDateBlockExcelPath());
-				XSSFWorkbook workbook = new XSSFWorkbook(fis);) {
-				XSSFCell cell = workbook.getSheet(sheetName).getRow(rowNum).getCell(cellNum);
-				
-				/*if(cell.getCellType()==CellType.FORMULA) {
-					switch(cell.getCachedFormulaResultType()) {
-					case STRING: value=cell.getStringCellValue();
-					default:value="unsupported result type";
-						break;
-					}
-				}*/
-				
-				if (cell != null && cell.getCellType() == CellType.FORMULA) {
+        String excelValue = "";
+
+        try (FileInputStream fis = new FileInputStream(FrameworkConstants.getDateBlockExcelPath());
+             XSSFWorkbook workbook = new XSSFWorkbook(fis)) {
+
+            XSSFCell cell = workbook.getSheet(sheetName).getRow(rowNum).getCell(cellNum);
+
+            if (cell == null || cell.getCellType() == CellType.BLANK) {
+                return ""; // or throw an exception if you prefer
+            }
+
+            if (cell.getCellType() == CellType.FORMULA) {
+                CellType cachedType = cell.getCachedFormulaResultType();
+
+                if (cachedType == CellType.NUMERIC) {
+                    if (DateUtil.isCellDateFormatted(cell)) {
+                        Date date = cell.getDateCellValue();
+                        SimpleDateFormat sdf = new SimpleDateFormat("MM-dd-yyyy");
+                        excelValue = sdf.format(date);
+                    }
+                    else {
+                    	excelValue = String.valueOf(cell.getNumericCellValue());
+                    }
+                } 
+            }
+            else {
+            	excelValue = String.valueOf((int) cell.getNumericCellValue());
+          }
+
+        } catch (FileNotFoundException e) {
+            throw new InvalidExcelPathException("Test data Excel file not found!");
+        } catch (IOException e) {
+            throw new FrameworkExceptions("IO Exception occurred while reading test data Excel file");
+        }
+
+        return excelValue;
+    }
+			
+		
+								
+				/*if (cell != null && cell.getCellType() == CellType.FORMULA) {
 	                if (cell.getCachedFormulaResultType() == CellType.NUMERIC && DateUtil.isCellDateFormatted(cell)) {
 	                    Date date = cell.getDateCellValue();  
 	                    SimpleDateFormat sdf = new SimpleDateFormat("MM-dd-yyyy");
 	                    dateStr = sdf.format(date);
 	                }
-	                else {
-	                	dateStr = String.valueOf((int) cell.getNumericCellValue());	                	
+	                else if(cell.getCachedFormulaResultType() == CellType.NUMERIC) {
+	                	dateStr = String.valueOf((int) cell.getNumericCellValue());
+	                }
+	                else if (cell.getCachedFormulaResultType() == CellType.BLANK) {
+	                	Date date = cell.getDateCellValue();  
+	                    SimpleDateFormat sdf = new SimpleDateFormat("MM-dd-yyyy");
+	                    dateStr = sdf.format(date).replaceAll("[^0-9]", "");
 	                }
 				}
 				else if(cell != null && cell.getCellType() == CellType.NUMERIC) {
 					dateStr = String.valueOf((int) cell.getNumericCellValue());
 				}
-		}
+				else if(cell != null && cell.getCellType() == CellType.FORMULA && cell.getCachedFormulaResultType() == CellType.BLANK ) {
+					Date date = cell.getDateCellValue();  
+                    SimpleDateFormat sdf = new SimpleDateFormat("MM-dd-yyyy");
+                    dateStr = sdf.format(date).replaceAll("[^0-9]", "");
+				}
+				else {
+	                dateStr = String.valueOf((int) cell.getNumericCellValue());	                	
+	            }
 		catch (FileNotFoundException e) {
 			throw new InvalidExcelPathException("Test data Excel file not found!!!!");
 			} 
 		catch (IOException e) {
-			throw new FrameworkExceptions("IO Excepton occured while reading test data excel file");
+			throw new FrameworkExceptions("IO Exception occured while reading test data excel file");
 			}		
 		return dateStr;
-	}
+	}*/
 	
 
 	public static void batExecutor() {

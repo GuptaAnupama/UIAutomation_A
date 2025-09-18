@@ -61,7 +61,6 @@ public class BasePage {
 		ExtentLogger.pass("Entered '" + inputText + "' successfully in "+ elementName, true);
 	}
 		
-	@SuppressWarnings("deprecation")
 	protected void doClear(By locator, WaitStrategy waitStrategy, String elementName) {
 		WebElement element = ExplicitWaitFactory.performExplicitWait(waitStrategy, locator);
 			while(!element.getAttribute("value").isEmpty()) {

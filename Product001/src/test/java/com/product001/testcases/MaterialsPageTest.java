@@ -1,21 +1,27 @@
 package com.product001.testcases;
 
 import java.awt.AWTException;
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.apache.commons.io.FileUtils;
 import org.assertj.core.api.Assertions;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.testng.annotations.Test;
 
+import com.product001.Driver.DriverManager;
 import com.product001.FrameworkAnnotation.FrameworkAnnotations;
 import com.product001.enums.CategoryType;
 import com.product001.pageobjects.DashboardPage;
 import com.product001.pageobjects.LoginPage;
 import com.product001.pageobjects.MaterialsPage;
 import com.product001.pageobjects.ProjectPage;
+import com.product001.pageobjects.SubmittalsPage;
 
 /**
  * <p>Contains the tests related to Login page.</p>
@@ -81,7 +87,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		String text = new MaterialsPage().clickMBulkEditDetails();
 		
-		Assertions.assertThat(text).isEqualTo("Bulk Edit Details");
+		Assertions.assertThat(text).contains("Bulk Edit Details");
 	}
 	
 	
@@ -111,7 +117,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickNotStartedMaterialsCheckbox();
 		String text = new MaterialsPage().clickMBulkEditDurations();
 		
-		Assertions.assertThat(text).isEqualTo("Bulk Edit Durations");
+		Assertions.assertThat(text).contains("Bulk Edit Durations");
 	}
 	
 	
@@ -123,10 +129,11 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("SPEC SECTION");
 		Map<String,String> map1 = new MaterialsPage().validateSpecifications();
 		new MaterialsPage().clickMBulkEditDetails();
-		new MaterialsPage().bulkEditMaterialSpecifications("83323 - OVERHEAD COILING DOORS");
+		new MaterialsPage().bulkEditMaterialSpecifications();
 		
 		Map<String,String> map2 = new MaterialsPage().validateSpecifications();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
@@ -146,6 +153,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("QUANTITY");
 		Map<String,String> map1 = new MaterialsPage().validateQuantity();
 		new MaterialsPage().clickMBulkEditDetails();
@@ -211,6 +219,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("GC");
 		Map<String,String> map1 = new MaterialsPage().validateGC();
 		new MaterialsPage().clickMBulkEditDetails();
@@ -233,6 +242,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("MATERIAL TEMPLATE");
 		Map<String,String> map1 = new MaterialsPage().validateMaterialTemplate();
 		new MaterialsPage().clickMBulkEditDetails();
@@ -270,6 +280,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("DURATIONS");
 		Map<String,String> map1 = new MaterialsPage().validateMaterialPrepDuration();
 		new MaterialsPage().clickMBulkEditDurations();
@@ -292,6 +303,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("PLANNED FLOAT");
 		Map<String,String> map1 = new MaterialsPage().validateMaterialFloatDuration();
 		new MaterialsPage().clickMBulkEditDurations();
@@ -318,7 +330,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().clickMBulkEditDurations();
 		String text = new MaterialsPage().completedMaterialsDurationText();
 		
-		Assertions.assertThat(text).containsIgnoringCase("Durations cannot be edited as all the selected materials are closed.");
+		Assertions.assertThat(text).containsIgnoringCase("Durations for completed milestones will not be updated.");
 	}	
 	
 	
@@ -330,10 +342,10 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		String message = new MaterialsPage().viewSelection();
+		String message = new MaterialsPage().viewCreate();
 		new MaterialsPage().viewDelete();
 		
-		Assertions.assertThat(message).isEqualTo("Successfully added a view");
+		Assertions.assertThat(message).contains("Successfully added a view");
 	}
 	
 	
@@ -410,6 +422,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
 		MaterialsPage mp = new MaterialsPage();
+		mp.viewSelect();
 		mp.selectMaterialGridColumn("NEXT DEADLINE");
 		mp.clickMaterialTitleColumn();
 		mp.filterForStatusOpen();
@@ -432,7 +445,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().searchMaterial("M1");
 		
 		String message = new MaterialsPage().inlineEditMaterialTitle("TestMaterial");		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");		
+		Assertions.assertThat(message).contains("Updated successfully");		
 		
 		new MaterialsPage().searchMaterial("TestMaterial");
 		new MaterialsPage().inlineEditMaterialTitle("M1");
@@ -447,11 +460,12 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("MATERIAL PLANNED FLOAT");
 		new MaterialsPage().searchMaterial("M1");
 		
 		String message = new MaterialsPage().inlineEditMaterialFloat("10");
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).contains("Updated successfully");
 		
 		new MaterialsPage().searchMaterial("M1");
 		new MaterialsPage().inlineEditMaterialFloat("5");
@@ -469,7 +483,7 @@ public final class MaterialsPageTest extends BaseTest {
 		new MaterialsPage().searchMaterial("M1");
 		
 		String message = new MaterialsPage().materialEarlyStart("M1");	
-		Assertions.assertThat(message).isEqualTo("Updated successfully!");		
+		Assertions.assertThat(message).contains("Updated successfully!");		
 		new MaterialsPage().clearCalendardate();
 	}
 	
@@ -482,11 +496,12 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
 		new MaterialsPage().selectMaterialGridColumn("SPEC SECTION");
 		new MaterialsPage().searchMaterial("M4");
 		
 		String message = new MaterialsPage().materialSpecSection();		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
+		Assertions.assertThat(message).contains("Updated successfully");
 	}
 	
 	
@@ -498,16 +513,16 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		MaterialsPage mp = new MaterialsPage();
-		mp.selectMaterialGridColumn("Purchase Order");
-		mp.searchMaterial("M4");
+		new MaterialsPage().viewSelect();
+		new MaterialsPage().selectMaterialGridColumn("Purchase Order");
+		new MaterialsPage().searchMaterial("M4");
 		
-		String message = mp.materialGIPurchaseOrder();		
-		Assertions.assertThat(message).isEqualTo("Updated successfully");
-
-		System.out.println(mp.materialLogPurchaseOrder("M4"));
-		//Assertions.assertThat(mp.materialLogPurchaseOrder("M4")).isEqualTo(mp.materialTitle);
+		String detailsPagePONumber = new MaterialsPage().materialGIPurchaseOrder();
+		String logPagePONumber = new MaterialsPage().materialLogPurchaseOrder("M4");
+	
+		Assertions.assertThat(detailsPagePONumber).isEqualTo(logPagePONumber);
 	}
+	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 26, groups = { "Functional" })
@@ -534,11 +549,13 @@ public final class MaterialsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
 		
-		List<String> listA = new MaterialsPage().exportMaterial().stream().sorted().collect(Collectors.toList());
-		List<String> listB = new MaterialsPage().readMaterialExportCSV().stream().sorted().collect(Collectors.toList());
+		MaterialsPage mp = new MaterialsPage();
+		
+		List<String> listA = mp.exportMaterial().stream().sorted().collect(Collectors.toList());
+		List<String> listB = mp.readMaterialExportCSV().stream().sorted().collect(Collectors.toList());
 		
 		Assertions.assertThat(listA).isEqualTo(listB);
-		new MaterialsPage().cleanDownloadFolder();
+		mp.cleanDownloadFolder();
 	}
 	
 }

@@ -58,7 +58,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 		        prefs.put("download.directory_upgrade", true);
 		        prefs.put("safebrowsing.enabled", true);
 				ChromeOptions options = new ChromeOptions();
-				options.addArguments("--headless");
+				options.addArguments("--headless=new");
 				options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
 				options.setExperimentalOption("prefs", prefs);
 				driver = new ChromeDriver(options);
