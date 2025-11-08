@@ -5,8 +5,17 @@
     <classes>
       <class name="com.product001.testcases.ProjectPageTest">
         <methods>
+          <include name="verifyProjectPresence"/>
+          <include name="verifyNewProjectWithIntegrationMode"/>
+          <include name="verifyProjectsLinkPresence"/>
+          <include name="verifyProjectSearchPresence"/>
+          <include name="verifyCompaniesLinkPresence"/>
+          <include name="verifyUsersLinkPresence"/>
+          <include name="verifyNewProjectWithWorkflowMode"/>
+          <include name="verifyAddProjectBtnPresence"/>
+          <include name="verifySyncACCIntegration"/>
+          <include name="verifySettingsLinkPresence"/>
           <include name="setUp"/>
-          <include name="verifyNewProjectCreation"/>
           <include name="tearDown"/>
         </methods>
       </class> <!-- com.product001.testcases.ProjectPageTest -->

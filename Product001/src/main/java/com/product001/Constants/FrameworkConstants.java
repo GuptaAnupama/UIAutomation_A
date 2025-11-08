@@ -29,6 +29,7 @@ public final class FrameworkConstants {
 	private static final String ITERATION_DATA_SHEET_NAME = "DATA";
 	private static final String MATERIAL_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Material_Log.csv";
 	private static final String SUBMITTAL_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Submittal_Log.csv";
+	private static final String SCHEDULE_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Schedule_Log.csv";
 	private static final String ATTACHMENT_FILE_PATH = RESOURCES_FOLDER_PATH+"/Sample.pdf";
 	public static final String DOWNLOAD_FOLDER_PATH = System.getProperty("user.dir")+"/download/";
 	public static final String BATCH_FILE_PATH = RESOURCES_FOLDER_PATH+"/RefreshDateBlockExcel.bat";
@@ -54,6 +55,10 @@ public final class FrameworkConstants {
 	
 	public static String getSubmittalImportCSVPath() {
 		return SUBMITTAL_IMPORT_CSV_PATH;
+	}
+	
+	public static String getScheduleImportCSVPath() {
+		return SCHEDULE_IMPORT_CSV_PATH;
 	}
 	
 	public static String getAttachmentPath() {

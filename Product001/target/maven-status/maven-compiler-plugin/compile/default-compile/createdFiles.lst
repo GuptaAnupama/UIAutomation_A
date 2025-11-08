@@ -2,6 +2,7 @@ com\product001\Listeners\AnnotationTransformer.class
 com\product001\enums\WaitStrategy.class
 com\product001\pageobjects\BasePage.class
 com\product001\Exceptions\BrowserInovkationFailedException.class
+com\product001\pageobjects\SchedulePage.class
 com\product001\Utils\DataProviderUtils.class
 com\product001\Exceptions\InvalidExcelPathException.class
 com\product001\Listeners\RetryFailedTests.class

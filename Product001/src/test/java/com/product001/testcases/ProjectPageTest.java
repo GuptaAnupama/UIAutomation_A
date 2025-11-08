@@ -131,6 +131,7 @@ public final class ProjectPageTest extends BaseTest {
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 9, groups = { "UITest" })
 	public void verifyProjectPresence(Map<String, String> data) throws InterruptedException {
@@ -171,4 +172,26 @@ public final class ProjectPageTest extends BaseTest {
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 9, groups = { "UITest" })
+	public void verifyUserSubscriptionCompanyChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
+		.clickContinueBtn();
+		
+		new ProjectPage().clickUserMenu();
+		
+		String oldCompany = new ProjectPage().fetchUserCompany("Chinmay");
+		String newCompany = new ProjectPage().changeUserCompany("Chinmay");
+		
+		Assertions.assertThat(oldCompany).isNotEqualTo(newCompany);
+	}
+		
+		
+		
+		
+		
+		
+		
+		
 }

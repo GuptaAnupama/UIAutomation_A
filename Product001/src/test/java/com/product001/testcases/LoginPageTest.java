@@ -86,7 +86,7 @@ public final class LoginPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 6, groups = { "UITest" })
 	public void verifyForgotPasswordErrorMsg(Map<String, String> data) throws InterruptedException {
-		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test@test.com")
+		String message = new LoginPage().clickForgotPasswordLink().enterUsername("test1@test.com")
 				.clickLoginBtn().errorMsgUserNotExist();
 		Assertions.assertThat(message).isEqualTo("User does not exist");
 	}

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.testng.IAnnotationTransformer;
 import org.testng.IMethodInstance;
 import org.testng.IMethodInterceptor;
@@ -14,6 +15,7 @@ import org.testng.ITestContext;
 import org.testng.annotations.ITestAnnotation;
 
 import com.product001.Constants.FrameworkConstants;
+import com.product001.Driver.DriverManager;
 import com.product001.Listeners.RetryFailedTests;
 import com.product001.Utils.DataProviderUtils;
 import com.product001.Utils.ExcelUtils;
@@ -71,6 +73,13 @@ public final class ProjectPage extends BasePage  {
 	private final By projectACCName = By.xpath("//span[@class='ag-cell-value' and (contains(text(),'Blue Ridge Conclave'))]");
 	private final By loginLabel = By.xpath("//h3[contains(text(),'Login')]");
 	
+	private final By searchUsers = By.xpath("//input[@placeholder='Search Users']");
+	private final By userCompanyName = By.xpath("//div[@col-id='company']//div[@class='truncated-text-container truncate max-w-full w-full ']");
+	private final By companyInlineEdit = By.xpath("//div[@col-id='company']//span[@aria-label='edit']");
+	private final By userCompanyList = By.xpath("//div[@class='ant-select-item-option-content']");
+	private final By userCompanyYes = By.xpath("");
+	
+	
 			
 //============================================= PAGE METHODS ===========================================// 	
 	
@@ -116,6 +125,10 @@ public final class ProjectPage extends BasePage  {
 		return project;
 	}
 	
+	public void clickUserMenu() throws InterruptedException {
+		checkFluentElementDisplay(usersMenu, "User menu is present");
+		doFluentClick(usersMenu, "Add project button is clicked");
+	}
 	
 	public String createProject(String submittalMode) throws InterruptedException {
 		Thread.sleep(2000);
@@ -209,6 +222,33 @@ public final class ProjectPage extends BasePage  {
 	
 	public String fetchACCProjectName() {
 		return fetchText(projectACCName, WaitStrategy.PRESENCE, "ACC account Name");		
+	}
+	
+	public String fetchUserCompany(String userName) throws InterruptedException {
+		checkFluentElementDisplay(searchUsers,"Search is visible");
+		doInputWithClear(searchUsers, userName, WaitStrategy.CLICKABLE, "Search User");
+		return fetchText(userCompanyName, WaitStrategy.PRESENCE, "ACC account Name");		 
+	}
+	
+	public String changeUserCompany(String userName) throws InterruptedException {
+		checkFluentElementDisplay(searchUsers,"Search is visible");
+		doInputWithClear(searchUsers, userName, WaitStrategy.CLICKABLE, "Search User");
+		String nameOfCompany = fetchText(userCompanyName, WaitStrategy.PRESENCE, "ACC account Name");
+		doMouseHover(userCompanyName, WaitStrategy.VISIBLE);
+		doClick(companyInlineEdit, WaitStrategy.CLICKABLE, "Time zone dropdown is clicked");
+		List<WebElement> options = DriverManager.getDriver().findElements(userCompanyList);
+		Thread.sleep(2000);
+		String companyName = "";
+			for(WebElement elm : options) {
+				if(!(elm.getText().contains(nameOfCompany))) {
+					elm.click();
+					companyName = elm.getText();
+					break;
+				}
+			}		
+		doFluentClick(userCompanyYes, "Save button is clicked");
+		checkFluentElementDisplay(companiesMenu, "Companies menu is present");
+		return companyName;	
 	}
 	
 	

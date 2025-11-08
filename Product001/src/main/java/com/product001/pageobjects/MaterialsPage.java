@@ -129,7 +129,7 @@ public final class MaterialsPage extends BasePage   {
 	private final By completeMaterialDurationText = By.xpath("//div[contains(text(),'Durations for completed milestones will not be updated.')]");
 	
 	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Status')]");
-	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//span[@class='ag-icon ag-icon-menu']");
 	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Select')]");
 	private final By statusFilterMaterialDelievered = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Material Delivered')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");

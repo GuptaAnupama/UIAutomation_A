@@ -62,7 +62,6 @@ public final class SubmittalsPage extends BasePage {
 	private final By submittalDesignDuration = By.xpath("//div[@col-id='offset_3']//child::span[@class='ag-cell-value']");
 	private final By submittalPlannedFloatDuration = By.xpath("//div[@col-id='planned_float']//child::div[@class='truncated-text-container truncate max-w-full w-full ']");
 		
-	
 	private final By bulkEditSpecification = By.xpath("//label[@title='Spec Section']//following::div[1]//span[@class='ant-select-selection-item']");
 	private final By bulkEditType = By.xpath("//label[@title='Type']//following::div[1]//span[@class='ant-select-selection-item']");
 	private final By bulkEditRC = By.xpath("//label[@title='Responsible Contractor']//following::div[3]");
@@ -116,16 +115,17 @@ public final class SubmittalsPage extends BasePage {
 	private final By reponsibleContractorCheckbox = By.xpath("//div[@aria-label='RESPONSIBLE CONTRACTOR Column']//child::div[1]//child::div[2]//input[@type='checkbox']");
 	private final By submitterCheckbox = By.xpath("//div[@aria-label='SUBMITTER Column']//child::div[1]//child::div[2]//input[@type='checkbox']");
 	private final By statusColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'Status')]");
-	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	//private final By statusFilterIcon = By.xpath("//div[@col-id='status']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	private final By statusFilterIcon = By.xpath("//div[@col-id='status']//span[@class='ag-icon ag-icon-menu']");
 	private final By statusFilterAll = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'(Select')]");
 	private final By statusFilterClosedDistributed = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Closed')]");
 	private final By statusFilterImg = By.xpath("//span[@aria-label='filter']//span");
 	private final By filterButton = By.xpath("//button[contains(@class,'custom-filter-bar')]//span[contains(text(),'Filter')]");
 	private final By filterClearButton = By.xpath("//button[@class='ant-btn ant-btn-default']/span[contains(text(),'Clear')]");
 	private final By stateColumnLabel = By.xpath("//span[@class='ag-header-cell-text'][contains(text(),'State')]");
-	private final By stateFilterIcon = By.xpath("//div[@col-id='state']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	//private final By stateFilterIcon = By.xpath("//div[@col-id='state']//child::div[3]//child::span[@class='ag-icon ag-icon-menu']");
+	private final By stateFilterIcon = By.xpath("//div[@col-id='state']//span[@class='ag-icon ag-icon-menu']");
 	private final By stateFilterOpen = By.xpath("//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Open')]");
-	
 	
 	private final By viewButton = By.xpath("//span[contains(text(),'Views')]");
 	private final By saveView = By.xpath("//span[contains(text(),'Save Current View')]");

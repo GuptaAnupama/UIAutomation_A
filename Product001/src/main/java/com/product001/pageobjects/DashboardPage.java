@@ -66,4 +66,9 @@ public final class DashboardPage extends BasePage {
 		doFluentClick(settingsMenu, "Settings Menu");
 		return new SubmittalsPage();
 	}
+	
+	public SchedulePage clickOnScheduleMenu() throws InterruptedException {
+		doFluentClick(schedulesMenu, "Schedule Menu");
+		return new SchedulePage();
+	}
 }
