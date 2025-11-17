@@ -5,7 +5,7 @@ setlocal
 set PROJECT_DIR=%~dp0
 
 :: Excel file and PS script
-set EXCEL_PATH=%PROJECT_DIR%\Excel\Date_Block.xlsx
+set EXCEL_PATH=%PROJECT_DIR%\\Excel\\Date_Block.xlsx
 set PS_SCRIPT=%PROJECT_DIR%\RefreshExcel.ps1
 
 :: Run PowerShell script with Excel path

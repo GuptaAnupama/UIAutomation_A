@@ -1,0 +1,314 @@
+<html>
+<head>
+<title>TestNG:  Test</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Test</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>24/1/0</td>
+</tr><tr>
+<td>Started on:</td><td>Mon Nov 17 12:41:26 IST 2025</td>
+</tr>
+<tr><td>Total time:</td><td>150 seconds (150047 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyForgotPasswordErrorMsg()'><b>verifyForgotPasswordErrorMsg</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with invalid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordErrorMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 1000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//*[contains(text(),&apos;User does not exist&apos;)]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.CIQ.PageObjects.BasePage.getText(BasePage.java:195)
+	at com.CIQ.PageObjects.LoginPage.errorMsgUserNotExist(LoginPage.java:96)
+	at com.CIQ.testcases.LoginPageTest.verifyForgotPasswordErrorMsg(LoginPageTest.java:78)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 1000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//*[contains(text(),&apos;User does not exist&apos;)]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 21 more
+... Removed 7 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1643025203", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1643025203'><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 1000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//*[contains(text(),&apos;User does not exist&apos;)]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.CIQ.PageObjects.BasePage.getText(BasePage.java:195)
+	at com.CIQ.PageObjects.LoginPage.errorMsgUserNotExist(LoginPage.java:96)
+	at com.CIQ.testcases.LoginPageTest.verifyForgotPasswordErrorMsg(LoginPageTest.java:78)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 1000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//*[contains(text(),&apos;User does not exist&apos;)]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 21 more
+</pre></div></td>
+<td>1</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.CIQ.testcases.DashboardPageTest.verifyDMaterialsLinkPresence()'><b>verifyDMaterialsLinkPresence</b><br>Test class: com.CIQ.testcases.DashboardPageTest<br>Test method: To verify the presence of Materials link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.DashboardPageTest@8458f04</td></tr>
+<tr>
+<td title='com.CIQ.testcases.SchedulePageTest.verifyScheduleCSVImport()'><b>verifyScheduleCSVImport</b><br>Test class: com.CIQ.testcases.SchedulePageTest<br>Test method: To verify import of Schedule in CSV format<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyScheduleCSVImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>10</td>
+<td>com.CIQ.testcases.SchedulePageTest@68c9133c</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyProjectSearchPresence()'><b>verifyProjectSearchPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Search on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyLoginButtonVisibility()'><b>verifyLoginButtonVisibility</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify the presence of Login button<br>Parameters: {Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyNewProjectWithIntegrationMode()'><b>verifyNewProjectWithIntegrationMode</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify new project creation functionality with Integration Mode<br>Parameters: {Project Name=NA, TestName=verifyNewProjectWithIntegrationMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Integration Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>15</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyUsersLinkPresence()'><b>verifyUsersLinkPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Users link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifySettingsLinkPresence()'><b>verifySettingsLinkPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Settings link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyCompaniesLinkPresence()'><b>verifyCompaniesLinkPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Companies link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.DashboardPageTest.verifyDSettingsLinkPresence()'><b>verifyDSettingsLinkPresence</b><br>Test class: com.CIQ.testcases.DashboardPageTest<br>Test method: To verify the presence of Settings link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.DashboardPageTest@8458f04</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg()'><b>verifyForgotPasswordSuccessMsg</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with valid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>1</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyProjectsLinkPresence()'><b>verifyProjectsLinkPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Projects link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.DashboardPageTest.verifyDReportsLinkPresence()'><b>verifyDReportsLinkPresence</b><br>Test class: com.CIQ.testcases.DashboardPageTest<br>Test method: To verify the presence of Reports link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>4</td>
+<td>com.CIQ.testcases.DashboardPageTest@8458f04</td></tr>
+<tr>
+<td title='com.CIQ.testcases.DashboardPageTest.verifyDSchedulesLinkPresence()'><b>verifyDSchedulesLinkPresence</b><br>Test class: com.CIQ.testcases.DashboardPageTest<br>Test method: To verify the presence of Schedules link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.DashboardPageTest@8458f04</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.loginTestWithInvalidUsername()'><b>loginTestWithInvalidUsername</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify Login with invalid username<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>1</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyAddProjectBtnPresence()'><b>verifyAddProjectBtnPresence</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify the presence of Add Project button<br>Parameters: {Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyPasswordFieldVisibility()'><b>verifyPasswordFieldVisibility</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify the presence of password field<br>Parameters: {Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.loginTestWithInvalidPassword()'><b>loginTestWithInvalidPassword</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify Login with invalid password<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>1</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.SchedulePageTest.verifyImportScheduleButtonPresence()'><b>verifyImportScheduleButtonPresence</b><br>Test class: com.CIQ.testcases.SchedulePageTest<br>Test method: To verify the presence of Import Schedule button on Schedule page<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyImportScheduleButtonPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.SchedulePageTest@68c9133c</td></tr>
+<tr>
+<td title='com.CIQ.testcases.DashboardPageTest.verifyDSubmittalsLinkPresence()'><b>verifyDSubmittalsLinkPresence</b><br>Test class: com.CIQ.testcases.DashboardPageTest<br>Test method: To verify the presence of Submittals link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.DashboardPageTest@8458f04</td></tr>
+<tr>
+<td title='com.CIQ.testcases.ProjectPageTest.verifyNewProjectWithWorkflowMode()'><b>verifyNewProjectWithWorkflowMode</b><br>Test class: com.CIQ.testcases.ProjectPageTest<br>Test method: To verify new project creation functionality with Workflow Mode<br>Parameters: {Project Name=NA, TestName=verifyNewProjectWithWorkflowMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Workflow Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>15</td>
+<td>com.CIQ.testcases.ProjectPageTest@48075da3</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyForgotPasswordVisibilty()'><b>verifyForgotPasswordVisibilty</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify the presence of Forgot password link<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.loginTestWithValidCredentials()'><b>loginTestWithValidCredentials</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify Login with valid credentials<br>Parameters: {Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyLoginPageTitle()'><b>verifyLoginPageTitle</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify login page title<br>Parameters: {Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+<tr>
+<td title='com.CIQ.testcases.LoginPageTest.verifyEmailFieldVisibility()'><b>verifyEmailFieldVisibility</b><br>Test class: com.CIQ.testcases.LoginPageTest<br>Test method: To verify the presence of email field<br>Parameters: {Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.CIQ.testcases.LoginPageTest@4b741d6d</td></tr>
+</table><p>
+</body>
+</html>

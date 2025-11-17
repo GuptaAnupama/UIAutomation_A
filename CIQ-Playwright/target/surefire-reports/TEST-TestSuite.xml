@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="TestSuite" time="151.16" tests="25" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="22"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\Ragini\eclipse-workspace\CIQ-Playwright\target\test-classes;C:\Users\Ragini\eclipse-workspace\CIQ-Playwright\target\classes;C:\Users\Ragini\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Ragini\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\playwright\1.49.0\playwright-1.49.0.jar;C:\Users\Ragini\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\Ragini\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\Ragini\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\driver\1.49.0\driver-1.49.0.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\driver-bundle\1.49.0\driver-bundle-1.49.0.jar;C:\Users\Ragini\.m2\repository\org\seleniumhq\selenium\selenium-api\4.35.0\selenium-api-4.35.0.jar;C:\Users\Ragini\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\Ragini\.m2\repository\org\testng\testng\7.11.0\testng-7.11.0.jar;C:\Users\Ragini\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\Ragini\.m2\repository\org\jcommander\jcommander\1.83\jcommander-1.83.jar;C:\Users\Ragini\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi\5.4.1\poi-5.4.1.jar;C:\Users\Ragini\.m2\repository\commons-codec\commons-codec\1.18.0\commons-codec-1.18.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\Ragini\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\Ragini\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi-ooxml\5.4.1\poi-ooxml-5.4.1.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.1\poi-ooxml-lite-5.4.1.jar;C:\Users\Ragini\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\Ragini\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\Ragini\.m2\repository\com\aventstack\extentreports\5.1.2\extentreports-5.1.2.jar;C:\Users\Ragini\.m2\repository\io\reactivex\rxjava3\rxjava\3.1.6\rxjava-3.1.6.jar;C:\Users\Ragini\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\Ragini\.m2\repository\org\freemarker\freemarker\2.3.32\freemarker-2.3.32.jar;C:\Users\Ragini\.m2\repository\org\projectlombok\lombok\1.18.26\lombok-1.18.26.jar;C:\Users\Ragini\.m2\repository\commons-io\commons-io\2.18.0\commons-io-2.18.0.jar;C:\Users\Ragini\.m2\repository\org\apache\logging\log4j\log4j-core\2.24.3\log4j-core-2.24.3.jar;C:\Users\Ragini\.m2\repository\org\assertj\assertj-core\3.27.3\assertj-core-3.27.3.jar;C:\Users\Ragini\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\opencsv\opencsv\5.9\opencsv-5.9.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-lang3\3.13.0\commons-lang3-3.13.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-text\1.11.0\commons-text-1.11.0.jar;C:\Users\Ragini\.m2\repository\commons-beanutils\commons-beanutils\1.9.4\commons-beanutils-1.9.4.jar;C:\Users\Ragini\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\Ragini\.m2\repository\commons-collections\commons-collections\3.2.2\commons-collections-3.2.2.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-csv\1.14.0\commons-csv-1.14.0.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="22"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="C:\Users\Ragini\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_22.0.2.v20240802-1626\jre\bin"/>
+    <property name="sun.java.command" value="C:\Users\Ragini\AppData\Local\Temp\surefire14380380157112819007\surefirebooter-20251117124125040_3.jar C:\Users\Ragini\AppData\Local\Temp\surefire14380380157112819007 2025-11-17T12-41-24_842-jvmRun1 surefire-20251117124125040_1tmp surefire_0-20251117124125040_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\Ragini\eclipse-workspace\CIQ-Playwright\target\test-classes;C:\Users\Ragini\eclipse-workspace\CIQ-Playwright\target\classes;C:\Users\Ragini\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\Ragini\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\playwright\1.49.0\playwright-1.49.0.jar;C:\Users\Ragini\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\Ragini\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\Ragini\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\driver\1.49.0\driver-1.49.0.jar;C:\Users\Ragini\.m2\repository\com\microsoft\playwright\driver-bundle\1.49.0\driver-bundle-1.49.0.jar;C:\Users\Ragini\.m2\repository\org\seleniumhq\selenium\selenium-api\4.35.0\selenium-api-4.35.0.jar;C:\Users\Ragini\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\Ragini\.m2\repository\org\testng\testng\7.11.0\testng-7.11.0.jar;C:\Users\Ragini\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\Ragini\.m2\repository\org\jcommander\jcommander\1.83\jcommander-1.83.jar;C:\Users\Ragini\.m2\repository\org\webjars\jquery\3.7.1\jquery-3.7.1.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi\5.4.1\poi-5.4.1.jar;C:\Users\Ragini\.m2\repository\commons-codec\commons-codec\1.18.0\commons-codec-1.18.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-collections4\4.4\commons-collections4-4.4.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;C:\Users\Ragini\.m2\repository\com\zaxxer\SparseBitSet\1.3\SparseBitSet-1.3.jar;C:\Users\Ragini\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi-ooxml\5.4.1\poi-ooxml-5.4.1.jar;C:\Users\Ragini\.m2\repository\org\apache\poi\poi-ooxml-lite\5.4.1\poi-ooxml-lite-5.4.1.jar;C:\Users\Ragini\.m2\repository\org\apache\xmlbeans\xmlbeans\5.3.0\xmlbeans-5.3.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-compress\1.27.1\commons-compress-1.27.1.jar;C:\Users\Ragini\.m2\repository\com\github\virtuald\curvesapi\1.08\curvesapi-1.08.jar;C:\Users\Ragini\.m2\repository\com\aventstack\extentreports\5.1.2\extentreports-5.1.2.jar;C:\Users\Ragini\.m2\repository\io\reactivex\rxjava3\rxjava\3.1.6\rxjava-3.1.6.jar;C:\Users\Ragini\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\Ragini\.m2\repository\org\freemarker\freemarker\2.3.32\freemarker-2.3.32.jar;C:\Users\Ragini\.m2\repository\org\projectlombok\lombok\1.18.26\lombok-1.18.26.jar;C:\Users\Ragini\.m2\repository\commons-io\commons-io\2.18.0\commons-io-2.18.0.jar;C:\Users\Ragini\.m2\repository\org\apache\logging\log4j\log4j-core\2.24.3\log4j-core-2.24.3.jar;C:\Users\Ragini\.m2\repository\org\assertj\assertj-core\3.27.3\assertj-core-3.27.3.jar;C:\Users\Ragini\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.2\jackson-databind-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.2\jackson-annotations-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.2\jackson-core-2.18.2.jar;C:\Users\Ragini\.m2\repository\com\opencsv\opencsv\5.9\opencsv-5.9.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-lang3\3.13.0\commons-lang3-3.13.0.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-text\1.11.0\commons-text-1.11.0.jar;C:\Users\Ragini\.m2\repository\commons-beanutils\commons-beanutils\1.9.4\commons-beanutils-1.9.4.jar;C:\Users\Ragini\.m2\repository\commons-logging\commons-logging\1.2\commons-logging-1.2.jar;C:\Users\Ragini\.m2\repository\commons-collections\commons-collections\3.2.2\commons-collections-3.2.2.jar;C:\Users\Ragini\.m2\repository\org\apache\commons\commons-csv\1.14.0\commons-csv-1.14.0.jar;"/>
+    <property name="allure.results.directory" value="C:\Users\Ragini\eclipse-workspace\CIQ-Playwright\target/allure-results"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Ragini"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2024-07-16"/>
+    <property name="java.home" value="C:\Users\Ragini\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_22.0.2.v20240802-1626\jre"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\Ragini\eclipse-workspace\CIQ-Playwright"/>
+    <property name="style.color" value="always"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Ragini\AppData\Local\Temp\surefire14380380157112819007\surefirebooter-20251117124125040_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="22.0.2+9"/>
+    <property name="user.name" value="Ragini"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-22.0.2+9"/>
+    <property name="localRepository" value="C:\Users\Ragini\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\Ragini\AppData\Local\Temp\"/>
+    <property name="java.version" value="22.0.2"/>
+    <property name="user.dir" value="C:\Users\Ragini\eclipse-workspace\CIQ-Playwright"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\Ragini\.p2\pool\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_22.0.2.v20240802-1626\jre\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Users/Ragini/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_22.0.2.v20240802-1626/jre/bin/server;C:/Users/Ragini/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_22.0.2.v20240802-1626/jre/bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;D:\CIQ\Office\Software\Java\jdk-21.0.4\bin;C:\Program Files\apache-maven-3.9.9\bin;C:\Program Files\nodejs\;C:\Program Files\cursor\resources\app\bin;C:\Users\Ragini\AppData\Local\Microsoft\WindowsApps;C:\Users\Ragini\AppData\Local\GitHubDesktop\bin;D:\CIQ\Office\Software\Java\jdk-21.0.4\bin;C:\Users\Ragini\AppData\Roaming\npm;C:\WINDOWS\system32;;."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="22.0.2+9"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="66.0"/>
+  </properties>
+  <testcase name="verifyLoginPageTitle[{Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="0.065">
+    <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+  </testcase>
+  <testcase name="verifyEmailFieldVisibility[{Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="0.035"/>
+  <testcase name="verifyPasswordFieldVisibility[{Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="0.04"/>
+  <testcase name="verifyLoginButtonVisibility[{Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="0.038"/>
+  <testcase name="verifyForgotPasswordVisibilty[{Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="0.057"/>
+  <testcase name="verifyForgotPasswordErrorMsg[{Project Name=NA, TestName=verifyForgotPasswordErrorMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="1.993">
+    <failure message="Error {&#10;  message=&apos;Timeout 1000ms exceeded.&#10;  name=&apos;TimeoutError&#10;  stack=&apos;TimeoutError: Timeout 1000ms exceeded.&#10;    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)&#10;    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)&#10;    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)&#10;    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)&#10;    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)&#10;}&#10;Call log:&#10;-   - waiting for locator(&quot;//*[contains(text(),&apos;User does not exist&apos;)]&quot;) to be visible&#10;" type="com.microsoft.playwright.TimeoutError"><![CDATA[com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 1000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//*[contains(text(),'User does not exist')]") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.CIQ.PageObjects.BasePage.getText(BasePage.java:195)
+	at com.CIQ.PageObjects.LoginPage.errorMsgUserNotExist(LoginPage.java:96)
+	at com.CIQ.testcases.LoginPageTest.verifyForgotPasswordErrorMsg(LoginPageTest.java:78)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
+	at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 1000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 1000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//*[contains(text(),'User does not exist')]") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 21 more
+]]></failure>
+  </testcase>
+  <testcase name="verifyForgotPasswordSuccessMsg[{Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="1.313"/>
+  <testcase name="loginTestWithValidCredentials[{Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="3.545"/>
+  <testcase name="loginTestWithInvalidUsername[{Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="1.088"/>
+  <testcase name="loginTestWithInvalidPassword[{Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.LoginPageTest" time="1.47"/>
+  <testcase name="verifyDSubmittalsLinkPresence[{Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.DashboardPageTest" time="3.075"/>
+  <testcase name="verifyDMaterialsLinkPresence[{Project Name=UIAutomation_Project01, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.DashboardPageTest" time="3.567"/>
+  <testcase name="verifyDSchedulesLinkPresence[{Project Name=UIAutomation_Project01, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.DashboardPageTest" time="3.528"/>
+  <testcase name="verifyDReportsLinkPresence[{Project Name=UIAutomation_Project01, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.DashboardPageTest" time="4.347"/>
+  <testcase name="verifyDSettingsLinkPresence[{Project Name=UIAutomation_Project01, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.DashboardPageTest" time="3.563"/>
+  <testcase name="verifyUsersLinkPresence[{Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.447"/>
+  <testcase name="verifyCompaniesLinkPresence[{Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.446"/>
+  <testcase name="verifyProjectsLinkPresence[{Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.502"/>
+  <testcase name="verifySettingsLinkPresence[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.45"/>
+  <testcase name="verifyProjectSearchPresence[{Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.432"/>
+  <testcase name="verifyAddProjectBtnPresence[{Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="2.433"/>
+  <testcase name="verifyNewProjectWithWorkflowMode[{Project Name=NA, TestName=verifyNewProjectWithWorkflowMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Workflow Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="15.208"/>
+  <testcase name="verifyNewProjectWithIntegrationMode[{Project Name=NA, TestName=verifyNewProjectWithIntegrationMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Integration Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.ProjectPageTest" time="15.185"/>
+  <testcase name="verifyImportScheduleButtonPresence[{Project Name=UIAutomation_Project02, TestName=verifyImportScheduleButtonPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.SchedulePageTest" time="3.925"/>
+  <testcase name="verifyScheduleCSVImport[{Project Name=UIAutomation_Project02, TestName=verifyScheduleCSVImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}](1)" classname="com.CIQ.testcases.SchedulePageTest" time="10.098"/>
+</testsuite>
