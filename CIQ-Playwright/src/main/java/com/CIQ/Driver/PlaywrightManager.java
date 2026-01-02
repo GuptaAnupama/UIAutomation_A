@@ -98,73 +98,91 @@ public final class PlaywrightManager {
 	 * @throws BrowserInovkationFailedException if browser initialization fails
 	 */
 	public static void initPlaywright(String browserType) {
-		try {
-			// Get browser type from system property if provided, otherwise use parameter
-			String browser = System.getProperty("browser");
-			if (browser == null || browser.isEmpty()) {
-				browser = browserType;
-			}
-			
-			// Get headless mode from config or system property
-			String headlessMode = System.getProperty("headless");
-			if (headlessMode == null || headlessMode.isEmpty()) {
-				try {
-					headlessMode = PropertyUtils.getValue(ConfigProperties.HEADMODE);
-				} catch (Exception e) {
-					// Default to false if HEADMODE not found in config
-					headlessMode = "false";
-				}
-			}
-			boolean isHeadless = headlessMode != null && (headlessMode.equalsIgnoreCase("true") || headlessMode.equalsIgnoreCase("yes"));
+	    try {
+	        // -------------------------
+	        // 1. Read browser name
+	        // -------------------------
+	        String browser = System.getProperty("browser");
+	        if (browser == null || browser.isEmpty()) {
+	            browser = browserType; // fallback to parameter
+	        }
 
-			// Create Playwright instance
-			Playwright pw = Playwright.create();
-			setPlaywright(pw);
+	        // -------------------------
+	        // 2. Read HEADLESS mode
+	        // -------------------------
+	        String headlessMode = System.getProperty("headless");
+	        if (headlessMode == null || headlessMode.isEmpty()) {
+	            try {
+	                headlessMode = PropertyUtils.getValue(ConfigProperties.HEADMODE);
+	            } catch (Exception e) {
+	                headlessMode = "false"; // default
+	            }
+	        }
+	        boolean isHeadless = headlessMode.equalsIgnoreCase("true") 
+	                           || headlessMode.equalsIgnoreCase("yes");
 
-			// Get BrowserType based on browser parameter
-			BrowserType browserTypeObj = getBrowserType(pw, browser);
+	        // -------------------------
+	        // 3. Create Playwright
+	        // -------------------------
+	        Playwright pw = Playwright.create();
+	        setPlaywright(pw);
 
-			// Launch browser
-			Browser browserInstance = browserTypeObj.launch(
-				new BrowserType.LaunchOptions()
-					.setHeadless(isHeadless)
-					.setArgs(java.util.Arrays.asList(
-						    "--no-sandbox",
-						    "--disable-dev-shm-usage",
-						    "--start-maximized"
-						))
-			);
-			setBrowser(browserInstance);
+	        BrowserType browserTypeObj = getBrowserType(pw, browser);
 
-			// Create browser context with download path
-			java.nio.file.Path downloadPath = java.nio.file.Paths.get(com.CIQ.Constants.FrameworkConstants.DOWNLOAD_FOLDER_PATH);
-			BrowserContext contextInstance = browserInstance.newContext(
-				new Browser.NewContextOptions()
-					.setAcceptDownloads(true)
-					.setViewportSize(null)
-			);
-			// Set download path via route handler if needed, or use default
-			setContext(contextInstance);
+	        // -------------------------
+	        // 4. Launch browser
+	        // -------------------------
+	        Browser browserInstance = browserTypeObj.launch(
+	                new BrowserType.LaunchOptions()
+	                        .setHeadless(isHeadless)
+	                        .setArgs(java.util.Arrays.asList(
+	                        		"--start-maximized",
+	                                "--no-sandbox",
+	                                "--disable-dev-shm-usage", 
+	                                "--window-size=1920,1080"   // IMPORTANT for headless
+	                        ))
+	        );
+	        setBrowser(browserInstance);
 
-			// Create page
-			Page pageInstance = contextInstance.newPage();
-			setPage(pageInstance);
+	        // -------------------------
+	        // 5. Create BrowserContext
+	        // -------------------------
+	        Browser.NewContextOptions contextOptions = new Browser.NewContextOptions()
+	                .setAcceptDownloads(true);
 
-			// Navigate to URL
-			String url = System.getProperty("baseUrl");
-			if (url == null || url.isEmpty()) {
-				try {
-					url = PropertyUtils.getValue(ConfigProperties.URL);
-				} catch (Exception e) {
-					throw new BrowserInovkationFailedException("URL not found in config.properties. Please set URL or pass -DbaseUrl=...", e);
-				}
-			}
-			pageInstance.navigate(url);
+	        if (isHeadless) {
+	            // Headless requires explicit viewport
+	            contextOptions.setViewportSize(1920, 1080);
+	        } else {
+	            // Headed: let the browser window define size
+	            contextOptions.setViewportSize(null);
+	        }
 
-		} catch (Exception e) {
-			throw new BrowserInovkationFailedException("Browser invocation failed: " + e.getMessage(), e);
-		}
+	        BrowserContext contextInstance = browserInstance.newContext(contextOptions);
+	        setContext(contextInstance);
+
+	        // -------------------------
+	        // 6. Create page
+	        // -------------------------
+	        Page pageInstance = contextInstance.newPage();
+	        setPage(pageInstance);
+
+	        // -------------------------
+	        // 7. Navigate to URL
+	        // -------------------------
+	        String url = System.getProperty("baseUrl");
+	        if (url == null || url.isEmpty()) {
+	            url = PropertyUtils.getValue(ConfigProperties.URL);
+	        }
+
+	        pageInstance.navigate(url);
+
+	    } catch (Exception e) {
+	        throw new BrowserInovkationFailedException(
+	                "Browser invocation failed: " + e.getMessage(), e);
+	    }
 	}
+
 
 	/**
 	 * Gets the BrowserType based on browser string

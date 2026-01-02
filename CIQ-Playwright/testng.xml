@@ -15,6 +15,9 @@
 			<class name="com.CIQ.testcases.DashboardPageTest" />
 			<class name="com.CIQ.testcases.ProjectPageTest" />
 			<class name="com.CIQ.testcases.SchedulePageTest" />
+			<class name="com.CIQ.testcases.SubmittalsPageTest" />
+			<class name="com.CIQ.testcases.MaterialsPageTest" />
+			<class name="com.CIQ.testcases.DateBlockTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

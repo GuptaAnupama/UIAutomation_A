@@ -1,11 +1,10 @@
 package com.CIQ.PageObjects;
 
-import com.microsoft.playwright.Page;
 import com.CIQ.Driver.PlaywrightManager;
 import com.CIQ.Reports.ExtentLogger;
 
 public final class DashboardPage extends BasePage {
-	private final Page page;
+	
 	
 //============================================= PAGE LOCATORS ===========================================// 	
 	
@@ -61,15 +60,15 @@ public final class DashboardPage extends BasePage {
 	        return visible;
 	    }
 
-	   /* public SubmittalsPage clickOnSubmittalsMenu() {
+	    public SubmittalsPage clickOnSubmittalsMenu() {
 	        doClick(submittalsMenu, "Submittals Menu");
-	        return new SubmittalsPage(page);
+	        return new SubmittalsPage();
 	    }
 
 	    public MaterialsPage clickOnMaterialsMenu() {
 	        doClick(materialsMenu, "Materials Menu");
-	        return new MaterialsPage(page);
-	    }*/
+	        return new MaterialsPage();
+	    }
 
 	    public SchedulePage clickOnSchedulesMenu() {
 	        doClick(schedulesMenu, "Schedules Menu");

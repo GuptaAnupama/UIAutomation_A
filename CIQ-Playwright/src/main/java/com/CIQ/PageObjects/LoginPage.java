@@ -23,6 +23,7 @@ public final class LoginPage extends BasePage {
     private final String subscriptionDropdwn = "//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[contains(@class,'ant-select-item-option-content')]";
     private final String invalidUsername = "//div[@class='ant-modal-confirm-content']";
     private final String okButton = "//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]";
+    private final String invalidCredentials = "//div[@class='ant-alert-content']/div[@class='ant-alert-message']";
 
     // ============================================= CONSTRUCTOR =========================================== //
 
@@ -47,12 +48,19 @@ public final class LoginPage extends BasePage {
         return this;
     }
     
+    public LoginPage doLogin(String username, String password) {
+    	doInputWithClear(textboxUsername, username, "Username");
+    	doClickByRoleAndText("Continue", "Continue Button");
+    	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
+    	doClick(buttonLogin, "Login Button");
+        return this;
+    }
+    
     public LoginPage clickSubmitBtn() {
     	doClick(buttonSubmit, "Submit Button");
     	 return this;
     }
     
-
     public boolean checkEmailPresence() {
         return isElementVisible(textboxUsername);
     }
@@ -108,6 +116,12 @@ public final class LoginPage extends BasePage {
     	isElementVisible(invalidUsername);
         String msg = getText(invalidUsername);
         doClick(okButton, "OK Button");
+        return msg;
+    }
+    
+    public String errorMsgInvalidCredentials() {
+    	isElementVisible(invalidCredentials);
+        String msg = getText(invalidCredentials);
         return msg;
     }
 }

@@ -22,7 +22,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String searchProjects = "//input[@placeholder='Search Projects']";
 	    private final String addProjectButton = "//span[normalize-space()='Add Project']";
 	    private final String inviteUserButton = "//button[@title='Invite User']//span[contains(text(),'Invite User')]";
-	    private final String projectLogo = "//a[@data-testid='navbar-link-project-logo']";
+	    private final String projectLogo = "//a[@data-testid='navbar-link-project-logo']//div[@class = 'truncated-text-container truncate max-w-full w-full ']";
 	    private final String projectName = "#name";
 	    private final String projectDetails = "#details";
 	    private final String projectNumber = "#number";
@@ -117,7 +117,7 @@ public final class ProjectPage extends BasePage  {
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
 	        doInputWithClear(projectDetails, "Test Project", "Project Details");
 	        doRandomInput(projectNumber, "Project Number");
-	        page.waitForTimeout(2000);
+	        //page.waitForTimeout(2000);
 	        doClick(timeZone, "Time zone dropdown");
 	        selectDropdownOption(timeZoneValue,"Alaska Time", "Select Alaska Time");
 	        scrollIntoView(managementMode);
@@ -127,6 +127,10 @@ public final class ProjectPage extends BasePage  {
 	        page.waitForSelector(projectLogo);
 	        isElementVisible(projectLogo);
 	        return nameOfProject;
+	    }
+	    
+	    public String fetchProjectName() {
+			return getText(projectLogo);    	
 	    }
 
 	    public String deleteProject(String projectName) {

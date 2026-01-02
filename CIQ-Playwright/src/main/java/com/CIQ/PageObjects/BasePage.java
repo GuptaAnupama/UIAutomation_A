@@ -6,17 +6,16 @@ import com.microsoft.playwright.options.WaitForSelectorState;
 import com.CIQ.Driver.PlaywrightManager;
 import com.CIQ.Reports.ExtentLogger;
 
-import java.awt.AWTException;
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class BasePage {
@@ -36,6 +35,7 @@ public class BasePage {
     protected void doClick(String locator, String elementName) {
         Locator elem = page().locator(locator);
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        page.waitForTimeout(1000);
         elem.click();
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
@@ -106,42 +106,117 @@ public class BasePage {
 
     protected void selectDropdownOption(String locator, String optionText, String elementName) {
         try {
-            Locator option = page()
-                    .locator(locator)
-                    .filter(new Locator.FilterOptions().setHasText(optionText))
-                    .first();
-
-            // Wait until the option is visible & attached before clicking
-            option.waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.VISIBLE));
-
+            Locator option = page().locator(locator).filter(new Locator.FilterOptions().setHasText(optionText)).first();
+            option.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
             option.click();
-
             ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
-
         } catch (Exception e) {
-            ExtentLogger.fail("Unable to select '" + optionText + "' from " + elementName 
-                    + " - " + e.getMessage(), true);
-            throw e; // rethrow so test fails visibly
+            ExtentLogger.fail("Unable to select '" + optionText + "' from " + elementName + " - " + e.getMessage(), true);
+            throw e;
         }
     }
+     
+    public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
+        Locator selectedVal = page.locator(selectedValueLocator);
+        page.waitForTimeout(1000);
+        String current = selectedVal.textContent().trim();
 
-    
-    
-/** ------------------------------------- CHECKBOX / RADIO ------------------------------------- **/
+        Locator dropdown = page.locator(dropdownLocator);
+        dropdown.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        dropdown.click();
 
-    protected void selectFirstNCheckboxes(String locator, int count, String elementName) {
-        List<Locator> checkboxes = page().locator(locator).all();
-        int selected = 0;
-        for (Locator box : checkboxes) {
-            if (!box.isChecked()) {
-                box.click();
-                selected++;
-                if (selected >= count) break;
+        Locator options = page.locator(optionsLocator);
+        page.waitForTimeout(1000);   // small buffer
+        options.last().waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
+
+        int count = options.count();
+        if (count == 0) {
+            throw new RuntimeException("No options found in dropdown!");
+        }
+        for (int i = 0; i < count; i++) {
+            String text = options.nth(i).textContent().trim();
+            if (!text.equalsIgnoreCase(current) && !text.isEmpty()) {
+                options.nth(i).click();
+                return text;
             }
         }
-        ExtentLogger.pass("Selected " + count + " checkboxes for " + elementName, true);
+        throw new RuntimeException("No different option found from: " + current);
     }
+
+    
+  
+    
+/** ------------------------------------- CHECKBOX / RADIO ------------------------------------- **/
+    
+    protected Map<String, String> doRetrieveValues(String statusLocator,String checkboxLocator,String idLocator,String columnLocator,String expectedStatus) {
+    	page.waitForTimeout(2000);
+        Locator status = page.locator(statusLocator);
+        Locator checkboxes = page.locator(checkboxLocator);
+        Locator ids = page.locator(idLocator);
+        Locator column = page.locator(columnLocator);
+
+
+        Map<String, String> result = new HashMap<>();
+        int count = status.count();
+        int selected = 0;
+        	for (int i = 0; i < count; i++) {
+        		String currentStatus = status.nth(i).textContent().trim();
+        			if (currentStatus.equalsIgnoreCase(expectedStatus) && selected < 3) {
+        				checkboxes.nth(i).click();
+        				String idValue = ids.nth(i).textContent().trim();
+        				String colValue = column.nth(i).textContent().trim();
+        				result.put(idValue, colValue);
+        				selected++;
+        			}
+        			if (selected == 3) break;
+        	}
+        	return result;
+    }
+    
+    protected void doSelectCheckboxeswithConditions(String statusLocator,String checkboxLocator,String condition) {
+    	page.waitForSelector(statusLocator);
+        Locator statusList = page.locator(statusLocator);
+        Locator checkboxList = page.locator(checkboxLocator);
+
+        int count = statusList.count();
+        int selected = 0;
+        for (int i = 0; i < count; i++) {
+            String statusText = statusList.nth(i).textContent().trim();
+            	if (statusText.contains(condition) && selected < 3) {
+            		Locator checkbox = checkboxList.nth(i);
+            		checkbox.click();  // Playwright auto-waits
+            		selected++;
+            	}
+        	}
+    }
+    
+    public String setRandomValue1To20Different(String locator) {
+        Locator input = page.locator(locator);
+
+        String currentVal = "";
+        try {
+            currentVal = input.inputValue().trim();
+        } catch (Exception e) {
+            System.out.println("Unable to read current value, assuming empty.");
+        }
+
+        int currentValue = currentVal.isEmpty() ? -1 : Integer.parseInt(currentVal);
+        int newValue;
+        Random random = new Random();
+        do {
+            newValue = random.nextInt(20) + 1;
+        } while (newValue == currentValue);
+
+        input.click();
+        input.press("Control+A");
+        input.press("Delete");
+        input.pressSequentially(String.valueOf(newValue));
+        input.blur();  
+        return(String.valueOf(newValue));
+    }
+
+    
+    
 
 /** ------------------------------------ MOUSE ACTIONS ------------------------------------------- **/
 
@@ -172,6 +247,7 @@ public class BasePage {
 		String text = ("TestName" + "_" + (int)(Math.random()*10000));
 		return text;
 	}
+    
     protected String getPageTitle() {
         return page().title();
     }
@@ -188,36 +264,46 @@ public class BasePage {
         page().evaluate("document.body.style.zoom='" + percent + "%'");
     }
 
+    
 /** --------------------------------------------- TEXT & VALIDATIONS ---------------------------------- **/
 
     protected String getText(String locator) {
         Locator elem = page().locator(locator);
-        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(1000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(5000));
         return elem.textContent();
     }
 
     protected boolean isElementVisible(String locator) {
     	 try {
     	        Locator element = page().locator(locator);
-    	        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+    	        element.waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
     	        return element.isVisible();
-
     	    } catch (Exception e) {
     	        return false;
     	    }
     }
 
-    protected List<String> getElementsText(String locator) {
-        return page().locator(locator).allTextContents();
-    }
-
     protected List<Locator> filterElements(String locator, String text) {
-        return page().locator(locator)
-                .all()
-                .stream()
-                .filter(e -> e.textContent().contains(text))
-                .collect(Collectors.toList());
+        return page().locator(locator).all().stream().filter(e -> e.textContent().contains(text)).collect(Collectors.toList());
     }
+      
+    protected List<String> getTextList(String locator) {
+        Locator elements = page.locator(locator);
+        elements.first().waitFor(); 
+        return elements.allInnerTexts().stream().map(String::trim).filter(s -> !s.isEmpty()).collect(Collectors.toList());
+    }
+  
+    public <T extends Comparable<? super T>> List<T> validateSort(String headerLocator,String valuesLocator,Function<String, T> mapper) {
+    	page.locator(headerLocator).click();
+    	List<T> ascUI = page.locator(valuesLocator).allTextContents().stream().map(mapper).collect(Collectors.toList());
+    	page.waitForTimeout(500);
+    	
+    	List<T> sortedAsc = new ArrayList<>(ascUI);
+    	Collections.sort(sortedAsc);
+    	return sortedAsc;
+    }
+    
+   
 
 /** --------------------------------------------- KEYBOARD & UPLOAD --------------------------------------- **/
 
@@ -225,20 +311,6 @@ public class BasePage {
         Locator elem = page().locator(locator);
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
         elem.press("Enter");
-    }
-
-    protected void uploadFileUsingRobot(String filePath) throws AWTException {
-        Robot rb = new Robot();
-        StringSelection str = new StringSelection(filePath);
-        Toolkit.getDefaultToolkit().getSystemClipboard().setContents(str, null);
-        rb.delay(200);
-        rb.keyPress(KeyEvent.VK_CONTROL);
-        rb.keyPress(KeyEvent.VK_V);
-        rb.keyRelease(KeyEvent.VK_V);
-        rb.keyRelease(KeyEvent.VK_CONTROL);
-        rb.keyPress(KeyEvent.VK_ENTER);
-        rb.keyRelease(KeyEvent.VK_ENTER);
-        ExtentLogger.pass("File uploaded successfully: " + filePath, true);
     }
 
     protected void uploadFileDirect(String locator, String filePath) throws IOException {

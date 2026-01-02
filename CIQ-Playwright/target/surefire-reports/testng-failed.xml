@@ -8,13 +8,23 @@
   </listeners>
   <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.CIQ.testcases.LoginPageTest">
+      <class name="com.CIQ.testcases.MaterialsPageTest">
         <methods>
+          <include name="verifyMaterialBulkEditQuantity" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditAssignee" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditForPrepDuration" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditGC" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="verifyForgotPasswordErrorMsg" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditForFloatDuration" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditMaterialTemplate" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditSpecifications" invocation-numbers="0"/>
+          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
+          <include name="verifyInlineEditMaterialFloat" invocation-numbers="0"/>
+          <include name="verifyMaterialBulkEditResponsibleContractor" invocation-numbers="0"/>
+          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
         </methods>
-      </class> <!-- com.CIQ.testcases.LoginPageTest -->
+      </class> <!-- com.CIQ.testcases.MaterialsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

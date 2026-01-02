@@ -41,16 +41,13 @@ public final class CSVUtils {
 	                }
 	    	  	}	    	  
 	      	}
-	      
 	      catch (FileNotFoundException e) {
 				throw new InvalidExcelPathException("File not found!!!!");
 			} 
 	      catch (IOException e) {
 				throw new FrameworkExceptions("IO Exception occured while reading file");
-	      }
-	      
+	      }      
 	      return columnData;
-
 	}
 	
 	

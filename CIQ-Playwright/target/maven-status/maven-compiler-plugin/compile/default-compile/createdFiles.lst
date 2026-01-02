@@ -1,3 +1,4 @@
+com\CIQ\PageObjects\MaterialsPage.class
 com\CIQ\PageObjects\BasePage.class
 com\CIQ\Reports\ExtentLogger.class
 com\CIQ\FrameworkAnnotation\FrameworkAnnotations.class
@@ -8,6 +9,7 @@ com\CIQ\Constants\FrameworkConstants.class
 com\CIQ\Utils\DecodeUtils.class
 com\CIQ\Driver\PlaywrightManager.class
 com\CIQ\Exceptions\BrowserInovkationFailedException.class
+com\CIQ\PageObjects\DateBlockPage.class
 com\CIQ\Utils\ScreenshotUtils.class
 com\CIQ\Listeners\ListenersClass.class
 com\CIQ\PageObjects\ProjectPage.class
@@ -17,6 +19,7 @@ com\CIQ\Utils\JsonReaderUtils.class
 com\CIQ\Constants\URLConstants.class
 com\CIQ\Enums\ConfigProperties.class
 com\CIQ\Reports\ExtentManager.class
+com\CIQ\PageObjects\SubmittalsPage.class
 com\CIQ\Utils\ExcelUtils.class
 com\CIQ\Enums\CategoryType.class
 com\CIQ\PageObjects\LoginPage.class

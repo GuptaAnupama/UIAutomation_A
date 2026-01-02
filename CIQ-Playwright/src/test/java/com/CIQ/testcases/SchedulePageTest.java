@@ -19,8 +19,7 @@ public final class SchedulePageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyImportScheduleButtonPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSchedulesMenu();
@@ -33,8 +32,7 @@ public final class SchedulePageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 2, groups = { "Functional" })
 	public void verifyScheduleCSVImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSchedulesMenu();

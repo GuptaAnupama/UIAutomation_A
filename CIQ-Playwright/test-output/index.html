@@ -50,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Default_suite" class="navigator-link ">
-                    <span>C:\Users\Ragini\AppData\Local\Temp\testng-eclipse--1804055745\testng-customsuite.xml</span>
+                    <span>C:\Users\Ragini\AppData\Local\Temp\testng-eclipse--853254382\testng-customsuite.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -60,7 +60,7 @@
                 </li>
                 <li>
                   <a href="#" panel-name="group-Default_suite" class="navigator-link ">
-                    <span>1 group</span>
+                    <span>2 groups</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -103,7 +103,7 @@
                     <div class="method-list-content failed suite-Default_suite">
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Default_suite" title="com.product003.testcases.ProjectPageTest" class="method navigator-link" hash-for-method="verifyNewProjectWithWorkflowMode">verifyNewProjectWithWorkflowMode</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Default_suite" title="com.CIQ.testcases.SubmittalsPageTest" class="method navigator-link" hash-for-method="verifySBulkEditPresence">verifySBulkEditPresence</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content failed suite-Default_suite -->
@@ -121,16 +121,16 @@
           <div class="suite-Default_suite-class-failed">
             <div class="main-panel-header rounded-window-top">
               <img src="failed.png"/>
-              <span class="class-name">com.product003.testcases.ProjectPageTest</span>
+              <span class="class-name">com.CIQ.testcases.SubmittalsPageTest</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="verifyNewProjectWithWorkflowMode">
-                  </a> <!-- verifyNewProjectWithWorkflowMode -->
-                  <span class="method-name">verifyNewProjectWithWorkflowMode</span>
+                  <a name="verifySBulkEditPresence">
+                  </a> <!-- verifySBulkEditPresence -->
+                  <span class="method-name">verifySBulkEditPresence</span>
                   <div class="stack-trace">org.testng.TestNGException: 
-Cannot inject @Test annotated Method [verifyNewProjectWithWorkflowMode] with [interface java.util.Map].
+Cannot inject @Test annotated Method [verifySBulkEditPresence] with [interface java.util.Map].
 For more information on native dependency injection please refer to https://testng.org/#_dependency_injection
 	at org.testng.internal.Parameters.checkParameterTypes(Parameters.java:442)
 	at org.testng.internal.Parameters.createParametersForMethod(Parameters.java:347)
@@ -168,7 +168,7 @@ For more information on native dependency injection please refer to https://test
         </div> <!-- panel Default_suite -->
         <div panel-name="test-xml-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\Ragini\AppData\Local\Temp\testng-eclipse--1804055745\testng-customsuite.xml</span>
+            <span class="header-content">C:\Users\Ragini\AppData\Local\Temp\testng-eclipse--853254382\testng-customsuite.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -177,11 +177,11 @@ For more information on native dependency injection please refer to https://test
 &lt;suite name=&quot;Default suite&quot; guice-stage=&quot;DEVELOPMENT&quot;&gt;
   &lt;test thread-count=&quot;5&quot; name=&quot;Default test&quot; verbose=&quot;2&quot;&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;com.product003.testcases.ProjectPageTest&quot;&gt;
+      &lt;class name=&quot;com.CIQ.testcases.SubmittalsPageTest&quot;&gt;
         &lt;methods&gt;
-          &lt;include name=&quot;verifyNewProjectWithWorkflowMode&quot;/&gt;
+          &lt;include name=&quot;verifySBulkEditPresence&quot;/&gt;
         &lt;/methods&gt;
-      &lt;/class&gt; &lt;!-- com.product003.testcases.ProjectPageTest --&gt;
+      &lt;/class&gt; &lt;!-- com.CIQ.testcases.SubmittalsPageTest --&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- Default test --&gt;
 &lt;/suite&gt; &lt;!-- Default suite --&gt;
@@ -206,10 +206,18 @@ For more information on native dependency injection please refer to https://test
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="test-group">
+              <span class="test-group-name">BulkEdit</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">verifySBulkEditPresence</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+            <div class="test-group">
               <span class="test-group-name">UITest</span>
               <br/>
               <div class="method-in-group">
-                <span class="method-in-group-name">verifyNewProjectWithWorkflowMode</span>
+                <span class="method-in-group-name">verifySBulkEditPresence</span>
                 <br/>
               </div> <!-- method-in-group -->
             </div> <!-- test-group -->
@@ -231,8 +239,8 @@ data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
 data.addRows(1);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'verifyNewProjectWithWorkflowMode')
-data.setCell(0, 2, 'com.product003.testcases.ProjectPageTest')
+data.setCell(0, 1, 'verifySBulkEditPresence')
+data.setCell(0, 2, 'com.CIQ.testcases.SubmittalsPageTest')
 data.setCell(0, 3, 0);
 window.suiteTableData['Default_suite']= { tableData: data, tableDiv: 'times-div-Default_suite'}
 return data;
@@ -253,31 +261,69 @@ return data;
         </div> <!-- panel -->
         <div panel-name="ignored-methods-Default_suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">10 ignored methods</span>
+            <span class="header-content">29 ignored methods</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <div class="ignored-class-div">
-              <span class="ignored-class-name">com.product003.testcases.ProjectPageTest</span>
+              <span class="ignored-class-name">com.CIQ.testcases.SubmittalsPageTest</span>
               <div class="ignored-methods-div">
-                <span class="ignored-method-name">verifyProjectsLinkPresence</span>
+                <span class="ignored-method-name">verifySStatusSort</span>
                 <br/>
-                <span class="ignored-method-name">verifyCompaniesLinkPresence</span>
+                <span class="ignored-method-name">verifySBulkEditType</span>
                 <br/>
-                <span class="ignored-method-name">verifyProjectSearchPresence</span>
+                <span class="ignored-method-name">verifySBulkEditDesignReviewer</span>
                 <br/>
-                <span class="ignored-method-name">verifyAddProjectBtnPresence</span>
+                <span class="ignored-method-name">verifySBulkEditDurationsPresence</span>
                 <br/>
-                <span class="ignored-method-name">verifySettingsLinkPresence</span>
+                <span class="ignored-method-name">verifySBulkEditDetailsLanding</span>
                 <br/>
-                <span class="ignored-method-name">verifyNewProjectWithIntegrationMode</span>
+                <span class="ignored-method-name">verifySBulkEditDurationsLanding</span>
                 <br/>
-                <span class="ignored-method-name">verifyUserSubscriptionCompanyChange</span>
+                <span class="ignored-method-name">verifySBulkEditForSubmittalFloatDuration</span>
                 <br/>
-                <span class="ignored-method-name">verifyUsersLinkPresence</span>
+                <span class="ignored-method-name">verifyInlineEditSubmittalFloat</span>
                 <br/>
-                <span class="ignored-method-name">verifySyncACCIntegration</span>
+                <span class="ignored-method-name">verifySBulkEditDetailsPresence</span>
                 <br/>
-                <span class="ignored-method-name">verifyProjectPresence</span>
+                <span class="ignored-method-name">verifySBulkEditForSubmittalGCDuration</span>
+                <br/>
+                <span class="ignored-method-name">verifySubmittalDetailsGInumber</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditForCompletedSubmittals</span>
+                <br/>
+                <span class="ignored-method-name">verifySIDSort</span>
+                <br/>
+                <span class="ignored-method-name">verifyNewSubmittalCreation</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditGC</span>
+                <br/>
+                <span class="ignored-method-name">verifyInlineEditSubmittalTitle</span>
+                <br/>
+                <span class="ignored-method-name">verifySubmittalImport</span>
+                <br/>
+                <span class="ignored-method-name">verifySubmittalExport</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditDurationForCompletedSubmittal</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditSpecifications</span>
+                <br/>
+                <span class="ignored-method-name">verifySnextDeadlineSort</span>
+                <br/>
+                <span class="ignored-method-name">verifySubmittalAttachments</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditSubmitter</span>
+                <br/>
+                <span class="ignored-method-name">verifySStatusFilter</span>
+                <br/>
+                <span class="ignored-method-name">verifySStateFilter</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditSubmittalRC</span>
+                <br/>
+                <span class="ignored-method-name">verifySBulkEditForSubmittalPrepDuration</span>
+                <br/>
+                <span class="ignored-method-name">verifySViewSelection</span>
+                <br/>
+                <span class="ignored-method-name">verifySubmittalDetailsGIspecSection</span>
                 <br/>
               </div> <!-- ignored-methods-div -->
             </div> <!-- ignored-class-div -->

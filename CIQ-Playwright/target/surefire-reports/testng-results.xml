@@ -1,773 +1,194 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="25" passed="24" failed="1" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-11-17T12:41:26 IST" name="Suite" finished-at="2025-11-17T12:43:56 IST" duration-ms="150047">
+  <suite started-at="2026-01-02T11:57:06 IST" name="Suite" finished-at="2026-01-02T11:57:26 IST" duration-ms="19615">
     <groups>
       <group name="Functional">
-        <method signature="SchedulePageTest.verifyScheduleCSVImport(java.util.Map)[pri:2, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" name="verifyScheduleCSVImport" class="com.CIQ.testcases.SchedulePageTest"/>
+        <method signature="SchedulePageTest.verifyScheduleCSVImport(java.util.Map)[pri:2, instance:com.CIQ.testcases.SchedulePageTest@4007f65e]" name="verifyScheduleCSVImport" class="com.CIQ.testcases.SchedulePageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialCreateView(java.util.Map)[pri:15, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialCreateView" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialStatusFilter(java.util.Map)[pri:16, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialStatusFilter" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialIDSort(java.util.Map)[pri:17, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialIDSort" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalCreateView(java.util.Map)[pri:17, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalCreateView" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialStatusSort(java.util.Map)[pri:18, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialStatusSort" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalStatusFilter(java.util.Map)[pri:18, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalStatusFilter" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyNewMaterialCreation(java.util.Map)[pri:19, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyNewMaterialCreation" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalStateFilter(java.util.Map)[pri:19, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalStateFilter" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialnextDeadlineSort(java.util.Map)[pri:20, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialnextDeadlineSort" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalIDSort(java.util.Map)[pri:20, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalIDSort" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyInlineEditMaterialTitle(java.util.Map)[pri:21, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyInlineEditMaterialTitle" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalStatusSort(java.util.Map)[pri:21, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalStatusSort" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyInlineEditMaterialFloat(java.util.Map)[pri:22, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyInlineEditMaterialFloat" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyNewSubmittalCreation(java.util.Map)[pri:22, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyNewSubmittalCreation" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialEarlyStart(java.util.Map)[pri:23, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialEarlyStart" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalnextDeadlineSort(java.util.Map)[pri:23, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalnextDeadlineSort" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialDetailsGIspecSection(java.util.Map)[pri:24, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialDetailsGIspecSection" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyInlineEditSubmittalTitle(java.util.Map)[pri:24, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyInlineEditSubmittalTitle" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialDetailsPurchaseOrder(java.util.Map)[pri:25, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialDetailsPurchaseOrder" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyInlineEditSubmittalFloat(java.util.Map)[pri:25, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyInlineEditSubmittalFloat" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialImport(java.util.Map)[pri:26, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialImport" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalDetailsGInumber(java.util.Map)[pri:26, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalDetailsGInumber" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialExport(java.util.Map)[pri:27, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialExport" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalDetailsGIspecSection(java.util.Map)[pri:27, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalDetailsGIspecSection" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalAttachments(java.util.Map)[pri:28, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalAttachments" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalImport(java.util.Map)[pri:29, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalImport" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalExport(java.util.Map)[pri:30, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalExport" class="com.CIQ.testcases.SubmittalsPageTest"/>
       </group> <!-- Functional -->
+      <group name="BulkEdit">
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDetailsPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDetailsPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDetailsPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDetailsPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDetailsLanding(java.util.Map)[pri:3, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDetailsLanding" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDetailsLanding(java.util.Map)[pri:3, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDetailsLanding" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDurationsPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDurationsPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDurationsPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDurationsPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDurationsLanding(java.util.Map)[pri:5, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDurationsLanding" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDurationsLanding(java.util.Map)[pri:5, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDurationsLanding" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditSpecifications(java.util.Map)[pri:6, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditSpecifications" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditSpecifications(java.util.Map)[pri:6, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditSpecifications" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditQuantity(java.util.Map)[pri:7, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditQuantity" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditType(java.util.Map)[pri:7, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditType" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditResponsibleContractor(java.util.Map)[pri:8, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditResponsibleContractor" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyMaterialBulkEditResponsibleContractor(java.util.Map)[pri:8, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyMaterialBulkEditResponsibleContractor" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditAssignee(java.util.Map)[pri:9, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditAssignee" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditSubmitter(java.util.Map)[pri:9, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditSubmitter" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditGC(java.util.Map)[pri:10, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditGC" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditGeneralContractor(java.util.Map)[pri:10, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditGeneralContractor" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditMaterialTemplate(java.util.Map)[pri:11, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditMaterialTemplate" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDesignReviewer(java.util.Map)[pri:11, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDesignReviewer" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditForPrepDuration(java.util.Map)[pri:12, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditForPrepDuration" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyBulkEditForCompletedSubmittals(java.util.Map)[pri:12, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyBulkEditForCompletedSubmittals" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditForFloatDuration(java.util.Map)[pri:13, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditForFloatDuration" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditPrepDuration(java.util.Map)[pri:13, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditPrepDuration" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDurationForCompletedMaterial(java.util.Map)[pri:14, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDurationForCompletedMaterial" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditGCDuration(java.util.Map)[pri:14, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditGCDuration" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditFloatDuration(java.util.Map)[pri:15, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditFloatDuration" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="SubmittalsPageTest.verifyBulkEditDurationForCompletedSubmittal(java.util.Map)[pri:16, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifyBulkEditDurationForCompletedSubmittal" class="com.CIQ.testcases.SubmittalsPageTest"/>
+      </group> <!-- BulkEdit -->
       <group name="UITest">
-        <method signature="DashboardPageTest.verifyDSubmittalsLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" name="verifyDSubmittalsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
-        <method signature="LoginPageTest.verifyLoginPageTitle(java.util.Map)[pri:1, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyLoginPageTitle" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyUsersLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyUsersLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="SchedulePageTest.verifyImportScheduleButtonPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" name="verifyImportScheduleButtonPresence" class="com.CIQ.testcases.SchedulePageTest"/>
-        <method signature="DashboardPageTest.verifyDMaterialsLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" name="verifyDMaterialsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
-        <method signature="LoginPageTest.verifyEmailFieldVisibility(java.util.Map)[pri:2, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyEmailFieldVisibility" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyCompaniesLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyCompaniesLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="DashboardPageTest.verifyDSchedulesLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" name="verifyDSchedulesLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
-        <method signature="LoginPageTest.verifyPasswordFieldVisibility(java.util.Map)[pri:3, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyPasswordFieldVisibility" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyProjectsLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyProjectsLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="DashboardPageTest.verifyDReportsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" name="verifyDReportsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
-        <method signature="LoginPageTest.verifyLoginButtonVisibility(java.util.Map)[pri:4, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyLoginButtonVisibility" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifySettingsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifySettingsLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="DashboardPageTest.verifyDSettingsLinkPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" name="verifyDSettingsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
-        <method signature="LoginPageTest.verifyForgotPasswordVisibilty(java.util.Map)[pri:5, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyForgotPasswordVisibilty" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyProjectSearchPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyProjectSearchPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="LoginPageTest.verifyForgotPasswordErrorMsg(java.util.Map)[pri:6, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyForgotPasswordErrorMsg" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyAddProjectBtnPresence(java.util.Map)[pri:6, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyAddProjectBtnPresence" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="LoginPageTest.verifyForgotPasswordSuccessMsg(java.util.Map)[pri:7, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="verifyForgotPasswordSuccessMsg" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyNewProjectWithWorkflowMode(java.util.Map)[pri:7, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyNewProjectWithWorkflowMode" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="LoginPageTest.loginTestWithValidCredentials(java.util.Map)[pri:8, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="loginTestWithValidCredentials" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifyNewProjectWithIntegrationMode(java.util.Map)[pri:8, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyNewProjectWithIntegrationMode" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="LoginPageTest.loginTestWithInvalidUsername(java.util.Map)[pri:9, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="loginTestWithInvalidUsername" class="com.CIQ.testcases.LoginPageTest"/>
-        <method signature="ProjectPageTest.verifySyncACCIntegration(java.util.Map)[pri:9, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifySyncACCIntegration" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="ProjectPageTest.verifyUserSubscriptionCompanyChange(java.util.Map)[pri:10, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" name="verifyUserSubscriptionCompanyChange" class="com.CIQ.testcases.ProjectPageTest"/>
-        <method signature="LoginPageTest.loginTestWithInvalidPassword(java.util.Map)[pri:11, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" name="loginTestWithInvalidPassword" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="DashboardPageTest.verifyDSubmittalsLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.DashboardPageTest@7d900ecf]" name="verifyDSubmittalsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
+        <method signature="DateBlockTest.RefreshExcel(java.util.Map)[pri:1, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="RefreshExcel" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="LoginPageTest.verifyLoginPageTitle(java.util.Map)[pri:1, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyLoginPageTitle" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifyUsersLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyUsersLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="SchedulePageTest.verifyImportScheduleButtonPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SchedulePageTest@4007f65e]" name="verifyImportScheduleButtonPresence" class="com.CIQ.testcases.SchedulePageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="DashboardPageTest.verifyDMaterialsLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.DashboardPageTest@7d900ecf]" name="verifyDMaterialsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
+        <method signature="LoginPageTest.verifyEmailFieldVisibility(java.util.Map)[pri:2, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyEmailFieldVisibility" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDetailsPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDetailsPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifyCompaniesLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyCompaniesLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDetailsPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDetailsPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="DashboardPageTest.verifyDSchedulesLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.DashboardPageTest@7d900ecf]" name="verifyDSchedulesLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
+        <method signature="LoginPageTest.verifyPasswordFieldVisibility(java.util.Map)[pri:3, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyPasswordFieldVisibility" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDetailsLanding(java.util.Map)[pri:3, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDetailsLanding" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifyProjectsLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyProjectsLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDetailsLanding(java.util.Map)[pri:3, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDetailsLanding" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="DashboardPageTest.verifyDReportsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.DashboardPageTest@7d900ecf]" name="verifyDReportsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
+        <method signature="LoginPageTest.verifyLoginButtonVisibility(java.util.Map)[pri:4, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyLoginButtonVisibility" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDurationsPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDurationsPresence" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifySettingsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifySettingsLinkPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDurationsPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDurationsPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="DashboardPageTest.verifyDSettingsLinkPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.DashboardPageTest@7d900ecf]" name="verifyDSettingsLinkPresence" class="com.CIQ.testcases.DashboardPageTest"/>
+        <method signature="LoginPageTest.verifyForgotPasswordVisibilty(java.util.Map)[pri:5, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyForgotPasswordVisibilty" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditDurationsLanding(java.util.Map)[pri:5, instance:com.CIQ.testcases.MaterialsPageTest@673fdbce]" name="verifyMaterialBulkEditDurationsLanding" class="com.CIQ.testcases.MaterialsPageTest"/>
+        <method signature="ProjectPageTest.verifyProjectSearchPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyProjectSearchPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="SubmittalsPageTest.verifySubmittalBulkEditDurationsLanding(java.util.Map)[pri:5, instance:com.CIQ.testcases.SubmittalsPageTest@1a245833]" name="verifySubmittalBulkEditDurationsLanding" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="LoginPageTest.verifyForgotPasswordErrorMsg(java.util.Map)[pri:6, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyForgotPasswordErrorMsg" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="ProjectPageTest.verifyAddProjectBtnPresence(java.util.Map)[pri:6, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyAddProjectBtnPresence" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="LoginPageTest.verifyForgotPasswordSuccessMsg(java.util.Map)[pri:7, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="verifyForgotPasswordSuccessMsg" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="ProjectPageTest.verifyNewProjectWithWorkflowMode(java.util.Map)[pri:7, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyNewProjectWithWorkflowMode" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="LoginPageTest.loginTestWithValidCredentials(java.util.Map)[pri:8, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="loginTestWithValidCredentials" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="ProjectPageTest.verifyNewProjectWithIntegrationMode(java.util.Map)[pri:8, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyNewProjectWithIntegrationMode" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="LoginPageTest.loginTestWithInvalidUsername(java.util.Map)[pri:9, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="loginTestWithInvalidUsername" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="ProjectPageTest.verifySyncACCIntegration(java.util.Map)[pri:9, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifySyncACCIntegration" class="com.CIQ.testcases.ProjectPageTest"/>
+        <method signature="LoginPageTest.loginTestWithInvalidPassword(java.util.Map)[pri:10, instance:com.CIQ.testcases.LoginPageTest@5890e879]" name="loginTestWithInvalidPassword" class="com.CIQ.testcases.LoginPageTest"/>
+        <method signature="ProjectPageTest.verifyUserSubscriptionCompanyChange(java.util.Map)[pri:10, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" name="verifyUserSubscriptionCompanyChange" class="com.CIQ.testcases.ProjectPageTest"/>
       </group> <!-- UITest -->
+      <group name="DateBlock">
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStarted(java.util.Map)[pri:2, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStarted" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1Completed(java.util.Map)[pri:3, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM2Completed(java.util.Map)[pri:4, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM2Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM3Completed(java.util.Map)[pri:5, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM3Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM3CompletedwithCD(java.util.Map)[pri:6, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM3CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM4Completed(java.util.Map)[pri:7, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM4Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM4CompletedwithCD(java.util.Map)[pri:8, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM4CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM5Completed(java.util.Map)[pri:9, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM5Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM5CompletedwithCD(java.util.Map)[pri:10, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM5CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM5Completedwith(java.util.Map)[pri:11, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM5Completedwith" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM1Completed(java.util.Map)[pri:12, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM1Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM1CompletedwithCD(java.util.Map)[pri:13, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM1CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM2CompletedwithCD(java.util.Map)[pri:14, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM2CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM3CompletedwithCD(java.util.Map)[pri:15, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM3CompletedwithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM4Completed(java.util.Map)[pri:16, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM4Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedDurationChanged(java.util.Map)[pri:17, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedDurationChanged(java.util.Map)[pri:18, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedFDChanged(java.util.Map)[pri:19, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedFDChanged(java.util.Map)[pri:20, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedFDRemoved(java.util.Map)[pri:21, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedFDRemoved" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenWorkflowNotStartedWithCD(java.util.Map)[pri:22, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenWorkflowNotStartedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM1CompletedWithCD(java.util.Map)[pri:23, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM1CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM2CompletedWithCD(java.util.Map)[pri:24, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM2CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM3Completed(java.util.Map)[pri:25, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM3Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM3CompletedWithCD(java.util.Map)[pri:26, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM3CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM4Completed(java.util.Map)[pri:27, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM4Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM4CompletedWithCD(java.util.Map)[pri:28, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM4CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM5CompletedWithCD(java.util.Map)[pri:29, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM5CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenWorkflowNotStartedDurationChanged(java.util.Map)[pri:30, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenWorkflowNotStartedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittaWhenSM1CompletedDurationChanged(java.util.Map)[pri:31, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittaWhenSM1CompletedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenWorkflowNotStartedWithFDChanged(java.util.Map)[pri:32, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenWorkflowNotStartedWithFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM1CompletedWithFDChanged(java.util.Map)[pri:33, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM1CompletedWithFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockSubmittalWhenSM1CompletedWithFDRemoved(java.util.Map)[pri:34, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockSubmittalWhenSM1CompletedWithFDRemoved" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenWorkflowNotStartedWithCD(java.util.Map)[pri:35, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenWorkflowNotStartedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM1CompletedWithCD(java.util.Map)[pri:36, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM1CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM2CompletedWithCD(java.util.Map)[pri:37, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM2CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM3Completed(java.util.Map)[pri:38, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM3Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM3CompletedWithCD(java.util.Map)[pri:39, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM3CompletedWithCD" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM4Completed(java.util.Map)[pri:40, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM4Completed" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenWorkflowNotStartedDurationChanged(java.util.Map)[pri:41, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenWorkflowNotStartedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM1CompletedDurationChanged(java.util.Map)[pri:42, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM1CompletedDurationChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenWorkflowNotStartedFDChanged(java.util.Map)[pri:43, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenWorkflowNotStartedFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM1CompletedFDChanged(java.util.Map)[pri:44, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM1CompletedFDChanged" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockMaterialWhenMM1CompletedFDRemoved(java.util.Map)[pri:45, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockMaterialWhenMM1CompletedFDRemoved" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly(java.util.Map)[pri:46, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedAndMaterialWithPreActivity(java.util.Map)[pri:47, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedAndMaterialWithPreActivity" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedAndMadeToStock(java.util.Map)[pri:48, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedAndMadeToStock" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedAndSixMilestones(java.util.Map)[pri:49, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedAndSixMilestones" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedAndChangedToSixMilestones(java.util.Map)[pri:50, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedAndChangedToSixMilestones" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenWorkflowNotStartedAndDurationOfOnsiteStorageRemoved(java.util.Map)[pri:51, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenWorkflowNotStartedAndDurationOfOnsiteStorageRemoved" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenSM1CompletedAndChangedProjectedDateOfNextMilestone(java.util.Map)[pri:52, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenSM1CompletedAndChangedProjectedDateOfNextMilestone" class="com.CIQ.testcases.DateBlockTest"/>
+        <method signature="DateBlockTest.verifyDateBlockWhenMM1CompletedAndChangedProjectedDateOfNextMilestone(java.util.Map)[pri:53, instance:com.CIQ.testcases.DateBlockTest@5965d37]" name="verifyDateBlockWhenMM1CompletedAndChangedProjectedDateOfNextMilestone" class="com.CIQ.testcases.DateBlockTest"/>
+      </group> <!-- DateBlock -->
     </groups>
-    <test started-at="2025-11-17T12:41:26 IST" name="Test" finished-at="2025-11-17T12:43:56 IST" duration-ms="150047">
-      <class name="com.CIQ.testcases.LoginPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:27 IST" name="setUp" finished-at="2025-11-17T12:41:32 IST" duration-ms="5051" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@f1d0004]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyLoginPageTitle(java.util.Map)[pri:1, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:32 IST" name="verifyLoginPageTitle" description="To verify login page title" data-provider="getData" finished-at="2025-11-17T12:41:32 IST" duration-ms="62" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyLoginPageTitle -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:32 IST" name="tearDown" finished-at="2025-11-17T12:41:32 IST" duration-ms="115" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:32 IST" name="setUp" finished-at="2025-11-17T12:41:34 IST" duration-ms="2032" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@6e4f263e]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyEmailFieldVisibility(java.util.Map)[pri:2, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:34 IST" name="verifyEmailFieldVisibility" description="To verify the presence of email field" data-provider="getData" finished-at="2025-11-17T12:41:34 IST" duration-ms="35" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyEmailFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:34 IST" name="tearDown" finished-at="2025-11-17T12:41:34 IST" duration-ms="113" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:34 IST" name="setUp" finished-at="2025-11-17T12:41:37 IST" duration-ms="2410" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@48b4a043]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyPasswordFieldVisibility(java.util.Map)[pri:3, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:37 IST" name="verifyPasswordFieldVisibility" description="To verify the presence of password field" data-provider="getData" finished-at="2025-11-17T12:41:37 IST" duration-ms="40" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyPasswordFieldVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:37 IST" name="tearDown" finished-at="2025-11-17T12:41:37 IST" duration-ms="127" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:37 IST" name="setUp" finished-at="2025-11-17T12:41:40 IST" duration-ms="2855" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@2f5b8250]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyLoginButtonVisibility(java.util.Map)[pri:4, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:40 IST" name="verifyLoginButtonVisibility" description="To verify the presence of Login button" data-provider="getData" finished-at="2025-11-17T12:41:40 IST" duration-ms="38" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyLoginButtonVisibility -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:40 IST" name="tearDown" finished-at="2025-11-17T12:41:40 IST" duration-ms="110" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:40 IST" name="setUp" finished-at="2025-11-17T12:41:43 IST" duration-ms="2866" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@4821aa9f]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordVisibilty(java.util.Map)[pri:5, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:43 IST" name="verifyForgotPasswordVisibilty" description="To verify the presence of Forgot password link" data-provider="getData" finished-at="2025-11-17T12:41:43 IST" duration-ms="54" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordVisibilty -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:43 IST" name="tearDown" finished-at="2025-11-17T12:41:43 IST" duration-ms="146" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:43 IST" name="setUp" finished-at="2025-11-17T12:41:46 IST" duration-ms="2680" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@5f481b73]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordErrorMsg(java.util.Map)[pri:6, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:46 IST" name="verifyForgotPasswordErrorMsg" description="To verify functionality of Forgot password with invalid email" data-provider="getData" finished-at="2025-11-17T12:41:48 IST" duration-ms="1892" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordErrorMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <exception class="com.microsoft.playwright.TimeoutError">
-            <message>
-              <![CDATA[Error {
-  message='Timeout 1000ms exceeded.
-  name='TimeoutError
-  stack='TimeoutError: Timeout 1000ms exceeded.
-    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
-    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
-    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
-    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
-    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
-}
-Call log:
--   - waiting for locator("//*[contains(text(),'User does not exist')]") to be visible
-]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
-  message='Timeout 1000ms exceeded.
-  name='TimeoutError
-  stack='TimeoutError: Timeout 1000ms exceeded.
-    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
-    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
-    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
-    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
-    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
-}
-Call log:
--   - waiting for locator("//*[contains(text(),'User does not exist')]") to be visible
-
-at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
-at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
-at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
-at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
-at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
-at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
-at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
-at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
-at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
-at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
-at com.CIQ.PageObjects.BasePage.getText(BasePage.java:195)
-at com.CIQ.PageObjects.LoginPage.errorMsgUserNotExist(LoginPage.java:96)
-at com.CIQ.testcases.LoginPageTest.verifyForgotPasswordErrorMsg(LoginPageTest.java:78)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-at org.testng.internal.invokers.TestMethodWithDataProviderMethodWorker.call(TestMethodWithDataProviderMethodWorker.java:81)
-at org.testng.internal.thread.Async$AsyncTask.run(Async.java:34)
-at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-at java.base/java.lang.Thread.run(Thread.java:1570)
-Caused by: com.microsoft.playwright.TimeoutError: Error {
-  message='Timeout 1000ms exceeded.
-  name='TimeoutError
-  stack='TimeoutError: Timeout 1000ms exceeded.
-    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\progress.js:75:26)
-    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\frames.js:629:23)
-    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\frameDispatcher.js:106:103)
-    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:94:40)
-    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-20102735078174717\package\lib\server\dispatchers\dispatcher.js:361:39)
-}
-Call log:
--   - waiting for locator("//*[contains(text(),'User does not exist')]") to be visible
-
-at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
-at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
-at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
-... 21 more
-]]>
-            </full-stacktrace>
-          </exception> <!-- com.microsoft.playwright.TimeoutError -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordErrorMsg -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:48 IST" name="tearDown" finished-at="2025-11-17T12:41:48 IST" duration-ms="101" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:48 IST" name="setUp" finished-at="2025-11-17T12:41:50 IST" duration-ms="2117" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@32130e61]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyForgotPasswordSuccessMsg(java.util.Map)[pri:7, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:50 IST" name="verifyForgotPasswordSuccessMsg" description="To verify functionality of Forgot password with valid email" data-provider="getData" finished-at="2025-11-17T12:41:51 IST" duration-ms="1312" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyForgotPasswordSuccessMsg -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:51 IST" name="tearDown" finished-at="2025-11-17T12:41:51 IST" duration-ms="131" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:51 IST" name="setUp" finished-at="2025-11-17T12:41:54 IST" duration-ms="2307" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@41294371]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithValidCredentials(java.util.Map)[pri:8, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:54 IST" name="loginTestWithValidCredentials" description="To verify Login with valid credentials" data-provider="getData" finished-at="2025-11-17T12:41:57 IST" duration-ms="3545" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithValidCredentials -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:57 IST" name="tearDown" finished-at="2025-11-17T12:41:57 IST" duration-ms="81" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:57 IST" name="setUp" finished-at="2025-11-17T12:41:59 IST" duration-ms="1954" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@4996c99]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithInvalidUsername(java.util.Map)[pri:9, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:41:59 IST" name="loginTestWithInvalidUsername" description="To verify Login with invalid username" data-provider="getData" finished-at="2025-11-17T12:42:00 IST" duration-ms="1087" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithInvalidUsername -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:42:00 IST" name="tearDown" finished-at="2025-11-17T12:42:00 IST" duration-ms="143" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:42:00 IST" name="setUp" finished-at="2025-11-17T12:42:03 IST" duration-ms="2398" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@1b956cfa]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="loginTestWithInvalidPassword(java.util.Map)[pri:11, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:42:03 IST" name="loginTestWithInvalidPassword" description="To verify Login with invalid password" data-provider="getData" finished-at="2025-11-17T12:42:04 IST" duration-ms="1467" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- loginTestWithInvalidPassword -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.LoginPageTest@4b741d6d]" started-at="2025-11-17T12:42:04 IST" name="tearDown" finished-at="2025-11-17T12:42:04 IST" duration-ms="114" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.CIQ.testcases.LoginPageTest -->
-      <class name="com.CIQ.testcases.SchedulePageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:37 IST" name="setUp" finished-at="2025-11-17T12:43:39 IST" duration-ms="2052" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@31ddb930]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyImportScheduleButtonPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:39 IST" name="verifyImportScheduleButtonPresence" description="To verify the presence of Import Schedule button on Schedule page" data-provider="getData" finished-at="2025-11-17T12:43:43 IST" duration-ms="3923" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project02, TestName=verifyImportScheduleButtonPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyImportScheduleButtonPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:43 IST" name="tearDown" finished-at="2025-11-17T12:43:43 IST" duration-ms="90" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:43 IST" name="setUp" finished-at="2025-11-17T12:43:45 IST" duration-ms="2028" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@12eedfee]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyScheduleCSVImport(java.util.Map)[pri:2, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:45 IST" name="verifyScheduleCSVImport" description="To verify import of Schedule in CSV format" data-provider="getData" finished-at="2025-11-17T12:43:56 IST" duration-ms="10098" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project02, TestName=verifyScheduleCSVImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyScheduleCSVImport -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.SchedulePageTest@68c9133c]" started-at="2025-11-17T12:43:56 IST" name="tearDown" finished-at="2025-11-17T12:43:56 IST" duration-ms="91" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.CIQ.testcases.SchedulePageTest -->
+    <test started-at="2026-01-02T11:57:06 IST" name="Test" finished-at="2026-01-02T11:57:26 IST" duration-ms="19615">
       <class name="com.CIQ.testcases.ProjectPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:35 IST" name="setUp" finished-at="2025-11-17T12:42:37 IST" duration-ms="1972" status="PASS">
+        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" started-at="2026-01-02T11:57:07 IST" name="setUp" finished-at="2026-01-02T11:57:13 IST" duration-ms="5552" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[Ljava.lang.Object;@117d32e]]>
+                <![CDATA[[Ljava.lang.Object;@7c8c70d6]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyUsersLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:37 IST" name="verifyUsersLinkPresence" description="To verify the presence of Users link on Projectlist page" data-provider="getData" finished-at="2025-11-17T12:42:39 IST" duration-ms="2447" status="PASS">
+        <test-method signature="verifyUserSubscriptionCompanyChange(java.util.Map)[pri:10, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" started-at="2026-01-02T11:57:13 IST" name="verifyUserSubscriptionCompanyChange" description="To verify if subscription admin is able to change company for any other user at subscription level" data-provider="getData" finished-at="2026-01-02T11:57:25 IST" duration-ms="12302" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[{Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
+                <![CDATA[{Project Name=UIAutomation_Project02, TestName=verifyUserSubscriptionCompanyChange, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5MQ==}]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyUsersLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:39 IST" name="tearDown" finished-at="2025-11-17T12:42:40 IST" duration-ms="133" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:40 IST" name="setUp" finished-at="2025-11-17T12:42:42 IST" duration-ms="2099" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@51d387d3]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyCompaniesLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:42 IST" name="verifyCompaniesLinkPresence" description="To verify the presence of Companies link on Projectlist page" data-provider="getData" finished-at="2025-11-17T12:42:44 IST" duration-ms="2446" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyCompaniesLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:44 IST" name="tearDown" finished-at="2025-11-17T12:42:44 IST" duration-ms="162" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:44 IST" name="setUp" finished-at="2025-11-17T12:42:46 IST" duration-ms="2119" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@2370ac7a]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectsLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:46 IST" name="verifyProjectsLinkPresence" description="To verify the presence of Projects link on Projectlist page" data-provider="getData" finished-at="2025-11-17T12:42:49 IST" duration-ms="2501" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyProjectsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:49 IST" name="tearDown" finished-at="2025-11-17T12:42:49 IST" duration-ms="124" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:49 IST" name="setUp" finished-at="2025-11-17T12:42:51 IST" duration-ms="1981" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@534180a2]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifySettingsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:51 IST" name="verifySettingsLinkPresence" description="To verify the presence of Settings link on Projectlist page" data-provider="getData" finished-at="2025-11-17T12:42:53 IST" duration-ms="2449" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifySettingsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:53 IST" name="tearDown" finished-at="2025-11-17T12:42:54 IST" duration-ms="117" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:54 IST" name="setUp" finished-at="2025-11-17T12:42:56 IST" duration-ms="2322" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@6cf0a747]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyProjectSearchPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:56 IST" name="verifyProjectSearchPresence" description="To verify the presence of Search on Projectlist page" data-provider="getData" finished-at="2025-11-17T12:42:58 IST" duration-ms="2431" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyProjectSearchPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:58 IST" name="tearDown" finished-at="2025-11-17T12:42:58 IST" duration-ms="74" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:42:58 IST" name="setUp" finished-at="2025-11-17T12:43:00 IST" duration-ms="2013" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@21505815]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyAddProjectBtnPresence(java.util.Map)[pri:6, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:00 IST" name="verifyAddProjectBtnPresence" description="To verify the presence of Add Project button" data-provider="getData" finished-at="2025-11-17T12:43:03 IST" duration-ms="2433" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyAddProjectBtnPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:03 IST" name="tearDown" finished-at="2025-11-17T12:43:03 IST" duration-ms="103" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:03 IST" name="setUp" finished-at="2025-11-17T12:43:05 IST" duration-ms="1949" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@7e53339]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyNewProjectWithWorkflowMode(java.util.Map)[pri:7, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:05 IST" name="verifyNewProjectWithWorkflowMode" description="To verify new project creation functionality with Workflow Mode" data-provider="getData" finished-at="2025-11-17T12:43:20 IST" duration-ms="15208" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyNewProjectWithWorkflowMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Workflow Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyNewProjectWithWorkflowMode -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:20 IST" name="tearDown" finished-at="2025-11-17T12:43:20 IST" duration-ms="98" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:20 IST" name="setUp" finished-at="2025-11-17T12:43:22 IST" duration-ms="1885" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@58fef7f7]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyNewProjectWithIntegrationMode(java.util.Map)[pri:8, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:22 IST" name="verifyNewProjectWithIntegrationMode" description="To verify new project creation functionality with Integration Mode" data-provider="getData" finished-at="2025-11-17T12:43:37 IST" duration-ms="15185" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=NA, TestName=verifyNewProjectWithIntegrationMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Integration Mode, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyNewProjectWithIntegrationMode -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@48075da3]" started-at="2025-11-17T12:43:37 IST" name="tearDown" finished-at="2025-11-17T12:43:37 IST" duration-ms="83" status="PASS">
+        </test-method> <!-- verifyUserSubscriptionCompanyChange -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.ProjectPageTest@6f01b95f]" started-at="2026-01-02T11:57:25 IST" name="tearDown" finished-at="2026-01-02T11:57:26 IST" duration-ms="319" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
       </class> <!-- com.CIQ.testcases.ProjectPageTest -->
-      <class name="com.CIQ.testcases.DashboardPageTest">
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:04 IST" name="setUp" finished-at="2025-11-17T12:42:07 IST" duration-ms="2167" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@315f09ef]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSubmittalsLinkPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:07 IST" name="verifyDSubmittalsLinkPresence" description="To verify the presence of Submittals link on Dashboard page" data-provider="getData" finished-at="2025-11-17T12:42:10 IST" duration-ms="3076" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSubmittalsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:10 IST" name="tearDown" finished-at="2025-11-17T12:42:10 IST" duration-ms="114" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:10 IST" name="setUp" finished-at="2025-11-17T12:42:12 IST" duration-ms="2424" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@3a66e67e]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDMaterialsLinkPresence(java.util.Map)[pri:2, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:12 IST" name="verifyDMaterialsLinkPresence" description="To verify the presence of Materials link on Dashboard page" data-provider="getData" finished-at="2025-11-17T12:42:16 IST" duration-ms="3567" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project01, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDMaterialsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:16 IST" name="tearDown" finished-at="2025-11-17T12:42:16 IST" duration-ms="98" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:16 IST" name="setUp" finished-at="2025-11-17T12:42:18 IST" duration-ms="2050" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@75d4a80f]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSchedulesLinkPresence(java.util.Map)[pri:3, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:18 IST" name="verifyDSchedulesLinkPresence" description="To verify the presence of Schedules link on Dashboard page" data-provider="getData" finished-at="2025-11-17T12:42:21 IST" duration-ms="3527" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project01, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSchedulesLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:21 IST" name="tearDown" finished-at="2025-11-17T12:42:22 IST" duration-ms="94" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:22 IST" name="setUp" finished-at="2025-11-17T12:42:25 IST" duration-ms="3456" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@4596f8f3]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDReportsLinkPresence(java.util.Map)[pri:4, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:25 IST" name="verifyDReportsLinkPresence" description="To verify the presence of Reports link on Dashboard page" data-provider="getData" finished-at="2025-11-17T12:42:29 IST" duration-ms="4346" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project01, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDReportsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:29 IST" name="tearDown" finished-at="2025-11-17T12:42:29 IST" duration-ms="96" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="setUp([Ljava.lang.Object;)[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:29 IST" name="setUp" finished-at="2025-11-17T12:42:31 IST" duration-ms="1973" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[[Ljava.lang.Object;@ccf91df]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="verifyDSettingsLinkPresence(java.util.Map)[pri:5, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:31 IST" name="verifyDSettingsLinkPresence" description="To verify the presence of Settings link on Dashboard page" data-provider="getData" finished-at="2025-11-17T12:42:35 IST" duration-ms="3561" status="PASS">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA[{Project Name=UIAutomation_Project01, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=Q2lxQDIzNDU2Nzg5}]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- verifyDSettingsLinkPresence -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:com.CIQ.testcases.DashboardPageTest@8458f04]" started-at="2025-11-17T12:42:35 IST" name="tearDown" finished-at="2025-11-17T12:42:35 IST" duration-ms="71" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- com.CIQ.testcases.DashboardPageTest -->
     </test> <!-- Test -->
   </suite> <!-- Suite -->
 </testng-results>

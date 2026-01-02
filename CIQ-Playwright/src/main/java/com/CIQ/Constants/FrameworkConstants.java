@@ -1,5 +1,6 @@
 package com.CIQ.Constants;
 
+import java.io.File;
 import java.nio.file.Paths;
 import java.time.Duration;
 
@@ -31,7 +32,8 @@ public final class FrameworkConstants {
 	private static final String SUBMITTAL_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Submittal_Log.csv";
 	private static final String SCHEDULE_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Schedule_Log.csv";
 	private static final String ATTACHMENT_FILE_PATH = RESOURCES_FOLDER_PATH+"/Sample.pdf";
-	public static final String DOWNLOAD_FOLDER_PATH = System.getProperty("user.dir")+"/download/";
+	public static final String DOWNLOAD_FOLDER_PATH =  System.getProperty("user.dir") + File.separator + "download" + File.separator;
+
 	public static final String BATCH_FILE_PATH = RESOURCES_FOLDER_PATH+"/RefreshDateBlockExcel.bat";
 	
 	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(10);
@@ -82,7 +84,7 @@ public final class FrameworkConstants {
 	}
 	
 	public static String getDownloadPath() {
-		return (Paths.get(DOWNLOAD_FOLDER_PATH).toAbsolutePath().toString());
+		 return (Paths.get(DOWNLOAD_FOLDER_PATH).toAbsolutePath().toString());
 	}
 	
 	public static String getBatchFilePath() {

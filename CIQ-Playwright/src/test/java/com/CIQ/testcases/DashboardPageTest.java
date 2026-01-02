@@ -37,8 +37,7 @@ public final class DashboardPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
@@ -50,8 +49,7 @@ public final class DashboardPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
@@ -63,8 +61,7 @@ public final class DashboardPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
@@ -76,8 +73,7 @@ public final class DashboardPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
@@ -89,44 +85,13 @@ public final class DashboardPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		
 		boolean flag= new DashboardPage().isSettingsMenuVisible();
 		Assertions.assertThat(flag).isEqualTo(true);
 	}
-	
-	
-	/*@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 6, groups = { "UITest" })
-	public void verifyDSubmittalsPageNavigation(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
-		
-		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
-		new DashboardPage().clickOnSubmittalsMenu();
-		
-		boolean flag = new SubmittalsPage().checkSubmittalSearchBoxPresence();
-		Assertions.assertThat(flag).isEqualTo(true);
-	}
-
-	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
-	@Test(priority = 7, groups = { "UITest" })
-	public void verifyDMaterialsPageNavigation(Map<String, String> data) throws InterruptedException {
-		new LoginPage().enterUsername(data.get("Username")).enterPassword(data.get("Password")).clickLoginBtn()
-		.clickContinueBtn();
-		
-		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
-		new DashboardPage().clickOnMaterialsMenu();
-		
-		boolean flag = new MaterialsPage().checkMaterialSearchBoxPresence();
-		Assertions.assertThat(flag).isEqualTo(true);
-	}*/
-	
-	
 	
 	
 }
