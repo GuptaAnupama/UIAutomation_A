@@ -35,18 +35,18 @@ jobs:
       shell: pwsh
       run: |
         # Clean up existing reports
-        Remove-Item -Path .\Product001\extent-output\*_index.html -ErrorAction SilentlyContinue
+        Remove-Item -Path .\CIQ-Playwright\extent-output\*_index.html -ErrorAction SilentlyContinue
 
         # Run the tests
         mvn -q clean test "-DsuiteXmlFile=testng.xml"|| Write-Host "Tests finished with failures."
-      working-directory: ./Product001
+      working-directory: ./CIQ-Playwright
       continue-on-error: true
 
     - name: Read HTML Report and Send Email
       id: read-html
       shell: pwsh
       run: |
-        $reportFiles = Get-ChildItem -Path .\Product001\extent-output\*_index.html
+        $reportFiles = Get-ChildItem -Path .\CIQ-Playwright\extent-output\*_index.html
         if ($reportFiles.Count -gt 0) {
           $reportFile = $reportFiles[0].FullName
           python -m pip install boto3
@@ -72,6 +72,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
