@@ -10,18 +10,22 @@ public final class ProjectPage extends BasePage  {
 	
 	    private final Page page;
 	    private final String nameOfProject = randomValues();
+	    private final String randomEmail = generateEmail();
+	    private final String randomLastName = randomName(4);
 
 // ============================================= PAGE LOCATORS =========================================== //
 
 	    private final String userIcon = "//span[@class='ant-avatar ant-avatar-circle flex items-center justify-center']";
 	    private final String logout = "//div[contains(text(),'Logout')]";
 	    private final String usersMenu = "//a[@href='/users' and text()='Users']";
+	    private final String subscriptionSettingsMenu = "//a[@href='/settings' and text()='Settings']";
+	    private final String subscriptionModuleSettingsMenu = "text=Module Settings";
 	    private final String companiesMenu = "//a[@href='/companies' and text()='Companies']";
 	    private final String projectsMenu = "//a[@href='/projects' and text()='Projects']";
 	    private final String settingsMenu = "//a[@href='/settings' and text()='Settings']";
 	    private final String searchProjects = "//input[@placeholder='Search Projects']";
 	    private final String addProjectButton = "//span[normalize-space()='Add Project']";
-	    private final String inviteUserButton = "//button[@title='Invite User']//span[contains(text(),'Invite User')]";
+	    
 	    private final String projectLogo = "//a[@data-testid='navbar-link-project-logo']//div[@class = 'truncated-text-container truncate max-w-full w-full ']";
 	    private final String projectName = "#name";
 	    private final String projectDetails = "#details";
@@ -63,7 +67,23 @@ public final class ProjectPage extends BasePage  {
 	    private final String companyInlineEdit = "//div[@col-id='company']//span[@aria-label='edit']";
 	    private final String userCompanyList = "//div[@class='ant-select-item-option-content']";
 	    private final String userCompanyYes = "//button[@class='ant-btn ant-btn-primary']//span[normalize-space()='Yes']";
-
+	    private final String addCompanyButton = "//button[@class='ant-btn ant-btn-primary' and @data-testid='add-company-button']";
+	    private final String companyName = "//input[@type='text' and @data-testid='company-name-input']";
+	    private final String firstName = "//input[@type='text' and @data-testid='company-poc-first-name-input' or @id='trade_partner_pocs_0_first_name']";
+	    private final String lastName = "//input[@type='text' and @data-testid='company-poc-last-name-input' or @id='trade_partner_pocs_0_last_name']";
+	    private final String createCompanyButton = "//button[@type='submit' and @data-testid='add-company-button']";
+	    
+	    private final String searchCompanies = "//input[@type='text' and @data-testid='ciq-ag-search-input' or @placeholder='Search Companies']";
+	    private final String companyLogName = "//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name']";
+	    private final String addUserButton = "//button[@title='Add User' and @class='ant-btn ant-btn-primary']";
+	    private final String userFirstName = "//input[@data-testid='input-firstName' and @id='first_name']";
+	    private final String userLastName = "//input[@data-testid='input-lastName' and @id='last_name']";
+	    private final String userEmail = "//input[@data-testid='input-email' and @id='email']";
+	    private final String SendInvite = "//button[@form='inviteSubscriptionUserForm' and @class='ant-btn ant-btn-primary']";
+	    private final String searchUser = "//input[@type='text' and @data-testid='ciq-ag-search-input' or @placeholder='Search Users']";
+	    private final String userEmailLog = "//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='email']";
+	    
+	   
 // ============================================= CONSTRUCTOR =========================================== //
 
 	    public ProjectPage() {
@@ -110,6 +130,18 @@ public final class ProjectPage extends BasePage  {
 	    public void clickUserMenu() {
 	        doClick(usersMenu, "Users Menu");
 	    }
+	    
+	    public void clickCompaniesMenu() {
+	        doClick(companiesMenu, "Companies Menu");
+	    }
+	    	    
+	    public void clickSubscritptionSettingsMenu() {
+	        doClick(subscriptionSettingsMenu, "Subscription Settings Menu");
+	    }
+
+	    public void clickSubscritptionModuleSettingsMenu() {
+	        doClick(subscriptionModuleSettingsMenu, "Subscription Module Settings Menu");
+	    }
 
 	    public String createProject(String submittalMode) throws InterruptedException {
 	        doClick(addProjectButton, "Add Project Button");
@@ -117,7 +149,6 @@ public final class ProjectPage extends BasePage  {
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
 	        doInputWithClear(projectDetails, "Test Project", "Project Details");
 	        doRandomInput(projectNumber, "Project Number");
-	        //page.waitForTimeout(2000);
 	        doClick(timeZone, "Time zone dropdown");
 	        selectDropdownOption(timeZoneValue,"Alaska Time", "Select Alaska Time");
 	        scrollIntoView(managementMode);
@@ -225,4 +256,45 @@ public final class ProjectPage extends BasePage  {
 	        doClick(userCompanyYes, "Confirm Company Change");
 	        return companyName;
 	    }
-	}
+	    
+	    public String createSubscriptionCompany() throws InterruptedException {
+	    	doClick(addCompanyButton, "Add Company Button clicked");
+	    	doInputWithClear(companyName, nameOfProject , "Company name entered");
+	    	doInputWithClear(firstName, "Ragini" , "Contact First name entered");
+	    	doInputWithClear(lastName, "One" , "Contact Last name entered");
+	    	doClick(createCompanyButton, "Add Company Button clicked");
+	    	page.waitForTimeout(1000);
+	    	return nameOfProject;
+	    }
+	    
+	    public String searchCompany(String companyName) {
+	    	page.waitForTimeout(1000);
+	    	isElementVisible(searchCompanies);
+	    	doInputWithClear(searchCompanies, companyName, "Search Company");
+	    	isElementVisible(companyLogName);
+	    	page.waitForTimeout(1000);
+	    	return getText(companyLogName);	    	
+	    }
+	    
+	    public String createSubscriptionUser() throws InterruptedException {
+	    	isElementVisible(addUserButton);
+	    	doClick(addUserButton, "Add User Button clicked");
+	    	page.waitForTimeout(1000);
+	    	doInputWithClear(userFirstName, "Ragini" , "User First name entered");
+	    	doInputWithClear(userLastName, randomLastName , "User Last name entered");
+	    	doInputWithClear(userEmail, randomEmail, "User email entered");
+	    	doClick(SendInvite, "Send Invite Button clicked");
+	    	page.waitForTimeout(1000);
+	    	return randomEmail;
+	    }
+	    
+	    public String searchUser(String userName) {
+	    	page.waitForTimeout(1000);
+	    	isElementVisible(searchUser);
+	    	doInputWithClear(searchUser, userName, "Search User");
+	    	page.waitForTimeout(1000);
+	    	return getText(userEmailLog);	    	
+	    }
+	    
+}
+	   

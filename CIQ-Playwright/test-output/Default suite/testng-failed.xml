@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.CIQ.testcases.SubmittalsPageTest">
+      <class name="com.CIQ.testcases.MaterialsPageTest">
         <methods>
           <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="verifySBulkEditPresence"/>
+          <include name="verifyMaterialBulkEditResponsibleContractor"/>
         </methods>
-      </class> <!-- com.CIQ.testcases.SubmittalsPageTest -->
+      </class> <!-- com.CIQ.testcases.MaterialsPageTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

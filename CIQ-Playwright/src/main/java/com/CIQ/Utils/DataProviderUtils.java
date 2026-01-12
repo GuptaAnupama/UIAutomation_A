@@ -4,7 +4,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import org.testng.annotations.DataProvider;
 
 import com.CIQ.Constants.FrameworkConstants;
@@ -33,15 +32,13 @@ public final class DataProviderUtils {
 	 * @see com.product001.tests.LoginPageTest 
 	 * @see com.product001.Listeners.AnnotationTransformer
 	 */
-	@DataProvider(parallel = true)
-	public static Object[] getData(Method m) {
-		String testname = m.getName();
+	@DataProvider(parallel = false)
+	public static Object[] getData(Method m) {	
+		String testname = m.getName();	
 		if(datalist.isEmpty()) {
 			datalist = ExcelUtils.getExcelData(FrameworkConstants.getIterationDataSheetName());
 		}
-
 		List<Map<String, String>> requiredDataList = new ArrayList<>();
-
 		for(int i=0; i<datalist.size(); i++) {
 			if(datalist.get(i).get("TestName").equalsIgnoreCase(testname) &&
 					datalist.get(i).get("Execute").equalsIgnoreCase("yes")) {

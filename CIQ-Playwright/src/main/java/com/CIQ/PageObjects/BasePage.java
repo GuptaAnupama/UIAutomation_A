@@ -248,6 +248,21 @@ public class BasePage {
 		return text;
 	}
     
+    public static String generateEmail() {
+        int randomNum = new Random().nextInt(10000);
+        return "ragini+" + randomNum + "@constructiviq.com";
+    }
+
+    public static String randomName(int length) {
+        String chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder sb = new StringBuilder();
+        Random random = new Random();
+	        for (int i = 0; i < length; i++) {
+	            sb.append(chars.charAt(random.nextInt(chars.length())));
+	        }
+        return sb.toString();
+    }
+    
     protected String getPageTitle() {
         return page().title();
     }

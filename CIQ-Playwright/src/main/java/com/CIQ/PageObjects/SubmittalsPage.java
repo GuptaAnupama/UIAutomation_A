@@ -468,6 +468,7 @@ public final class SubmittalsPage extends BasePage {
 		doClear(inlineEditSubmittalFloat,"Float field is cleared");
 		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
 		pressEnterKey(inlineEditSubmittalFloat);
+		page.waitForTimeout(1000);
 		isElementVisible(updateMessage);
 		String successMessage = getText(updateMessage);
 		return successMessage;		

@@ -6,28 +6,26 @@ import org.testng.ITestResult;
 import com.CIQ.Enums.ConfigProperties;
 import com.CIQ.Utils.PropertyUtils;
 
-/**
- * Implements {@link IRetryAnalyzer}.
- * Helps in rerunning the failed tests.
- */
 public class RetryFailedTests implements IRetryAnalyzer {
 
-	private int count=0;
-	private int maxRetries=Integer.parseInt(PropertyUtils.getValue(ConfigProperties.FAILEDTESTRETRYCOUNT));
+    private int retryCount = 0;
 
-	/**
-	 * Return true when needs to be retried and false otherwise.
-	 * Maximum try can be set from config.properties
-	 * Retry will happen if user desires to and set the value in the property file
-	 */
-	@Override
-	public boolean retry(ITestResult result) {
-		boolean value=false;
-		if(PropertyUtils.getValue(ConfigProperties.RETRYFAILEDTESTS).equalsIgnoreCase("yes")) {
-			value = count<maxRetries;
-			count++;
-		}
-		return value;
-	}
+    @Override
+    public synchronized boolean retry(ITestResult result) {
 
+        // ✅ If test already passed, DO NOT retry
+        if (result.getStatus() == ITestResult.SUCCESS) {
+            return false;
+        }
+
+        boolean retryEnabled = PropertyUtils.getValue(ConfigProperties.RETRYFAILEDTESTS).equalsIgnoreCase("yes");
+
+        int maxRetries = Integer.parseInt(PropertyUtils.getValue(ConfigProperties.FAILEDTESTRETRYCOUNT));
+
+        if (retryEnabled && retryCount < maxRetries) {
+            retryCount++;
+            return true;
+        }
+        return false;
+    }
 }

@@ -2,14 +2,13 @@ package com.CIQ.testcases;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.util.Map;
-
+import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-
 import com.microsoft.playwright.Page;
-import com.CIQ.Driver.Drivers;
 import com.CIQ.Driver.PlaywrightManager;
+import com.CIQ.Enums.ConfigProperties;
+import com.CIQ.Utils.PropertyUtils;
 
 /**
  * <p>Acts as a parent class for all the test classes in this framework.
@@ -35,18 +34,29 @@ public class BaseTest {
 	 * @throws IOException 
 	 */
 	@SuppressWarnings("unchecked")
-	@BeforeMethod
-	protected void setUp(Object[] data) throws URISyntaxException, IOException {
-		Map<String, String> map = (Map<String, String>)data[0];
-		PlaywrightManager.initPlaywright(map.get("Browser"));
-		page = PlaywrightManager.getPage();
-	}
-	
 	/*@BeforeMethod
-	protected void setUp() throws URISyntaxException {
-		String browser = PropertyUtils.getValue(ConfigProperties.BROWSER);
-		Drivers.initDriver(browser);
+	protected void setUp(Object[] data) throws URISyntaxException, IOException {
+	    if (data != null && data.length > 0) {
+	        Map<String, String> map = (Map<String, String>) data[0];
+	        if (PlaywrightManager.getPage() == null) {  // Only init if not already initialized
+	            PlaywrightManager.initPlaywright(map.get("Browser"));
+	        }
+	        page = PlaywrightManager.getPage();
+	    }
+	}*/
+	
+	@BeforeMethod
+	protected void setUp() throws URISyntaxException, IOException {
+	    // 1️⃣ Read browser from property file
+	    String browser = PropertyUtils.getValue(ConfigProperties.BROWSER);
+
+	    // 2️⃣ Initialize Playwright, browser, context, and page
+	    PlaywrightManager.initPlaywright(browser);
+
+	    // 3️⃣ Fetch the thread-safe page instance
+	    page = PlaywrightManager.getPage();
 	}
+
 	
 	
 	/**
@@ -54,8 +64,12 @@ public class BaseTest {
 	 */
 	
 	@AfterMethod
-	protected void tearDown() {
-		Drivers.quitDriver();
+	protected void tearDown(ITestResult result) {
+	    // Close only if test is really done, not retrying
+	    if (!result.wasRetried() && PlaywrightManager.getPage() != null) {
+	        PlaywrightManager.closePlaywright();
+	    }
 	}
+
 
 }

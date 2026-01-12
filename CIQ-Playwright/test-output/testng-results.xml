@@ -1,28 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="29" total="30" passed="0" failed="1" skipped="0">
+<testng-results ignored="26" total="27" passed="0" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-11-25T23:42:00 IST" name="Default suite" finished-at="2025-11-25T23:42:00 IST" duration-ms="51">
+  <suite started-at="2026-01-07T13:18:25 IST" name="Default suite" finished-at="2026-01-07T13:18:25 IST" duration-ms="57">
     <groups>
       <group name="BulkEdit">
-        <method signature="SubmittalsPageTest.verifySBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SubmittalsPageTest@3f4faf53]" name="verifySBulkEditPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
+        <method signature="MaterialsPageTest.verifyMaterialBulkEditResponsibleContractor(java.util.Map)[pri:8, instance:com.CIQ.testcases.MaterialsPageTest@548a24a]" name="verifyMaterialBulkEditResponsibleContractor" class="com.CIQ.testcases.MaterialsPageTest"/>
       </group> <!-- BulkEdit -->
-      <group name="UITest">
-        <method signature="SubmittalsPageTest.verifySBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SubmittalsPageTest@3f4faf53]" name="verifySBulkEditPresence" class="com.CIQ.testcases.SubmittalsPageTest"/>
-      </group> <!-- UITest -->
     </groups>
-    <test started-at="2025-11-25T23:42:00 IST" name="Default test" finished-at="2025-11-25T23:42:00 IST" duration-ms="51">
-      <class name="com.CIQ.testcases.SubmittalsPageTest">
-        <test-method signature="verifySBulkEditPresence(java.util.Map)[pri:1, instance:com.CIQ.testcases.SubmittalsPageTest@3f4faf53]" started-at="2025-11-25T23:42:00 IST" name="verifySBulkEditPresence" finished-at="2025-11-25T23:42:00 IST" duration-ms="0" status="FAIL">
+    <test started-at="2026-01-07T13:18:25 IST" name="Default test" finished-at="2026-01-07T13:18:25 IST" duration-ms="57">
+      <class name="com.CIQ.testcases.MaterialsPageTest">
+        <test-method signature="verifyMaterialBulkEditResponsibleContractor(java.util.Map)[pri:8, instance:com.CIQ.testcases.MaterialsPageTest@548a24a]" started-at="2026-01-07T13:18:25 IST" name="verifyMaterialBulkEditResponsibleContractor" finished-at="2026-01-07T13:18:25 IST" duration-ms="0" status="FAIL">
           <exception class="org.testng.TestNGException">
             <message>
               <![CDATA[
-Cannot inject @Test annotated Method [verifySBulkEditPresence] with [interface java.util.Map].
+Cannot inject @Test annotated Method [verifyMaterialBulkEditResponsibleContractor] with [interface java.util.Map].
 For more information on native dependency injection please refer to https://testng.org/#_dependency_injection]]>
             </message>
             <full-stacktrace>
               <![CDATA[org.testng.TestNGException: 
-Cannot inject @Test annotated Method [verifySBulkEditPresence] with [interface java.util.Map].
+Cannot inject @Test annotated Method [verifyMaterialBulkEditResponsibleContractor] with [interface java.util.Map].
 For more information on native dependency injection please refer to https://testng.org/#_dependency_injection
 at org.testng.internal.Parameters.checkParameterTypes(Parameters.java:442)
 at org.testng.internal.Parameters.createParametersForMethod(Parameters.java:347)
@@ -56,8 +53,8 @@ at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
           </exception> <!-- org.testng.TestNGException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifySBulkEditPresence -->
-      </class> <!-- com.CIQ.testcases.SubmittalsPageTest -->
+        </test-method> <!-- verifyMaterialBulkEditResponsibleContractor -->
+      </class> <!-- com.CIQ.testcases.MaterialsPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

@@ -13,10 +13,10 @@ public final class DateBlockPage extends BasePage {
 //============================================= PAGE LOCATORS ===========================================// 
 	
 	String submittalTitle = randomValues(); 
-	private final String submittalTitleColumn = "//a[@class='gridIdLink grow truncate text-left']";
+	private final String submittalTitleColumn = "//a[@class='gridIdLink grow truncate text-left']//div";
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
 	private final String updateMessage = "//div[@class='ant-message-custom-content ant-message-success']//span[2]";
-	private final String materialCalendarIcon = "//div[@class='flex flex-col'][2]//button[@type='button']//span[contains(@class,'anticon anticon-ca')]";
+	private final String materialCalendarIcon = "//div[@class='flex flex-col'][2]//div[@class='break-normal']//following-sibling::div//button[@data-testid='datepickerwithicon-button']";
 	private final String datePickerTitleValue = "//div[@class='ant-picker-header-view']";
 	private final String calendarNextButton = "//button[@type='button'][@class='ant-picker-header-next-btn']";
 	//private final String pickerDate = "//td[contains(@class,'ant-picker-cell-in-view') and not(contains(@class,'ant-picker-cell ant-picker-cell-disabled'))]//div[@class='ant-picker-cell-inner']";
@@ -28,7 +28,7 @@ public final class DateBlockPage extends BasePage {
 	private final String materialDurations = "//div[@class='flex flex-col'][2]//div[@class='flex space-x-1']//div[contains(@data-testid, 'timeline-durations')]";
 	private final String submittalPlannedFloat = "//div[@class='flex flex-col'][1]//div[@class='font-semibold space-x-1 flex items-center']//div";
 	private final String materialPlannedFloat = "//div[@class='flex flex-col'][2]//div[@class='font-semibold space-x-1 flex items-center']//div";
-	private final String materialActualDates = "//div[@class='flex flex-col'][2]//div[@class='flex space-x-1 items-center']//following-sibling::span";
+	private final String materialActualDates = "//div[@class='flex flex-col'][2]//div[@class='flex space-x-1 items-center']/following-sibling::span";
 	private final String materialProjectedDates = "//div[@class='flex flex-col'][2]//div[@class='flex-1 pt-2']/child::span";
 	private final String submittalSchedule = "//div[@class='flex items-center space-x-4']/div[contains(text(),'Schedule') and @data-testid='slts-title-section']";
 	private final String clearDate = "//button[@class='ant-btn ant-btn-default']//span[contains(text(),'Clear Date')]";
@@ -213,11 +213,11 @@ public final class DateBlockPage extends BasePage {
 	
 	/*public List<String> validateSubmittalExcelDates(int rowNum) throws InterruptedException {
 		List<String> excelSubmittalDateList = new ArrayList<String>();
-		excelSubmittalDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 1));
-		excelSubmittalDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 3));
-		excelSubmittalDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 5));
-		excelSubmittalDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 7));
-		excelSubmittalDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 9));	
+		excelSubmittalDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 1));
+		excelSubmittalDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 3));
+		excelSubmittalDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 5));
+		excelSubmittalDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 7));
+		excelSubmittalDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 9));	
 		return excelSubmittalDateList;		
 	}*/
 	
@@ -247,10 +247,10 @@ public final class DateBlockPage extends BasePage {
 	
 	/*public List<String> validateMaterialExcelDates(int rowNum) throws InterruptedException {
 		List<String> excelMaterialDateList = new ArrayList<String>();
-		excelMaterialDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 11));
-		excelMaterialDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 13));
-		excelMaterialDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 15));
-		excelMaterialDateList.add(ExcelUtils.getExcelCachedValue("Date_Block", rowNum, 17));
+		excelMaterialDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 11));
+		excelMaterialDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 13));
+		excelMaterialDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 15));
+		excelMaterialDateList.add(ExcelUtils.getExcelDataValue("Date_Block", rowNum, 17));
 		return excelMaterialDateList;		
 	}*/
 	

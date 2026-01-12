@@ -52,6 +52,7 @@ public final class LoginPage extends BasePage {
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
+    	//doInputWithClear(textboxPassword, password, "Password");
     	doClick(buttonLogin, "Login Button");
         return this;
     }

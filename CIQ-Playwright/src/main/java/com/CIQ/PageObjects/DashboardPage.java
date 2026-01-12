@@ -74,4 +74,10 @@ public final class DashboardPage extends BasePage {
 	        doClick(schedulesMenu, "Schedules Menu");
 	        return new SchedulePage();
 	    }
+	    
+	    public SettingsPage clickOnSettingsMenu() {
+	        doClick(settingsMenu, "Settings Menu");
+	        return new SettingsPage();
+	    }
+
 }

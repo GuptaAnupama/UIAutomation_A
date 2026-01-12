@@ -15,6 +15,7 @@ public final class URLConstants {
 	public static String getBaseurl() {
 		return CIQ_BASEURL;
 	}
+	
 	public static String getHomepageUrl() {
 		return getBaseurl()+HOMEPAGE_URL;
 	}

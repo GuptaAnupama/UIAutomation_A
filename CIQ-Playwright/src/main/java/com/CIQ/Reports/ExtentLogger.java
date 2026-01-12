@@ -5,85 +5,71 @@ import com.CIQ.Enums.ConfigProperties;
 import com.CIQ.Utils.PropertyUtils;
 import com.CIQ.Utils.ScreenshotUtils;
 
-/**
- * Used for logging the events in the extent report.
- * 
- * Encapsulates the unnecessary methods from users
- */
 public class ExtentLogger {
-	/**
-	 * Private constructor to avoid external instantiation
-	 */
-	private ExtentLogger() {}
 
-	/**
-	 * Logs pass event in the extent report
-	 * 
-	 * @param msg : custom message that needs to be logged
-	 */
-	public static void pass(String msg) {
-		ExtentManager.getExtentTest().pass(msg);
-	}
+    private ExtentLogger() {}
 
-	/**
-	 * Logs fail event in the extent report
-	 * 
-	 * @param msg : custom message that needs to be logged
-	 */
-	public static void fail(String msg) {
-		ExtentManager.getExtentTest().fail(msg);
-	}
+    private static boolean isTestAvailable() {
+        return ExtentManager.getExtentTest() != null;
+    }
 
-	/**
-	 * Logs skip event in the extent report
-	 * 
-	 * @param msg : custom message that needs to be logged
-	 */
-	public static void skip(String msg) {
-		ExtentManager.getExtentTest().skip(msg);
-	}
+    public static void pass(String msg) {
+        if (isTestAvailable()) {
+            ExtentManager.getExtentTest().pass(msg);
+        }
+    }
 
-	/**
-	 * @param message : custom message that needs to be logged
-	 * @param isScreenshotNeed : appends screenshot when true ,ignore otherwise
-	 */
-	public static void pass(String message, boolean isScreenshotNeed) {
-		if(PropertyUtils.getValue(ConfigProperties.PASSEDSTEPSCREENSHOTS).equalsIgnoreCase("yes") 
-				&& isScreenshotNeed) {
-			ExtentManager.getExtentTest().pass(message, MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtils.getBase64Image()).build());
-		} else {
-			pass(message);
-		}
-	}
+    public static void fail(String msg) {
+        if (isTestAvailable()) {
+            ExtentManager.getExtentTest().fail(msg);
+        }
+    }
 
-	/**
-	 * Logs fail event in the extent report based on user input in property file
-	 * 
-	 * @param message : custom message that needs to be logged
-	 * @param isScreenshotNeed : appends screenshot when true ,ignore otherwise
-	 */
-	public static void fail(String message, boolean isScreenshotNeed) {
-		if(PropertyUtils.getValue(ConfigProperties.FAILEDSTEPSCREENSHOTS).equalsIgnoreCase("yes") 
-				&& isScreenshotNeed) {
-			ExtentManager.getExtentTest().fail(message, MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtils.getBase64Image()).build());
-		} else {
-			fail(message);
-		}
-	}
+    public static void skip(String msg) {
+        if (isTestAvailable()) {
+            ExtentManager.getExtentTest().skip(msg);
+        }
+    }
 
-	/**
-	 * Logs skip event in the extent report based on user input in property file
-	 * 
-	 * @param message : custom message that needs to be logged
-	 * @param isScreenshotNeed : appends screenshot when true ,ignore otherwise
-	 */
-	public static void skip(String message, boolean isScreenshotNeed) {
-		if(PropertyUtils.getValue(ConfigProperties.SKIPPEDSTEPSCREENSHOTS).equalsIgnoreCase("yes") 
-				&& isScreenshotNeed) {
-			ExtentManager.getExtentTest().skip(message, MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtils.getBase64Image()).build());
-		} else {
-			skip(message);
-		}
-	}
+    public static void pass(String message, boolean isScreenshotNeed) {
+        if (!isTestAvailable()) return;
 
+        if (PropertyUtils.getValue(ConfigProperties.PASSEDSTEPSCREENSHOTS).equalsIgnoreCase("yes") 
+                && isScreenshotNeed) {
+            ExtentManager.getExtentTest().pass(
+                message, 
+                MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtils.getBase64Image()).build()
+            );
+        } else {
+            pass(message);
+        }
+    }
+
+    public static void fail(String message, boolean isScreenshotNeed) {
+        String base64 = "";
+        if (isScreenshotNeed) {
+            base64 = ScreenshotUtils.getBase64Image();
+        }
+        if (base64 != null && !base64.isEmpty()) {
+            ExtentManager.getExtentTest().fail(message,
+                MediaEntityBuilder.createScreenCaptureFromBase64String(base64).build());
+        } else {
+            ExtentManager.getExtentTest().fail(message);
+        }
+    }
+
+
+    public static void skip(String message, boolean isScreenshotNeed) {
+        if (!isTestAvailable()) return;
+
+        if (PropertyUtils.getValue(ConfigProperties.SKIPPEDSTEPSCREENSHOTS).equalsIgnoreCase("yes") 
+                && isScreenshotNeed) {
+            ExtentManager.getExtentTest().skip(
+                message, 
+                MediaEntityBuilder.createScreenCaptureFromBase64String(ScreenshotUtils.getBase64Image()).build()
+            );
+        } else {
+            skip(message);
+        }
+    }
 }

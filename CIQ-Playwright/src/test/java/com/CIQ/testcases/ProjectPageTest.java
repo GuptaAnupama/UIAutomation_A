@@ -7,33 +7,13 @@ import org.testng.annotations.Test;
 
 import com.CIQ.FrameworkAnnotation.FrameworkAnnotations;
 import com.CIQ.Enums.CategoryType;
-import com.CIQ.PageObjects.DashboardPage;
 import com.CIQ.PageObjects.LoginPage;
 import com.CIQ.PageObjects.ProjectPage;
 
-/**
- * <p>Contains the tests related to Project page.</p>
- * 
- */
 public final class ProjectPageTest extends BaseTest {
 
-	/**
-	 * Private constructor to avoid external instantiation
-	 */
 	private ProjectPageTest() {}
 
-	/**
-	 * Test Name mentioned here should match the column name "TestName" in excel sheet.
-	 * This is mandatory to run this test. Otherwise it will be ignored.
-	 * The match has to be there in both of the RUNMANAGER and DATA sheet
-	 * Set the authors who have the created the test which will be logged to the reports
-	 * Set the category which this particular test case belongs to
-	 * 
-	 * @param data HashMap containing all the values of test data needed to run the tests
-	 * @throws InterruptedException 
-	 */
-	
-	
 	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
@@ -165,19 +145,33 @@ public final class ProjectPageTest extends BaseTest {
 		Assertions.assertThat(oldCompany).isNotEqualTo(newCompany);
 	}
 	
+	
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 11, groups = { "UITest" })
-	public void verifyAddNewCompany(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();	
-		new ProjectPage().clickUserMenu();
+	public void verifyAddNewSubscriptionCompany(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription("Test Integration").clickContinueBtn();
 		
-		String oldCompany = new ProjectPage().fetchUserCompany("Chinmay");
-		String newCompany = new ProjectPage().changeUserCompany("Chinmay");
+		ProjectPage pp = new ProjectPage();
+		pp.clickCompaniesMenu();
+		String createdCompanyName = pp.createSubscriptionCompany();
+		String searchedCompanyName = pp.searchCompany(createdCompanyName);
 		
-		Assertions.assertThat(oldCompany).isNotEqualTo(newCompany);
+		Assertions.assertThat(createdCompanyName).isEqualTo(searchedCompanyName);
 	}
 		
 		
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 12, groups = { "UITest" })
+	public void verifyAddNewSubscriptionUser(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription("Test Integration").clickContinueBtn();
+		
+		ProjectPage pp = new ProjectPage();
+		pp.clickUserMenu();
+		String createdUserName = pp.createSubscriptionUser();
+		String searchedUserName = pp.searchUser(createdUserName);
+		
+		Assertions.assertThat(createdUserName).isEqualTo(searchedUserName);
+	}
 		
 		
 		

@@ -9,7 +9,7 @@
 		<listener class-name="com.CIQ.Listeners.AnnotationTransformer" />
 	</listeners>
 
-	<test thread-count="1" name="Test" parallel="methods">
+	<test name="Test" >
 		<classes>
 			<class name="com.CIQ.testcases.LoginPageTest" />
 			<class name="com.CIQ.testcases.DashboardPageTest" />

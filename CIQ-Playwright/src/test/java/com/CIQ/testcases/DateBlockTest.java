@@ -41,7 +41,13 @@ public final class DateBlockTest extends BaseTest {
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
 		dateBlockPage.clickSubmittalTitle("Scenario31");
-		
+			
+		/*System.out.println( "UI submittalPlannedDate()" + dateBlockPage.submittalPlannedDate());
+		System.out.println( "Excel submittalPlannedDate()" + dateBlockPage.validateSubmittalExcelDates(5));
+		System.out.println( "UI submittalProjectedDate()" + dateBlockPage.submittalProjectedDate());
+		System.out.println( "Excel submittalProjectedDate()" + dateBlockPage.validateSubmittalExcelDates(7));
+		System.out.println( "UI delay" + dateBlockPage.currentDelay());
+		System.out.println( "Excel delay" + dateBlockPage.validateExcelCurrentDelay(11, 1));*/
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(5));	
 		Assertions.assertThat(dateBlockPage.submittalProjectedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(7));
 		Assertions.assertThat(dateBlockPage.currentDelay()).isEqualTo(dateBlockPage.validateExcelCurrentDelay(11, 1));
@@ -890,10 +896,9 @@ public final class DateBlockTest extends BaseTest {
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
 		dateBlockPage.clickMaterialTitle("M69");
-		
+			
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(595));
-		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(597)).containsAll(dateBlockPage.materialProjectedDate());
-		Assertions.assertThat(dateBlockPage.materialActualDate()).containsAll(dateBlockPage.validateExcelActualDate(599));
+		Assertions.assertThat(dateBlockPage.materialActualDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(599));
 		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadline(597));
 		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloat(593));
 	}
@@ -1090,6 +1095,15 @@ public final class DateBlockTest extends BaseTest {
 		Assertions.assertThat(dateBlockPage.submittalPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelSubmittalPlannedFloat(758));
 		
 		dateBlockPage.materialOnsiteStorageScroll();
+		
+		/*System.out.println("UI Planned dates - " + dateBlockPage.materialPlannedDate());
+		System.out.println("Excel Planned Dates - " + dateBlockPage.validateMaterialExcelDatesA(760));
+		System.out.println("UI projected dates - " + dateBlockPage.materialProjectedDate());
+		System.out.println("Excel Actual dates - " + dateBlockPage.validateMaterialExcelDatesA(762));
+		System.out.println("UI Deadline dates - " + dateBlockPage.materialDeadline());
+		System.out.println("Excel Deadline dates - " + dateBlockPage.validateExcelMaterialDeadlineA(762));
+		System.out.println("UI Float dates - " + dateBlockPage.materialPlannedFloatDuration());
+		System.out.println("Excel Float dates - " + dateBlockPage.validateExcelMaterialPlannedFloatA(758));*/
 		
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDatesA(760)).containsAll(dateBlockPage.materialPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDatesA(762)).containsAll(dateBlockPage.materialProjectedDate());

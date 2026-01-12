@@ -17,28 +17,10 @@ import com.CIQ.PageObjects.LoginPage;
 import com.CIQ.PageObjects.MaterialsPage;
 import com.CIQ.PageObjects.ProjectPage;
 
-/**
- * <p>Contains the tests related to Login page.</p>
- * 
- */
 public final class MaterialsPageTest extends BaseTest {
 
-	/**
-	 * Private constructor to avoid external instantiation
-	 */
 	private MaterialsPageTest() {}
 
-	/**
-	 * Test Name mentioned here should match the column name "TestName" in excel sheet.
-	 * This is mandatory to run this test. Otherwise it will be ignored.
-	 * The match has to be there in both of the RUNMANAGER and DATA sheet
-	 * Set the authors who have the created the test which will be logged to the reports
-	 * Set the category which this particular test case belongs to
-	 * 
-	 * @param data HashMap containing all the values of test data needed to run the tests
-	 * @throws InterruptedException 
-	 */
-	
 		
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest", "BulkEdit" })
@@ -164,8 +146,9 @@ public final class MaterialsPageTest extends BaseTest {
 	@Test(priority = 8, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		//new LoginPage().doLogin("ragini@constructivIQ.com", "Ciq@234567891").clickContinueBtn();
 		
-		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new ProjectPage().performExistingProjectSearch("UIAutomation_Project01");
 		new DashboardPage().clickOnMaterialsMenu();
 		new MaterialsPage().viewSelect();
 		Map<String,String> map1 = new MaterialsPage().validateMaterialResponsibleContractor();
@@ -174,8 +157,7 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		Map<String,String> map2 = new MaterialsPage().validateMaterialResponsibleContractor();
 		for(Map.Entry<String, String> entry:map1.entrySet()) {
-			String key = entry.getKey();
-			
+			String key = entry.getKey();			
 			Assertions.assertThat(map2.containsKey(key) && map2.get(key).equalsIgnoreCase(RC));
 		}		
 	}

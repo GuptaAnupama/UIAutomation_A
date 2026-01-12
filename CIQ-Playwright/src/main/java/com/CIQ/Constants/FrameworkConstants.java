@@ -14,10 +14,6 @@ import com.CIQ.Enums.ConfigProperties;
 
 public final class FrameworkConstants {
 
-	/**
-	 * Private constructor to avoid external instantiation
-	 */
-	
 	private FrameworkConstants() {}
 
 	private static final String RESOURCES_FOLDER_PATH = System.getProperty("user.dir")+"/src/test/resources";

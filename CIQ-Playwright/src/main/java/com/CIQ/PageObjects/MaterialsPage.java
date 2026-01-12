@@ -3,22 +3,35 @@ package com.CIQ.PageObjects;
 import java.awt.AWTException;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.testng.IAnnotationTransformer;
+import org.testng.IMethodInstance;
+import org.testng.IMethodInterceptor;
+import org.testng.IRetryAnalyzer;
+import org.testng.ITestContext;
+import org.testng.annotations.ITestAnnotation;
+
 import com.CIQ.Constants.FrameworkConstants;
 import com.CIQ.Exceptions.InvalidExcelPathException;
+import com.CIQ.Listeners.RetryFailedTests;
 import com.CIQ.Utils.CSVUtils;
+import com.CIQ.Utils.DataProviderUtils;
+import com.CIQ.Utils.ExcelUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 public final class MaterialsPage extends BasePage   {
+	//public final class MaterialsPage extends BasePage implements IMethodInterceptor, IAnnotationTransformer {
 	
 //============================================= PAGE LOCATORS ===========================================// 
 	
@@ -68,7 +81,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialAssignee = "//div[@col-id='assignee']//div[@data-testid='assignee' and @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialGC = "//div[@col-id='gc_representative']//div[@data-testid='gc_representative' and @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialtemplate = "//div[@col-id='date_block_template_name']//div[@data-testid='date_block_template_name' and @class='truncated-text-container truncate max-w-full w-full ']";
-	private final String materialOrderDuration = "//div[@col-id='offset_1']//child::span[@class='ag-cell-value']";
+	private final String materialOrderDuration = "//div[@data-testid='offset_name_1' and @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialFloatDuration = "//div[@col-id='planned_float']//child::div//span[@class='ag-cell-value']";
 	private final String manufacturerLabel = "//label[@title='Manufacturer']";
 
@@ -119,11 +132,11 @@ public final class MaterialsPage extends BasePage   {
 	private final String logPurchaseOrder = "//div[@col-id='purchase_order']//div[@class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialMenu = "//div[contains(text(),'Materials')]";
 	
-	private final String specSectionDropdown = "//label[@title='Spec Section']/following::div[contains(@class,'ant-select')][1]";
+	private final String specSectionDropdown = "//label[@title='Spec Section']/following::div[contains(@class,'ant-select') or data-testid='select-spec-section'][1]";
 	private final String specSectionSelectedValue = "//div[@data-testid='spec-section-no-form-item']//following-sibling::span[@class='ant-select-selection-item']";
 	private final String specSectionOptions = "//div[@class='ant-select-item-option-content']";
 	private final String rcDropdown = "//label[@title='Responsible Contractor']/following::div[contains(@class,'ant-select')][1]";
-	private final String rcSelectedValue = "//div[@data-testid='trade-partner-dropdown']//following-sibling::span[@class='ant-select-selection-item']";
+	private final String rcSelectedValue = "//div[@data-testid='trade-partner-form-item']//following-sibling::span[@class='ant-select-selection-item']";
 	private final String assigneeDropdown = "//label[@title='Assignee']/following::div[contains(@class,'ant-select')][1]";
 	private final String assigneeSelectedValue = "//div[@data-testid='assignee-dropdown']//following-sibling::span[@class='ant-select-selection-item']/div[1]";
 	private final String assigneeOptions = "//div[contains(@class,'ant-select-item-option')]//div[@class='ant-select-item-option-content']/div[1]";
@@ -224,7 +237,7 @@ public final class MaterialsPage extends BasePage   {
     }
 	
 	public String bulkEditMaterialSpecifications() {
-		page.waitForTimeout(2000);
+		page.waitForTimeout(3000);
         String selectedSpecification = selectFirstDifferentOption(specSectionDropdown, specSectionSelectedValue, specSectionOptions);
         doClick(applyButton, "Apply button is clicked");
         page.waitForTimeout(1000);
@@ -250,14 +263,11 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String bulkEditMaterialRC() throws InterruptedException {
-		String selectedRC = selectFirstDifferentOption(rcDropdown, rcSelectedValue,specSectionOptions);
-	    
+		String selectedRC = selectFirstDifferentOption(rcDropdown, rcSelectedValue,specSectionOptions);	    
 		doClick(assigneeDropdown, "Apply button is clicked");
 	    Locator submitter = page.locator(assigneeOptions);
-	    submitter.first().click();
-	    
+	    submitter.first().click();	    
 	    doClick(applyButton, "Apply button is clicked");
-	    page.waitForLoadState(LoadState.NETWORKIDLE);
 	    return selectedRC;
 	}
 	
@@ -400,7 +410,7 @@ public final class MaterialsPage extends BasePage   {
 		doInputWithClear(newMaterialTitle,materialTitle, "Name is entered");
 		doInputWithClear(newMaterialDiscription,"Test new material", "New Material description is entered");
 		doClick(createMaterialButton, "Create Material button is clicked");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		isElementVisible(successNotification);
 		return materialTitle;			
 	}
@@ -545,5 +555,36 @@ public final class MaterialsPage extends BasePage   {
 		String text = getText(logPurchaseOrder);
 		return text;
 	}
+
+	
+	
+/*	//************************************************************************
+	@Override
+	public List<IMethodInstance> intercept(List<IMethodInstance> methods, ITestContext context) {
+			List<Map<String, String>> list = ExcelUtils.getExcelData(FrameworkConstants.getRunnerManagerSheetName());
+			List<IMethodInstance> result = new ArrayList<>();
+
+			for(int i=0; i<methods.size(); i++) {
+				for(int j=0; j<list.size(); j++) {
+					if(methods.get(i).getMethod().getMethodName().equalsIgnoreCase(list.get(j).get("TestName")) && 
+							list.get(j).get("Execute").equalsIgnoreCase("yes")) {
+						methods.get(i).getMethod().setDescription(list.get(j).get("TestDescription"));
+						methods.get(i).getMethod().setInvocationCount(Integer.parseInt(list.get(j).get("Count")));
+						methods.get(i).getMethod().setPriority(Integer.parseInt(list.get(j).get("Priority")));
+						result.add(methods.get(i));
+					}
+				}
+			}
+			return result;
+		}
+
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	@Override
+	public void transform(ITestAnnotation annotation, Class testClass, Constructor testConstructor, Method testMethod) {
+		annotation.setDataProvider("getData");
+		annotation.setDataProviderClass(DataProviderUtils.class);
+		annotation.setRetryAnalyzer((Class<? extends IRetryAnalyzer>) RetryFailedTests.class);
+	}
+	*/
 
 }
