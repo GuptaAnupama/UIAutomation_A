@@ -2,6 +2,7 @@ com\CIQ\PageObjects\MaterialsPage.class
 com\CIQ\PageObjects\BasePage.class
 com\CIQ\Reports\ExtentLogger.class
 com\CIQ\FrameworkAnnotation\FrameworkAnnotations.class
+com\CIQ\PageObjects\SettingsPage.class
 com\CIQ\Listeners\AnnotationTransformer.class
 com\CIQ\Listeners\RetryFailedTests.class
 com\CIQ\Reports\ExtentReport.class

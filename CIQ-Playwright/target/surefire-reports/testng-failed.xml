@@ -6,25 +6,19 @@
     <listener class-name="com.CIQ.Listeners.MethodInterceptor"/>
     <listener class-name="com.CIQ.Listeners.AnnotationTransformer"/>
   </listeners>
-  <test thread-count="5" parallel="methods" name="Test(failed)" verbose="0">
+  <test thread-count="5" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.CIQ.testcases.MaterialsPageTest">
+      <class name="com.CIQ.testcases.DateBlockTest">
         <methods>
-          <include name="verifyMaterialBulkEditQuantity" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditAssignee" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditForPrepDuration" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditGC" invocation-numbers="0"/>
+          <include name="verifyDateBlockSubmittalWhenSM5CompletedWithCD" invocation-numbers="0"/>
+          <include name="verifyDateBlockMaterialWhenMM4Completed" invocation-numbers="0"/>
+          <include name="verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly" invocation-numbers="0"/>
           <include name="setUp"/>
           <include name="tearDown"/>
-          <include name="verifyMaterialBulkEditForFloatDuration" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditMaterialTemplate" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditSpecifications" invocation-numbers="0"/>
-          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
-          <include name="verifyInlineEditMaterialFloat" invocation-numbers="0"/>
-          <include name="verifyMaterialBulkEditResponsibleContractor" invocation-numbers="0"/>
-          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
+          <include name="verifyDateBlockSubmittaWhenSM1CompletedDurationChanged" invocation-numbers="0"/>
+          <include name="verifyDateBlockWhenMM4Completed" invocation-numbers="0"/>
         </methods>
-      </class> <!-- com.CIQ.testcases.MaterialsPageTest -->
+      </class> <!-- com.CIQ.testcases.DateBlockTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

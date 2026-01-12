@@ -17,9 +17,6 @@ import com.CIQ.Utils.PropertyUtils;
  * Perform initialisation and termination of {@link com.aventstack.extentreports.ExtentReports}
  * After creating an instance for {@link com.aventstack.extentreports.ExtentTest}, it is delegated to ThreadLocal 
  * variable for providing thread safety.
- * 
- * @see com.product001.listeners.ListenersClass
- * @see com.product001.FrameworkAnnotation.FrameworkAnnotations
  */
 public class ExtentReport {
 

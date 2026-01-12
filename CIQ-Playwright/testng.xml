@@ -18,6 +18,7 @@
 			<class name="com.CIQ.testcases.SubmittalsPageTest" />
 			<class name="com.CIQ.testcases.MaterialsPageTest" />
 			<class name="com.CIQ.testcases.DateBlockTest" />
+			<class name="com.CIQ.testcases.SettingsPageTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->
