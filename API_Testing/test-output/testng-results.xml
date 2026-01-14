@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-01-14T11:05:22 IST" name="Default suite" finished-at="2026-01-14T11:05:57 IST" duration-ms="35598">
+    <groups>
+      <group name="cucumber">
+        <method signature="AbstractTestNGCucumberTests.runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" name="runScenario" class="io.cucumber.testng.AbstractTestNGCucumberTests"/>
+      </group> <!-- cucumber -->
+    </groups>
+    <test started-at="2026-01-14T11:05:22 IST" name="Default test" finished-at="2026-01-14T11:05:57 IST" duration-ms="35598">
+      <class name="runners.TestRunner">
+        <test-method is-config="true" signature="setUpClass(org.testng.ITestContext)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:22 IST" name="setUpClass" finished-at="2026-01-14T11:05:22 IST" duration-ms="315" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@14e2e1c3]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpClass -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:22 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-01-14T11:05:29 IST" duration-ms="6902" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify the login API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get Material API Testing"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:29 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-01-14T11:05:36 IST" duration-ms="6795" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify the Subscription Exchange API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get Material API Testing"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:36 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-01-14T11:05:43 IST" duration-ms="7074" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify the project API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get Material API Testing"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:43 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-01-14T11:05:50 IST" duration-ms="7157" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify the Project Exchange API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get Material API Testing"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:50 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-01-14T11:05:57 IST" duration-ms="7290" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify the Materials by Project API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get Material API Testing"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:runners.TestRunner@c05fddc]" started-at="2026-01-14T11:05:57 IST" name="tearDownClass" finished-at="2026-01-14T11:05:57 IST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownClass -->
+      </class> <!-- runners.TestRunner -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

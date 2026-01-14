@@ -1,0 +1,91 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+ <modelVersion>4.0.0</modelVersion>
+
+ <groupId>com.playwright.api</groupId>
+ <artifactId>playwright-api-project</artifactId>
+ <version>1.0-SNAPSHOT</version>
+
+ <properties>
+   <maven.compiler.source>11</maven.compiler.source>
+   <maven.compiler.target>11</maven.compiler.target>
+   <allure.version>2.27.0</allure.version>
+ </properties>
+
+<build>
+    <plugins>
+
+        <!-- Allure Report Plugin -->
+        <plugin>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-maven</artifactId>
+            <version>2.12.0</version>
+        </plugin>
+
+    </plugins>
+</build>
+
+ <dependencies>
+
+   <!-- Playwright API -->
+     
+ <dependency>
+  <groupId>com.microsoft.playwright</groupId>
+  <artifactId>playwright</artifactId>
+  <version>1.42.0</version>
+</dependency>
+
+
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.17.0</version>
+</dependency>
+
+   <!-- TestNG -->
+   <dependency>
+     <groupId>org.testng</groupId>
+     <artifactId>testng</artifactId>
+     <version>7.9.0</version>
+     <scope>test</scope>
+   </dependency>
+
+   <!-- Cucumber -->
+   <dependency>
+     <groupId>io.cucumber</groupId>
+     <artifactId>cucumber-java</artifactId>
+     <version>7.15.0</version>
+   </dependency>
+
+   <dependency>
+     <groupId>io.cucumber</groupId>
+     <artifactId>cucumber-testng</artifactId>
+     <version>7.15.0</version>
+   </dependency>
+   
+    <!-- Allure -->
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-testng</artifactId>
+        <version>${allure.version}</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-cucumber7-jvm</artifactId>
+        <version>${allure.version}</version>
+    </dependency>
+    
+
+<dependency>
+    <groupId>ch.qos.logback</groupId>
+    <artifactId>logback-classic</artifactId>
+    <version>1.4.14</version>
+</dependency>
+
+ </dependencies>
+
+</project>
