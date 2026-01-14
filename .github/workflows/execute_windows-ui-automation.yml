@@ -42,6 +42,80 @@ jobs:
       working-directory: ./CIQ-Playwright
       continue-on-error: true
 
+    - name: Extract test results from HTML report
+      id: extract-results
+      continue-on-error: true
+      run: |
+        REPORT_FILE=$(find ./CIQ-Playwright/extent-output -maxdepth 1 -name "*.html")
+        echo "Parsing report: $REPORT_FILE"
+
+        ls
+        pwd
+
+        PASSED=$(grep -A1 'text-pass' "$REPORT_FILE" | tail -n1 | sed 's/<[^>]*>//g')
+        FAILED=$(grep -A1 'text-fail' "$REPORT_FILE" | tail -n1 | sed 's/<[^>]*>//g')
+
+        echo "Tests Passed: $PASSED"
+        echo "Tests Failed: $FAILED"
+
+        echo "passed=$PASSED" >> $GITHUB_OUTPUT
+        echo "failed=$FAILED" >> $GITHUB_OUTPUT
+  
+    - name: Send Adaptive Card to Teams
+      continue-on-error: true
+      run: |
+        echo '{
+          "type": "message",
+          "attachments": [{
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "content": {
+              "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+              "type": "AdaptiveCard",
+              "version": "1.4",
+              "body": [
+                {
+                  "type": "TextBlock",
+                  "weight": "Bolder",
+                  "size": "Medium",
+                  "text": "Playwright Test Summary"
+                },
+                {
+                  "type": "FactSet",
+                  "facts": [
+                    {
+                      "title": "Repository:",
+                      "value": "${{ github.repository }}"
+                    },
+                    {
+                      "title": "Workflow:",
+                      "value": "${{ github.workflow }}"
+                    },
+                    {
+                      "title": "Triggered by:",
+                      "value": "${{ github.actor }}"
+                    },
+                    {
+                      "title": "Tests Passed:",
+                      "value": "${{ steps.extract-results.outputs.passed }}"
+                    },
+                    {
+                      "title": "Tests Failed:",
+                      "value": "${{ steps.extract-results.outputs.failed }}"
+                    }
+
+                  ]
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "[View Workflow Run]('${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')",
+                  "wrap": true
+                }
+              ]
+            }
+          }]
+        }' > card.json
+          curl -H "Content-Type: application/json" -d @card.json "${{ secrets.TEAMS_WEBHOOK }}"      
+
     - name: Read HTML Report and Send Email
       id: read-html
       shell: pwsh
@@ -72,6 +146,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
