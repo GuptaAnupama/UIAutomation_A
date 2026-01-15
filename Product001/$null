@@ -1,1 +1,0 @@
-[System.Runtime.Interopservices.Marshal]::ReleaseComObject($excel) 

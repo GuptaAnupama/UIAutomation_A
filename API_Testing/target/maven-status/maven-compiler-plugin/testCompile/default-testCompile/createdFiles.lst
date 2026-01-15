@@ -1,5 +1,0 @@
-hooks\Hooks1.class
-runners\TestRunner.class
-Utils\AllureUtils.class
-stepdefinitions\LoginSteps.class
-hooks\Hooks.class

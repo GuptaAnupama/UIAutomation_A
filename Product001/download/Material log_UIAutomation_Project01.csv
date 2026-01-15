@@ -1,8 +1,0 @@
-﻿"ID","Material Title","Description","Status","Next Action","Responsible Contractor","Assignee","Purchase Order"
-"1","M1","","Not Started","Notify SC of approval and direct them to release relevant materials.","AAutomation","Ragini thirty (AAutomation)",""
-"2","M2","","Not Started","Notify SC of approval and direct them to release relevant materials.","AAutomation","Ragini thirty (AAutomation)",""
-"3","M3","","Not Started","Notify SC of approval and direct them to release relevant materials.","AAutomation","Ragini thirty (AAutomation)",""
-"4","M4","","Material Released","Request purchase order of material released and confirm estimated fabrication duration and expected date of shipment from SC.","Designer Ltd","Susan Mayer (Designer Ltd)","TestName_7917"
-"5","M5","","Material Delivered","","AAutomation","Ragini Saxena (AAutomation)",""
-"6","M6","","Material Delivered","","AAutomation","Ragini Saxena (AAutomation)",""
-"7","M7","","Material Delivered","","AAutomation","Ragini Saxena (AAutomation)",""
