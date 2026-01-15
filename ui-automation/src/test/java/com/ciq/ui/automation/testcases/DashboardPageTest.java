@@ -1,0 +1,99 @@
+package com.ciq.ui.automation.testcases;
+
+import java.io.IOException;
+import java.util.Map;
+
+import org.assertj.core.api.Assertions;
+import org.testng.annotations.Test;
+
+import com.ciq.ui.automation.enums.CategoryType;
+import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
+import com.ciq.ui.automation.pageobjects.DashboardPage;
+import com.ciq.ui.automation.pageobjects.LoginPage;
+import com.ciq.ui.automation.pageobjects.ProjectPage;
+
+/**
+ * <p>Contains the tests related to Login page.</p>
+ * 
+ */
+public final class DashboardPageTest extends BaseTest {
+
+	/**
+	 * Private constructor to avoid external instantiation
+	 */
+	private DashboardPageTest() {}
+
+	/**
+	 * Test Name mentioned here should match the column name "TestName" in excel sheet.
+	 * This is mandatory to run this test. Otherwise it will be ignored.
+	 * The match has to be there in both of the RUNMANAGER and DATA sheet
+	 * Set the authors who have the created the test which will be logged to the reports
+	 * Set the category which this particular test case belongs to
+	 * 
+	 * @param data HashMap containing all the values of test data needed to run the tests
+	 * @throws InterruptedException 
+	 * @throws IOException 
+	 */
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 1, groups = { "UITest" })
+	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().isSubmittalsMenuVisible();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 2, groups = { "UITest" })
+	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().isMaterialsMenuVisible();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 3, groups = { "UITest" })
+	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().isSchedulesMenuVisible();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 4, groups = { "UITest" })
+	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().isReportsMenuVisible();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}
+	
+
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 5, groups = { "UITest" })
+	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		
+		boolean flag= new DashboardPage().isSettingsMenuVisible();
+		Assertions.assertThat(flag).isEqualTo(true);
+	}
+	
+	
+}
