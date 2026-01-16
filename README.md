@@ -7,16 +7,21 @@ The framework follows **enterprise best practices**, is **CI/CD ready**, and is 
 
 ## 📂 Project Structure
 
-.
-├── api-automation/ # API automation tests
-├── ui-automation/ # UI automation tests
-├── automation-core/ # Shared utilities and base framework
-├── src/ # Root-level resources (if applicable)
-├── .settings/ # IDE-specific settings
-├── pom.xml # Parent Maven POM
-├── .project # Eclipse project configuration
-├── .classpath # Eclipse classpath configuration
+* api-automation/ – API automation tests
 
+* ui-automation/ – UI automation tests
+
+* automation-core/ – Shared utilities and base framework
+
+* src/ – Root-level resources (if applicable)
+
+* .settings/ – IDE-specific settings
+
+* pom.xml – Parent Maven POM
+
+* .project – Eclipse project configuration
+
+* .classpath – Eclipse classpath configuration
 
 ---
 

@@ -4,21 +4,21 @@
 
 <suite name="Suite" data-provider-thread-count="1">
   <listeners>
-		<listener class-name="com.CIQ.Listeners.ListenersClass" />
-		<listener class-name="com.CIQ.Listeners.MethodInterceptor" />
-		<listener class-name="com.CIQ.Listeners.AnnotationTransformer" />
+		<listener class-name="com.ciq.ui.automation.listeners.ListenersClass" />
+		<listener class-name="com.ciq.ui.automation.listeners.MethodInterceptor" />
+		<listener class-name="com.ciq.ui.automation.listeners.AnnotationTransformer" />
 	</listeners>
 
 	<test name="Test" >
 		<classes>
-			<class name="com.CIQ.testcases.LoginPageTest" />
-			<class name="com.CIQ.testcases.DashboardPageTest" />
-			<class name="com.CIQ.testcases.ProjectPageTest" />
-			<class name="com.CIQ.testcases.SchedulePageTest" />
-			<class name="com.CIQ.testcases.SubmittalsPageTest" />
-			<class name="com.CIQ.testcases.MaterialsPageTest" />
-			<class name="com.CIQ.testcases.DateBlockTest" />
-			<class name="com.CIQ.testcases.SettingsPageTest" />
+			<class name="com.ciq.ui.automation.testcases.LoginPageTest" />
+			<class name="com.ciq.ui.automation.testcases.DashboardPageTest" />
+			<class name="com.ciq.ui.automation.testcases.ProjectPageTest" />
+			<class name="com.ciq.ui.automation.testcases.SchedulePageTest" />
+			<class name="com.ciq.ui.automation.testcases.SubmittalsPageTest" />
+			<class name="com.ciq.ui.automation.testcases.MaterialsPageTest" />
+			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />
+			<class name="com.ciq.ui.automation.testcases.SettingsPageTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->
