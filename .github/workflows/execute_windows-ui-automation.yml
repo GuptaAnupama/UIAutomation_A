@@ -44,77 +44,176 @@ jobs:
 
     - name: Extract test results from HTML report
       id: extract-results
+      shell: pwsh
       continue-on-error: true
       run: |
-        REPORT_FILE=$(find ./CIQ-Playwright/extent-output -maxdepth 1 -name "*.html")
-        echo "Parsing report: $REPORT_FILE"
+        $ReportDir = "./CIQ-Playwright/extent-output"
+        if (-not (Test-Path $ReportDir)) {
+          Write-Host "Directory not found: $ReportDir"
+          "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          exit 0
+        }
+    
+        $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+    
+        if (-not $reportFile) {
+          Write-Host "No HTML report found in $ReportDir"
+          "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          exit 0
+        }
+    
+        Write-Host "Parsing report: $($reportFile.FullName)"
+    
+        $content = Get-Content -Raw -LiteralPath $reportFile.FullName
+    
+        # Find the <h3> number that follows the 'text-pass' paragraph
+        $passed = 0
+        $failed = 0
+    
+        $passIdx = $content.IndexOf('text-pass')
+        if ($passIdx -ge 0) {
+          $afterPass = $content.Substring($passIdx)
+          if ($afterPass -match '<h3>\s*(\d+)\s*</h3>') { $passed = [int]$Matches[1] }
+        }
+    
+        $failIdx = $content.IndexOf('text-fail')
+        if ($failIdx -ge 0) {
+          $afterFail = $content.Substring($failIdx)
+          if ($afterFail -match '<h3>\s*(\d+)\s*</h3>') { $failed = [int]$Matches[1] }
+        }
+    
+        Write-Host "Tests Passed: $passed"
+        Write-Host "Tests Failed: $failed"
+    
+        "passed=$passed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        "failed=$failed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+    
+        if ($failed -gt 0) {
+          "status=FAILED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        } else {
+          "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+        }
 
-        ls
-        pwd
 
-        PASSED=$(grep -A1 'text-pass' "$REPORT_FILE" | tail -n1 | sed 's/<[^>]*>//g')
-        FAILED=$(grep -A1 'text-fail' "$REPORT_FILE" | tail -n1 | sed 's/<[^>]*>//g')
-
-        echo "Tests Passed: $PASSED"
-        echo "Tests Failed: $FAILED"
-
-        echo "passed=$PASSED" >> $GITHUB_OUTPUT
-        echo "failed=$FAILED" >> $GITHUB_OUTPUT
-  
-    - name: Send Adaptive Card to Teams
-      continue-on-error: true
+    - name: Send Adaptive Card to Teams (Windows/PowerShell)
+      shell: pwsh
       run: |
-        echo '{
-          "type": "message",
-          "attachments": [{
-            "contentType": "application/vnd.microsoft.card.adaptive",
-            "content": {
-              "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-              "type": "AdaptiveCard",
-              "version": "1.4",
-              "body": [
-                {
-                  "type": "TextBlock",
-                  "weight": "Bolder",
-                  "size": "Medium",
-                  "text": "Playwright Test Summary"
-                },
-                {
-                  "type": "FactSet",
-                  "facts": [
-                    {
-                      "title": "Repository:",
-                      "value": "${{ github.repository }}"
-                    },
-                    {
-                      "title": "Workflow:",
-                      "value": "${{ github.workflow }}"
-                    },
-                    {
-                      "title": "Triggered by:",
-                      "value": "${{ github.actor }}"
-                    },
-                    {
-                      "title": "Tests Passed:",
-                      "value": "${{ steps.extract-results.outputs.passed }}"
-                    },
-                    {
-                      "title": "Tests Failed:",
-                      "value": "${{ steps.extract-results.outputs.failed }}"
-                    }
-
-                  ]
-                },
-                {
-                  "type": "TextBlock",
-                  "text": "[View Workflow Run]('${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')",
-                  "wrap": true
-                }
-              ]
+        # Build the Adaptive Card as a PowerShell object
+        $card = @{
+          type        = "message"
+          attachments = @(
+            @{
+              contentType = "application/vnd.microsoft.card.adaptive"
+              content     = @{
+                '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+                type      = "AdaptiveCard"
+                version   = "1.4"
+                body      = @(
+                  @{
+                    type   = "TextBlock"
+                    weight = "Bolder"
+                    size   = "Medium"
+                    text   = "Playwright Test Summary"
+                  },
+                  @{
+                    type  = "FactSet"
+                    facts = @(
+                      @{ title = "Repository:";   value = "${{ github.repository }}" }
+                      @{ title = "Workflow:";     value = "${{ github.workflow }}" }
+                      @{ title = "Triggered by:"; value = "${{ github.actor }}" }
+                      @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
+                      @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
+                      @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
+                    )
+                  },
+                  @{
+                    type = "TextBlock"
+                    # Valid Markdown link (no stray quotes)
+                    text = "View Workflow Run"
+                    wrap = $true
+                  }
+                )
+              }
             }
-          }]
-        }' > card.json
-          curl -H "Content-Type: application/json" -d @card.json "${{ secrets.TEAMS_WEBHOOK }}"      
+          )
+        }
+    
+        # Convert to compact JSON (Teams requires proper JSON)
+        $json = $card | ConvertTo-Json -Depth 10 -Compress
+    
+        # Send to Teams Incoming Webhook
+        $uri = "${{ secrets.TEAMS_WEBHOOK }}"
+        try {
+          $resp = Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
+          Write-Host "Teams webhook sent successfully."
+        }
+        catch {
+          Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
+          Write-Host "Payload for debugging (redact webhook in logs if needed):"
+          Write-Host $json
+          throw
+        }
+  
+
+  
+    # - name: Send Adaptive Card to Teams
+    #   continue-on-error: true
+    #   run: |
+    #     echo '{
+    #       "type": "message",
+    #       "attachments": [{
+    #         "contentType": "application/vnd.microsoft.card.adaptive",
+    #         "content": {
+    #           "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    #           "type": "AdaptiveCard",
+    #           "version": "1.4",
+    #           "body": [
+    #             {
+    #               "type": "TextBlock",
+    #               "weight": "Bolder",
+    #               "size": "Medium",
+    #               "text": "Playwright Test Summary"
+    #             },
+    #             {
+    #               "type": "FactSet",
+    #               "facts": [
+    #                 {
+    #                   "title": "Repository:",
+    #                   "value": "${{ github.repository }}"
+    #                 },
+    #                 {
+    #                   "title": "Workflow:",
+    #                   "value": "${{ github.workflow }}"
+    #                 },
+    #                 {
+    #                   "title": "Triggered by:",
+    #                   "value": "${{ github.actor }}"
+    #                 },
+    #                 {
+    #                   "title": "Tests Passed:",
+    #                   "value": "${{ steps.extract-results.outputs.passed }}"
+    #                 },
+    #                 {
+    #                   "title": "Tests Failed:",
+    #                   "value": "${{ steps.extract-results.outputs.failed }}"
+    #                 }
+
+    #               ]
+    #             },
+    #             {
+    #               "type": "TextBlock",
+    #               "text": "[View Workflow Run]('${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')",
+    #               "wrap": true
+    #             }
+    #           ]
+    #         }
+    #       }]
+    #     }' > card.json
+    #       curl -H "Content-Type: application/json" -d @card.json "${{ secrets.TEAMS_WEBHOOK }}"      
 
     - name: Read HTML Report and Send Email
       id: read-html
@@ -146,6 +245,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
