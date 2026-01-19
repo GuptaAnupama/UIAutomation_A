@@ -23,14 +23,16 @@ public final class SubmittalsPage extends BasePage {
 
 //============================================= PAGE LOCATORS ===========================================// 
 	
-	String submittalTitle = randomValues(); 
+String submittalTitle = randomValues(); 
 	
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
 	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
-	private final String allSubmittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']";
+  //private final String allSubmittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']";
+	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
 	private final String bulkEditButton = "//button[@title='Actions']";
 	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";
 	private final String bulkEditDurationButton = "//li[@data-testid='bulk-edit-durations-button']//span[contains(text(),'Durations')]";
+	private final String bulkEditLinks = "//span[contains(text(),'Links')]";
 	private final String bulkEditDetailsTitle = "//div[@class='ant-modal-title']";
 	private final String durationEditButton = "//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']";
 	private final String durationSaveButton = "//button[contains(@class,'ant-btn-sm px-4')]//span[contains(text(),'Save')]";
@@ -40,7 +42,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String newSubmittalButton = "//button[@data-testid='new-submittal-button']//span";
 	private final String newSubmittalTitle = "//input[@placeholder='Enter Submittal title']";
 	private final String newSubmittalDescription = "//textarea[@placeholder='Fill the Description']";
-	private final String createSubmittalButton = "//button[@type='submit']";
+	private final String createSubmittalButton = "//button[@type='submit' or @data-testid='button-create-submittal']";
 	private final String nextDeadlineDates = "//div[@col-id='next_planned_deadline']//span[@class='ag-cell-value']//child::div//div";
 	private final String editSubmittalTitle = "//span[@class='anticon anticon-edit cell-edit-icon px-2']";
 	private final String updateMessage = "//div[@class='ant-message-custom-content ant-message-success']//span[2]";
@@ -49,7 +51,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String inlineEditSubmittalFloat = "//div[@col-id='planned_float']//div[contains(@class,'ag-number-field-input-wrapper')]//input[contains(@type,'number')]";
 
 	private final String submittalId = "//a[@class='gridIdLink']";
-	private final String submittalTitleColumn = "//a[@class='gridIdLink grow truncate text-left']//div";
+	private final String submittalTitleColumn = "//a[@class='gridIdLink grow truncate text-left']//div[@data-testid='title' or @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String submittalSpecification = "//div[@col-id='custom_spec_section']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='custom_spec_section']";
 	private final String submittalType = "//div[@col-id='type']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='type']";
 	private final String submittalResponsibleContractor = "//div[@col-id='responsible_contractor']//div[@class='truncated-text-container truncate max-w-full w-full ']";
@@ -63,7 +65,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String bulkEditSpecification = "//label[@title='Spec Section']//following::div[1]//span[@class='ant-select-selection-item']";
 	private final String newSpecificationsList = "//span[@class='ant-select-item-option-state']//preceding::div[1][contains(@class,'ant-select-item-option-content')]";
 	private final String applyButton = "//span[contains(text(),'Apply')]";
-	private final String notificationMessage = "//span[contains(text(),'notification-title')]";
+	private final String notificationMessage = "//span[contains(@class,'notification-title')]";
 	private final String completeSubmittalText = "//div[contains(text(),'Closed submittals will not be updated.')]";
 	private final String completeSubmittalDurationText = "//div[contains(text(),'Durations for completed milestones will not be updated')]";
 
@@ -140,6 +142,18 @@ public final class SubmittalsPage extends BasePage {
 	private final String designReviewerDropdown = "//label[.='Design Reviewer']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
 	private final String designReviewerSelectedValue = "//label[.='Design Reviewer']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']/div[1]";
 	
+	private final String submittalLinkingHeader = "//div[@data-testid='headertitleui-title-text']";
+	private final String addAssociatedMaterial = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button";
+	private final String searchMaterialID = "//input[@data-testid='materiallisting-search-material-name-id' or @placeholder='Search Material Name or ID']";
+	private final String materialIDCheckbox = "//input[@data-testid='materiallisting-checkbox-item']";
+	private final String materialUnlink = "//div[@data-testid='featurerowmaterialcard-actions']//child::div[@data-testid='featurerowmaterialcard-unlink-button']";
+	private final String linkMaterialSave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button[@data-testid='linkedfeatureitems-button-save']";
+	private final String successLinkMessage = "//span[contains(text(),'Successfully Updated!')]";
+	
+	
+	
+	
+	
 // ============================================= CONSTRUCTOR =========================================== //
 	   
     public SubmittalsPage() {
@@ -153,7 +167,7 @@ public final class SubmittalsPage extends BasePage {
         return doRetrieveValues(submittalStatus,submittalCheckbox,submittalId,columnLocator,"Pending SC Assignment");
     }
 	
-	public void selectCheckboxes(String condition ) {
+	public void selectCheckboxes(String condition) {
 	    doSelectCheckboxeswithConditions(submittalStatus,submittalCheckbox,condition);
 	}
 
@@ -195,9 +209,15 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String clickSBulkEditDurations() throws InterruptedException {
 		doClick(bulkEditButton, "Edit button is clicked");
-		doClick(bulkEditDurationButton, "Bulk Edit Details button is clicked");
+		doClick(bulkEditDurationButton, "Bulk Edit Duration button is clicked");
 		isElementVisible(bulkEditDetailsTitle);
 		return getText(bulkEditDetailsTitle);
+	}
+	
+	public void clickSBulkEditLinks() throws InterruptedException {
+		doClick(bulkEditButton, "Edit button is clicked");
+		doClick(bulkEditLinks, "Bulk Edit Links is clicked");
+		isElementVisible(submittalLinkingHeader);
 	}
 	
 	public Map<String, String> validateSpecifications() {
@@ -260,7 +280,6 @@ public final class SubmittalsPage extends BasePage {
 	    return selectedRC;
 	}
 
-	
 	public String bulkEditSubmittalSubmitter() throws InterruptedException {
 		String selectedSubmitter = selectFirstDifferentOption(submitterDropdown, submitterSelectedValue, submitterOptions);
 		doClick(applyButton, "Apply button is clicked");
@@ -439,7 +458,9 @@ public final class SubmittalsPage extends BasePage {
 		selectDropdownOption(newSpecificationsList,spec, "Spec section dropdown value is selected");
 		doInputWithClear(newSubmittalDescription,"Test new submittal", "New submittal description is entered");
 		scrollIntoView(createSubmittalButton);
+		isElementVisible(createSubmittalButton);
 		doClick(createSubmittalButton,"Create submittal button is clicked");
+		page.waitForTimeout(2000);
 		isElementVisible(notificationMessage);
 		return submittalTitle;		
 	}
@@ -521,6 +542,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(submittalImportLogButton, "Submittal import log is clicked");
 		uploadFileDirect(attachmentAddButton, FrameworkConstants.getSubmittalImportCSVPath());
 		doClick(submittalImport, "Submittal import log is uploaded");
+		page.waitForTimeout(2000);
 		isElementVisible(submittalImportedText);
 		doClick(durationXbutton, "Submittal import modal is closed");
 		String submittalTitle = getText(submittalTitleColumn);
@@ -533,7 +555,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void deleteSubmittal(String submittalName) throws InterruptedException {
-		doClick(submittalCheckbox, "Submittal checkbox is clicked");
+		doClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
 		doClick(submittalDelete, "Submittal Delete button is clicked");
 		isElementVisible(modalTitle);
 		doClick(yesModalButton, "Submittal Delete button is clicked");
@@ -591,5 +613,17 @@ public final class SubmittalsPage extends BasePage {
 	    }
 	}
 
+	public void bulkEditSubmittalLinkWithMaterial() throws InterruptedException {
+		isElementVisible(submittalLinkingHeader);
+		doClick(addAssociatedMaterial, "Add associated Material is clicked");
+		isElementVisible(searchMaterialID);
+		doInputWithClear(searchMaterialID, "M1", "Material ID is searched");
+		isElementVisible(materialIDCheckbox);
+		doClick(materialIDCheckbox, "Material ID is clicked");
+		isElementVisible(materialUnlink);
+		doClick(linkMaterialSave, "Link Material Save button is clicked");
+		isElementVisible(successLinkMessage);
+		doClick(submittalMenu, "Submittal menu is clicked");
+	}
 		
 }

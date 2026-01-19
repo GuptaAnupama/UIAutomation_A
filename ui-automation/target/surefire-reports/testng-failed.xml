@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite data-provider-thread-count="1" name="Failed suite [Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.ciq.ui.automation.listeners.ListenersClass"/>
+    <listener class-name="com.ciq.ui.automation.listeners.MethodInterceptor"/>
+    <listener class-name="com.ciq.ui.automation.listeners.AnnotationTransformer"/>
+  </listeners>
+  <test thread-count="5" name="Test(failed)" verbose="0">
+    <classes>
+      <class name="com.ciq.ui.automation.testcases.SubmittalsPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifySubmittalImport" invocation-numbers="0"/>
+          <include name="tearDown"/>
+          <include name="verifySubmittalAttachments" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- com.ciq.ui.automation.testcases.SubmittalsPageTest -->
+      <class name="com.ciq.ui.automation.testcases.MaterialsPageTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifyInlineEditMaterialTitle" invocation-numbers="0"/>
+          <include name="verifyMaterialImport" invocation-numbers="0"/>
+          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
+          <include name="tearDown"/>
+          <include name="verifyInlineEditMaterialFloat" invocation-numbers="0"/>
+          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- com.ciq.ui.automation.testcases.MaterialsPageTest -->
+    </classes>
+  </test> <!-- Test(failed) -->
+</suite> <!-- Failed suite [Suite] -->

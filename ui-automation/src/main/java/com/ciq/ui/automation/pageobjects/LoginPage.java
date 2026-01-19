@@ -1,5 +1,7 @@
 package com.ciq.ui.automation.pageobjects;
 
+import com.ciq.ui.automation.pageobjects.BasePage;
+import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.utils.DecodeUtils;
 import com.microsoft.playwright.Page;
@@ -59,7 +61,7 @@ public final class LoginPage extends BasePage {
     
     public LoginPage clickSubmitBtn() {
     	doClick(buttonSubmit, "Submit Button");
-    	 return this;
+    	return this;
     }
     
     public boolean checkEmailPresence() {

@@ -1,0 +1,567 @@
+-------------------------------------------------------------------------------
+Test set: TestSuite
+-------------------------------------------------------------------------------
+Tests run: 80, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 1613 s <<< FAILURE! -- in TestSuite
+com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalAttachments[{Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 19.52 s <<< FAILURE!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='Error: strict mode violation: locator("//span[@aria-label='delete']") resolved to 3 elements:
+    1) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").first()
+    2) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(1)
+    3) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(2)
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//span[@aria-label='delete']") resolved to 3 elements:
+    1) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").first()
+    2) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(1)
+    3) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//span[@aria-label='delete']") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.doClick(BasePage.java:38)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:515)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:521)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: locator("//span[@aria-label='delete']") resolved to 3 elements:
+    1) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").first()
+    2) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(1)
+    3) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(2)
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//span[@aria-label='delete']") resolved to 3 elements:
+    1) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").first()
+    2) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(1)
+    3) <span role="img" aria-label="delete" class="anticon anticon-delete hover:text-red-500">…</span> aka getByTestId("index-button-document-section-delete").nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//span[@aria-label='delete']") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+
+com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalImport[{Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 18.24 s <<< FAILURE!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div") resolved to 2 elements:
+    1) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S1"))
+    2) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S2"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div") resolved to 2 elements:
+    1) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S1"))
+    2) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S2"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:526)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalImport(SubmittalsPageTest.java:534)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div") resolved to 2 elements:
+    1) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S1"))
+    2) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S2"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div") resolved to 2 elements:
+    1) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S1"))
+    2) <div data-testid="title" class="truncated-text-container truncate max-w-full w-full ">S2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("S2"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+
+com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle[{Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 16.65 s <<< FAILURE!
+com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle(MaterialsPageTest.java:393)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+
+com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat[{Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 21.60 s <<< FAILURE!
+com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat(MaterialsPageTest.java:412)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+
+com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialEarlyStart[{Project Name=UIAutomation_Project01, TestName=verifyMaterialEarlyStart, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 16.14 s <<< FAILURE!
+com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialEarlyStart(MaterialsPageTest.java:429)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 5000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+
+com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsPurchaseOrder[{Project Name=UIAutomation_Project01, TestName=verifyMaterialDetailsPurchaseOrder, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 22.40 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "TestName_3739"
+ but was: "TestName_9027"
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsPurchaseOrder(MaterialsPageTest.java:467)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialImport[{Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}](1) -- Time elapsed: 18.14 s <<< FAILURE!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") resolved to 2 elements:
+    1) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M1"))
+    2) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M2"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") resolved to 2 elements:
+    1) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M1"))
+    2) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M2"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:467)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:478)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") resolved to 2 elements:
+    1) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M1"))
+    2) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M2"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") resolved to 2 elements:
+    1) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M1</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M1"))
+    2) <div data-testid="name" class="truncated-text-container truncate max-w-full w-full ">M2</div> aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("M2"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("//a[@class='gridIdLink grow truncate text-left']//div[@class='truncated-text-container truncate max-w-full w-full ']") to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+

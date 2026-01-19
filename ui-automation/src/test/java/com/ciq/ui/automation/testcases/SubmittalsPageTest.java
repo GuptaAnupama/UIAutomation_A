@@ -561,4 +561,20 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
+
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 31, groups = { "BulkEdit" })
+	public void verifySubmittalBulkEditLinkWithMaterial(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		//new SubmittalsPage().viewSelect();
+		//new SubmittalsPage().selectSubmittalGridColumn("Linked Materials");
+		new SubmittalsPage().selectCheckboxes("Pending SC Assignment");
+		new SubmittalsPage().clickSBulkEditLinks();
+		new SubmittalsPage().bulkEditSubmittalLinkWithMaterial();
+		
+		
+	}
 }

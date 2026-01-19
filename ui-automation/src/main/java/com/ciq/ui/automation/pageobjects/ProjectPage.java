@@ -2,6 +2,8 @@ package com.ciq.ui.automation.pageobjects;
 
 import java.util.List;
 
+import com.ciq.ui.automation.pageobjects.LoginPage;
+import com.ciq.ui.automation.pageobjects.ProjectPage;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
@@ -9,12 +11,12 @@ import com.microsoft.playwright.Page;
 
 public final class ProjectPage extends BasePage  {
 	
-	    private final Page page;
+	 private final Page page;
 	    private final String nameOfProject = randomValues();
 	    private final String randomEmail = generateEmail();
 	    private final String randomLastName = randomName(4);
 
-// ============================================= PAGE LOCATORS =========================================== //
+//============================================= PAGE LOCATORS =========================================== //
 
 	    private final String userIcon = "//span[@class='ant-avatar ant-avatar-circle flex items-center justify-center']";
 	    private final String logout = "//div[contains(text(),'Logout')]";
@@ -33,7 +35,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String projectNumber = "#number";
 	    private final String managementMode = "text=Submittal Management Mode";
 	    private final String createProjectButton = "//button[@type='submit']";
-	    private final String listOfProjects = "//div[@col-id='name']//a//div";
+	    private final String listOfProjects = "//a[@data-testid='index-link-project-submittal-list']//div[@class='truncated-text-container truncate max-w-full w-full ']";
 	    private final String deleteProjectIcon = "//span[@aria-label='delete']";
 	    private final String deleteProjectButton = "//span[normalize-space()='Delete']";
 	    private final String projectDeleteMessage = "//div[@class='ant-message-custom-content ant-message-success']";
@@ -85,13 +87,13 @@ public final class ProjectPage extends BasePage  {
 	    private final String userEmailLog = "//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='email']";
 	    
 	   
-// ============================================= CONSTRUCTOR =========================================== //
+//============================================= CONSTRUCTOR =========================================== //
 
 	    public ProjectPage() {
 	    	this.page = PlaywrightManager.getPage(); // thread-local
 	    }
 
-// ============================================= PAGE METHODS =========================================== //
+//============================================= PAGE METHODS =========================================== //
 
 	    public boolean checkUserMenuPresence() {
 	        return isElementVisible(usersMenu);
@@ -272,6 +274,7 @@ public final class ProjectPage extends BasePage  {
 	    	page.waitForTimeout(1000);
 	    	isElementVisible(searchCompanies);
 	    	doInputWithClear(searchCompanies, companyName, "Search Company");
+	    	page.waitForTimeout(1000);
 	    	isElementVisible(companyLogName);
 	    	page.waitForTimeout(1000);
 	    	return getText(companyLogName);	    	

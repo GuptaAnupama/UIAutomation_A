@@ -1,0 +1,1377 @@
+<html>
+<head>
+<title>TestNG:  Test</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Test</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>73/7/0</td>
+</tr><tr>
+<td>Started on:</td><td>Mon Jan 19 13:25:57 IST 2026</td>
+</tr>
+<tr><td>Total time:</td><td>1611 seconds (1611582 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalImport()'><b>verifySubmittalImport</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify Submittal import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifySubmittalImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:526)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalImport(SubmittalsPageTest.java:534)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace496751834", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace496751834'><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.importSubmittal(SubmittalsPage.java:526)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalImport(SubmittalsPageTest.java:534)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S1&quot;))
+    2) &lt;div data-testid=&quot;title&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;S2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;S2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>18</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalAttachments()'><b>verifySubmittalAttachments</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify Submittal attachment<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalAttachments, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.doClick(BasePage.java:38)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:515)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:521)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace13063602", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace13063602'><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.doClick(BasePage.java:38)
+	at com.ciq.ui.automation.pageobjects.SubmittalsPage.submittalHistory(SubmittalsPage.java:515)
+	at com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalAttachments(SubmittalsPageTest.java:521)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) resolved to 3 elements:
+    1) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).first()
+    2) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(1)
+    3) &lt;span role=&quot;img&quot; aria-label=&quot;delete&quot; class=&quot;anticon anticon-delete hover:text-red-500&quot;&gt;…&lt;/span&gt; aka getByTestId(&quot;index-button-document-section-delete&quot;).nth(2)
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//span[@aria-label=&apos;delete&apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>19</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle()'><b>verifyInlineEditMaterialTitle</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material title<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle(MaterialsPageTest.java:393)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1185575212", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1185575212'><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialTitle(MaterialsPageTest.java:393)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>16</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat()'><b>verifyInlineEditMaterialFloat</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify inline edit of Material Float<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditMaterialFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat(MaterialsPageTest.java:412)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace836749045", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace836749045'><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyInlineEditMaterialFloat(MaterialsPageTest.java:412)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>21</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsPurchaseOrder()'><b>verifyMaterialDetailsPurchaseOrder</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the update of Material Purchase order field from materials details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialDetailsPurchaseOrder, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>org.opentest4j.AssertionFailedError: 
+expected: &quot;TestName_3739&quot;
+ but was: &quot;TestName_9027&quot;
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsPurchaseOrder(MaterialsPageTest.java:467)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace935552520", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace935552520'><pre>org.opentest4j.AssertionFailedError: 
+expected: &quot;TestName_3739&quot;
+ but was: &quot;TestName_9027&quot;
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsPurchaseOrder(MaterialsPageTest.java:467)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+</pre></div></td>
+<td>22</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialEarlyStart()'><b>verifyMaterialEarlyStart</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify Material early start functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialEarlyStart, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialEarlyStart(MaterialsPageTest.java:429)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace178917238", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace178917238'><pre>com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.searchMaterial(MaterialsPage.java:410)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialEarlyStart(MaterialsPageTest.java:429)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message=&apos;Timeout 5000ms exceeded.
+  name=&apos;TimeoutError
+  stack=&apos;TimeoutError: Timeout 5000ms exceeded.
+    at ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:75:26)
+    at Frame.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:629:23)
+    at FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:103)
+    at FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>16</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialImport()'><b>verifyMaterialImport</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify Material import functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyMaterialImport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td><div><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:467)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:478)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+... Removed 29 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace856047451", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace856047451'><pre>com.microsoft.playwright.PlaywrightException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+	at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+	at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+	at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+	at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+	at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+	at com.ciq.ui.automation.pageobjects.BasePage.getText(BasePage.java:288)
+	at com.ciq.ui.automation.pageobjects.MaterialsPage.importMaterial(MaterialsPage.java:467)
+	at com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialImport(MaterialsPageTest.java:478)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message=&apos;Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+  name=&apos;Error
+  stack=&apos;Error: Error: strict mode violation: locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) resolved to 2 elements:
+    1) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M1&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M1&quot;))
+    2) &lt;div data-testid=&quot;name&quot; class=&quot;truncated-text-container truncate max-w-full w-full &quot;&gt;M2&lt;/div&gt; aka getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName(&quot;M2&quot;))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\javascript.js:229:12)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:646:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:935:24)
+    at async C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\frames.js:631:14
+    at async ProgressController.run (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\frameDispatcher.js:106:85)
+    at async LongStandingScope._race (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\Ragini\AppData\Local\Temp\playwright-java-16721172079468666724\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator(&quot;//a[@class=&apos;gridIdLink grow truncate text-left&apos;]//div[@class=&apos;truncated-text-container truncate max-w-full w-full &apos;]&quot;) to be visible
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+	at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+	... 41 more
+</pre></div></td>
+<td>18</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+</table><p>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyProjectSearchPresence()'><b>verifyProjectSearchPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Search on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectSearchPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>5</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditForFloatDuration()'><b>verifyMaterialBulkEditForFloatDuration</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Material Float Duration for materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditForFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>28</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditDetailsLanding()'><b>verifyMaterialBulkEditDetailsLanding</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the landing on Bulk edit details page on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>15</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalStateFilter()'><b>verifySubmittalStateFilter</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify filter of Submittal state column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalStateFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>25</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalCreateView()'><b>verifySubmittalCreateView</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify saving view on submittals log page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalCreateView, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>18</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyLoginButtonVisibility()'><b>verifyLoginButtonVisibility</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify the presence of Login button<br>Parameters: {Project Name=NA, TestName=verifyLoginButtonVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditFloatDuration()'><b>verifySubmittalBulkEditFloatDuration</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Float Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditFloatDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>30</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditPrepDuration()'><b>verifySubmittalBulkEditPrepDuration</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal Prep Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>31</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditSpecifications()'><b>verifyMaterialBulkEditSpecifications</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials specification<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>30</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyLoginPageTitle()'><b>verifyLoginPageTitle</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify login page title<br>Parameters: {Project Name=NA, TestName=verifyLoginPageTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyNewProjectWithIntegrationMode()'><b>verifyNewProjectWithIntegrationMode</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify new project creation functionality with Integration Mode<br>Parameters: {Project Name=NA, TestName=verifyNewProjectWithIntegrationMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Integration Mode, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>22</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialCreateView()'><b>verifyMaterialCreateView</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify saving view on Material log page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialCreateView, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>17</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditType()'><b>verifySubmittalBulkEditType</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal type for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditType, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>25</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyBulkEditDurationForCompletedSubmittal()'><b>verifyBulkEditDurationForCompletedSubmittal</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify bulk Duration update is unavailable for Completed submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyBulkEditDurationForCompletedSubmittal, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>17</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditDurationsPresence()'><b>verifySubmittalBulkEditDurationsPresence</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit duration button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>12</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.loginTestWithInvalidUsername()'><b>loginTestWithInvalidUsername</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify Login with invalid username<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidUsername, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>2</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.DashboardPageTest.verifyDReportsLinkPresence()'><b>verifyDReportsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.DashboardPageTest<br>Test method: To verify the presence of Reports link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDReportsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>9</td>
+<td>com.ciq.ui.automation.testcases.DashboardPageTest@30c15d8b</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditAssignee()'><b>verifyMaterialBulkEditAssignee</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Assignee<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditAssignee, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>22</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyUsersLinkPresence()'><b>verifyUsersLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Users link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyUsersLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>6</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyInlineEditSubmittalFloat()'><b>verifyInlineEditSubmittalFloat</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify inline edit of Submittal Float<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditSubmittalFloat, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>24</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditForPrepDuration()'><b>verifyMaterialBulkEditForPrepDuration</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Material Prep Duration for materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditForPrepDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>28</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyCompaniesLinkPresence()'><b>verifyCompaniesLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Companies link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyCompaniesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>5</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.DashboardPageTest.verifyDSettingsLinkPresence()'><b>verifyDSettingsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.DashboardPageTest<br>Test method: To verify the presence of Settings link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>9</td>
+<td>com.ciq.ui.automation.testcases.DashboardPageTest@30c15d8b</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialExport()'><b>verifyMaterialExport</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify Material export functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialExport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.DashboardPageTest.verifyDSubmittalsLinkPresence()'><b>verifyDSubmittalsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.DashboardPageTest<br>Test method: To verify the presence of Submittals link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSubmittalsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>11</td>
+<td>com.ciq.ui.automation.testcases.DashboardPageTest@30c15d8b</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyForgotPasswordVisibilty()'><b>verifyForgotPasswordVisibilty</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify the presence of Forgot password link<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordVisibilty, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.DashboardPageTest.verifyDSchedulesLinkPresence()'><b>verifyDSchedulesLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.DashboardPageTest<br>Test method: To verify the presence of Schedules link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDSchedulesLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>9</td>
+<td>com.ciq.ui.automation.testcases.DashboardPageTest@30c15d8b</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditDurationsLanding()'><b>verifyMaterialBulkEditDurationsLanding</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the landing on Bulk edit Duration page on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditGCDuration()'><b>verifySubmittalBulkEditGCDuration</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal GC Review Duration for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditGCDuration, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>30</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalDetailsGIspecSection()'><b>verifySubmittalDetailsGIspecSection</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the update of Submittal spec section from submittal details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalDetailsGIspecSection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>24</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditSubmitter()'><b>verifySubmittalBulkEditSubmitter</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submitter for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditSubmitter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>27</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalIDSort()'><b>verifySubmittalIDSort</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal ID column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalIDSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditDurationForCompletedMaterial()'><b>verifyMaterialBulkEditDurationForCompletedMaterial</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify bulk Duration update is unavailable for Completed materials<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditDurationForCompletedMaterial, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>15</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.DashboardPageTest.verifyDMaterialsLinkPresence()'><b>verifyDMaterialsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.DashboardPageTest<br>Test method: To verify the presence of Materials link on Dashboard page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyDMaterialsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>10</td>
+<td>com.ciq.ui.automation.testcases.DashboardPageTest@30c15d8b</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditResponsibleContractor()'><b>verifyMaterialBulkEditResponsibleContractor</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Responsible contractor<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>23</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyInlineEditSubmittalTitle()'><b>verifyInlineEditSubmittalTitle</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify inline edit of Submittal title<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyInlineEditSubmittalTitle, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>19</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialIDSort()'><b>verifyMaterialIDSort</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material ID column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialIDSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyForgotPasswordErrorMsg()'><b>verifyForgotPasswordErrorMsg</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with invalid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordErrorMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>4</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditDetailsPresence()'><b>verifyMaterialBulkEditDetailsPresence</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit details button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>12</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyAddProjectBtnPresence()'><b>verifyAddProjectBtnPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Add Project button<br>Parameters: {Project Name=NA, TestName=verifyAddProjectBtnPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>5</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditDetailsPresence()'><b>verifySubmittalBulkEditDetailsPresence</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit details button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditDetailsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>12</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifySettingsLinkPresence()'><b>verifySettingsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Settings link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifySettingsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>6</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyProjectsLinkPresence()'><b>verifyProjectsLinkPresence</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify the presence of Projects link on Projectlist page<br>Parameters: {Project Name=NA, TestName=verifyProjectsLinkPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>6</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditQuantity()'><b>verifyMaterialBulkEditQuantity</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Quantity and Unit<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditQuantity, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>28</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyNewMaterialCreation()'><b>verifyNewMaterialCreation</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify new Material creation functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyNewMaterialCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>31</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditSpecifications()'><b>verifySubmittalBulkEditSpecifications</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Submittal specification for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditSpecifications, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>35</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialStatusFilter()'><b>verifyMaterialStatusFilter</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify filter of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialStatusFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>18</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialDetailsGIspecSection()'><b>verifyMaterialDetailsGIspecSection</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the update of Material spec section from materials details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialDetailsGIspecSection, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>24</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditDurationsLanding()'><b>verifySubmittalBulkEditDurationsLanding</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the landing on Bulk edit Duration page on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditDurationsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>13</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditDetailsLanding()'><b>verifySubmittalBulkEditDetailsLanding</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the landing on Bulk edit details page on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditDetailsLanding, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>13</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditDesignReviewer()'><b>verifySubmittalBulkEditDesignReviewer</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Design reviewer for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditDesignReviewer, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>27</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyPasswordFieldVisibility()'><b>verifyPasswordFieldVisibility</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify the presence of password field<br>Parameters: {Project Name=NA, TestName=verifyPasswordFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialStatusSort()'><b>verifyMaterialStatusSort</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialStatusSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyForgotPasswordSuccessMsg()'><b>verifyForgotPasswordSuccessMsg</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify functionality of Forgot password with valid email<br>Parameters: {Project Name=NA, TestName=verifyForgotPasswordSuccessMsg, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>4</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalnextDeadlineSort()'><b>verifySubmittalnextDeadlineSort</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal Next deadline column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalnextDeadlineSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>27</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditPresence()'><b>verifyMaterialBulkEditPresence</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>13</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditDurationsPresence()'><b>verifyMaterialBulkEditDurationsPresence</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the presence of Bulk edit duration button on Materials page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditDurationsPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>12</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyMaterialBulkEditResponsibleContractor()'><b>verifyMaterialBulkEditResponsibleContractor</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of Materials Responsible contractor<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditResponsibleContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>28</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.loginTestWithInvalidPassword()'><b>loginTestWithInvalidPassword</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify Login with invalid password<br>Parameters: {Project Name=NA, TestName=loginTestWithInvalidPassword, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>3</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyBulkEditForCompletedSubmittals()'><b>verifyBulkEditForCompletedSubmittals</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify bulk update is unavailable for Completed submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyBulkEditForCompletedSubmittals, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>14</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.verifyEmailFieldVisibility()'><b>verifyEmailFieldVisibility</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify the presence of email field<br>Parameters: {Project Name=NA, TestName=verifyEmailFieldVisibility, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>0</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalExport()'><b>verifySubmittalExport</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify Submittal export functionality<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalExport, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>24</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialnextDeadlineSort()'><b>verifyMaterialnextDeadlineSort</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify sorting of Material Next deadline column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialnextDeadlineSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>23</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditGC()'><b>verifyMaterialBulkEditGC</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials GC<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditGC, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>26</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalStatusFilter()'><b>verifySubmittalStatusFilter</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify filter of Submittal status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalStatusFilter, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>17</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditGeneralContractor()'><b>verifySubmittalBulkEditGeneralContractor</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the bulk update of GC reviewer for submittals<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditGeneralContractor, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>27</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.LoginPageTest.loginTestWithValidCredentials()'><b>loginTestWithValidCredentials</b><br>Test class: com.ciq.ui.automation.testcases.LoginPageTest<br>Test method: To verify Login with valid credentials<br>Parameters: {Project Name=NA, TestName=loginTestWithValidCredentials, Execute=yes, Username=ragini@constructivIQ.com, Subscription=NA, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>11</td>
+<td>com.ciq.ui.automation.testcases.LoginPageTest@42a48628</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalStatusSort()'><b>verifySubmittalStatusSort</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify sorting of Submittal status column<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalStatusSort, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>15</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalDetailsGInumber()'><b>verifySubmittalDetailsGInumber</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the update of Submittal number from submittal details General info section<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalDetailsGInumber, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>30</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.ProjectPageTest.verifyNewProjectWithWorkflowMode()'><b>verifyNewProjectWithWorkflowMode</b><br>Test class: com.ciq.ui.automation.testcases.ProjectPageTest<br>Test method: To verify new project creation functionality with Workflow Mode<br>Parameters: {Project Name=NA, TestName=verifyNewProjectWithWorkflowMode, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=Workflow Mode, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>24</td>
+<td>com.ciq.ui.automation.testcases.ProjectPageTest@5e0e82ae</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifySubmittalBulkEditPresence()'><b>verifySubmittalBulkEditPresence</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify the presence of Bulk edit button on submittals page<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifySubmittalBulkEditPresence, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>13</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.SubmittalsPageTest.verifyNewSubmittalCreation()'><b>verifyNewSubmittalCreation</b><br>Test class: com.ciq.ui.automation.testcases.SubmittalsPageTest<br>Test method: To verify new Submittal creation functionality<br>Parameters: {Project Name=UIAutomation_Project02, TestName=verifyNewSubmittalCreation, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>27</td>
+<td>com.ciq.ui.automation.testcases.SubmittalsPageTest@51399530</td></tr>
+<tr>
+<td title='com.ciq.ui.automation.testcases.MaterialsPageTest.verifyMaterialBulkEditMaterialTemplate()'><b>verifyMaterialBulkEditMaterialTemplate</b><br>Test class: com.ciq.ui.automation.testcases.MaterialsPageTest<br>Test method: To verify the bulk update of Materials Template<br>Parameters: {Project Name=UIAutomation_Project01, TestName=verifyMaterialBulkEditMaterialTemplate, Execute=yes, Username=ragini@constructivIQ.com, Subscription=AAutomation, SubmittalMode=NA, Browser=chrome, Password=UWFAMTIzNDU2Nzg5}</td>
+<td></td>
+<td>39</td>
+<td>com.ciq.ui.automation.testcases.MaterialsPageTest@6b2ea799</td></tr>
+</table><p>
+</body>
+</html>
