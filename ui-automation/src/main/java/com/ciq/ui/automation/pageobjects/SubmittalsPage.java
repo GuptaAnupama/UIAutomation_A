@@ -1,0 +1,629 @@
+package com.ciq.ui.automation.pageobjects;
+
+import java.awt.AWTException;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import com.ciq.ui.automation.constants.FrameworkConstants;
+import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
+import com.ciq.ui.automation.utils.CSVUtils;
+import com.microsoft.playwright.Download;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitForSelectorState;
+
+public final class SubmittalsPage extends BasePage {
+	
+
+//============================================= PAGE LOCATORS ===========================================// 
+	
+String submittalTitle = randomValues(); 
+	
+	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
+	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
+  //private final String allSubmittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']";
+	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
+	private final String bulkEditButton = "//button[@title='Actions']";
+	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";
+	private final String bulkEditDurationButton = "//li[@data-testid='bulk-edit-durations-button']//span[contains(text(),'Durations')]";
+	private final String bulkEditLinks = "//span[contains(text(),'Links')]";
+	private final String bulkEditDetailsTitle = "//div[@class='ant-modal-title']";
+	private final String durationEditButton = "//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']";
+	private final String durationSaveButton = "//button[contains(@class,'ant-btn-sm px-4')]//span[contains(text(),'Save')]";
+	private final String durationXbutton = "//span[@class='anticon anticon-close ant-modal-close-icon']";
+	private final String submittalStatus = "//div[@col-id='status']//div[@class='leading-normal']";
+	private final String submittalState = "//div[@col-id='state']//span[@class='ag-cell-value']";
+	private final String newSubmittalButton = "//button[@data-testid='new-submittal-button']//span";
+	private final String newSubmittalTitle = "//input[@placeholder='Enter Submittal title']";
+	private final String newSubmittalDescription = "//textarea[@placeholder='Fill the Description']";
+	private final String createSubmittalButton = "//button[@type='submit' or @data-testid='button-create-submittal']";
+	private final String nextDeadlineDates = "//div[@col-id='next_planned_deadline']//span[@class='ag-cell-value']//child::div//div";
+	private final String editSubmittalTitle = "//span[@class='anticon anticon-edit cell-edit-icon px-2']";
+	private final String updateMessage = "//div[@class='ant-message-custom-content ant-message-success']//span[2]";
+	private final String inlineEditSubmittalTitle = "//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]";
+	private final String editSubmittalFloat = "//div[@col-id='planned_float']//span[@class='anticon anticon-edit cell-edit-icon']";
+	private final String inlineEditSubmittalFloat = "//div[@col-id='planned_float']//div[contains(@class,'ag-number-field-input-wrapper')]//input[contains(@type,'number')]";
+
+	private final String submittalId = "//a[@class='gridIdLink']";
+	private final String submittalTitleColumn = "//a[@class='gridIdLink grow truncate text-left']//div[@data-testid='title' or @class='truncated-text-container truncate max-w-full w-full ']";
+	private final String submittalSpecification = "//div[@col-id='custom_spec_section']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='custom_spec_section']";
+	private final String submittalType = "//div[@col-id='type']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='type']";
+	private final String submittalResponsibleContractor = "//div[@col-id='responsible_contractor']//div[@class='truncated-text-container truncate max-w-full w-full ']";
+	private final String submittalSubmitter = "//div[@col-id='submitter']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='submitter']";
+	private final String submittalGC = "//div[@col-id='gc_reviewer']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='gc_reviewer']";
+	private final String submittalDesignReviewer = "//div[@col-id='design_reviewer']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='design_reviewer']";
+	private final String submittalPrep = "//div[@col-id='offset_duration_1']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='offset_duration_1']";
+	private final String submittalGCDuration = "//div[@col-id='offset_duration_2']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='offset_duration_2']";
+	private final String submittalPlannedFloatDuration = "//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='planned_float']";
+
+	private final String bulkEditSpecification = "//label[@title='Spec Section']//following::div[1]//span[@class='ant-select-selection-item']";
+	private final String newSpecificationsList = "//span[@class='ant-select-item-option-state']//preceding::div[1][contains(@class,'ant-select-item-option-content')]";
+	private final String applyButton = "//span[contains(text(),'Apply')]";
+	private final String notificationMessage = "//span[contains(@class,'notification-title')]";
+	private final String completeSubmittalText = "//div[contains(text(),'Closed submittals will not be updated.')]";
+	private final String completeSubmittalDurationText = "//div[contains(text(),'Durations for completed milestones will not be updated')]";
+
+	private final String submittalPrepEdit = "//span[@aria-label='SC Submittal Prep']//following-sibling::div//span[@aria-label='edit']";
+	private final String submittalPrepBox = "//span[@aria-label='SC Submittal Prep']//following::input[@id='name'][1]";
+	private final String submittalPrepCheck = "//span[@aria-label='SC Submittal Prep']//following::span[@aria-label='check'][1]";
+	private final String submittalGCReviewEdit = "//span[@aria-label='GC Review']//following-sibling::div//span[@aria-label='edit']";
+	private final String submittalGCReviewBox = "//span[@aria-label='GC Review']//following::input[@id='name'][1]";
+	private final String submittalGCReviewCheck = "//span[@aria-label='GC Review']//following::span[@aria-label='check'][1]";
+	private final String submittalPlannedFloatEdit = "//span[@aria-label='Submittal Planned Float']//following-sibling::div//span[@aria-label='edit']";
+	private final String submittalPlannedFloatBox = "//span[@aria-label='Submittal Planned Float']//following::input[@id='name'][1]";
+	private final String submittalPlannedFloatCheck = "//span[@aria-label='Submittal Planned Float']//following::span[@aria-label='check'][1]";
+
+	private final String columnsSideButton = "//div[@class='ag-side-button-icon-wrapper']";
+	private final String searchColumnCheckboxes = "//input[@placeholder='Search...']";
+	private final String columnCheckboxes = "//div[@class='ag-virtual-list-item ag-column-select-virtual-list-item']//input[@class='ag-input-field-input ag-checkbox-input']";
+	private final String statusColumnLabel = "//span[@class='ag-header-cell-text'][contains(text(),'Status')]";
+	private final String statusFilterIcon = "//div[@col-id='status']//span[@class='ag-icon ag-icon-menu']";
+	private final String statusFilterAll = "//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'(Select')]";
+	private final String statusFilterClosedDistributed = "//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Closed')]";
+	private final String statusFilterImg = "//span[@aria-label='filter']//span";
+	private final String filterButton = "//button[contains(@class,'custom-filter-bar')]//span[contains(text(),'Filter')]";
+	private final String filterClearButton = "//button[contains(@class,'ant-btn ant-btn-default') or @data-testid='index-button-clear-all']/span[contains(text(),'Clear')]";
+	private final String stateColumnLabel = "//span[@class='ag-header-cell-text'][contains(text(),'State')]";
+	private final String stateFilterIcon = "//div[@col-id='state']//span[@class='ag-icon ag-icon-menu']";
+	private final String stateFilterOpen = "//div[contains(@class,'ag-input-field-label ag-label ag-checkbox-label')][contains(text(),'Open')]";
+
+	private final String viewButton = "//span[contains(text(),'Views')]";
+	private final String saveView = "//button[contains(@data-testid,'index-button' )and @class='ant-btn ant-btn-primary']/span[contains(text(),'Save')]";
+	private final String viewName = "//input[@placeholder='Enter name' and @data-testid='index-view-name-input']";
+	private final String viewSelect = "//div[contains(@class,'w-full flex items-center')][1]//div[contains(@class,'truncated-text-container truncate max-w-full w-full text-sm')]";
+	private final String viewSuccessMessage = "//span[contains(text(),'Successfully added')]";
+	private final String viewDelete = "//div[contains(@class,'w-full flex items-center')][2]//span[@aria-label='delete' and @data-testid='button-delete']";
+	private final String viewDeleteOk = "//span[contains(text(),'Delete')]";
+	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
+	
+	private final String submittalTitleHeader = "//span[@class='ag-header-cell-text'][contains(text(),'Submittal Title')]";
+	private final String submittalIdHeader = "//span[@class='ag-header-cell-text'][contains(text(),'ID')]";
+	private final String gIsubmittalNumber = "//label[@title='Submittal Number']/following::div[1]//input[@type='text' or @data-testid='sgi-input-number']";
+	private final String gIsubmittalNumberLabel = "//label[@title='Submittal Number']";
+	private final String submittalMenu = "//div[@class='flex items-center space-x-2']/div[contains(text(),'Submittals')]";
+	private final String gIspecSection = "//div[contains(text(),'Spec Section')]/following::div[1]//span[@class='ant-select-selection-item']";
+	private final String workflowHistoryLabel = "//div[@class='ant-card-head-title'][contains(text(),'Workflow History')]";
+	private final String attachmentsTab = "//div[@class='ant-segmented-item-label'][contains(text(),'Attachments')]";
+	private final String submittalDetailsTab = "//div[@class='ant-segmented-item-label'][contains(text(),'Details')]";
+	private final String attachmentAddButton = "//input[@type='file']";
+	private final String attachmentDeleteButton = "//span[@aria-label='delete']";
+	private final String newVersionButton = "//span[contains(text(),'+ New version')]";
+	
+	private final String userName = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='font-semibold'][1]";
+	private final String userId = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='text-neutral-600 text-xs']";
+	private final String attachmentTitle = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='font-semibold'][2]";
+	private final String submittalImportLogButton = "//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Import Log')]";
+	private final String submittalExportButton = "//button[@data-testid='export-button']/span[contains(text(),'Export')]";
+	private final String submittalImport = "//button[@class='ant-btn ant-btn-primary']/span[contains(text(),'Import CSV')]";
+	private final String submittalImportedText = "//thead[@class='ant-table-thead']//th[contains(text(),'Import status')]";
+	private final String submittalDelete = "//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']/span[contains(text(),'Delete')]";
+	private final String modalTitle = "//span[@class='ant-modal-confirm-title'][contains(text(),'delete the selected submittal(s)?')]";
+	private final String yesModalButton = "//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'Yes')]";
+	private final String submittalDeleteSuccessfully = "//span[contains(text(),'Deleted successfully')]";
+
+	private final String specSectionDropdown = "//label[@title='Spec Section']/following::div[contains(@class,'ant-select')][1]";
+	private final String specSectionSelectedValue = "//div[@data-testid='select-spec-section']//following-sibling::span[@class='ant-select-selection-item']";
+	private final String specSectionOptions = "//div[contains(@class,'ant-select-item-option')]//div[@class='ant-select-item-option-content']";
+	private final String typeDropdown = "//label[.='Type']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
+	private final String typeSelectedValue = "//label[.='Type']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']";
+	private final String rcDropdown = "//label[.='Responsible Contractor']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
+	private final String rcSelectedValue = "//label[.='Responsible Contractor']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']";
+	private final String submitterDropdown = "//label[.='Submitter']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
+	private final String submitterSelectedValue = "//label[.='Submitter']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']/div[1]";
+	private final String submitterOptions = "//div[contains(@class,'ant-select-item-option')]//div[@class='ant-select-item-option-content']/div[1]";
+	private final String gcDropdown = "//label[.='GC Reviewer']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
+	private final String gcSelectedValue = "//label[.='GC Reviewer']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']/div[1]";
+	private final String designReviewerDropdown = "//label[.='Design Reviewer']/ancestor::div[@class='ant-form-item']//div[contains(@class,'ant-select-selector')]";
+	private final String designReviewerSelectedValue = "//label[.='Design Reviewer']/ancestor::div[@class='ant-form-item']//span[@class='ant-select-selection-item']/div[1]";
+	
+	private final String submittalLinkingHeader = "//div[@data-testid='headertitleui-title-text']";
+	private final String addAssociatedMaterial = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button";
+	private final String searchMaterialID = "//input[@data-testid='materiallisting-search-material-name-id' or @placeholder='Search Material Name or ID']";
+	private final String materialIDCheckbox = "//input[@data-testid='materiallisting-checkbox-item']";
+	private final String materialUnlink = "//div[@data-testid='featurerowmaterialcard-actions']//child::div[@data-testid='featurerowmaterialcard-unlink-button']";
+	private final String linkMaterialSave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button[@data-testid='linkedfeatureitems-button-save']";
+	private final String successLinkMessage = "//span[contains(text(),'Successfully Updated!')]";
+	
+	
+	
+	
+	
+// ============================================= CONSTRUCTOR =========================================== //
+	   
+    public SubmittalsPage() {
+    	super();
+    }
+
+	
+//============================================= COMMON METHODS ====================================================================================// 
+	
+	private Map<String, String> validateColumn(String columnLocator) {
+        return doRetrieveValues(submittalStatus,submittalCheckbox,submittalId,columnLocator,"Pending SC Assignment");
+    }
+	
+	public void selectCheckboxes(String condition) {
+	    doSelectCheckboxeswithConditions(submittalStatus,submittalCheckbox,condition);
+	}
+
+
+//============================================= PAGE METHODS ======================================================================================// 
+	
+	public boolean checkSubmittalSearchBoxPresence() throws InterruptedException {
+		return isElementVisible(submittalSearch);
+	}
+	
+	public void clickPendingSubmittalCheckbox() {
+		 selectCheckboxes("Pending SC Assignment");
+	}
+	
+	public void clickCompletedSubmittalsCheckbox() {
+		 selectCheckboxes("Closed & Distributed");
+	}
+		
+	public boolean sBulkEditButtonPresence() {
+		return isElementVisible(bulkEditButton);	
+	}
+	
+	public boolean sBulkEditDetailsButtonPresence() throws InterruptedException {
+		doClick(bulkEditButton, "Click Edit button");
+		return isElementVisible(bulkEditDetailsButton);	
+	}
+	
+	public boolean sBulkEditDurationsButtonPresence() throws InterruptedException {
+		doClick(bulkEditButton, "Click Edit button");	
+		return isElementVisible(bulkEditDurationButton);	
+	}
+	
+	public String clickSBulkEditDetails() throws InterruptedException {
+		doClick(bulkEditButton, "Edit button is clicked");
+		doClick(bulkEditDetailsButton, "Bulk Edit Details button is clicked");
+		isElementVisible(bulkEditDetailsTitle);
+		return getText(bulkEditDetailsTitle);
+	}
+	
+	public String clickSBulkEditDurations() throws InterruptedException {
+		doClick(bulkEditButton, "Edit button is clicked");
+		doClick(bulkEditDurationButton, "Bulk Edit Duration button is clicked");
+		isElementVisible(bulkEditDetailsTitle);
+		return getText(bulkEditDetailsTitle);
+	}
+	
+	public void clickSBulkEditLinks() throws InterruptedException {
+		doClick(bulkEditButton, "Edit button is clicked");
+		doClick(bulkEditLinks, "Bulk Edit Links is clicked");
+		isElementVisible(submittalLinkingHeader);
+	}
+	
+	public Map<String, String> validateSpecifications() {
+        return validateColumn(submittalSpecification);
+    }
+
+    public Map<String, String> validateSubmittalType() {
+        return validateColumn(submittalType);
+    }
+
+    public Map<String, String> validateSubmittalRC() {
+        return validateColumn(submittalResponsibleContractor);
+    }
+
+    public Map<String, String> validateSubmitter() {
+        return validateColumn(submittalSubmitter);
+    }
+
+    public Map<String, String> validateSubmittalGC() {
+        return validateColumn(submittalGC);
+    }
+
+    public Map<String, String> validateSubmittalDesignReviewer() {
+        return validateColumn(submittalDesignReviewer);
+    }
+
+    public Map<String, String> validateSubmittalPrepDuration() {
+        return validateColumn(submittalPrep);
+    }
+
+    public Map<String, String> validateSubmittalGCDuration() {
+        return validateColumn(submittalGCDuration);
+    }
+
+    public Map<String, String> validateSubmittalFloatDuration() {
+        return validateColumn(submittalPlannedFloatDuration);
+    }
+    
+    public String bulkEditSpecSection() {
+        String selectedSpecification = selectFirstDifferentOption(specSectionDropdown, specSectionSelectedValue, specSectionOptions);
+        doClick(applyButton, "Apply button is clicked");
+	    return selectedSpecification;
+    }
+
+    public String bulkEditSubmittalType() {
+        String selectedType = selectFirstDifferentOption(typeDropdown, typeSelectedValue, specSectionOptions);
+        doClick(applyButton, "Apply button is clicked");
+	    return selectedType;
+    }
+	
+	public String bulkEditSubmittalResponsibleContractor() throws InterruptedException {
+	    String selectedRC = selectFirstDifferentOption(rcDropdown, rcSelectedValue,specSectionOptions);
+
+	    doClick(submitterDropdown, "Apply button is clicked");
+	    Locator submitter = page.locator(submitterOptions);
+	    submitter.first().click();
+	    
+	    doClick(applyButton, "Apply button is clicked");
+	    page.waitForLoadState(LoadState.NETWORKIDLE);
+	    return selectedRC;
+	}
+
+	public String bulkEditSubmittalSubmitter() throws InterruptedException {
+		String selectedSubmitter = selectFirstDifferentOption(submitterDropdown, submitterSelectedValue, submitterOptions);
+		doClick(applyButton, "Apply button is clicked");
+	    return selectedSubmitter;
+	}
+	
+	public String bulkEditSubmittalGC() throws InterruptedException {
+		String selectedGC = selectFirstDifferentOption(gcDropdown, gcSelectedValue, submitterOptions);
+		doClick(applyButton, "Apply button is clicked");
+	    return selectedGC;
+	}
+	
+	public String bulkEditSubmittalDesignReviewer() throws InterruptedException {
+		String selectedDR = selectFirstDifferentOption(designReviewerDropdown, designReviewerSelectedValue, submitterOptions);
+		doClick(applyButton, "Apply button is clicked");
+	    return selectedDR;
+	}
+
+	public String bulkEditSubmittalPrepDuration() throws InterruptedException {
+		doClick(durationEditButton, "Bulk Edit Duration is clicked");
+		doClick(submittalPrepEdit, "Edit button is clicked");
+		String value = setRandomValue1To20Different(submittalPrepBox);
+		doClick(submittalPrepCheck, "Check button is clicked");
+		doClick(durationSaveButton, "Save Button is clicked");
+		doClick(durationXbutton, "X Button is clicked");
+		return value;
+	}
+	
+	public String bulkEditSubmittalGCDuration() throws InterruptedException {
+		doClick(durationEditButton, "Bulk Edit Duration is clicked");
+		doClick(submittalGCReviewEdit, "Edit button is clicked");
+		String value = setRandomValue1To20Different(submittalGCReviewBox);
+		doClick(submittalGCReviewCheck, "Check button is clicked");
+		doClick(durationSaveButton, "Save Button is clicked");
+		doClick(durationXbutton, "X Button is clicked");
+		return value;
+	}
+	
+	public String bulkEditSubmittalFloatDuration() throws InterruptedException {
+		doClick(durationEditButton, "Bulk Edit Duration Button is clicked");
+		scrollIntoView(submittalPlannedFloatEdit);
+		doClick(submittalPlannedFloatEdit, "Edit Button is clicked");
+		String value = setRandomValue1To20Different(submittalPlannedFloatBox);
+		doClick(submittalPlannedFloatCheck, "Check Button is clicked");
+		doClick(durationSaveButton, "Save Button is clicked");
+		doClick(durationXbutton, "X Button is clicked");
+		return value;
+	}
+		
+	public void selectSubmittalGridColumn(String columnName) throws InterruptedException {
+	    page.waitForTimeout(500);
+	    doClick(columnsSideButton, "Column section is clicked");
+
+	    page.locator(searchColumnCheckboxes).waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
+	    doInputWithClear(searchColumnCheckboxes, columnName, "Column name searched");
+
+	    Locator allCheckboxes = page.locator(columnCheckboxes);
+	    allCheckboxes.first().waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
+	   
+	    int total = allCheckboxes.count();
+	    for (int i = 0; i < total; i++) {
+	        Locator chk = allCheckboxes.nth(i);
+	        if (chk.isVisible()) {
+	            chk.waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
+	            page.waitForCondition(() -> chk.isEnabled());
+	            if (!chk.isChecked()) {
+	                chk.click(new Locator.ClickOptions().setTimeout(5000));
+	            }
+	            break;
+	        }
+	    }
+	    doClick(columnsSideButton, "Column section is clicked");
+	}
+	
+	public void filterForStatusClosed() throws InterruptedException {
+		isElementVisible(statusColumnLabel);
+		hoverElement(statusColumnLabel, "Hover on column header");
+		isElementVisible(statusFilterIcon);
+		doClick(statusFilterIcon, "Status filter is clicked");
+		doClick(statusFilterAll, "All Status is clicked");
+		doClick(statusFilterClosedDistributed, "Closed Status is clicked");	
+		doClick(statusFilterImg, "Status filter is clicked");
+	}
+	
+	public void filterForStatusOpen() throws InterruptedException {
+		isElementVisible(statusColumnLabel);
+		hoverElement(statusColumnLabel, "Hover on column header");
+		isElementVisible(statusFilterIcon);
+		doClick(statusFilterIcon, "Status filter icon is clicked");
+		doClick(statusFilterClosedDistributed, "Status filter closed is clicked");
+		doClick(statusFilterImg, "Status filter image is clicked");
+	}
+	
+	public void filterForStateOpen() throws InterruptedException {
+		isElementVisible(stateColumnLabel);
+		hoverElement(stateColumnLabel, "Hover on column header");
+		isElementVisible(stateFilterIcon);
+		doClick(stateFilterIcon, "State filter icon is clicked");
+		doClick(statusFilterAll, "State filter All is clicked");
+		doClick(stateFilterOpen, "State filter Open is clicked");
+		doClick(statusFilterImg, "State filter image is clicked");
+	}
+	
+	public List<String> filteredStatusElementsList() {
+	    return getTextList(submittalStatus);
+	}
+	
+	public List<String> filteredStateElementsList() {
+	    return getTextList(submittalState);
+	}
+
+	public void clearFilter() throws InterruptedException {
+		doClick(filterButton, "Filter button is clicked");
+		isElementVisible(filterClearButton);
+		doClick(filterClearButton, "Filter is cleared");
+		page.waitForTimeout(500);
+	}
+	
+	public String completedSubmittalsText() {
+		return getText(completeSubmittalText);		
+	}
+	
+	public String completedSubmittalsDurationText() {
+		return getText(completeSubmittalDurationText);		
+	}
+	
+	public String viewCreate() throws InterruptedException {
+		isElementVisible(viewButton);
+		doClick(viewButton, "View button is clicked");
+		doClick(saveView, "Save view button is clicked");
+		doInputWithClear(viewName,"myView","View name is entered");
+		doClick(saveView, "View name is saved");
+		isElementVisible(viewSuccessMessage);	
+		return getText(viewSuccessMessage);
+	}
+	
+	public void viewSelect() throws InterruptedException {
+		isElementVisible(viewButton);
+		doClick(viewButton, "View button is clicked");
+		page.waitForTimeout(1000);
+		doClick(viewSelect, "View is clicked");
+		page.waitForTimeout(1000);
+	}
+	
+	public String viewDelete() throws InterruptedException {
+		doClick(viewDelete, "View delete button is clicked");
+		doClick(viewDeleteOk, "View delete Ok button is clicked");
+		isElementVisible(viewRemoveMessage);
+		return getText(viewRemoveMessage);
+	}
+	
+	public void clickSubmittalTitleColumn() throws InterruptedException {
+		doClick(submittalTitleHeader, "Submittal title header is clicked");
+		page.waitForTimeout(1000);
+	}
+	
+	public List<Integer> columnIDSort() {	
+		List<Integer> ID= validateSort(submittalIdHeader, submittalId, Integer::parseInt);
+		return ID;
+	}
+	
+	public List<String> columnStatusSort() {	
+		List<String> status = validateSort(statusColumnLabel, submittalStatus, String::toString);
+		return status;
+	}
+	
+	public List<LocalDate> nextDeadlineSort() {	
+		List<LocalDate> date = validateSort(statusColumnLabel, nextDeadlineDates, d -> LocalDate.parse(d, DateTimeFormatter.ofPattern("MM-dd-yyyy")));
+		return date;
+	}
+	
+	public String newSubmittalCreation(String spec) throws InterruptedException {
+		doClick(newSubmittalButton, "New Submittal button is clicked");
+		doInputWithClear(newSubmittalTitle,submittalTitle,"Name is entered");
+		doClick(bulkEditSpecification,"Spec section is clicked");	
+		selectDropdownOption(newSpecificationsList,spec, "Spec section dropdown value is selected");
+		doInputWithClear(newSubmittalDescription,"Test new submittal", "New submittal description is entered");
+		scrollIntoView(createSubmittalButton);
+		isElementVisible(createSubmittalButton);
+		doClick(createSubmittalButton,"Create submittal button is clicked");
+		page.waitForTimeout(2000);
+		isElementVisible(notificationMessage);
+		return submittalTitle;		
+	}
+	
+	public String searchSubmittal(String submittal) throws InterruptedException {
+		doInputWithClear(submittalSearch,submittal,"Text to search is entered");
+		page.waitForTimeout(500);
+		String submittalName = getText(submittalTitleColumn);
+		return submittalName;		
+	}
+	
+	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
+		hoverElement(submittalTitleColumn, "Mouse hover on Title column");
+		doClick(editSubmittalTitle, "Inline edit of Submittal name is clicked");
+		doClear(inlineEditSubmittalTitle,"Float field is cleared");
+		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
+		pressEnterKey(inlineEditSubmittalTitle);
+		page.waitForTimeout(1000);
+		String successMessage = getText(updateMessage);
+		return successMessage;		
+	}
+	
+	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
+		hoverElement(submittalPlannedFloatDuration, "Mouse hover");
+		doClick(editSubmittalFloat, "Inline edit of Submittal Float is clicked");
+		doClear(inlineEditSubmittalFloat,"Float field is cleared");
+		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
+		pressEnterKey(inlineEditSubmittalFloat);
+		page.waitForTimeout(1000);
+		isElementVisible(updateMessage);
+		String successMessage = getText(updateMessage);
+		return successMessage;		
+	}
+	
+	public String submittalNumber(String number) throws InterruptedException {
+		doClick(submittalTitleColumn, "Submittal title is clicked");
+		doClear(gIsubmittalNumber, "Submittal number is cleared");
+		doInputWithClear(gIsubmittalNumber, number, "Submittal number is entered");
+		doClick(gIsubmittalNumberLabel, "Submittal title is clicked");
+		isElementVisible(updateMessage);
+		String successMessage = getText(updateMessage);
+		return successMessage;		
+	}
+	
+	public void clickSubmittalMenu() throws InterruptedException {
+		doClick(submittalMenu, "Submittal menu is clicked");
+	}
+	
+	public String submittalSpecSection() throws InterruptedException {
+		doClick(submittalTitleColumn, "Submittal title is clicked");
+		scrollIntoView(gIsubmittalNumberLabel);
+		selectFirstDifferentOption(gIspecSection, specSectionSelectedValue, specSectionOptions);
+		isElementVisible(updateMessage);
+		String successMessage = getText(updateMessage);
+		return successMessage;
+	}
+	
+	public String submittalHistory() throws InterruptedException, AWTException, IOException {
+		isElementVisible(submittalTitleColumn);
+		doClick(submittalTitleColumn, "Submittal title is clicked");
+		doClick(attachmentsTab, "Attachments tab is clicked");
+		uploadFileDirect(attachmentAddButton, FrameworkConstants.getAttachmentPath());
+		isElementVisible(newVersionButton);
+		doClick(submittalDetailsTab, "Submittal details tab is clicked");
+		scrollIntoView(workflowHistoryLabel);
+		page.waitForTimeout(2000);
+		isElementVisible(userName);
+		String name = getText(userName);
+		String emailId = getText(userId);
+		String docName = getText(attachmentTitle);
+		String history = name + " ("+ emailId + ") " + "has added" + " " + docName;
+		doClick(attachmentsTab, "Attachments tab is clicked");
+		doClick(attachmentDeleteButton, "Attachments is Deleted");
+		isElementVisible(updateMessage);
+		return history;		
+	}
+	
+	public String importSubmittal() throws InterruptedException, AWTException, IOException {
+		doClick(submittalImportLogButton, "Submittal import log is clicked");
+		uploadFileDirect(attachmentAddButton, FrameworkConstants.getSubmittalImportCSVPath());
+		doClick(submittalImport, "Submittal import log is uploaded");
+		page.waitForTimeout(2000);
+		isElementVisible(submittalImportedText);
+		doClick(durationXbutton, "Submittal import modal is closed");
+		String submittalTitle = getText(submittalTitleColumn);
+		return submittalTitle;				
+	}
+		
+	public String readSubmittalImportCSV() {
+		String submittalName = CSVUtils.readDataFromCSV(FrameworkConstants.getSubmittalImportCSVPath(), "Submittal Title");
+		return submittalName;
+	}
+	
+	public void deleteSubmittal(String submittalName) throws InterruptedException {
+		doClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
+		doClick(submittalDelete, "Submittal Delete button is clicked");
+		isElementVisible(modalTitle);
+		doClick(yesModalButton, "Submittal Delete button is clicked");
+		isElementVisible(submittalDeleteSuccessfully);		
+	}
+	
+	public List<String> exportSubmittal() {
+	    isElementVisible(submittalSearch);
+	    List<String> textList = getTextList(submittalTitleColumn);
+	    doClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
+
+	    // Wait for the download event
+	    Download download = page.waitForDownload(() -> {doClick(submittalExportButton, "Submittal Export button is clicked");});
+
+	    // Save the file to the download folder
+	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();
+	    download.saveAs(Paths.get(downloadedFilePath));
+	    return textList;
+	}
+	
+	public void waitForCSVDownload() throws InterruptedException {
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
+	    int retry = 20; // ~20 seconds wait
+	    while (retry-- > 0) {
+	        File[] files = folder.listFiles((d, name) -> name.endsWith(".csv"));
+	        if (files != null && files.length > 0) {
+	            Thread.sleep(1000); // buffer to ensure write completed
+	            return;
+	        }
+	        Thread.sleep(1000);
+	    }
+	    throw new InvalidExcelPathException("CSV file not found in download folder after waiting!");
+	}
+
+	public List<String> readSubmittalExportCSV() {
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
+
+	    //Filter to find the CSV file
+	    File[] files = folder.listFiles((dir, name) -> name.toLowerCase().equalsIgnoreCase("Submittal Log_UIAutomation_Project01.csv"));
+	    if (files == null || files.length == 0) {
+	        throw new InvalidExcelPathException("No CSV file found in download folder!");
+	    }
+
+	    File csvFile = files[0]; // first CSV found
+	    List<String> submittalNames = CSVUtils.csvColumnReader(1, csvFile.getAbsolutePath(), ",");
+	    return submittalNames.stream().map(s -> s.replace("\"", "")).sorted().collect(Collectors.toList());
+	}
+	
+	public void cleanDownloadFolder() {
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
+	    if (folder.exists()) {
+	        for (File file : folder.listFiles()) {
+	            file.delete();
+	        }
+	    }
+	}
+
+	public void bulkEditSubmittalLinkWithMaterial() throws InterruptedException {
+		isElementVisible(submittalLinkingHeader);
+		doClick(addAssociatedMaterial, "Add associated Material is clicked");
+		isElementVisible(searchMaterialID);
+		doInputWithClear(searchMaterialID, "M1", "Material ID is searched");
+		isElementVisible(materialIDCheckbox);
+		doClick(materialIDCheckbox, "Material ID is clicked");
+		isElementVisible(materialUnlink);
+		doClick(linkMaterialSave, "Link Material Save button is clicked");
+		isElementVisible(successLinkMessage);
+		doClick(submittalMenu, "Submittal menu is clicked");
+	}
+		
+}

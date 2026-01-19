@@ -1,0 +1,82 @@
+package com.ciq.api.automation.hooks;
+
+import com.microsoft.playwright.*;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.qameta.allure.Allure;
+
+import java.util.Map;
+
+public class Hooks1 {
+
+    public static Playwright playwright;
+    public static APIRequestContext request;
+
+    @Before
+    public void setup() {
+        Allure.step("Initialize Playwright & APIRequestContext");
+
+        // ✅ Create Playwright ONCE per scenario
+        if (playwright == null) {
+            playwright = Playwright.create();
+        }
+
+        createRequestContextWithLoginToken(null);
+
+        Allure.addAttachment(
+                "API Base URL",
+                "text/plain",
+                "https://public-qa-api.constructiviq.com"
+        );
+    }
+
+    public static synchronized void createRequestContextWithLoginToken(String token) {
+
+        // ✅ Dispose ONLY request context
+        if (request != null) {
+            try {
+                request.dispose();
+            } catch (PlaywrightException ignored) {
+                // Prevent "connection closed" crashes
+            }
+        }
+
+        request = playwright.request().newContext(
+                new APIRequest.NewContextOptions()
+                        .setBaseURL("https://public-qa-api.constructiviq.com")
+                        .setExtraHTTPHeaders(
+                                token == null || token.isEmpty()
+                                        ? Map.of("Content-Type", "application/json")
+                                        : Map.of(
+                                            "Content-Type", "application/json",
+                                            "Authorization", "Bearer " + token
+                                        )
+                        )
+        );
+
+        Allure.step(
+                token == null
+                        ? "APIRequestContext created WITHOUT token"
+                        : "APIRequestContext created WITH Authorization token"
+        );
+    }
+
+    @After
+    public void tearDown() {
+        Allure.step("Closing APIRequestContext & Playwright");
+
+        if (request != null) {
+            try {
+                request.dispose();
+            } catch (PlaywrightException ignored) {}
+            request = null;
+        }
+
+        if (playwright != null) {
+            try {
+                playwright.close();
+            } catch (PlaywrightException ignored) {}
+            playwright = null;
+        }
+    }
+}

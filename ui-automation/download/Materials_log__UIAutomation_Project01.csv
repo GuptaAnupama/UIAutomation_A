@@ -1,0 +1,8 @@
+﻿"ID","Material Title","Material Description","Status","Spec Section","Purchase Order","Responsible Contractor","Assignee"
+"1","TestMaterial","","Material Released","1001 - 101 - CONCRETE","","AAutomation","Ragini thirty"
+"2","M2","","Not Started","1001 - 101 - CONCRETE","","AAutomation","Ragini thirty"
+"3","M3","","Not Started","1001 - 101 - CONCRETE","","AAutomation","Ragini thirty"
+"4","M4","","Material Released","101 - STRUCTURAL STEEL","TestName_3739","Rohan Constructions","Ragini two"
+"5","M5","","Material Delivered","103 - INSULATION","","Rohan Constructions","Ragini two"
+"6","M6","","Material Delivered","103 - INSULATION","","Rohan Constructions","Ragini two"
+"7","M7","","Material Delivered","103 - INSULATION","","Rohan Constructions","Ragini two"
