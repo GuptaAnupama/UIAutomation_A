@@ -13,6 +13,7 @@ import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
 import com.ciq.ui.automation.pageobjects.SchedulePage;
+import com.ciq.ui.automation.pageobjects.SubmittalsPage;
 
 public final class SchedulePageTest extends BaseTest {
 
@@ -46,4 +47,47 @@ public final class SchedulePageTest extends BaseTest {
 		new SchedulePage().deleteSchedule(scheduleNameA);
 	}
 
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 3, groups = { "Functional" })
+	public void verifySubmittalToMaterialLinkingWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSchedulesMenu();
+		SchedulePage sp = new SchedulePage();
+		sp.submittalToMaterialAndActivityWithStartDateLinking("S1","M1","2999");
+		new SubmittalsPage().selectSubmittalGridColumn("Linked Materials");
+		
+		String linkedmaterial = sp.searchLinkedMaterial("S1");
+		Assertions.assertThat(linkedmaterial).containsIgnoringCase("M1");
+		
+		
+		
+		
+	}
+	
 }
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

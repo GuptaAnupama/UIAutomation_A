@@ -560,7 +560,6 @@ public final class SubmittalsPageTest extends BaseTest {
 		sp.cleanDownloadFolder();		
 	}
 	
-	
 
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 31, groups = { "BulkEdit" })
@@ -569,12 +568,47 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		//new SubmittalsPage().viewSelect();
-		//new SubmittalsPage().selectSubmittalGridColumn("Linked Materials");
-		new SubmittalsPage().selectCheckboxes("Pending SC Assignment");
+		new SubmittalsPage().viewSelect();
+		new SubmittalsPage().selectSubmittalGridColumn("Linked Materials");
+		Map<String,String> map1 = new SubmittalsPage().validateLinkedMaterial();
 		new SubmittalsPage().clickSBulkEditLinks();
-		new SubmittalsPage().bulkEditSubmittalLinkWithMaterial();
+		String linkedMaterial = new SubmittalsPage().bulkEditSubmittalLinkWithMaterial("M2");
+		Map<String,String> map2 = new SubmittalsPage().validateLinkedMaterial();
+
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).contains(linkedMaterial));
+		}
 		
+		new SubmittalsPage().clickSBulkEditLinks();
+		new SubmittalsPage().bulkEditSubmittalUnlinkMaterial();
+		Map<String,String> map3 = new SubmittalsPage().validateLinkedMaterial();
+		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 32, groups = { "BulkEdit" })
+	public void verifySubmittalBulkEditLinkWithActivity(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
 		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().viewSelect();
+		new SubmittalsPage().selectSubmittalGridColumn("Linked Activities");
+		Map<String,String> map1 = new SubmittalsPage().validateLinkedActivities();
+		new SubmittalsPage().clickSBulkEditLinks();
+		String linkedActivity = new SubmittalsPage().bulkEditSubmittalLinkWithActivity("2999");
+		Map<String,String> map2 = new SubmittalsPage().validateLinkedActivities();
+
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).contains(linkedActivity));
+		}
+		
+		new SubmittalsPage().clickSBulkEditLinks();
+		new SubmittalsPage().bulkEditSubmittalUnlinkActivities();
+		Map<String,String> map3 = new SubmittalsPage().validateLinkedActivities();
+		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
 	}
 }

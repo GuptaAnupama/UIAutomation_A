@@ -16,6 +16,7 @@ import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.reports.ExtentLogger;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
@@ -149,6 +150,11 @@ public class BasePage {
     
 /** ------------------------------------- CHECKBOX / RADIO ------------------------------------- **/
     
+    private String getCellTextOrEmpty(Locator locator, int index) {
+        String value = locator.nth(index).textContent();
+        return value == null ? "" : value.trim();
+    }   
+    
     protected Map<String, String> doRetrieveValues(String statusLocator,String checkboxLocator,String idLocator,String columnLocator,String expectedStatus) {
     	page.waitForTimeout(2000);
         Locator status = page.locator(statusLocator);
@@ -165,7 +171,8 @@ public class BasePage {
         			if (currentStatus.equalsIgnoreCase(expectedStatus) && selected < 3) {
         				checkboxes.nth(i).click();
         				String idValue = ids.nth(i).textContent().trim();
-        				String colValue = column.nth(i).textContent().trim();
+        				//String colValue = column.nth(i).textContent().trim();
+        				String colValue = getCellTextOrEmpty(column, i);
         				result.put(idValue, colValue);
         				selected++;
         			}
@@ -299,6 +306,20 @@ public class BasePage {
        	        Locator element = page().locator(locator);
     	        element.waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
     	        return element.isVisible();
+    }
+    
+    protected boolean waitForElementVisible(String locator, int timeoutMs) {
+        try {
+            page().waitForSelector(
+                locator,
+                new Page.WaitForSelectorOptions()
+                    .setState(WaitForSelectorState.VISIBLE)
+                    .setTimeout(timeoutMs)
+            );
+            return true;
+        } catch (PlaywrightException e) {
+            return false;
+        }
     }
 
     protected List<Locator> filterElements(String locator, String text) {

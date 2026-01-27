@@ -23,7 +23,7 @@ public final class SettingsPageTest extends BaseTest {
 		new DashboardPage().clickOnSettingsMenu();
 		
 		SettingsPage sp = new SettingsPage();
-		String invitedUserName = sp.InviteUserToProject("Subcontractor Inc", "SC Project Admin/Manager/Engineer");
+		String invitedUserName = sp.inviteUserToProject("Subcontractor Inc", "SC Project Admin/Manager/Engineer");
 		String addedUserName = sp.searchUser(invitedUserName);
 		
 		Assertions.assertThat(invitedUserName).isEqualTo(addedUserName);	
@@ -39,7 +39,7 @@ public final class SettingsPageTest extends BaseTest {
 		new DashboardPage().clickOnSettingsMenu();
 		
 		SettingsPage sp = new SettingsPage();
-		String invitedUserName = sp.InviteUserToProject("UC Davis", "Architect");
+		String invitedUserName = sp.inviteUserToProject("UC Davis", "Architect");
 		String addedUserName = sp.searchUser(invitedUserName);
 		
 		Assertions.assertThat(invitedUserName).isEqualTo(addedUserName);	
@@ -81,4 +81,168 @@ public final class SettingsPageTest extends BaseTest {
 		Assertions.assertThat(projectCompanyCreated).isEqualTo(projectCompanySearched);	
 	}
 	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 5, groups = { "UITest" })
+	public void verifySubmittalDefaultDurationChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeSubmittalDefaultDuration("10");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Default Settings are updated successfully.");
+		
+		sp.changeSubmittalDefaultDuration("5");		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 6, groups = { "UITest" })
+	public void verifySubmittalMilestoneActionUpdate(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeSubmittalMilestoneAction("Test message");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Default Settings are updated successfully.");
+		
+		sp.changeSubmittalMilestoneAction("Follow up with the SC to provide all necessary information and comply with specs.");		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 7, groups = { "UITest" })
+	public void verifySubmittalFieldRename(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.renameSubmittalFields("Test message");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Default Settings are updated successfully.");
+		
+		sp.renameSubmittalFields("ID");		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 8, groups = { "UITest" })
+	public void verifySubmittalRiskThresholdChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeSubmittalRiskThreshold("1");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Risk Threshold updated successfully");
+		
+		sp.changeSubmittalRiskThreshold("0");		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 9, groups = { "UITest" })
+	public void verifySubmittalNumberingChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeSubmittalnumbering("true");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Default Settings are updated successfully.");
+		sp.changeSubmittalnumbering("false");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 10, groups = { "UITest" })
+	public void verifyMaterialDefaultTemplateChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		sp.changeDefaultMaterialTemplate();
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 11, groups = { "UITest" })
+	public void verifyMaterialFieldRename(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.renameMaterialFields("Test message");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Default Settings are updated successfully.");
+		
+		sp.renameMaterialFields("ID");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 12, groups = { "UITest" })
+	public void verifyMaterialRiskThresholdChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeMaterialRiskThreshold("1");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Risk Threshold updated successfully");
+		
+		sp.changeMaterialRiskThreshold("0");		
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 13, groups = { "UITest" })
+	public void verifyMaterialMilestoneDurationChange(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		String sucessMessage = sp.changeMaterialMilestoneDuration("2");
+		
+		Assertions.assertThat(sucessMessage).containsIgnoringCase("Template updated successfully.");
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 14, groups = { "UITest" })
+	public void verifyMaterialOnsiteStorageDeleteAndAdd(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).selectSubscription(data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSettingsMenu();
+		
+		SettingsPage sp = new SettingsPage();
+		//String sucessMessage = sp.deleteOnsiteStorageMilestone();
+		
+		//Assertions.assertThat(sucessMessage).containsIgnoringCase("Template updated successfully.");
+		
+		boolean flag = sp.addOnsiteStorageMilestone();
+		Assertions.assertThat(flag).isEqualTo(true);
+		
+	}
 }

@@ -2,7 +2,6 @@ package com.ciq.ui.automation.pageobjects;
 
 import java.util.List;
 
-import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.microsoft.playwright.Locator;

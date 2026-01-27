@@ -28,6 +28,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String mBulkEditButton = "//button[@title='Actions']";
 	private final String mBulkEditDetailsButton = "//div[@title='Bulk Edit']//following::span[contains(text(),'Details')]";
 	private final String mBulkEditDurationButton = "//div[@title='Bulk Edit']//following::span[contains(text(),'Durations')]";
+	private final String mBulkEditLinksButton = "//div[@title='Bulk Edit']//following::span[contains(text(),'Links')]";
 	private final String mBulkEditDetailsTitle = "//div[@class='ant-modal-title']";
 	private final String materialStatus = "//div[@col-id='status']//child::span[@class='ag-cell-value']";
 	private final String materialCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']";
@@ -117,7 +118,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialsLink = "//div[@class='flex items-center ml-4'][contains(text(),'Materials')]";
 	private final String giPurchaseOrder = "//input[@placeholder='Enter Purchase Order'][@class='ant-input']";
 	private final String logPurchaseOrder = "//div[@col-id='purchase_order']//div[@class='truncated-text-container truncate max-w-full w-full ']";
-	private final String materialMenu = "//div[contains(text(),'Materials')]";
+	private final String materialMenu = "//div[@class='flex items-center space-x-2 ']//div[contains(text(),'Materials')]";
 	
 	private final String specSectionDropdown = "//label[@title='Spec Section']/following::div[contains(@class,'ant-select') or data-testid='select-spec-section'][1]";
 	private final String specSectionSelectedValue = "//div[@data-testid='spec-section-no-form-item']//following-sibling::span[@class='ant-select-selection-item']";
@@ -132,6 +133,24 @@ public final class MaterialsPage extends BasePage   {
 	private final String templateDropdown = "//label[@title='Material Template']/following::div[contains(@class,'ant-select')][1]";
 	private final String templateSelectedValue = "//div[@data-testid='workflow-template-dropdown']//following-sibling::span[@class='ant-select-selection-item']";
 
+	private final String materialLinkingHeader = "//div[@data-testid='headertitleui-title-text']";
+	private final String addAssociatedSubmittal = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][2]//button";
+	private final String searchSubmittalID = "//input[@data-testid='submittallisting-search-submittal-name-id' or @placeholder='Search Submittal Name or ID']";
+	private final String submittalIDCheckbox = "//input[@data-testid='submittallisting-checkbox-item-checkbox' and @type='checkbox']";
+	private final String submittalUnlink = "//div[@data-testid='linked-feature-items-content']//child::div[@data-testid='featurerowsubmittalcard-unlink-button']";
+	private final String linkSubmittalSave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][2]//button[@data-testid='linkedfeatureitems-button-save']";
+	private final String successLinkMessage = "//span[contains(text(),'Successfully Updated!')]";
+	private final String linkedSubmittal = "//div[@col-id='linked_submittals']//div[contains(@class,'flex items-stretch')]";
+	private final String unlinkAssociatedMaterial = "//div[@data-testid='featurerowmaterialcard-unlink-button' or contains(@class,'unlink-button')]";
+	private final String linkedActivity = "//div[@data-testid='linked_tasks']";
+	private final String addAssociatedActivity = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button";
+	private final String searchActivityID = "//input[@data-testid='activitylisting-search-activity-name-id' or @placeholder='Search Activity Name or ID']";
+	private final String activityIDCheckbox = "//div[@col-id='end_date']//input[@data-testid='activitylisting-checkbox-date' and @type='checkbox']";
+	private final String unlinkAssociatedActivity = "//div[contains(@class,'unlink-button grow-none')]//div";
+	private final String linkActivitySave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button[@data-testid='linkedfeatureitems-button-save']";
+	
+	
+	
 // ============================================= CONSTRUCTOR =========================================== //
 	   
     public MaterialsPage() {
@@ -188,6 +207,12 @@ public final class MaterialsPage extends BasePage   {
 		doClick(mBulkEditButton,  "Bulk Edit button is clicked");
 		doClick(mBulkEditDurationButton,  "Bulk Edit Durations button is clicked");	
 		return getText(mBulkEditDetailsTitle);
+	}
+	
+	public void clickMaterialBulkEditLinks() {
+		isElementVisible(mBulkEditButton);
+		doClick(mBulkEditButton,  "Actions button is clicked");
+		doClick(mBulkEditLinksButton,  "Bulk Edit Durations button is clicked");		
 	}
 	
 	public void clickNotStartedMaterialsCheckbox() throws InterruptedException {
@@ -542,7 +567,71 @@ public final class MaterialsPage extends BasePage   {
 		String text = getText(logPurchaseOrder);
 		return text;
 	}
+	
+	public Map<String, String> validateLinkedSubmittal() {
+	    return validateColumn(linkedSubmittal);
+	 }
+	 
+	public Map<String, String> validateLinkedActivity() {
+	    return validateColumn(linkedActivity);
+	 }
+	
+	public String bulkEditSubmittalLinkWithMaterial(String material) throws InterruptedException {
+		isElementVisible(materialLinkingHeader);
+		doClick(addAssociatedSubmittal, "Add associated Submittal is clicked");
+		isElementVisible(searchSubmittalID);
+		doInputWithClear(searchSubmittalID, material, "Submittal ID is searched");
+		isElementVisible(submittalIDCheckbox);
+		doClick(submittalIDCheckbox, "Submittal ID is clicked");
+		isElementVisible(submittalUnlink);
+		doClick(linkSubmittalSave, "Link Submittal Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(materialMenu, "Material menu is clicked");
+		page.waitForTimeout(3000);
+		return material;
+	}
+	
+	public void bulkEditSubmittalUnlinkMaterial() throws InterruptedException {
+		isElementVisible(materialLinkingHeader);
+		doClick(addAssociatedSubmittal, "Edit associated Submittal is clicked");
+		doClick(unlinkAssociatedMaterial, "Unlink associated Submittal is clicked");
+		isElementVisible(linkSubmittalSave);
+		doClick(linkSubmittalSave, "Link Submittal Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(materialMenu, "Material menu is clicked");
+		page.waitForTimeout(3000);
+	}
 
+	
+	public String bulkEditMaterialLinkWithActivity(String activity) throws InterruptedException {
+		isElementVisible(materialLinkingHeader);
+		isElementVisible(addAssociatedActivity);
+		doClick(addAssociatedActivity, "Add associated Activity button is clicked");
+		isElementVisible(searchActivityID);
+		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
+		doClick(activityIDCheckbox, "Activity ID is clicked");
+		isElementVisible(unlinkAssociatedActivity);
+		doClick(linkActivitySave, "Link Activity Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(materialMenu, "Material menu is clicked");
+		page.waitForTimeout(3000);
+		return activity;
+	}
+	
+	public void bulkEditMaterialUnlinkActivities() throws InterruptedException {
+		isElementVisible(materialLinkingHeader);
+		doClick(addAssociatedActivity, "Edit associated Activity is clicked");
+		doClick(unlinkAssociatedActivity, "Unlink associated Activity is clicked");
+		isElementVisible(linkActivitySave);
+		doClick(linkActivitySave, "Link Activity Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(materialMenu, "Material menu is clicked");
+		page.waitForTimeout(3000);
+	}
 	
 	
 /*	//************************************************************************

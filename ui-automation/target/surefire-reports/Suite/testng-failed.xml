@@ -8,25 +8,13 @@
   </listeners>
   <test thread-count="5" name="Test(failed)" verbose="0">
     <classes>
-      <class name="com.ciq.ui.automation.testcases.SubmittalsPageTest">
+      <class name="com.ciq.ui.automation.testcases.SchedulePageTest">
         <methods>
           <include name="setUp"/>
-          <include name="verifySubmittalImport" invocation-numbers="0"/>
           <include name="tearDown"/>
-          <include name="verifySubmittalAttachments" invocation-numbers="0"/>
+          <include name="verifySubmittalToMaterialLinkingWithActivityStartDate" invocation-numbers="0"/>
         </methods>
-      </class> <!-- com.ciq.ui.automation.testcases.SubmittalsPageTest -->
-      <class name="com.ciq.ui.automation.testcases.MaterialsPageTest">
-        <methods>
-          <include name="setUp"/>
-          <include name="verifyInlineEditMaterialTitle" invocation-numbers="0"/>
-          <include name="verifyMaterialImport" invocation-numbers="0"/>
-          <include name="verifyMaterialDetailsPurchaseOrder" invocation-numbers="0"/>
-          <include name="tearDown"/>
-          <include name="verifyInlineEditMaterialFloat" invocation-numbers="0"/>
-          <include name="verifyMaterialEarlyStart" invocation-numbers="0"/>
-        </methods>
-      </class> <!-- com.ciq.ui.automation.testcases.MaterialsPageTest -->
+      </class> <!-- com.ciq.ui.automation.testcases.SchedulePageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

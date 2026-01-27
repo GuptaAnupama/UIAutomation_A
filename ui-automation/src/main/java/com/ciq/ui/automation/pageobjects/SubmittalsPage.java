@@ -23,7 +23,7 @@ public final class SubmittalsPage extends BasePage {
 
 //============================================= PAGE LOCATORS ===========================================// 
 	
-String submittalTitle = randomValues(); 
+	String submittalTitle = randomValues(); 
 	
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
 	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
@@ -149,6 +149,15 @@ String submittalTitle = randomValues();
 	private final String materialUnlink = "//div[@data-testid='featurerowmaterialcard-actions']//child::div[@data-testid='featurerowmaterialcard-unlink-button']";
 	private final String linkMaterialSave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button[@data-testid='linkedfeatureitems-button-save']";
 	private final String successLinkMessage = "//span[contains(text(),'Successfully Updated!')]";
+	private final String linkedMaterial = "//div[@data-testid='linked_materials']";
+	private final String unlinkAssociatedMaterial = "//div[@data-testid='featurerowmaterialcard-unlink-button' or contains(@class,'unlink-button')]";
+	private final String linkedActivity = "//div[@data-testid='linked_tasks']";
+	private final String linkSubmittalToActivityCheckbox = "//input[@data-testid='activitytrackingchechbox-checkbox' and @type='checkbox']";
+	private final String addAssociatedActivity = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][2]//button";
+	private final String searchActivityID = "//input[@data-testid='activitylisting-search-activity-name-id' or @placeholder='Search Activity Name or ID']";
+	private final String activityIDCheckbox = "//div[@col-id='start_date']//input[@data-testid='activitylisting-checkbox-date' and @type='checkbox']";
+	private final String unlinkAssociatedActivity = "//div[contains(@class,'unlink-button grow-none')]//div";
+	private final String linkActivitySave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][2]//button[@data-testid='linkedfeatureitems-button-save']";
 	
 	
 	
@@ -613,17 +622,70 @@ String submittalTitle = randomValues();
 	    }
 	}
 
-	public void bulkEditSubmittalLinkWithMaterial() throws InterruptedException {
+	public Map<String, String> validateLinkedMaterial() {
+	        return validateColumn(linkedMaterial);
+	 }
+	 
+	public String bulkEditSubmittalLinkWithMaterial(String material) throws InterruptedException {
 		isElementVisible(submittalLinkingHeader);
 		doClick(addAssociatedMaterial, "Add associated Material is clicked");
 		isElementVisible(searchMaterialID);
-		doInputWithClear(searchMaterialID, "M1", "Material ID is searched");
+		doInputWithClear(searchMaterialID, material, "Material ID is searched");
 		isElementVisible(materialIDCheckbox);
 		doClick(materialIDCheckbox, "Material ID is clicked");
 		isElementVisible(materialUnlink);
 		doClick(linkMaterialSave, "Link Material Save button is clicked");
-		isElementVisible(successLinkMessage);
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
 		doClick(submittalMenu, "Submittal menu is clicked");
+		page.waitForTimeout(3000);
+		return material;
 	}
-		
+	
+	public void bulkEditSubmittalUnlinkMaterial() throws InterruptedException {
+		isElementVisible(submittalLinkingHeader);
+		doClick(addAssociatedMaterial, "Edit associated Material is clicked");
+		doClick(unlinkAssociatedMaterial, "Unlink associated Material is clicked");
+		isElementVisible(linkMaterialSave);
+		doClick(linkMaterialSave, "Link Material Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(submittalMenu, "Submittal menu is clicked");
+		page.waitForTimeout(3000);
+	}
+	
+	public Map<String, String> validateLinkedActivities() {
+        return validateColumn(linkedActivity);
+	}
+ 
+	public String bulkEditSubmittalLinkWithActivity(String activity) throws InterruptedException {
+		isElementVisible(submittalLinkingHeader);
+		isElementVisible(linkSubmittalToActivityCheckbox);
+		doClick(linkSubmittalToActivityCheckbox, "Associated Activity checkbox is clicked");
+		isElementVisible(addAssociatedActivity);
+		doClick(addAssociatedActivity, "Add associated Activity button is clicked");
+		isElementVisible(searchActivityID);
+		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
+		doClick(activityIDCheckbox, "Activity ID is clicked");
+		isElementVisible(unlinkAssociatedActivity);
+		doClick(linkActivitySave, "Link Activity Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(submittalMenu, "Submittal menu is clicked");
+		page.waitForTimeout(3000);
+		return activity;
+	}
+	
+	public void bulkEditSubmittalUnlinkActivities() throws InterruptedException {
+		isElementVisible(submittalLinkingHeader);
+		doClick(addAssociatedActivity, "Edit associated Activity is clicked");
+		doClick(unlinkAssociatedActivity, "Unlink associated Activity is clicked");
+		isElementVisible(linkActivitySave);
+		doClick(linkActivitySave, "Link Activity Save button is clicked");
+		waitForElementVisible(successLinkMessage,20000);
+		page.waitForTimeout(2000);
+		doClick(submittalMenu, "Submittal menu is clicked");
+		page.waitForTimeout(3000);
+	}
+	
 }

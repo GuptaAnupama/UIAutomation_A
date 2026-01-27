@@ -16,6 +16,7 @@ import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.pageobjects.MaterialsPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
+import com.ciq.ui.automation.pageobjects.SubmittalsPage;
 
 public final class MaterialsPageTest extends BaseTest {
 
@@ -498,6 +499,58 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		Assertions.assertThat(listA).isEqualTo(listB);
 		mp.cleanDownloadFolder();
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 28, groups = { "BulkEdit" })
+	public void verifyMaterialBulkEditLinkWithSubmittal(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
+		new MaterialsPage().selectMaterialGridColumn("Linked Submittals");
+		Map<String,String> map1 = new MaterialsPage().validateLinkedSubmittal();
+		new MaterialsPage().clickMaterialBulkEditLinks();
+		String linkedMaterial = new MaterialsPage().bulkEditSubmittalLinkWithMaterial("S1");
+		Map<String,String> map2 = new MaterialsPage().validateLinkedSubmittal();
+
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).contains(linkedMaterial));
+		}
+		
+		new MaterialsPage().clickMaterialBulkEditLinks();
+		new MaterialsPage().bulkEditSubmittalUnlinkMaterial();
+		Map<String,String> map3 = new MaterialsPage().validateLinkedSubmittal();
+		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
+	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@Test(priority = 29, groups = { "BulkEdit" })
+	public void verifyMaterialBulkEditLinkWithActivity(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		new MaterialsPage().viewSelect();
+		new MaterialsPage().selectMaterialGridColumn("Linked Activities");
+		Map<String,String> map1 = new MaterialsPage().validateLinkedActivity();
+		new MaterialsPage().clickMaterialBulkEditLinks();
+		String linkedMaterial = new MaterialsPage().bulkEditMaterialLinkWithActivity("2999");
+		Map<String,String> map2 = new MaterialsPage().validateLinkedActivity();
+
+		for(Map.Entry<String, String> entry:map1.entrySet()) {
+			String key = entry.getKey();
+			Assertions.assertThat(map2.containsKey(key) && map2.get(key).contains(linkedMaterial));
+		}
+		
+		new MaterialsPage().clickMaterialBulkEditLinks();
+		new MaterialsPage().bulkEditMaterialUnlinkActivities();
+		Map<String,String> map3 = new MaterialsPage().validateLinkedActivity();
+		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
 	}
 	
 }
