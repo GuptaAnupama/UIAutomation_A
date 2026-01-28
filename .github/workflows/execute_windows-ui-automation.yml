@@ -41,7 +41,7 @@ jobs:
         mvn -q clean test "-DsuiteXmlFile=testng.xml"|| Write-Host "Tests finished with failures."
       working-directory: ./ui-automation
       continue-on-error: true
-
+    
     - name: Extract test results from HTML report
       id: extract-results
       shell: pwsh
@@ -56,7 +56,11 @@ jobs:
           exit 0
         }
     
-        $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+        # Prefer the *_index.html if present; else any .html
+        $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $reportFile) {
+          $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+        }
     
         if (-not $reportFile) {
           Write-Host "No HTML report found in $ReportDir"
@@ -67,23 +71,30 @@ jobs:
         }
     
         Write-Host "Parsing report: $($reportFile.FullName)"
-    
         $content = Get-Content -Raw -LiteralPath $reportFile.FullName
     
-        # Find the <h3> number that follows the 'text-pass' paragraph
         $passed = 0
         $failed = 0
     
-        $passIdx = $content.IndexOf('text-pass')
-        if ($passIdx -ge 0) {
-          $afterPass = $content.Substring($passIdx)
-          if ($afterPass -match '<h3>\s*(\d+)\s*</h3>') { $passed = [int]$Matches[1] }
+        # Detect if the file uses escaped tags (&lt;h3&gt;) or real tags (<h3>)
+        $isEscaped = $content -like "*&lt;*"
+    
+        if ($isEscaped) {
+          # DOTALL with (?s); capture "pass|fail" label + the number between &lt;h3&gt;...&lt;/h3&gt;
+          $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
+        } else {
+          $regex = [regex]'(?s)text-(pass|fail)".*?<h3>\s*(\d+)\s*</h3>'
         }
     
-        $failIdx = $content.IndexOf('text-fail')
-        if ($failIdx -ge 0) {
-          $afterFail = $content.Substring($failIdx)
-          if ($afterFail -match '<h3>\s*(\d+)\s*</h3>') { $failed = [int]$Matches[1] }
+        $all = $regex.Matches($content)
+    
+        foreach ($m in $all) {
+          $label = $m.Groups[1].Value  # "pass" or "fail"
+          $num   = [int]$m.Groups[2].Value
+          switch ($label) {
+            'pass' { $passed = $num }
+            'fail' { $failed = $num }
+          }
         }
     
         Write-Host "Tests Passed: $passed"
@@ -245,6 +256,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
