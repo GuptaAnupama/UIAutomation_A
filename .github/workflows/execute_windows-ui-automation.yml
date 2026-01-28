@@ -35,11 +35,11 @@ jobs:
       shell: pwsh
       run: |
         # Clean up existing reports
-        Remove-Item -Path .\CIQ-Playwright\extent-output\*_index.html -ErrorAction SilentlyContinue
+        Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
 
         # Run the tests
         mvn -q clean test "-DsuiteXmlFile=testng.xml"|| Write-Host "Tests finished with failures."
-      working-directory: ./CIQ-Playwright
+      working-directory: ./ui-automation
       continue-on-error: true
 
     - name: Extract test results from HTML report
@@ -47,7 +47,7 @@ jobs:
       shell: pwsh
       continue-on-error: true
       run: |
-        $ReportDir = "./CIQ-Playwright/extent-output"
+        $ReportDir = "./ui-automation/extent-output"
         if (-not (Test-Path $ReportDir)) {
           Write-Host "Directory not found: $ReportDir"
           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -219,7 +219,7 @@ jobs:
       id: read-html
       shell: pwsh
       run: |
-        $reportFiles = Get-ChildItem -Path .\CIQ-Playwright\extent-output\*_index.html
+        $reportFiles = Get-ChildItem -Path .\ui-automation\extent-output\*_index.html
         if ($reportFiles.Count -gt 0) {
           $reportFile = $reportFiles[0].FullName
           python -m pip install boto3
@@ -245,6 +245,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
