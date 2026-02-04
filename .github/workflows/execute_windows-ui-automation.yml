@@ -1,8 +1,6 @@
 name: execute_windows-ui-automation
 
 on:
-  schedule:
-    - cron: '30 16 * * 1-5'  # 4:30 PM UTC on weekdays
   workflow_dispatch:
 
 jobs:
@@ -256,6 +254,7 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
+
 
 
 
