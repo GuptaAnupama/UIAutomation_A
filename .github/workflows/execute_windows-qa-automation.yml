@@ -22,7 +22,7 @@ env:
 
   # Optional controls
   HEALTH_URL: ${{ vars.UI_HEALTHCHECK_URL }}
-  SERVICE_EXCLUDES_ON_START: ${{ vars.SERVICE_EXCLUDES_ON_START }}
+  SERVICE_EXCLUDES_ON_START: "ciq-perf-useast1-service-repl"
   REPL_SERVICE_NAME: ciq-perf-useast1-service-repl
 
 jobs:
