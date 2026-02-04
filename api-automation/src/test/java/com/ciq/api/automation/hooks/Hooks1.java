@@ -1,11 +1,15 @@
 package com.ciq.api.automation.hooks;
 
-import com.microsoft.playwright.*;
+import java.util.Map;
+
+import com.microsoft.playwright.APIRequest;
+import com.microsoft.playwright.APIRequestContext;
+import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.PlaywrightException;
+
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.qameta.allure.Allure;
-
-import java.util.Map;
 
 public class Hooks1 {
 

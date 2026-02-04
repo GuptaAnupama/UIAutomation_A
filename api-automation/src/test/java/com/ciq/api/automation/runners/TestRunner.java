@@ -4,9 +4,9 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
+		glue = {"com.ciq.api.automation.stepdefinitions", "com.ciq.api.automation.hooks"},
         features = "src/test/resources/features",
-        glue = {"com.ciq.api.automation.stepdefinitions", "com.ciq.api.automation.hooks"},
-        plugin = { "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm","pretty"}
+      	plugin = { "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm","pretty"}
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
 }
