@@ -337,93 +337,93 @@ jobs:
   #         Write-Error "UI tests reported failures."
   #         exit 2
 
-  # stop-infra:
-  #   name: Stop AWS infra (Ubuntu)
-  #   runs-on: ubuntu-latest
-  #   needs: [start-infra, ui-tests]
-  #   if: always()
-  #   timeout-minutes: 30
+  stop-infra:
+    name: Stop AWS infra (Ubuntu)
+    runs-on: ubuntu-latest
+    needs: [start-infra]
+    if: always()
+    timeout-minutes: 30
 
-  #   steps:
-  #     - name: Configure AWS Credentials
-  #       uses: aws-actions/configure-aws-credentials@v4
-        # with:
-        #   aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
-        #   aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
-        #   aws-region: ${{ env.AWS_REGION }}
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
 
-  #     - name: Install jq
-  #       run: |
-  #         sudo apt-get update -y
-  #         sudo apt-get install -y jq
+      - name: Install jq
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y jq
 
-  #     - name: Disable DB alarm actions
-  #       shell: bash
-  #       env:
-  #         DB_UNAVAIL_ALARM_NAME: ${{ env.DB_UNAVAIL_ALARM_NAME }}
-  #       run: |
-  #         set -euo pipefail
-  #         if [[ -n "${DB_UNAVAIL_ALARM_NAME}" ]]; then
-  #           echo "Disabling alarm actions: ${DB_UNAVAIL_ALARM_NAME}"
-  #           aws cloudwatch disable-alarm-actions --alarm-names "${DB_UNAVAIL_ALARM_NAME}" || true
-  #         else
-  #           echo "No DB alarm name provided; skipping."
-  #         fi
+      - name: Disable DB alarm actions
+        shell: bash
+        env:
+          DB_UNAVAIL_ALARM_NAME: ${{ env.DB_UNAVAIL_ALARM_NAME }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${DB_UNAVAIL_ALARM_NAME}" ]]; then
+            echo "Disabling alarm actions: ${DB_UNAVAIL_ALARM_NAME}"
+            aws cloudwatch disable-alarm-actions --alarm-names "${DB_UNAVAIL_ALARM_NAME}" || true
+          else
+            echo "No DB alarm name provided; skipping."
+          fi
 
-  #     - name: Scale all ECS services in cluster to 0
-  #       shell: bash
-  #       env:
-  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
-  #       run: |
-  #         set -euo pipefail
-  #         echo "Listing services for cluster: ${CLUSTER_NAME}"
-  #         services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+      - name: Scale all ECS services in cluster to 0
+        shell: bash
+        env:
+          CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+        run: |
+          set -euo pipefail
+          echo "Listing services for cluster: ${CLUSTER_NAME}"
+          services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
 
-  #         if [[ -z "${services}" ]]; then
-  #           echo "No services found in cluster ${CLUSTER_NAME}."
-  #           exit 0
-  #         fi
+          if [[ -z "${services}" ]]; then
+            echo "No services found in cluster ${CLUSTER_NAME}."
+            exit 0
+          fi
 
-  #         for arn in ${services}; do
-  #           name=$(basename "$arn")
-  #           echo "Scaling down service ${name} to desired-count=0"
-  #           aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${name}" --desired-count 0 >/dev/null 2>&1 || true
-  #         done
+          for arn in ${services}; do
+            name=$(basename "$arn")
+            echo "Scaling down service ${name} to desired-count=0"
+            aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${name}" --desired-count 0 >/dev/null 2>&1 || true
+          done
 
-  #     - name: Wait for services to be stable (at 0)
-  #       shell: bash
-  #       env:
-  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
-  #       run: |
-  #         set -euo pipefail
-  #         services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
-  #         for arn in ${services}; do
-  #           name=$(basename "$arn")
-  #           echo "Waiting for ${name} to be stable at 0..."
-  #           aws ecs wait services-stable --cluster "${CLUSTER_NAME}" --services "${name}" || {
-  #             echo "Warning: waiter timeout for ${name} (continuing)"; true;
-  #           }
-  #         done
+      - name: Wait for services to be stable (at 0)
+        shell: bash
+        env:
+          CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+        run: |
+          set -euo pipefail
+          services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+          for arn in ${services}; do
+            name=$(basename "$arn")
+            echo "Waiting for ${name} to be stable at 0..."
+            aws ecs wait services-stable --cluster "${CLUSTER_NAME}" --services "${name}" || {
+              echo "Warning: waiter timeout for ${name} (continuing)"; true;
+            }
+          done
 
-  #     - name: Ensure repl service is at 0 (optional explicit)
-  #       if: ${{ env.REPL_SERVICE_NAME != '' }}
-  #       shell: bash
-  #       env:
-  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
-  #         REPL_SERVICE_NAME: ${{ env.REPL_SERVICE_NAME }}
-  #       run: |
-  #         set -euo pipefail
-  #         echo "Ensuring ${REPL_SERVICE_NAME} is at 0"
-  #         aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${REPL_SERVICE_NAME}" --desired-count 0 >/dev/null 2>&1 || true
+      - name: Ensure repl service is at 0 (optional explicit)
+        if: ${{ env.REPL_SERVICE_NAME != '' }}
+        shell: bash
+        env:
+          CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+          REPL_SERVICE_NAME: ${{ env.REPL_SERVICE_NAME }}
+        run: |
+          set -euo pipefail
+          echo "Ensuring ${REPL_SERVICE_NAME} is at 0"
+          aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${REPL_SERVICE_NAME}" --desired-count 0 >/dev/null 2>&1 || true
 
-  #     - name: Stop RDS and wait stopped
-  #       shell: bash
-  #       env:
-  #         DB_IDENTIFIER: ${{ env.DB_IDENTIFIER }}
-  #       run: |
-  #         set -euo pipefail
-  #         echo "Stopping RDS: ${DB_IDENTIFIER}"
-  #         aws rds stop-db-instance --db-instance-identifier "${DB_IDENTIFIER}" >/dev/null 2>&1 || true
-  #         echo "Waiting for RDS to stop..."
-  #         aws rds wait db-instance-stopped --db-instance-identifier "${DB_IDENTIFIER}" || true
-  #         echo "Shutdown sequence completed."
+      - name: Stop RDS and wait stopped
+        shell: bash
+        env:
+          DB_IDENTIFIER: ${{ env.DB_IDENTIFIER }}
+        run: |
+          set -euo pipefail
+          echo "Stopping RDS: ${DB_IDENTIFIER}"
+          aws rds stop-db-instance --db-instance-identifier "${DB_IDENTIFIER}" >/dev/null 2>&1 || true
+          echo "Waiting for RDS to stop..."
+          aws rds wait db-instance-stopped --db-instance-identifier "${DB_IDENTIFIER}" || true
+          echo "Shutdown sequence completed."
