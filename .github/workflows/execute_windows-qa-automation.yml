@@ -424,6 +424,29 @@ jobs:
           set -euo pipefail
           echo "Stopping RDS: ${DB_IDENTIFIER}"
           aws rds stop-db-instance --db-instance-identifier "${DB_IDENTIFIER}" >/dev/null 2>&1 || true
+
           echo "Waiting for RDS to stop..."
-          aws rds wait db-instance-stopped --db-instance-identifier "${DB_IDENTIFIER}" || true
+          end=$((SECONDS+1800))  # 30-minute timeout
+          while :; do
+            status=$(aws rds describe-db-instances \
+              --db-instance-identifier "${DB_IDENTIFIER}" \
+              --query 'DBInstances[0].DBInstanceStatus' \
+              --output text 2>/dev/null || echo 'unknown')
+
+            echo "Current status: ${status}"
+
+            if [[ "${status}" == "stopped" ]]; then
+              echo "RDS instance is stopped."
+              break
+            fi
+
+            if (( SECONDS > end )); then
+              echo "Timed out waiting for RDS to stop."
+              exit 124
+            fi
+
+            sleep 15
+          done
+
           echo "Shutdown sequence completed."
+
