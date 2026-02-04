@@ -1,7 +1,8 @@
 name: execute_windows-qa-automation
 
 on:
-  workflow_dispatch:
+  schedule:
+    - cron: '30 16 * * 1-5'  # 4:30 PM UTC on weekdays
 
 concurrency:
   group: ui-automation-dev
