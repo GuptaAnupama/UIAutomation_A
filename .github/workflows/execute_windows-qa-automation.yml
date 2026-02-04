@@ -138,205 +138,205 @@ jobs:
       #     echo "Health check did not pass in time."
       #     exit 1
 
-  # ui-tests:
-  #   name: Execute UI Tests (Windows)
-  #   runs-on: windows-latest
-  #   needs: start-infra
-  #   environment: dev
-  #   timeout-minutes: 90
+  ui-tests:
+    name: Execute UI Tests (Windows)
+    runs-on: windows-latest
+    needs: start-infra
+    environment: dev
+    timeout-minutes: 90
 
-  #   steps:
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  #     - name: Configure AWS Credentials
-  #       uses: aws-actions/configure-aws-credentials@v4
-  #       with:
-          # aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
-          # aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
-          # aws-region: ${{ env.AWS_REGION }}
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
 
-  #     - name: Set up JDK 17
-  #       uses: actions/setup-java@v4
-  #       with:
-  #         java-version: '17'
-  #         distribution: 'temurin'
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-  #     - name: Show Maven version
-  #       shell: pwsh
-  #       run: mvn -v
+      - name: Show Maven version
+        shell: pwsh
+        run: mvn -v
 
-  #     - name: Run Maven TestNG Tests
-  #       shell: pwsh
-  #       run: |
-  #         # Clean old Extent reports
-  #         Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+      - name: Run Maven TestNG Tests
+        shell: pwsh
+        run: |
+          # Clean old Extent reports
+          Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
 
-  #         # Run the tests (do not fail the step to allow parsing & notifications)
-  #         mvn -q clean test "-DsuiteXmlFile=testng.xml" || Write-Host "Tests finished with failures."
-  #       working-directory: ./ui-automation
-  #       continue-on-error: true
+          # Run the tests (do not fail the step to allow parsing & notifications)
+          mvn -q clean test "-DsuiteXmlFile=testng.xml" || Write-Host "Tests finished with failures."
+        working-directory: ./ui-automation
+        continue-on-error: true
 
-  #     - name: Extract test results from HTML report
-  #       id: extract-results
-  #       shell: pwsh
-  #       continue-on-error: true
-  #       run: |
-  #         $ReportDir = "./ui-automation/extent-output"
-  #         if (-not (Test-Path $ReportDir)) {
-  #           Write-Host "Directory not found: $ReportDir"
-  #           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           exit 0
-  #         }
+      - name: Extract test results from HTML report
+        id: extract-results
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ReportDir = "./ui-automation/extent-output"
+          if (-not (Test-Path $ReportDir)) {
+            Write-Host "Directory not found: $ReportDir"
+            "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
+          }
 
-  #         # Prefer the *_index.html if present; else any .html
-  #         $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
-  #         if (-not $reportFile) {
-  #           $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
-  #         }
+          # Prefer the *_index.html if present; else any .html
+          $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $reportFile) {
+            $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          }
 
-  #         if (-not $reportFile) {
-  #           Write-Host "No HTML report found in $ReportDir"
-  #           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #           exit 0
-  #         }
+          if (-not $reportFile) {
+            Write-Host "No HTML report found in $ReportDir"
+            "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            exit 0
+          }
 
-  #         Write-Host "Parsing report: $($reportFile.FullName)"
-  #         $content = Get-Content -Raw -LiteralPath $reportFile.FullName
+          Write-Host "Parsing report: $($reportFile.FullName)"
+          $content = Get-Content -Raw -LiteralPath $reportFile.FullName
 
-  #         $passed = 0
-  #         $failed = 0
+          $passed = 0
+          $failed = 0
 
-  #         # Detect escaped vs. real tags
-  #         $isEscaped = $content -like "*&amp;lt;*"
-  #         if ($isEscaped) {
-  #           $regex = [regex]'(?s)text-(pass|fail)".*?&amp;lt;h3&amp;gt;\s*(\d+)\s*&amp;lt;/h3&amp;gt;'
-  #         } else {
-  #           $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
-  #         }
+          # Detect escaped vs. real tags
+          $isEscaped = $content -like "*&amp;lt;*"
+          if ($isEscaped) {
+            $regex = [regex]'(?s)text-(pass|fail)".*?&amp;lt;h3&amp;gt;\s*(\d+)\s*&amp;lt;/h3&amp;gt;'
+          } else {
+            $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
+          }
 
-  #         $all = $regex.Matches($content)
-  #         foreach ($m in $all) {
-  #           $label = $m.Groups[1].Value
-  #           $num   = [int]$m.Groups[2].Value
-  #           switch ($label) {
-  #             'pass' { $passed = $num }
-  #             'fail' { $failed = $num }
-  #           }
-  #         }
+          $all = $regex.Matches($content)
+          foreach ($m in $all) {
+            $label = $m.Groups[1].Value
+            $num   = [int]$m.Groups[2].Value
+            switch ($label) {
+              'pass' { $passed = $num }
+              'fail' { $failed = $num }
+            }
+          }
 
-  #         Write-Host "Tests Passed: $passed"
-  #         Write-Host "Tests Failed: $failed"
+          Write-Host "Tests Passed: $passed"
+          Write-Host "Tests Failed: $failed"
 
-  #         "passed=$passed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #         "failed=$failed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #         if ($failed -gt 0) {
-  #           "status=FAILED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #         } else {
-  #           "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-  #         }
+          "passed=$passed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "failed=$failed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          if ($failed -gt 0) {
+            "status=FAILED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
 
-  #     - name: Upload Extent report as artifact
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: extent-report
-  #         path: ui-automation/extent-output/**
-  #         if-no-files-found: warn
-  #         retention-days: 7
+      - name: Upload Extent report as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: extent-report
+          path: ui-automation/extent-output/**
+          if-no-files-found: warn
+          retention-days: 7
 
-  #     - name: Send Adaptive Card to Teams
-  #       shell: pwsh
-  #       env:
-  #         TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
-  #       run: |
-  #         $card = @{
-  #           type        = "message"
-  #           attachments = @(
-  #             @{
-  #               contentType = "application/vnd.microsoft.card.adaptive"
-  #               content     = @{
-  #                 '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
-  #                 type      = "AdaptiveCard"
-  #                 version   = "1.4"
-  #                 body      = @(
-  #                   @{
-  #                     type   = "TextBlock"
-  #                     weight = "Bolder"
-  #                     size   = "Medium"
-  #                     text   = "UI Test Summary"
-  #                   },
-  #                   @{
-  #                     type  = "FactSet"
-  #                     facts = @(
-  #                       @{ title = "Repository:";   value = "${{ github.repository }}" }
-  #                       @{ title = "Workflow:";     value = "${{ github.workflow }}" }
-  #                       @{ title = "Triggered by:"; value = "${{ github.actor }}" }
-  #                       @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
-  #                       @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
-  #                       @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
-  #                     )
-  #                   },
-  #                   @{
-  #                     type = "TextBlock"
-  #                     text = "[iew Workflow Run"
-  #                     wrap = $true
-  #                   }
-  #                 )
-  #               }
-  #             }
-  #           )
-  #         }
+      - name: Send Adaptive Card to Teams
+        shell: pwsh
+        env:
+          TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
+        run: |
+          $card = @{
+            type        = "message"
+            attachments = @(
+              @{
+                contentType = "application/vnd.microsoft.card.adaptive"
+                content     = @{
+                  '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+                  type      = "AdaptiveCard"
+                  version   = "1.4"
+                  body      = @(
+                    @{
+                      type   = "TextBlock"
+                      weight = "Bolder"
+                      size   = "Medium"
+                      text   = "UI Test Summary"
+                    },
+                    @{
+                      type  = "FactSet"
+                      facts = @(
+                        @{ title = "Repository:";   value = "${{ github.repository }}" }
+                        @{ title = "Workflow:";     value = "${{ github.workflow }}" }
+                        @{ title = "Triggered by:"; value = "${{ github.actor }}" }
+                        @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
+                        @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
+                        @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
+                      )
+                    },
+                    @{
+                      type = "TextBlock"
+                      text = "[iew Workflow Run"
+                      wrap = $true
+                    }
+                  )
+                }
+              }
+            )
+          }
 
-  #         $json = $card | ConvertTo-Json -Depth 10 -Compress
-  #         try {
-  #           Invoke-RestMethod -Method Post -Uri $env:TEAMS_WEBHOOK -ContentType "application/json" -Body $json
-  #           Write-Host "Teams webhook sent successfully."
-  #         } catch {
-  #           Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
-  #           Write-Host $json
-  #           throw
-  #         }
+          $json = $card | ConvertTo-Json -Depth 10 -Compress
+          try {
+            Invoke-RestMethod -Method Post -Uri $env:TEAMS_WEBHOOK -ContentType "application/json" -Body $json
+            Write-Host "Teams webhook sent successfully."
+          } catch {
+            Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
+            Write-Host $json
+            throw
+          }
 
-  #     - name: Read HTML Report and Send Email
-  #       id: read-html
-  #       shell: pwsh
-  #       env:
-  #         AWS_REGION: ${{ env.AWS_REGION }}
-  #       run: |
-  #         $reportFiles = Get-ChildItem -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
-  #         if ($reportFiles.Count -gt 0) {
-  #           $reportFile = $reportFiles[0].FullName
-  #           python -m pip install --upgrade pip *> $null
-  #           python -m pip install boto3 *> $null
+      - name: Read HTML Report and Send Email
+        id: read-html
+        shell: pwsh
+        env:
+          AWS_REGION: ${{ env.AWS_REGION }}
+        run: |
+          $reportFiles = Get-ChildItem -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+          if ($reportFiles.Count -gt 0) {
+            $reportFile = $reportFiles[0].FullName
+            python -m pip install --upgrade pip *> $null
+            python -m pip install boto3 *> $null
 
-  #           python .\py\email-report.py `
-  #             "ciq-alerts-non-prod@constructivIQ.com" `
-  #             "ciq-alerts-non-prod@constructivIQ.com" `
-  #             "UI automation test result" `
-  #             "Please see the attached test report of UI automation tests." `
-  #             "$reportFile"
-  #         }
-  #         else {
-  #           echo "No HTML report found."
-  #           aws ses send-email `
-  #             --from "ciq-alerts-non-prod@constructivIQ.com" `
-  #             --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" `
-  #             --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=<html><body><p>The UI automation run has failed, please check the workflow logs.</p></body></html>,Charset=UTF-8}}" `
-  #             --region $env:AWS_REGION
-  #           exit 1
-  #         }
+            python .\py\email-report.py `
+              "ciq-alerts-non-prod@constructivIQ.com" `
+              "ciq-alerts-non-prod@constructivIQ.com" `
+              "UI automation test result" `
+              "Please see the attached test report of UI automation tests." `
+              "$reportFile"
+          }
+          else {
+            echo "No HTML report found."
+            aws ses send-email `
+              --from "ciq-alerts-non-prod@constructivIQ.com" `
+              --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" `
+              --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=<html><body><p>The UI automation run has failed, please check the workflow logs.</p></body></html>,Charset=UTF-8}}" `
+              --region $env:AWS_REGION
+            exit 1
+          }
 
-  #     # Mark job as failed if any test failed (stop-infra will still run)
-  #     - name: Fail job if any test failed
-  #       if: ${{ always() && steps.extract-results.outputs.failed != '' && steps.extract-results.outputs.failed != '0' }}
-  #       shell: pwsh
-  #       run: |
-  #         Write-Error "UI tests reported failures."
-  #         exit 2
+      # Mark job as failed if any test failed (stop-infra will still run)
+      - name: Fail job if any test failed
+        if: ${{ always() && steps.extract-results.outputs.failed != '' && steps.extract-results.outputs.failed != '0' }}
+        shell: pwsh
+        run: |
+          Write-Error "UI tests reported failures."
+          exit 2
 
   stop-infra:
     name: Stop AWS infra (Ubuntu)
