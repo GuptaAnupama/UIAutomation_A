@@ -1,0 +1,429 @@
+name: execute_windows-qa-automation
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ui-automation-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  ENVIRONMENT: perf
+  AWS_REGION: ${{ vars.NPR_AWS_REGION }}
+
+  # Infra parameters from repo variables
+  CLUSTER_NAME: ciq-perf-useast1-cluster-authentication
+  DB_IDENTIFIER: ciq-perf-useast1-rds-main-postgresql-db
+  DB_UNAVAIL_ALARM_NAME: ciq-perf-useast1-DBUnavailabilityAlert
+
+  # Optional controls
+  HEALTH_URL: ${{ vars.UI_HEALTHCHECK_URL }}
+  SERVICE_EXCLUDES_ON_START: ${{ vars.SERVICE_EXCLUDES_ON_START }}
+  REPL_SERVICE_NAME: ciq-perf-useast1-service-repl
+
+jobs:
+  start-infra:
+    name: Start AWS infra (Ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.NPR_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.NPR_AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install jq
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y jq
+
+      - name: Start RDS (if stopped) and wait available
+        shell: bash
+        env:
+          DB_IDENTIFIER: ${{ env.DB_IDENTIFIER }}
+        run: |
+          set -euo pipefail
+          echo "Starting RDS: ${DB_IDENTIFIER}"
+          aws rds start-db-instance --db-instance-identifier "${DB_IDENTIFIER}" >/dev/null 2>&1 || true
+          echo "Waiting for RDS to become available..."
+          aws rds wait db-instance-available --db-instance-identifier "${DB_IDENTIFIER}"
+          echo "RDS is available."
+
+      - name: Enable DB alarm actions
+        shell: bash
+        env:
+          DB_UNAVAIL_ALARM_NAME: ${{ env.DB_UNAVAIL_ALARM_NAME }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${DB_UNAVAIL_ALARM_NAME}" ]]; then
+            echo "Enabling alarm actions: ${DB_UNAVAIL_ALARM_NAME}"
+            aws cloudwatch enable-alarm-actions --alarm-names "${DB_UNAVAIL_ALARM_NAME}" || true
+          else
+            echo "No DB alarm name provided; skipping."
+          fi
+
+      - name: Scale all ECS services in cluster to 1 (with optional excludes)
+        shell: bash
+        env:
+          CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+          SERVICE_EXCLUDES_ON_START: ${{ env.SERVICE_EXCLUDES_ON_START }}
+        run: |
+          set -euo pipefail
+          echo "Listing services for cluster: ${CLUSTER_NAME}"
+          services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+
+          if [[ -z "${services}" ]]; then
+            echo "No services found in cluster ${CLUSTER_NAME}."
+            exit 0
+          fi
+
+          # Build exclude set
+          declare -A EXCLUDES=()
+          for s in ${SERVICE_EXCLUDES_ON_START:-}; do
+            EXCLUDES["$s"]=1
+          done
+
+          # Scale each service to 1 unless excluded
+          for arn in ${services}; do
+            name=$(basename "$arn")
+            if [[ -n "${EXCLUDES[$name]:-}" ]]; then
+              echo "Excluded from start scale-up: ${name}"
+              continue
+            fi
+            echo "Scaling up service ${name} to desired-count=1"
+            aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${name}" --desired-count 1 >/dev/null
+          done
+
+      - name: Wait for services to be stable
+        shell: bash
+        env:
+          CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+        run: |
+          set -euo pipefail
+          services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+          for arn in ${services}; do
+            name=$(basename "$arn")
+            echo "Waiting for ${name} to be stable..."
+            aws ecs wait services-stable --cluster "${CLUSTER_NAME}" --services "${name}" || {
+              echo "Warning: waiter timeout for ${name} (continuing)"; true;
+            }
+          done
+          echo "All services reached a stable state (or timed out gracefully)."
+
+      # - name: Optional HTTP health check gate
+      #   if: ${{ env.HEALTH_URL != '' }}
+      #   shell: bash
+      #   env:
+      #     HEALTH_URL: ${{ env.HEALTH_URL }}
+      #   run: |
+      #     set -euo pipefail
+      #     echo "Probing ${HEALTH_URL} for readiness..."
+      #     for i in {1..20}; do
+      #       code=$(curl -k -s -o /dev/null -w "%{http_code}" "${HEALTH_URL}" || true)
+      #       if [[ "$code" == "200" || "$code" == "204" ]]; then
+      #         echo "Health check passed with HTTP $code"
+      #         exit 0
+      #       fi
+      #       echo "Attempt $i/20: HTTP $code; retrying in 15s..."
+      #       sleep 15
+      #     done
+      #     echo "Health check did not pass in time."
+      #     exit 1
+
+  # ui-tests:
+  #   name: Execute UI Tests (Windows)
+  #   runs-on: windows-latest
+  #   needs: start-infra
+  #   environment: dev
+  #   timeout-minutes: 90
+
+  #   steps:
+  #     - name: Checkout repository
+  #       uses: actions/checkout@v4
+
+  #     - name: Configure AWS Credentials
+  #       uses: aws-actions/configure-aws-credentials@v4
+  #       with:
+  #         aws-access-key-id: ${{ secrets.NPR_AWS_ACCESS_KEY_ID }}
+  #         aws-secret-access-key: ${{ secrets.NPR_AWS_SECRET_ACCESS_KEY }}
+  #         aws-region: ${{ env.AWS_REGION }}
+
+  #     - name: Set up JDK 17
+  #       uses: actions/setup-java@v4
+  #       with:
+  #         java-version: '17'
+  #         distribution: 'temurin'
+
+  #     - name: Show Maven version
+  #       shell: pwsh
+  #       run: mvn -v
+
+  #     - name: Run Maven TestNG Tests
+  #       shell: pwsh
+  #       run: |
+  #         # Clean old Extent reports
+  #         Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+
+  #         # Run the tests (do not fail the step to allow parsing & notifications)
+  #         mvn -q clean test "-DsuiteXmlFile=testng.xml" || Write-Host "Tests finished with failures."
+  #       working-directory: ./ui-automation
+  #       continue-on-error: true
+
+  #     - name: Extract test results from HTML report
+  #       id: extract-results
+  #       shell: pwsh
+  #       continue-on-error: true
+  #       run: |
+  #         $ReportDir = "./ui-automation/extent-output"
+  #         if (-not (Test-Path $ReportDir)) {
+  #           Write-Host "Directory not found: $ReportDir"
+  #           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           exit 0
+  #         }
+
+  #         # Prefer the *_index.html if present; else any .html
+  #         $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+  #         if (-not $reportFile) {
+  #           $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
+  #         }
+
+  #         if (-not $reportFile) {
+  #           Write-Host "No HTML report found in $ReportDir"
+  #           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           "failed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #           exit 0
+  #         }
+
+  #         Write-Host "Parsing report: $($reportFile.FullName)"
+  #         $content = Get-Content -Raw -LiteralPath $reportFile.FullName
+
+  #         $passed = 0
+  #         $failed = 0
+
+  #         # Detect escaped vs. real tags
+  #         $isEscaped = $content -like "*&amp;lt;*"
+  #         if ($isEscaped) {
+  #           $regex = [regex]'(?s)text-(pass|fail)".*?&amp;lt;h3&amp;gt;\s*(\d+)\s*&amp;lt;/h3&amp;gt;'
+  #         } else {
+  #           $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
+  #         }
+
+  #         $all = $regex.Matches($content)
+  #         foreach ($m in $all) {
+  #           $label = $m.Groups[1].Value
+  #           $num   = [int]$m.Groups[2].Value
+  #           switch ($label) {
+  #             'pass' { $passed = $num }
+  #             'fail' { $failed = $num }
+  #           }
+  #         }
+
+  #         Write-Host "Tests Passed: $passed"
+  #         Write-Host "Tests Failed: $failed"
+
+  #         "passed=$passed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #         "failed=$failed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #         if ($failed -gt 0) {
+  #           "status=FAILED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #         } else {
+  #           "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+  #         }
+
+  #     - name: Upload Extent report as artifact
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: extent-report
+  #         path: ui-automation/extent-output/**
+  #         if-no-files-found: warn
+  #         retention-days: 7
+
+  #     - name: Send Adaptive Card to Teams
+  #       shell: pwsh
+  #       env:
+  #         TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
+  #       run: |
+  #         $card = @{
+  #           type        = "message"
+  #           attachments = @(
+  #             @{
+  #               contentType = "application/vnd.microsoft.card.adaptive"
+  #               content     = @{
+  #                 '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+  #                 type      = "AdaptiveCard"
+  #                 version   = "1.4"
+  #                 body      = @(
+  #                   @{
+  #                     type   = "TextBlock"
+  #                     weight = "Bolder"
+  #                     size   = "Medium"
+  #                     text   = "UI Test Summary"
+  #                   },
+  #                   @{
+  #                     type  = "FactSet"
+  #                     facts = @(
+  #                       @{ title = "Repository:";   value = "${{ github.repository }}" }
+  #                       @{ title = "Workflow:";     value = "${{ github.workflow }}" }
+  #                       @{ title = "Triggered by:"; value = "${{ github.actor }}" }
+  #                       @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
+  #                       @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
+  #                       @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
+  #                     )
+  #                   },
+  #                   @{
+  #                     type = "TextBlock"
+  #                     text = "[iew Workflow Run"
+  #                     wrap = $true
+  #                   }
+  #                 )
+  #               }
+  #             }
+  #           )
+  #         }
+
+  #         $json = $card | ConvertTo-Json -Depth 10 -Compress
+  #         try {
+  #           Invoke-RestMethod -Method Post -Uri $env:TEAMS_WEBHOOK -ContentType "application/json" -Body $json
+  #           Write-Host "Teams webhook sent successfully."
+  #         } catch {
+  #           Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
+  #           Write-Host $json
+  #           throw
+  #         }
+
+  #     - name: Read HTML Report and Send Email
+  #       id: read-html
+  #       shell: pwsh
+  #       env:
+  #         AWS_REGION: ${{ env.AWS_REGION }}
+  #       run: |
+  #         $reportFiles = Get-ChildItem -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+  #         if ($reportFiles.Count -gt 0) {
+  #           $reportFile = $reportFiles[0].FullName
+  #           python -m pip install --upgrade pip *> $null
+  #           python -m pip install boto3 *> $null
+
+  #           python .\py\email-report.py `
+  #             "ciq-alerts-non-prod@constructivIQ.com" `
+  #             "ciq-alerts-non-prod@constructivIQ.com" `
+  #             "UI automation test result" `
+  #             "Please see the attached test report of UI automation tests." `
+  #             "$reportFile"
+  #         }
+  #         else {
+  #           echo "No HTML report found."
+  #           aws ses send-email `
+  #             --from "ciq-alerts-non-prod@constructivIQ.com" `
+  #             --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" `
+  #             --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=<html><body><p>The UI automation run has failed, please check the workflow logs.</p></body></html>,Charset=UTF-8}}" `
+  #             --region $env:AWS_REGION
+  #           exit 1
+  #         }
+
+  #     # Mark job as failed if any test failed (stop-infra will still run)
+  #     - name: Fail job if any test failed
+  #       if: ${{ always() && steps.extract-results.outputs.failed != '' && steps.extract-results.outputs.failed != '0' }}
+  #       shell: pwsh
+  #       run: |
+  #         Write-Error "UI tests reported failures."
+  #         exit 2
+
+  # stop-infra:
+  #   name: Stop AWS infra (Ubuntu)
+  #   runs-on: ubuntu-latest
+  #   needs: [start-infra, ui-tests]
+  #   if: always()
+  #   timeout-minutes: 30
+
+  #   steps:
+  #     - name: Configure AWS Credentials
+  #       uses: aws-actions/configure-aws-credentials@v4
+  #       with:
+  #         aws-access-key-id: ${{ secrets.NPR_AWS_ACCESS_KEY_ID }}
+  #         aws-secret-access-key: ${{ secrets.NPR_AWS_SECRET_ACCESS_KEY }}
+  #         aws-region: ${{ env.AWS_REGION }}
+
+  #     - name: Install jq
+  #       run: |
+  #         sudo apt-get update -y
+  #         sudo apt-get install -y jq
+
+  #     - name: Disable DB alarm actions
+  #       shell: bash
+  #       env:
+  #         DB_UNAVAIL_ALARM_NAME: ${{ env.DB_UNAVAIL_ALARM_NAME }}
+  #       run: |
+  #         set -euo pipefail
+  #         if [[ -n "${DB_UNAVAIL_ALARM_NAME}" ]]; then
+  #           echo "Disabling alarm actions: ${DB_UNAVAIL_ALARM_NAME}"
+  #           aws cloudwatch disable-alarm-actions --alarm-names "${DB_UNAVAIL_ALARM_NAME}" || true
+  #         else
+  #           echo "No DB alarm name provided; skipping."
+  #         fi
+
+  #     - name: Scale all ECS services in cluster to 0
+  #       shell: bash
+  #       env:
+  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+  #       run: |
+  #         set -euo pipefail
+  #         echo "Listing services for cluster: ${CLUSTER_NAME}"
+  #         services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+
+  #         if [[ -z "${services}" ]]; then
+  #           echo "No services found in cluster ${CLUSTER_NAME}."
+  #           exit 0
+  #         fi
+
+  #         for arn in ${services}; do
+  #           name=$(basename "$arn")
+  #           echo "Scaling down service ${name} to desired-count=0"
+  #           aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${name}" --desired-count 0 >/dev/null 2>&1 || true
+  #         done
+
+  #     - name: Wait for services to be stable (at 0)
+  #       shell: bash
+  #       env:
+  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+  #       run: |
+  #         set -euo pipefail
+  #         services=$(aws ecs list-services --cluster "${CLUSTER_NAME}" --output json | jq -r '.serviceArns[]' || true)
+  #         for arn in ${services}; do
+  #           name=$(basename "$arn")
+  #           echo "Waiting for ${name} to be stable at 0..."
+  #           aws ecs wait services-stable --cluster "${CLUSTER_NAME}" --services "${name}" || {
+  #             echo "Warning: waiter timeout for ${name} (continuing)"; true;
+  #           }
+  #         done
+
+  #     - name: Ensure repl service is at 0 (optional explicit)
+  #       if: ${{ env.REPL_SERVICE_NAME != '' }}
+  #       shell: bash
+  #       env:
+  #         CLUSTER_NAME: ${{ env.CLUSTER_NAME }}
+  #         REPL_SERVICE_NAME: ${{ env.REPL_SERVICE_NAME }}
+  #       run: |
+  #         set -euo pipefail
+  #         echo "Ensuring ${REPL_SERVICE_NAME} is at 0"
+  #         aws ecs update-service --cluster "${CLUSTER_NAME}" --service "${REPL_SERVICE_NAME}" --desired-count 0 >/dev/null 2>&1 || true
+
+  #     - name: Stop RDS and wait stopped
+  #       shell: bash
+  #       env:
+  #         DB_IDENTIFIER: ${{ env.DB_IDENTIFIER }}
+  #       run: |
+  #         set -euo pipefail
+  #         echo "Stopping RDS: ${DB_IDENTIFIER}"
+  #         aws rds stop-db-instance --db-instance-identifier "${DB_IDENTIFIER}" >/dev/null 2>&1 || true
+  #         echo "Waiting for RDS to stop..."
+  #         aws rds wait db-instance-stopped --db-instance-identifier "${DB_IDENTIFIER}" || true
+  #         echo "Shutdown sequence completed."
