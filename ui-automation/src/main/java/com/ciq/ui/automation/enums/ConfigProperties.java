@@ -3,6 +3,8 @@ package com.ciq.ui.automation.enums;
 public enum ConfigProperties {
 	URL,
 	BROWSER,
+	USERNAME,
+	PASSWORD,
 	OVERRIDEREPORTS,
 	PASSEDSTEPSCREENSHOTS,
 	FAILEDSTEPSCREENSHOTS,

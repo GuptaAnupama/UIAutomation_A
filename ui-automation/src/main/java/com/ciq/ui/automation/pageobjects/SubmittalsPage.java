@@ -470,7 +470,7 @@ public final class SubmittalsPage extends BasePage {
 		isElementVisible(createSubmittalButton);
 		doClick(createSubmittalButton,"Create submittal button is clicked");
 		page.waitForTimeout(2000);
-		isElementVisible(notificationMessage);
+		waitForElementVisible(notificationMessage,10000);
 		return submittalTitle;		
 	}
 	
@@ -487,9 +487,8 @@ public final class SubmittalsPage extends BasePage {
 		doClear(inlineEditSubmittalTitle,"Float field is cleared");
 		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
 		pressEnterKey(inlineEditSubmittalTitle);
-		page.waitForTimeout(1000);
-		String successMessage = getText(updateMessage);
-		return successMessage;		
+		waitForElementVisible(updateMessage, 10000);
+		return getText(updateMessage);	
 	}
 	
 	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
@@ -498,8 +497,7 @@ public final class SubmittalsPage extends BasePage {
 		doClear(inlineEditSubmittalFloat,"Float field is cleared");
 		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
 		pressEnterKey(inlineEditSubmittalFloat);
-		page.waitForTimeout(1000);
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage, 10000);
 		String successMessage = getText(updateMessage);
 		return successMessage;		
 	}
@@ -509,7 +507,7 @@ public final class SubmittalsPage extends BasePage {
 		doClear(gIsubmittalNumber, "Submittal number is cleared");
 		doInputWithClear(gIsubmittalNumber, number, "Submittal number is entered");
 		doClick(gIsubmittalNumberLabel, "Submittal title is clicked");
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage, 10000);
 		String successMessage = getText(updateMessage);
 		return successMessage;		
 	}
@@ -522,7 +520,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(submittalTitleColumn, "Submittal title is clicked");
 		scrollIntoView(gIsubmittalNumberLabel);
 		selectFirstDifferentOption(gIspecSection, specSectionSelectedValue, specSectionOptions);
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage, 10000);
 		String successMessage = getText(updateMessage);
 		return successMessage;
 	}
@@ -543,7 +541,7 @@ public final class SubmittalsPage extends BasePage {
 		String history = name + " ("+ emailId + ") " + "has added" + " " + docName;
 		doClick(attachmentsTab, "Attachments tab is clicked");
 		doClick(attachmentDeleteButton, "Attachments is Deleted");
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage, 10000);
 		return history;		
 	}
 	

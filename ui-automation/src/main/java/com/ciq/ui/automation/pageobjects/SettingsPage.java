@@ -60,13 +60,14 @@ public final class SettingsPage extends BasePage {
     private final String materialTemplateTabHeader = "//div[contains(@class,'flex text-ciq-gray')]";
     private final String materialIDField = "//input[@data-testid='rename-fields-settings-input-itemmaterial_id' and @type='text']";
     private final String madeToOrderTemplateButton = "//button[@data-testid='index-button-feature-template-name' and contains(text(),'Made-to-order')]";
+    private final String madeToStockTemplateButton = "//button[@data-testid='index-button-feature-template-name' and contains(text(),'Made-to-stock')]";
     private final String editOrderDuration = "//div[@class='pb-5 shrink-0 flex-col relative'][1]//div[@class='w-full flex justify-end']//span[@data-testid='btn-edit']";
     private final String orderDurationTextBox = "//input[@class='text-edit-offset' and @data-testid='input-name']";
     private final String saveOrderDuration = "//button[@data-testid='button-submit']//span[@class='anticon anticon-check']";
     private final String saveMaterialTemplate = "//button[@data-testid='index-button-save' and @type='button']";
     private final String deleteOnsiteStorageIcon = "//span[@class='anticon anticon-delete cursor-pointer px-1']";
     private final String yesModalButton = "//div[@class='ant-modal-confirm-btns']//button[@class='ant-btn ant-btn-primary w-24']";
-    private final String addOnsiteStorageIcon = "//div[@class='pb-5 shrink-0 flex-col relative'][4]//div[@class='ant-space ant-space-horizontal ant-space-align-center ml-2 pt-1']//div[@class='ant-space-item']";
+    private final String addOnsiteStorageIcon = "//div[@class='pb-5 shrink-0 flex-col relative'][3]//div[@class='ant-space ant-space-horizontal ant-space-align-center ml-2 pt-1']//div[@class='ant-space-item']//*[@class='cursor-pointer']";
     private final String offsetName = "//input[@id='OffsetName' and @type='text']";
     private final String offsetDuration = "//input[@id='duration' and @type='text']";
     private final String addModalButton = "//button[@data-testid='index-button-add']";
@@ -275,28 +276,25 @@ public final class SettingsPage extends BasePage {
     	page.waitForTimeout(1000);
     	isElementVisible(materialTemplateTabHeader);
     	page.waitForTimeout(500);
-    	doClick(madeToOrderTemplateButton, "Materials template name button is clicked");
+    	doClick(madeToStockTemplateButton, "Materials template name button is clicked");
     	doClick(editButton, "Edit button is clicked");
     	page.waitForTimeout(500);
     	doClick(deleteOnsiteStorageIcon, "Delete Onsite storage button is clicked");
     	doClick(yesModalButton, "Save duration is clicked");
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
+    	waitForElementVisible(successMessage,20000);
     	return getText(successMessage);
     }
     
     public boolean addOnsiteStorageMilestone() {
-    	doClick(moduleSettingsTab, "Module settings Tab is clicked");
-    	doClick(materialsTab, "Materials Tab is clicked");
-    	page.waitForTimeout(1000);
-    	isElementVisible(materialTemplateTabHeader);
     	page.waitForTimeout(500);
-    	doClick(madeToOrderTemplateButton, "Materials template name button is clicked");
     	doClick(editButton, "Edit button is clicked");
     	page.waitForTimeout(500);
     	doClick(addOnsiteStorageIcon, "Add Onsite storage button is clicked");
     	doInputWithClear(offsetName, "Onsite Storage" , "Offset name is entered");
     	doInputWithClear(offsetDuration, "5" , "Offset duration is entered");
     	doClick(addModalButton, "Add button is clicked");
-    	return isElementVisible(onsiteStorageLabel);
+    	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
+    	return waitForElementVisible(successMessage,20000);
     }
 }

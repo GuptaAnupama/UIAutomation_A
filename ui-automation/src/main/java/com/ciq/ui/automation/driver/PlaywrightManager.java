@@ -4,6 +4,7 @@ import java.util.Objects;
 
 import com.ciq.ui.automation.enums.ConfigProperties;
 import com.ciq.ui.automation.exceptions.BrowserInovkationFailedException;
+import com.ciq.ui.automation.frameworkannotation.FrameworkConfig;
 import com.ciq.ui.automation.utils.PropertyUtils;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
@@ -134,7 +135,7 @@ public final class PlaywrightManager {
 			// -------------------------
 			// 7. Navigate to URL
 			// -------------------------
-			String url = System.getProperty("baseUrl");
+			String url = FrameworkConfig.baseUrl();
 			if (url == null || url.isEmpty()) {
 				url = PropertyUtils.getValue(ConfigProperties.URL);
 			}

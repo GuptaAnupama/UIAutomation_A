@@ -3,7 +3,7 @@ com\ciq\ui\automation\pageobjects\LoginPage.class
 com\ciq\ui\automation\utils\ScreenshotUtils.class
 com\ciq\ui\automation\exceptions\FrameworkExceptions.class
 com\ciq\ui\automation\listeners\ListenersClass.class
-com\ciq\ui\automation\constants\ConfigProperties.class
+com\ciq\ui\automation\frameworkannotation\RuntimeConfig.class
 com\ciq\ui\automation\constants\URLConstants.class
 com\ciq\ui\automation\exceptions\InvalidExcelPathException.class
 com\ciq\ui\automation\listeners\MethodInterceptor.class
@@ -21,6 +21,7 @@ com\ciq\ui\automation\pageobjects\DateBlockPage.class
 com\ciq\ui\automation\reports\ExtentReport.class
 com\ciq\ui\automation\listeners\RetryFailedTests.class
 com\ciq\ui\automation\exceptions\PropertyFileUsageException.class
+com\ciq\ui\automation\frameworkannotation\FrameworkConfig.class
 com\ciq\ui\automation\enums\CategoryType.class
 com\ciq\ui\automation\exceptions\BrowserInovkationFailedException.class
 com\ciq\ui\automation\listeners\AnnotationTransformer.class

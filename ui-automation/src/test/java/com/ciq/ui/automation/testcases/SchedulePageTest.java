@@ -22,7 +22,7 @@ public final class SchedulePageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyImportScheduleButtonPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSchedulesMenu();
@@ -35,7 +35,7 @@ public final class SchedulePageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 2, groups = { "Functional" })
 	public void verifyScheduleCSVImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSchedulesMenu();
@@ -51,7 +51,7 @@ public final class SchedulePageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 3, groups = { "Functional" })
 	public void verifySubmittalToMaterialLinkingWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSchedulesMenu();

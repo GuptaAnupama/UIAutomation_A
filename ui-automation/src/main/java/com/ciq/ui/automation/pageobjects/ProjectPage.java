@@ -84,7 +84,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String SendInvite = "//button[@form='inviteSubscriptionUserForm' and @class='ant-btn ant-btn-primary']";
 	    private final String searchUser = "//input[@type='text' and @data-testid='ciq-ag-search-input' or @placeholder='Search Users']";
 	    private final String userEmailLog = "//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='email']";
-	    
+	    private final String successMessage = "//div[@class='ant-message-custom-content ant-message-success']";
 	   
 //============================================= CONSTRUCTOR =========================================== //
 
@@ -256,6 +256,7 @@ public final class ProjectPage extends BasePage  {
 	            }
 	        }
 	        doClick(userCompanyYes, "Confirm Company Change");
+	        waitForElementVisible(successMessage,10000);
 	        return companyName;
 	    }
 	    

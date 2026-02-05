@@ -26,7 +26,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -40,7 +40,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -54,7 +54,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -68,7 +68,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -82,7 +82,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 5, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -96,7 +96,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 6, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -121,7 +121,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 7, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditQuantity(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -146,7 +146,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 8, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		//new LoginPage().doLogin("ragini@constructivIQ.com", "Ciq@234567891").clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch("UIAutomation_Project01");
@@ -167,7 +167,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 9, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditAssignee(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -188,7 +188,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 10, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditGC(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -210,7 +210,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 11, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditMaterialTemplate(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -232,7 +232,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 12, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditForPrepDuration(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -254,7 +254,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 13, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditForFloatDuration(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -276,7 +276,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 14, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditDurationForCompletedMaterial(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -291,7 +291,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 15, groups = { "Functional" })
 	public void verifyMaterialCreateView(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -307,7 +307,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 16, groups = { "Functional" })
 	public void verifyMaterialStatusFilter(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -322,7 +322,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 17, groups = { "Functional" })
 	public void verifyMaterialIDSort(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -337,7 +337,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 18, groups = { "Functional" })
 	public void verifyMaterialStatusSort(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -352,7 +352,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 19, groups = { "Functional" })
 	public void verifyNewMaterialCreation(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -367,7 +367,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 20, groups = { "Functional" })
 	public void verifyMaterialnextDeadlineSort(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -387,7 +387,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 21, groups = { "Functional" })
 	public void verifyInlineEditMaterialTitle(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -404,7 +404,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 22, groups = { "Functional" })
 	public void verifyInlineEditMaterialFloat(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -423,13 +423,13 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 23, groups = { "Functional" })
 	public void verifyMaterialEarlyStart(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().searchMaterial("M1");
+		new MaterialsPage().searchMaterial("M2");
 		
-		String message = new MaterialsPage().materialEarlyStart("M1");	
+		String message = new MaterialsPage().materialEarlyStart("M2");	
 		Assertions.assertThat(message).contains("Updated successfully!");		
 		new MaterialsPage().clearCalendardate();
 	}
@@ -438,7 +438,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 24, groups = { "Functional" })
 	public void verifyMaterialDetailsGIspecSection(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -454,7 +454,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 25, groups = { "Functional" })
 	public void verifyMaterialDetailsPurchaseOrder(Map<String, String> data) throws Exception {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -472,7 +472,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 26, groups = { "Functional" })
 	public void verifyMaterialImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -487,7 +487,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 27, groups = { "Functional" })
 	public void verifyMaterialExport(Map<String, String> data) throws InterruptedException, AWTException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -505,7 +505,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 28, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditLinkWithSubmittal(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
@@ -531,7 +531,7 @@ public final class MaterialsPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
 	@Test(priority = 29, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditLinkWithActivity(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();

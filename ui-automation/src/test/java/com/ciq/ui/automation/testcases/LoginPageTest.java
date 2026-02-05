@@ -95,7 +95,7 @@ public final class LoginPageTest extends BaseTest {
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION})
 	@Test(priority = 8, groups = { "UITest" })
 	public void loginTestWithValidCredentials(Map<String, String> data) throws InterruptedException {
-		new LoginPage().doLogin(data.get("Username"), data.get("Password")).clickContinueBtn();
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		String label = new ProjectPage().clickOnLoggedinUserIcon().clickOnLogout().loginPageLabel();
 		
 		Assertions.assertThat(label).isEqualTo("Login");
