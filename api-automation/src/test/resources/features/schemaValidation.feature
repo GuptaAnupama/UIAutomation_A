@@ -129,9 +129,9 @@ Examples:
 #Given user calls Materials by Project API to retrive Planned date of Milestone four for Linked Submittal
 #Then Validate Planned date of Milestone four for Linked Submittal with excel
 
-#Scenario: Validate Projected date of Milestone 4 for Linked Submittal
-#Given user calls Materials by Project API to retrive Projected date of Milestone four for Linked Submittal
-#Then Validate Projected date of Milestone four for Linked Submittal with excel
+Scenario: Validate Projected date of Milestone 4 for Linked Submittal
+Given user calls Materials by Project API to retrive Projected date of Milestone four for Linked Submittal
+Then Validate Projected date of Milestone four for Linked Submittal with excel
 
 Scenario: Validate Sequence number of Milestone 4 for Linked Submittal
 Given user calls Materials by Project API to retrive Sequence number of Milestone four for Linked Submittal

@@ -1,1 +1,0 @@
-{"type":"https://api.constructiviq.com/problems/unauthorized","title":"Unauthorized","status":401,"detail":"Invalid or missing authentication token","instance":"/login"}
