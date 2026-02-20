@@ -1,0 +1,1 @@
+{client_secret=1boa9vun22f8nqsuqrk7d5fo11h1knqobhq55k597gcpoqjst05, client_id=2ina3burm9fuoq0ubh0sk6vmd9}
