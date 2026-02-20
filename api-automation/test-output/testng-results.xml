@@ -1,0 +1,1667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="46" passed="40" failed="6" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-02-20T15:26:40 IST" name="Default suite" finished-at="2026-02-20T15:38:09 IST" duration-ms="688711">
+    <groups>
+      <group name="cucumber">
+        <method signature="AbstractTestNGCucumberTests.runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" name="runScenario" class="io.cucumber.testng.AbstractTestNGCucumberTests"/>
+      </group> <!-- cucumber -->
+    </groups>
+    <test started-at="2026-02-20T15:26:40 IST" name="Default test" finished-at="2026-02-20T15:38:09 IST" duration-ms="688711">
+      <class name="com.ciq.api.automation.runners.TestRunner">
+        <test-method is-config="true" signature="setUpClass(org.testng.ITestContext)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:26:40 IST" name="setUpClass" finished-at="2026-02-20T15:26:40 IST" duration-ms="186" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[org.testng.TestRunner@2accaec2]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpClass -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:26:40 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:27:07 IST" duration-ms="26514" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Verify Happy Flow for Getmaterials by Project API"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:27:07 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:27:53 IST" duration-ms="46668" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate material ID"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:27:53 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:27:55 IST" duration-ms="1813" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate material actual float"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:27:55 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:28:07 IST" duration-ms="11564" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Material is deleted"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:28:07 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:28:13 IST" duration-ms="6148" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate due date for Material"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:28:13 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:28:44 IST" duration-ms="31256" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate final deadline date"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_final_deadline_date(MaterialValidationSteps.java:177)
+at ✽.user calls Materials by Project API to retrive final deadline date(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:33)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_final_deadline_date(MaterialValidationSteps.java:177)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:28:44 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:29:30 IST" duration-ms="45574" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate last_updated"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:29:30 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:29:32 IST" duration-ms="1920" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Activity Name"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:29:32 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:29:33 IST" duration-ms="1505" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Activity Number"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:29:33 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:29:35 IST" duration-ms="2095" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Activity End Date"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:29:35 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:29:37 IST" duration-ms="2015" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Linked Activity Start Date"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:29:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:30:03 IST" duration-ms="26321" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Risk for linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:30:04 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:30:08 IST" duration-ms="4738" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Type for linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:30:08 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:30:10 IST" duration-ms="1650" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Linked Submittal Title"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:30:10 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:30:12 IST" duration-ms="1615" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Status for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:30:12 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:30:19 IST" duration-ms="7271" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Revision for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:30:19 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:22 IST" duration-ms="63048" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Name of Milestone 1 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_name_of_milestone_one_for_linked_submittal(MaterialValidationSteps.java:611)
+at ✽.user calls Materials by Project API to retrive Name of Milestone one for Linked Submittal(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:77)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_name_of_milestone_one_for_linked_submittal(MaterialValidationSteps.java:611)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:22 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:29 IST" duration-ms="7293" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Planned date of Milestone 1 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:29 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:31 IST" duration-ms="1751" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Projected date of Milestone 1 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:31 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:32 IST" duration-ms="1430" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Sequence number of Milestone 1 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:32 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:34 IST" duration-ms="2090" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Name of Milestone 2 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:34 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:36 IST" duration-ms="1641" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Planned date of Milestone 2 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:36 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:47 IST" duration-ms="11018" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Projected date of Milestone 2 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:47 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:31:51 IST" duration-ms="4387" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Sequence number of Milestone 2 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:31:51 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:32:19 IST" duration-ms="27135" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Name of Milestone 3 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:32:19 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:32:31 IST" duration-ms="11980" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Planned date of Milestone 3 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:32:31 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:32:32 IST" duration-ms="1681" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Projected date of Milestone 3 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:32:32 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:32:39 IST" duration-ms="6890" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Sequence number of Milestone 3 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:32:39 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:08 IST" duration-ms="28925" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Name of Milestone 4 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:08 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:11 IST" duration-ms="3032" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Planned date of Milestone 4 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:11 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:13 IST" duration-ms="1578" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Projected date of Milestone 4 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:13 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:19 IST" duration-ms="6378" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Sequence number of Milestone 4 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:19 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:21 IST" duration-ms="1613" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Name of Milestone 5 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:21 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:22 IST" duration-ms="1392" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Planned date of Milestone 5 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:22 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:53 IST" duration-ms="30844" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Projected date of Milestone 5 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_five_for_linked_submittal(MaterialValidationSteps.java:1342)
+at ✽.user calls Materials by Project API to retrive Projected date of Milestone five for Linked Submittal(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:149)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_five_for_linked_submittal(MaterialValidationSteps.java:1342)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:53 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:56 IST" duration-ms="3291" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Sequence number of Milestone 5 for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:56 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:33:58 IST" duration-ms="2089" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Actual Float for Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:33:58 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:34:00 IST" duration-ms="1423" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Spec section number of Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:34:00 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:34:29 IST" duration-ms="29141" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate workflow status of Linked Submittal"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:34:29 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:35:33 IST" duration-ms="63624" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate assigned Manufacturer"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_assigned_manufacturer(MaterialValidationSteps.java:1537)
+at ✽.user calls Materials by Project API to retrive assigned Manufacturer(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:169)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_assigned_manufacturer(MaterialValidationSteps.java:1537)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:35:33 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:35:35 IST" duration-ms="2778" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Material Size"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:35:35 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:36:07 IST" duration-ms="31681" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Workflow state of Material"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:36:07 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:37:28 IST" duration-ms="81414" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Next Action for Material"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_next_action_for_material(MaterialValidationSteps.java:1642)
+at ✽.user calls Materials by Project API to retrive Next Action for Material(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:181)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_next_action_for_material(MaterialValidationSteps.java:1642)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:37:28 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:38:03 IST" duration-ms="34841" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate next Planned Deadline"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:54)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:120)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_next_planned_deadline(MaterialValidationSteps.java:1677)
+at ✽.user calls Materials by Project API to retrive next Planned Deadline(file:///D:/repo/qa-automation/api-automation/src/test/resources/features/schemaValidation.feature:185)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Request timed out after 30000ms
+  name='Error
+  stack='Error: Request timed out after 30000ms
+    at ClientRequest.rejectOnTimeout (C:\Users\admin\AppData\Local\Temp\playwright-java-10288589950538156350\package\lib\server\fetch.js:344:18)
+    at Object.onceWrapper (node:events:632:28)
+    at ClientRequest.emit (node:events:518:28)
+    at TLSSocket.emitRequestTimeout (node:_http_client:840:9)
+    at Object.onceWrapper (node:events:632:28)
+    at TLSSocket.emit (node:events:530:35)
+    at Socket._onTimeout (node:net:589:8)
+    at listOnTimeout (node:internal/timers:573:17)
+    at process.processTimers (node:internal/timers:514:7)
+}
+Call log:
+- → GET https://public-qa-api.constructiviq.com/project/f683b70c-d895-4205-ad27-1e0a18478aff/materials?limit=1&offset=0&updated_since=2025-01-01
+-   user-agent: Playwright/1.42.1 (x64; windows 10.0) java/21
+-   accept: */*
+-   accept-encoding: gzip,deflate,br
+-   Authorization: Bearer eyJraWQiOiI1Tklza2F5RHY4eXBORXRpYWxaYk1rcGFRQlVHWWFTSTg2NWpNdllMb1RVPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiY2UzMTE1MzQtYTk3Zi00MjQ1LWIzYjEtNDVmZmZkNjNjMzQwXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV9ucWRZY29zcDgiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIyaW5hM2J1cm05ZnVvcTB1Ymgwc2s2dm1kOSIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNTgxNDI0LCJleHAiOjE3NzE1ODUwMjEsImlhdCI6MTc3MTU4MTQyNCwiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjVhMGIzNzJiLWM5OGQtNDIwMS05OWM3LTU0Y2U3MTk5NGE0OSIsImxhc3QtbmFtZSI6IlYifQ.o2MmU7ZBs3Bnmm5zpphihx3jhcB-oEKcz-RnOJ13SdnW3RN6DvZTS7wIWNB8RYogOr7aOEzpaleRT30-j9NDULI-rLpQ2sFG3IXWrWmwXvwVLTG0D63xtfRcRFYC4VQtbw_-VSQYUaxaq7uI4olxPxSmmXdUlEsDZ38u4mrnKCYADt3jcrQojdaJngAkzgN46SucpulkHiRMgBTwKdRiLT9TLm7ISDm8IdPWqQq3jw70ci2DGt18RPMktVyVE1Y4bmDGaxjZtU_kJNs6Fofn7L3ZuoTp93qilLPwNAFjHuiswyCRYc6_kJf8VIQiXRuZ4vkGNU1iCpuKVlUmAQ5Wzw
+-   Content-Type: application/json
+-   x-api-key: ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:106)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetchImpl(APIRequestContextImpl.java:138)
+at com.microsoft.playwright.impl.APIRequestContextImpl.lambda$fetch$1(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:89)
+at com.microsoft.playwright.impl.APIRequestContextImpl.fetch(APIRequestContextImpl.java:59)
+at com.microsoft.playwright.impl.APIRequestContextImpl.get(APIRequestContextImpl.java:179)
+at com.microsoft.playwright.APIRequestContext.get(APIRequestContext.java:249)
+at com.ciq.api.automation.stepdefinitions.LoginSteps.validate_materials_data_by_project__API_inputs(LoginSteps.java:127)
+at com.ciq.api.automation.stepdefinitions.MaterialValidationSteps.user_calls_materials_by_project_api_to_retrive_next_planned_deadline(MaterialValidationSteps.java:1677)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:84)
+at io.cucumber.core.runner.TestStep.run(TestStep.java:56)
+at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+at io.cucumber.core.runner.TestCase.run(TestCase.java:84)
+at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$5(CucumberExecutionContext.java:137)
+at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:137)
+at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:819)
+at org.testng.TestRunner.run(TestRunner.java:619)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
+at org.testng.SuiteRunner.run(SuiteRunner.java:336)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
+at org.testng.TestNG.runSuites(TestNG.java:1134)
+at org.testng.TestNG.run(TestNG.java:1101)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:38:03 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:38:07 IST" duration-ms="3614" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate Material Number"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:38:07 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-02-20T15:38:09 IST" duration-ms="1691" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["Validate part number"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["Get material API response schema validation for on material"]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:com.ciq.api.automation.runners.TestRunner@626abbd0]" started-at="2026-02-20T15:38:09 IST" name="tearDownClass" finished-at="2026-02-20T15:38:09 IST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownClass -->
+      </class> <!-- com.ciq.api.automation.runners.TestRunner -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
