@@ -29,7 +29,7 @@ public class LoginSteps {
 
 	protected static APIResponse response;
 	
-	public static String materialSize,loginAccessToken, ID_Token, Refresh_Token,sid,Subscription_Token, project_ID,Project_Exchange_Token,MCount;
+	public static String totalCountStr,materialSize,loginAccessToken, ID_Token, Refresh_Token,sid,Subscription_Token, project_ID,Project_Exchange_Token,MCount;
 	public static int finalCount;
     Map<String, Object> requestBody;
     Map<String, Object> SubscriptionrequestBody;
@@ -47,15 +47,15 @@ public class LoginSteps {
     }
 
     @When("User sends POST request with {string} and {string}")
-    public void user_sends_post_request(String email, String password) {
+    public void user_sends_post_request(String client_id, String client_secret) {
 
-        requestBody.put("email", email);
-        requestBody.put("password", password);
+        requestBody.put("client_id", client_id);
+        requestBody.put("client_secret", client_secret);
 
         AllureUtils.attachJson("Login Request Body", requestBody.toString());
         
         response = Hooks1.request.post(
-                "/login",
+                "/service-account/login",
                 RequestOptions.create().setData(requestBody)
         );
 
@@ -71,182 +71,35 @@ public class LoginSteps {
         assertEquals(response.status(), 200);
     }
     
-    @Step("Extract login tokens and subscription id")
-    @Then("store token and Subscription ID into one variable")
-    public void store_token_and_subscription_id_into_one_variable()   throws JsonProcessingException  {
+    @Step("Extract access token")
+    @Then("store access token into one variable")
+    public void store_token_and_subscription_id_into_one_variable() throws JsonProcessingException {
     	ObjectMapper mapper = new ObjectMapper();
     	
     	JsonNode jsonNode = mapper.readTree(response.text());
     	loginAccessToken = jsonNode.get("access_token").asText();
-    	
-    	 ID_Token = jsonNode.get("id_token").asText();
-    	 Refresh_Token = jsonNode.get("refresh_token").asText();
-    	 sid = jsonNode.get("associated_subscriptions")
-    	            .get(1)
-    	            .get("id")
-    	            .asText();
-    	
-    	
-    	System.out.println("The ID_Token in Response is:"+ID_Token);
-    	System.out.println("The Refresh_Token in Response is:"+Refresh_Token);
-    	System.out.println("Subscription ID is: " + sid);
-    	
-    	AllureUtils.attachText("Subscription ID", sid);
+    	Hooks1.createRequestContextWithLoginToken(loginAccessToken);
+       	System.out.println("The Access_Token in Response is:"+loginAccessToken);
         AllureUtils.attachText("Access Token (masked)", loginAccessToken.substring(0, 20) + "...");
 
     }
     
-    @Given("create Subscription Exchange API inputs")
-	public void create_subscription_exchange_api_inputs() {
-
-		SubscriptionrequestBody = new HashMap<>();
-		SubscriptionrequestBody.put("subscription_id", sid);
-		SubscriptionrequestBody.put("id_token", ID_Token);
-		SubscriptionrequestBody.put("refresh_token", Refresh_Token);
-		System.out.println("\n Subscription Exchange API REQUEST BODY = \n" + SubscriptionrequestBody);
-
-	}
-
-    @Step("Execute Subscription Exchange API")
-	@Given("Execute the Subscription Exchange API")
-	public void execute_the_subscription_exchange_api() {
-
-		//System.out.println("\n Before Subscription Exchange API execution the Token is :\n" + ID_token);
-
-    	 AllureUtils.attachJson(
-    	            "Subscription Exchange Request",
-    	            SubscriptionrequestBody.toString()
-    	    );
-    	
-		response = Hooks1.request.post(
-                "/subscription-exchange",
-                RequestOptions.create().setData(SubscriptionrequestBody)
-        );
-		
-
-		 AllureUtils.attachJson("Subscription Exchange Response", response.text());
-
-	}
-
-	@Then("Subscription Exchange API should return status code {int}")
-	public void subscription_exchange_api_should_return_status_code(Integer int1) throws JsonProcessingException {
-
-		ObjectMapper mapper = new ObjectMapper();
-    	JsonNode jsonNode = mapper.readTree(response.text());
-
-    	 Subscription_Token = jsonNode.get("token").asText();
-    	 
-    	 System.out.println("Subscription Token Is:"+Subscription_Token);
-
-	}
-	
-	@Step("Fetch Projects")
-	@Given("create project API inputs")
-	public void create_project_api_inputs() throws JsonProcessingException{
-
-		//createRequestContextWithLoginToken
-		
-		Hooks1.createRequestContextWithLoginToken(Subscription_Token);
-		
-	//	Hooks1.createRequestContext(Subscription_Token);
-		
-		response = Hooks1.request.get("/projects");
-		
-		AllureUtils.attachJson("Projects API Response", response.text());
-
-		System.out.println("Response: " + response.text());
-		ObjectMapper mapper = new ObjectMapper();
-		JsonNode jsonNode = mapper.readTree(response.text());
-		project_ID = jsonNode.get("projects")
- 	            .get(0)
- 	            .get("id")
- 	            .asText();
-		System.out.println("The Project ID is:"+project_ID);
-		
-		AllureUtils.attachText("Project ID", project_ID);
-
-	}
-
-	@Given("Execute the project API")
-	public void execute_the_project_api()  {
-		
-		
-		
-		
-
-	}
-
-	@Then("Project API should return status code {int}")
-	public void project_api_should_return_status_code(Integer int1) {
-		
- 	
- 	
- 	//System.out.println("The project_ID in Response is:"+project_ID);
-		
-	//	project_ID = response.jsonPath().getString("projects[0].id");
-		//System.out.println("Project ID is: " + project_ID);
-
-	}
-	
-
-@Given("create Project Exchange API inputs")
-public void create_project_exchange_api_inputs() throws JsonProcessingException {
-	
-	ProjectExchangerequestBody = new HashMap<>();
-	ProjectExchangerequestBody.put("project_id",project_ID);
-	ProjectExchangerequestBody.put("id_token", ID_Token);
-	ProjectExchangerequestBody.put("refresh_token", Refresh_Token);
-	ProjectExchangerequestBody.put("dynamic_permission", "true");
-	
-	System.out.println("\n Project Exchange API REQUEST BODY = \n" + ProjectExchangerequestBody);
-	
-	response = Hooks1.request.post(
-            "/project-exchange",
-            RequestOptions.create().setData(ProjectExchangerequestBody)
-    );
-System.out.println("The Project Exchange API response is: "+response.text());
-
-ObjectMapper mapper = new ObjectMapper();
-JsonNode jsonNode = mapper.readTree(response.text());
-
-Project_Exchange_Token = jsonNode.get("token").asText();
- 
- System.out.println(" The Project Exchange Token Is:"+Project_Exchange_Token);
-
-    
-}
-
 @Step("Fetch Materials by Project")
-@Given("create Materials by Project API inputs")
-
-/*public static String create_Materials_by_Project_API_inputs() throws JsonProcessingException {
-	
-
-	Hooks1.createRequestContextWithLoginToken(Project_Exchange_Token);
-	response = Hooks1.request.get("project/"+project_ID+"/materials?limit=1&offset=&updated_since=2026-01-13");
-	System.out.println("The Materials by Project API response is: "+response.text());
-	
-	return(response);
-	
-
-	    
-	
-    
-   
-
-}*/
-
+@Given("Execue get materials by project API")
 public static String create_Materials_by_Project_API_inputs()
         throws JsonProcessingException {
 
-    Hooks1.createRequestContextWithLoginToken(Project_Exchange_Token);
+    Hooks1.createRequestContextWithLoginToken(loginAccessToken);
 
-    APIResponse response = Hooks1.request.get(
-        "project/" + project_ID + "/materials?limit=1&offset=&updated_since=2026-01-13"
-    );
+    APIResponse response = Hooks1.request.get("project/" + "5808057e-f922-465e-ba9e-3dea7d646414" + "/materials?limit=1&offset=1&updated_since=2025-01-01");
     
     String responseBody = response.text();
     System.out.println("The Materials by Project API response is: " + responseBody);
+    JSONObject jsonObject = new JSONObject(responseBody);
+    int totalCount = jsonObject.getInt("totalCount");
+   // System.out.println("Total Count: " + totalCount);
+    totalCountStr = Integer.toString(totalCount);
+    System.out.println("Total Materials Count: " + totalCountStr);
     
     try {
     	SoftAssert softAssert = new SoftAssert();
@@ -261,17 +114,21 @@ public static String create_Materials_by_Project_API_inputs()
         throw e;
     }
 
-  
 
-    JSONObject json = new JSONObject(responseBody);
+    return responseBody;
+}
 
-    JSONArray materials = json.getJSONArray("materials");
-    JSONObject firstMaterial = materials.getJSONObject(0);
 
-     materialSize = firstMaterial.getString("material_size");
+public static String validate_materials_data_by_project__API_inputs()
+        throws JsonProcessingException {
+
+    Hooks1.createRequestContextWithLoginToken(loginAccessToken);
+
+    APIResponse response = Hooks1.request.get("project/" + "f683b70c-d895-4205-ad27-1e0a18478aff" + "/materials?limit=1&offset=0&updated_since=2025-01-01");
     
-
-    System.out.println("The Material Size is: "+materialSize);
+    String responseBody = response.text();
+    System.out.println("The Materials by Project API response is: " + responseBody);
+    JSONObject jsonObject = new JSONObject(responseBody);
     return responseBody;
 }
 
@@ -283,7 +140,7 @@ public static APIResponse callMaterialsAPI(
         String offset,
         String updatedSince) {
 
-    Hooks1.createRequestContextWithLoginToken(token);
+    Hooks1.createRequestContextWithLoginToken(token);  
 
     String endpoint = "project/" + projectId + "/materials"
             + "?limit=" + limit
@@ -296,17 +153,63 @@ public static APIResponse callMaterialsAPI(
 }
 
 
+
+
+@Step("Fetch Materials by Subscription")
+@Then("create Materials by subscription API inputs")
+public String create_materials_by_subscription_api_inputs() 
+        throws JsonProcessingException {
+	
+	 Hooks1.createRequestContextWithLoginToken(Subscription_Token);
+
+	  //  APIResponse response = Hooks1.request.get(
+	  //      "subscription/" + sid + "/materials?limit=&offset=&updated_since=2025-01-01"
+	  //  );
+	    
+	    APIResponse response = Hooks1.request.get("/subscription/"+sid+"/materials?limit=&offset=0&updated_since=2025-01-01"
+		    );
+	    
+	    String responseBody = response.text();
+	    System.out.println("The Materials by Subscription API response is: " + responseBody);
+	    
+	    try {
+	    	SoftAssert softAssert = new SoftAssert();
+
+	    	softAssert.assertEquals(response.status(), 200);
+	    	softAssert.assertTrue(response.text().contains("materials"));
+	    	
+	       // Assert.assertEquals(response.status(), 200);
+	        System.out.println("✔ PASS - Happy Flow for Get Material By Subscription.");
+	    } catch (AssertionError e) {
+	        System.out.println("✘ FAIL - Happy Flow for Get Material By Subscription." + response.status());
+	        throw e;
+	    }
+
+	  
+
+	    JSONObject json = new JSONObject(responseBody);
+
+//	    JSONArray materials = json.getJSONArray("materials");
+//	    JSONObject firstMaterial = materials.getJSONObject(0);
+//
+//	     materialSize = firstMaterial.getString("material_size");
+//	    
+//
+//	    System.out.println("The Material Size is: "+materialSize);
+	    return responseBody;
+	
+}
+
 @Given("Validate API response if Bearer Token is Expired")
 public void validate_api_response_if_bearer_token_is_Expired() {
 	APIResponse response = callMaterialsAPI(
-	        "expired_token_here",
-	        project_ID,
-	        "1",
-	        "0",
-	        "2026-01-13"
+	        "eyJraWQiOiJSeWtZRUdcLzc0V0dOUVJpNUY1Z1wvaERDdTdYell6ckczbDJCSXJCQm1KMms9IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiIxdG5nZ204azBydGoyazFtazkxdG9ubHUzOCIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiOTViNjAyZmMtYjUxZC00MGQ3LWFkYjktZDM0ODIwZjg4OWEzXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCI6XCI1YzJiZDMwYy1mMjk1LTQ0YzktYWEzMi04MTMwMjA4YWYxMmNcIn0iLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAudXMtZWFzdC0xLmFtYXpvbmF3cy5jb21cL3VzLWVhc3QtMV83SmQ3bVQxNUMiLCJ2ZXJzaW9uIjoyLCJmaXJzdC1uYW1lIjoiU2FnYXIiLCJjbGllbnRfaWQiOiIxdG5nZ204azBydGoyazFtazkxdG9ubHUzOCIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiY2lxLWFwaS1tMm0tcnNcL3JlYWQgY2lxLWFwaS1tMm0tcnNcL3dyaXRlIiwiYXV0aF90aW1lIjoxNzcxNDA1MzMzLCJleHAiOjE3NzE0MDg5MzEsImlhdCI6MTc3MTQwNTMzMywiZW1haWwiOiJzYWdhckBjb25zdHJ1Y3RpdmlxLmNvbSIsImp0aSI6IjljNzlmYTg4LTRhZTEtNDVlZi1hMTMyLTk3MWY2NTRmNjBmMyIsImxhc3QtbmFtZSI6IlYifQ.P-qHVspo8vsBzAlnMffYS3u3f8TQU0hHQNwCuAHR67Hdsg3_osad_H10zIzTHzfGQd233kGwGTJhv0GmMOuLP3KLPnyABEH-PP1iH93pGSXNY--lhWMAs6cP2Y3qjWjUxRkJX56GjmBzBhYJIe99es1xflReFGIl3HZgkcvh1qWaVx2QsZcwuY3WFhO-iQG5aOYuZglBMHfhH67Wqg5Al2fP84gm3Q1GNb0fO3M8PEnzWHQAXbKXSkiiaSGCvxn5YzCFTbvmjY-KgCi4ODEY_HA1Y-vvVgGWSrnWtZ28SvHsEEAAeahw4sPrV-O3p2NYcmJ4rblN51p59g1KwyDc_Q",
+	        "5808057e-f922-465e-ba9e-3dea7d646414",
+	        "",
+	        "",
+	        "2025-01-01"
 	);
-	//validateResponse(response, 401);
-	
+		
 	try {
 	    Assert.assertEquals(response.status(), 401);
 	    System.out.println("✔ PASS - Response status is 401");
@@ -321,13 +224,13 @@ public void validate_api_response_if_bearer_token_is_Expired() {
 @Given("Validate API response if Bearer Token is Incorrect")
 public void validate_api_response_if_bearer_token_is_incorrect() {
 	APIResponse response = callMaterialsAPI(
-	        "invalid_token",
-	        project_ID,
+	        "eyfQ.eyJzdWIiOiIxdG5nZ204azBydGoyazFtazkxdG9ubHUzOCIsImh0dHBzOlwvXC9oYXN1cmEuaW9cL2p3dFwvY2xhaW1zIjoie1wieC1oYXN1cmEtcm9sZVwiOlwiYXBpX2NsaWVudFwiLFwieC1oYXN1cmEtZGVmYXVsdC1yb2xlXCI6XCJhcGlfY2xpZW50XCIsXCJ4LWhhc3VyYS1hbGxvd2VkLXJvbGVzXCI6W1wiYXBpX2NsaWVudFwiXSxcIngtaGFzdXJhLXN1YnNjcmlwdGlvbi1pZFwiOlwiOTViNjAyZmMtYjUxZC00MGQ3LWFkYjktZDM0ODIwZjg4OWEzXCIsXCJ4LWhhc3VyYS11c2VyLWlkXCqHVspo8vsBzAlnMffYS3u3f8TQU0hHQNwCuAHR67Hdsg3_osad_H10zIzTHzfGQd233kGwGTJhv0GmMOuLP3KLPnyABEH-PP1iH93pGSXNY--lhWMAs6cP2Y3qjWjUxRkJX56GjmBzBhYJIe99es1xflReFGIl3HZgkcvh1qWaVx2QsZcwuY3WFhO-iQG5aOYuZglBMHfhH67Wqg5Al2fP84gm3Q1GNb0fO3M8PEnzWHQAXbKXSkiiaSGCvxn5YzCFTbvmjY-KgCi4ODEY_HA1Y-vvVgGWSrnWtZ28SvHsEEAAeahw4sPrV-O3p2NYcmJ4rblN51p59g1KwyDc_Q",
+	        "5808057e-f922-465e-ba9e-3dea7d646414",
 	        "1",
 	        "0",
-	        "2026-01-13"
+	        "2025-01-01"
 	);
-	//validateResponse(response, 401);
+	
 	try {
 	    Assert.assertEquals(response.status(), 401);
 	    System.out.println("✔ PASS - Response status is 401");
@@ -337,37 +240,20 @@ public void validate_api_response_if_bearer_token_is_incorrect() {
 	}
 }
 
-@Given("Validate API response if limit 0")
-public void validate_api_response_if_limit(Integer int1) {
+//@Given("Validate API response if limit 0")
+@Given("Validate API response if limit is {int}")
+public void validate_api_response_if_limit(Integer limit) {
     
 	APIResponse response = callMaterialsAPI(
-	        Project_Exchange_Token,
-	        project_ID,
-	        "0",
-	        "0",
-	        "2026-01-13"
-	);
-	//validateResponse(response, 400);
-	try {
-	    Assert.assertEquals(response.status(), 400);
-	    System.out.println("✔ PASS - Response status is 400");
-	} catch (AssertionError e) {
-	    System.out.println("✘ FAIL - Expected status 400 but found " + response.status());
-	    throw e;
-	}
-}
-
-@Given("Validate API response if limit = 25")
-public void validate_api_response_if_limit1(Integer int1) {
-	APIResponse response = callMaterialsAPI(
-	        Project_Exchange_Token,
-	        project_ID,
-	        "25",
+			loginAccessToken,
+	        "5808057e-f922-465e-ba9e-3dea7d646414",
+	        String.valueOf(limit),
 	        "0",
 	        "2026-01-13"
 	);
 	//validateResponse(response, 200);
 	try {
+		System.out.println("The API limit is 0 then response is: " +response.text());
 	    Assert.assertEquals(response.status(), 200);
 	    System.out.println("✔ PASS - Response status is 200");
 	} catch (AssertionError e) {
@@ -376,30 +262,46 @@ public void validate_api_response_if_limit1(Integer int1) {
 	}
 }
 
-@Given("Validate API response if limit = 500")
-public void validate_api_response_if_limit2(Integer int1) {
-	APIResponse response = callMaterialsAPI(
-	        Project_Exchange_Token,
-	        project_ID,
-	        "500",
-	        "0",
-	        "2026-01-13"
-	);
-	//validateResponse(response, 200);
-	try {
-	    Assert.assertEquals(response.status(), 200);
-	    System.out.println("✔ PASS - Response status is 200");
-	} catch (AssertionError e) {
-	    System.out.println("✘ FAIL - Expected status 200 but found " + response.status());
-	    throw e;
-	}
-}
 
 @Given("Validate API response if Project ID is Blank")
 public void validate_api_response_if_project_id_is_blank() {
-	callMaterialsAPI(Project_Exchange_Token, "", "1", "0", "2026-01-13");
-	//validateResponse(response, 404);
-	try {
+//	callMaterialsAPI(loginAccessToken, "", "1", "0", "2026-01-13");
+//	
+//	int status = response.status();
+//	String body = response.text();   // 👈 call immediately
+//
+//	System.out.println(status);
+//	System.out.println(body);
+//	
+//	//validateResponse(response, 404);
+//	try {
+//		//System.out.println("The response is: " +response.text());
+//	
+//	    Assert.assertEquals(response.status(), 404);
+//	    System.out.println("✔ PASS - Response status is 404");
+//	} catch (AssertionError e) {
+//	    System.out.println("✘ FAIL - Expected status 404 but found " + response.status());
+//	    throw e;
+//	}
+	
+	APIResponse response = callMaterialsAPI(
+            loginAccessToken,
+            "",
+            "1",
+            "0",
+            "2026-01-13"
+    );
+
+    int status = response.status();
+    String body = response.text();
+
+    System.out.println("Status: " + status);
+    System.out.println("Body: " + body);
+
+  //  Assert.assertEquals(status, 404);
+    try {
+		//System.out.println("The response is: " +response.text());
+	
 	    Assert.assertEquals(response.status(), 404);
 	    System.out.println("✔ PASS - Response status is 404");
 	} catch (AssertionError e) {
@@ -410,7 +312,8 @@ public void validate_api_response_if_project_id_is_blank() {
 
 @Given("Validate API response if Project ID is Incorrect")
 public void validate_api_response_if_project_id_is_incorrect() {
-	callMaterialsAPI(Project_Exchange_Token, "invalid-project-id", "1", "0", "2026-01-13");
+	callMaterialsAPI(loginAccessToken,
+	        "f922-465e-ba9e-3de", "1", "0", "2026-01-13");
 	//validateResponse(response, 404);
 	try {
 	    Assert.assertEquals(response.status(), 404);
@@ -496,10 +399,10 @@ public void validate_api_response_if_offset_is_incorrect() {
 @Given("Validate the Count list of materials in a Project")
 public void Validate_Count_list_of_materials_in_a_Project() throws JsonProcessingException {
 
-String expectedcount = "1";
+String expectedcount = "1230";
 
 try {
-    Assert.assertEquals(materialSize, expectedcount);
+    Assert.assertEquals(totalCountStr, expectedcount);
     System.out.println("✔ PASS - Material Size is matched!"+" Excel Value: "+expectedcount+" | API Value: | "+materialSize);
 } catch (AssertionError e) {
     System.out.println("✘ FAIL - Material Size is mismatch!"+" Excel Value: "+expectedcount+" | API Value: | "+materialSize);

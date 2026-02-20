@@ -2,6 +2,8 @@ package com.ciq.api.automation.hooks;
 
 import java.util.Map;
 
+import com.ciq.api.automation.model.InputParameter;
+import com.ciq.api.automation.utils.InputParameterUtil;
 import com.microsoft.playwright.APIRequest;
 import com.microsoft.playwright.APIRequestContext;
 import com.microsoft.playwright.Playwright;
@@ -9,78 +11,70 @@ import com.microsoft.playwright.PlaywrightException;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import io.qameta.allure.Allure;
 
 public class Hooks1 {
 
     public static Playwright playwright;
     public static APIRequestContext request;
 
+    //private static final String BASE_URL = "https://public-qa-api.constructiviq.com";
+   // private static final String API_KEY = "ThtazZcbPOmGxk9g7d0C347I5dHNBqq4sKGPH9k2";
+
     @Before
     public void setup() {
-        Allure.step("Initialize Playwright & APIRequestContext");
-
-        // ✅ Create Playwright ONCE per scenario
+    	InputParameter inputParam = InputParameterUtil.getInputParameter();
+    	System.out.println("Input Environment Details :"+inputParam);
+    	
+    	
+        // Create Playwright once
         if (playwright == null) {
             playwright = Playwright.create();
         }
 
-        createRequestContextWithLoginToken(null);
-
-        Allure.addAttachment(
-                "API Base URL",
-                "text/plain",
-                "https://public-qa-api.constructiviq.com"
+        // Always create fresh request context per scenario
+        request = playwright.request().newContext(
+                new APIRequest.NewContextOptions()
+                        .setBaseURL(inputParam.getBaseURL())
+                        .setIgnoreHTTPSErrors(true) 
+                        .setExtraHTTPHeaders(
+                                Map.of(
+                                        "Content-Type", "application/json",
+                                        "x-api-key", inputParam.getApiKey()
+                                )
+                        )
         );
     }
 
+    // Recreate context WITH Authorization token
     public static synchronized void createRequestContextWithLoginToken(String token) {
-
-        // ✅ Dispose ONLY request context
+    	InputParameter inputParam = InputParameterUtil.getInputParameter();
         if (request != null) {
             try {
                 request.dispose();
-            } catch (PlaywrightException ignored) {
-                // Prevent "connection closed" crashes
-            }
+            } catch (PlaywrightException ignored) {}
         }
 
         request = playwright.request().newContext(
                 new APIRequest.NewContextOptions()
-                        .setBaseURL("https://public-qa-api.constructiviq.com")
+                        .setBaseURL(inputParam.getBaseURL())
                         .setExtraHTTPHeaders(
-                                token == null || token.isEmpty()
-                                        ? Map.of("Content-Type", "application/json")
-                                        : Map.of(
-                                            "Content-Type", "application/json",
-                                            "Authorization", "Bearer " + token
-                                        )
+                                Map.of(
+                                        "Content-Type", "application/json",
+                                        "Authorization", "Bearer " + token,
+                                        "x-api-key", inputParam.getApiKey()
+                                )
                         )
-        );
-
-        Allure.step(
-                token == null
-                        ? "APIRequestContext created WITHOUT token"
-                        : "APIRequestContext created WITH Authorization token"
         );
     }
 
     @After
     public void tearDown() {
-        Allure.step("Closing APIRequestContext & Playwright");
-
         if (request != null) {
             try {
                 request.dispose();
             } catch (PlaywrightException ignored) {}
             request = null;
         }
-
-        if (playwright != null) {
-            try {
-                playwright.close();
-            } catch (PlaywrightException ignored) {}
-            playwright = null;
-        }
     }
 }
+

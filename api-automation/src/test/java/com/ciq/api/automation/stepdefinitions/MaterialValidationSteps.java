@@ -24,7 +24,7 @@ public class MaterialValidationSteps {
     public void user_calls_materials_api_to_retrive_Material_ID() throws Exception {
 
         // Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -34,7 +34,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		//ExcelUtil.readExcel("src/test/resources/data/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
 
         excelRow = excelData.get(0);
         
@@ -64,7 +65,7 @@ public class MaterialValidationSteps {
     public void user_calls_materials_api_to_retrive_actual_float() throws Exception {
 
         // Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -74,7 +75,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(1);
         
@@ -104,7 +106,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Material is deleted")
     public void user_calls_materials_by_project_api_to_retrive_material_is_deleted() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -114,7 +116,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(2);
     }
@@ -137,7 +140,7 @@ public class MaterialValidationSteps {
     public void user_calls_materials_by_project_api_to_retrive_due_date_for_material() throws Exception {
         
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -147,7 +150,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(3);
     }
@@ -170,7 +174,7 @@ public class MaterialValidationSteps {
     public void user_calls_materials_by_project_api_to_retrive_final_deadline_date() throws Exception {
        
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -180,7 +184,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(4);
     } 
@@ -204,7 +209,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive last_updated")
     public void user_calls_materials_by_project_api_to_retrive_last_updated() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -213,7 +218,8 @@ public class MaterialValidationSteps {
         material = materials.getJSONObject(0);
 
         // Read Excel (first row)
-        List<Map<String, String>> excelData = ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        List<Map<String, String>> excelData = ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(5);
     }
@@ -236,7 +242,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Activity Name")
     public void user_calls_materials_by_project_api_to_retrive_activity_name() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -248,7 +254,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(6);
     }
@@ -275,7 +282,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Activity Number")
     public void user_calls_materials_by_project_api_to_retrive_activity_number() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -285,7 +292,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(7);
     }
@@ -309,7 +317,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Activity End Date")
     public void user_calls_materials_by_project_api_to_retrive_activity_end_date() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -319,7 +327,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(8);
     }
@@ -343,7 +352,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Linked Activity Start Date")
     public void user_calls_materials_by_project_api_to_retrive_linked_activity_start_date() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	//System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -353,7 +362,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(9);
     }
@@ -377,7 +387,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Risk for linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_risk_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -387,7 +397,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(10);
     }
@@ -412,7 +423,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Type for linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_type_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -422,7 +433,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(11);
     }
@@ -446,7 +458,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Linked Submittal Title")
     public void user_calls_materials_by_project_api_to_retrive_linked_submittal_title() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -456,7 +468,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(12);
     }
@@ -481,7 +494,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Status for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_status_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -491,7 +504,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(13);
     }
@@ -516,7 +530,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Revision for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_revision_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -526,35 +540,75 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(14);
     }
+//    @Then("validate Revision for Linked Submittal with excel")
+//    public void validate_revision_for_linked_submittal_with_excel() {
+//    	
+//    	JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
+//    	
+//    	String expected_revision_for_linked_submittal = excelRow.get("Expected_Value");
+//    	String actual_revision_for_linked_submittal = linkedSubmittals.getJSONObject(0).optString("revision", "");
+//        try {
+//            Assert.assertEquals(actual_revision_for_linked_submittal, expected_revision_for_linked_submittal);
+//            System.out.println("✔ PASS - Revision for Linked Submittal matched"+" Excel Value: "+expected_revision_for_linked_submittal+" API Value: "+actual_revision_for_linked_submittal);
+//        } catch (AssertionError e) {
+//            System.out.println("✘ FAIL - Revision for Linked Submittal mismatch"+" Excel Value: "+expected_revision_for_linked_submittal+" API Value: "+actual_revision_for_linked_submittal);
+//            throw e;
+//        }
+//    }
+    
     @Then("validate Revision for Linked Submittal with excel")
     public void validate_revision_for_linked_submittal_with_excel() {
-    	
-    	JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
-    	
-    	String expected_revision_for_linked_submittal = excelRow.get("Expected_Value");
 
-        String actual_revision_for_linked_submittal = String.valueOf(linkedSubmittals.getJSONObject(0).getString("revision"));
-        
+        JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
+
+        // Get expected value from Excel
+        String expected_revision_for_linked_submittal =
+                excelRow.get("Expected_Value");
+
+        // Get actual value from API
+        JSONObject submittal = linkedSubmittals.getJSONObject(0);
+
+        String actual_revision_for_linked_submittal =
+                submittal.isNull("revision")
+                        ? "null"
+                        : submittal.getString("revision");
+
+        // Normalize Excel blank values
+        if (expected_revision_for_linked_submittal == null ||
+            expected_revision_for_linked_submittal.trim().isEmpty()) {
+            expected_revision_for_linked_submittal = "null";
+        }
+
         try {
-            Assert.assertEquals(actual_revision_for_linked_submittal, expected_revision_for_linked_submittal);
-            System.out.println("✔ PASS - Revision for Linked Submittal matched"+" Excel Value: "+expected_revision_for_linked_submittal+" API Value: "+actual_revision_for_linked_submittal);
+            Assert.assertEquals(actual_revision_for_linked_submittal,
+                    expected_revision_for_linked_submittal);
+
+            System.out.println("✔ PASS - Revision for Linked Submittal matched"
+                    + " Excel Value: " + expected_revision_for_linked_submittal
+                    + " API Value: " + actual_revision_for_linked_submittal);
+
         } catch (AssertionError e) {
-            System.out.println("✘ FAIL - Revision for Linked Submittal mismatch"+" Excel Value: "+expected_revision_for_linked_submittal+" API Value: "+actual_revision_for_linked_submittal);
+
+            System.out.println("✘ FAIL - Revision for Linked Submittal mismatch"
+                    + " Excel Value: " + expected_revision_for_linked_submittal
+                    + " API Value: " + actual_revision_for_linked_submittal);
+
             throw e;
         }
     }
-    
+   
    
   @Given("user calls Materials by Project API to retrive Name of Milestone one for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_one_for_linked_submittal() throws Exception 
 
     {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -564,7 +618,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(15);
     }
@@ -593,7 +648,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned date of Milestone one for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_of_milestone_one_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -603,7 +658,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(16);
     }
@@ -632,7 +688,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected date of Milestone one for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_one_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -642,7 +698,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(17);
     }
@@ -670,7 +727,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number of Milestone one for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_of_milestone_one_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -680,7 +737,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(18);
     }
@@ -693,7 +751,7 @@ public class MaterialValidationSteps {
         
     	String expected_sequence_number_of_milestone_one_for_linked_submittal = excelRow.get("Expected_Value");
 
-        String actual_sequence_number_of_milestone_one_for_linked_submittal = String.valueOf(milestones.getJSONObject(0).getString("sequence_no"));
+        String actual_sequence_number_of_milestone_one_for_linked_submittal = String.valueOf(milestones.getJSONObject(0).getInt("sequence_no"));
         
         try {
             Assert.assertEquals(actual_sequence_number_of_milestone_one_for_linked_submittal, expected_sequence_number_of_milestone_one_for_linked_submittal);
@@ -708,7 +766,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone two for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_two_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -718,7 +776,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(19);
     }
@@ -746,7 +805,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned date of Milestone two for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_of_milestone_two_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -756,34 +815,64 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(20);
     }
+//    @Then("validate Planned date of Milestone two for Linked Submittal with excel")
+//    public void validate_planned_date_of_milestone_two_for_linked_submittal_with_excel(Integer int1) {
+//
+//    	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
+//    	JSONObject linkedSubmittal = milestonelinkedSubmittals.getJSONObject(0);
+//    	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
+//    	
+//    	String expected_planned_date_of_milestone_two_for_linked_submittal = excelRow.get("Expected_Value");
+//
+//        String actual_planned_date_of_milestone_two_for_linked_submittal = String.valueOf(milestones.getJSONObject(1).getString("planned"));
+//        
+//        try {
+//            Assert.assertEquals(actual_planned_date_of_milestone_two_for_linked_submittal, expected_planned_date_of_milestone_two_for_linked_submittal);
+//            System.out.println("✔ PASS - Planned date of Milestone two for Linked Submittal is matched"+" Excel Value: "+expected_planned_date_of_milestone_two_for_linked_submittal+" API Value: "+actual_planned_date_of_milestone_two_for_linked_submittal);
+//        } catch (AssertionError e) {
+//            System.out.println("✘ FAIL - Planned date of Milestone two for Linked Submittal is mismatch"+" Excel Value: "+expected_planned_date_of_milestone_two_for_linked_submittal+" API Value: "+actual_planned_date_of_milestone_two_for_linked_submittal);
+//            throw e;
+//        }
+//    }
+    
     @Then("validate Planned date of Milestone two for Linked Submittal with excel")
-    public void validate_planned_date_of_milestone_two_for_linked_submittal_with_excel(Integer int1) {
+    public void validate_planned_date_of_milestone_two_for_linked_submittal_with_excel() {
 
-    	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
-    	JSONObject linkedSubmittal = milestonelinkedSubmittals.getJSONObject(0);
-    	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
-    	
-    	String expected_planned_date_of_milestone_two_for_linked_submittal = excelRow.get("Expected_Value");
+        JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
+        JSONObject linkedSubmittal = linkedSubmittals.getJSONObject(0);
+        JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
 
-        String actual_planned_date_of_milestone_two_for_linked_submittal = String.valueOf(milestones.getJSONObject(1).getString("planned"));
-        
+        // Milestone 2 = index 1
+        JSONObject milestoneTwo = milestones.getJSONObject(1);
+
+        String expectedPlannedDate = excelRow.get("Expected_Value");
+
+        // Use optString for safety (avoids crash if null)
+        String actualPlannedDate = milestoneTwo.optString("planned", "");
+
         try {
-            Assert.assertEquals(actual_planned_date_of_milestone_two_for_linked_submittal, expected_planned_date_of_milestone_two_for_linked_submittal);
-            System.out.println("✔ PASS - Planned date of Milestone two for Linked Submittal is matched"+" Excel Value: "+expected_planned_date_of_milestone_two_for_linked_submittal+" API Value: "+actual_planned_date_of_milestone_two_for_linked_submittal);
+            Assert.assertEquals(actualPlannedDate, expectedPlannedDate);
+            System.out.println("✔ PASS - Planned date of Milestone two matched"
+                    + " Excel Value: " + expectedPlannedDate
+                    + " API Value: " + actualPlannedDate);
         } catch (AssertionError e) {
-            System.out.println("✘ FAIL - Planned date of Milestone two for Linked Submittal is mismatch"+" Excel Value: "+expected_planned_date_of_milestone_two_for_linked_submittal+" API Value: "+actual_planned_date_of_milestone_two_for_linked_submittal);
+            System.out.println("✘ FAIL - Planned date of Milestone two mismatch"
+                    + " Excel Value: " + expectedPlannedDate
+                    + " API Value: " + actualPlannedDate);
             throw e;
         }
     }
+
     
     @Given("user calls Materials by Project API to retrive Projected date of Milestone two for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_two_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -793,7 +882,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(21);
     }
@@ -821,7 +911,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number of Milestone two for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_of_milestone_two_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -831,7 +921,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(22);
     }
@@ -843,8 +934,8 @@ public class MaterialValidationSteps {
     	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
     	
     	String expected_sequence_number_of_milestone_two_for_linked_submittal = excelRow.get("Expected_Value");
-
-        String actual_sequence_number_of_milestone_two_for_linked_submittal = String.valueOf(milestones.getJSONObject(1).getString("sequence_no"));
+System.out.println("");
+        String actual_sequence_number_of_milestone_two_for_linked_submittal = String.valueOf(milestones.getJSONObject(1).getInt("sequence_no"));
         
         try {
             Assert.assertEquals(actual_sequence_number_of_milestone_two_for_linked_submittal, expected_sequence_number_of_milestone_two_for_linked_submittal);
@@ -859,7 +950,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone three for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_three_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -869,11 +960,12 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(23);
     }
-    @Then("validate Name of Milestone three for Linked Submittal with excel")
+    @Then("Validate Name of Milestone three for Linked Submittal with excel")
     public void validate_name_of_milestone_three_for_linked_submittal_with_excel() {
         
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -897,7 +989,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned date of Milestone three for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_of_milestone_three_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -907,11 +999,12 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(24);
     }
-    @Then("validate Planned date of Milestone three for Linked Submittal with excel")
+    @Then("Validate Planned date of Milestone three for Linked Submittal with excel")
     public void validate_planned_date_of_milestone_three_for_linked_submittal_with_excel() {
         
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -935,7 +1028,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected date of Milestone three for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_three_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -945,7 +1038,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(25);
     }
@@ -973,7 +1067,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number of Milestone three for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_of_milestone_three_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -983,7 +1077,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(26);
     }
@@ -995,14 +1090,14 @@ public class MaterialValidationSteps {
     	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
     	
     	String expected_sequence_number_of_milestone_three_for_linked_submittal = excelRow.get("Expected_Value");
-
-        String actual_sequence_number_of_milestone_three_for_linked_submittal = String.valueOf(milestones.getJSONObject(2).getString("sequence_no"));
+System.out.println("");
+        String actual_sequence_number_of_milestone_three_for_linked_submittal = String.valueOf(milestones.getJSONObject(2).getInt("sequence_no"));
         
         try {
             Assert.assertEquals(actual_sequence_number_of_milestone_three_for_linked_submittal, expected_sequence_number_of_milestone_three_for_linked_submittal);
-            System.out.println("✔ PASS - Sequence number of Milestone three for Linked Submittal is matched" +" Excel Value: "+expected_sequence_number_of_milestone_three_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_three_for_linked_submittal);
+            System.out.println("✔ PASS - Sequence number of Milestone two for Linked Submittal is matched"+" Excel Value: "+expected_sequence_number_of_milestone_three_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_three_for_linked_submittal);
         } catch (AssertionError e) {
-            System.out.println("✘ FAIL - Sequence number of Milestone three for Linked Submittal is mismatch" +" Excel Value: "+expected_sequence_number_of_milestone_three_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_three_for_linked_submittal);
+            System.out.println("✘ FAIL - Sequence number of Milestone two for Linked Submittal is mismatch"+" Excel Value: "+expected_sequence_number_of_milestone_three_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_three_for_linked_submittal);
             throw e;
         }
     	
@@ -1011,7 +1106,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone four for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_four_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1021,11 +1116,12 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(27);
     }
-    @Then("validate Name of Milestone four for Linked Submittal with excel")
+    @Then("Validate Name of Milestone four for Linked Submittal with excel")
     public void validate_name_of_milestone_four_for_linked_submittal_with_excel() {
 
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -1049,7 +1145,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned date of Milestone four for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_of_milestone_four_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1059,11 +1155,12 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(28);
     }
-    @Then("validate Planned date of Milestone four for Linked Submittal with excel")
+    @Then("Validate Planned date of Milestone four for Linked Submittal with excel")
     public void validate_planned_date_of_milestone_four_for_linked_submittal_with_excel() {
         
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -1087,7 +1184,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected date of Milestone four for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_four_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1097,7 +1194,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(29);
     }
@@ -1125,7 +1223,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number of Milestone four for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_of_milestone_four_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1135,7 +1233,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(30);
     }
@@ -1147,14 +1246,14 @@ public class MaterialValidationSteps {
     	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
     	
     	String expected_sequence_number_of_milestone_four_for_linked_submittal = excelRow.get("Expected_Value");
-
-        String actual_sequence_number_of_milestone_four_for_linked_submittal = String.valueOf(milestones.getJSONObject(3).getString("sequence_no"));
+System.out.println("");
+        String actual_sequence_number_of_milestone_four_for_linked_submittal = String.valueOf(milestones.getJSONObject(3).getInt("sequence_no"));
         
         try {
             Assert.assertEquals(actual_sequence_number_of_milestone_four_for_linked_submittal, expected_sequence_number_of_milestone_four_for_linked_submittal);
-            System.out.println("✔ PASS - Sequence number of Milestone four for Linked Submittal is matched" +" Excel Value: "+expected_sequence_number_of_milestone_four_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_four_for_linked_submittal);
+            System.out.println("✔ PASS - Sequence number of Milestone two for Linked Submittal is matched"+" Excel Value: "+expected_sequence_number_of_milestone_four_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_four_for_linked_submittal);
         } catch (AssertionError e) {
-            System.out.println("✘ FAIL - Sequence number of Milestone four for Linked Submittal is mismatch" +" Excel Value: "+expected_sequence_number_of_milestone_four_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_four_for_linked_submittal);
+            System.out.println("✘ FAIL - Sequence number of Milestone two for Linked Submittal is mismatch"+" Excel Value: "+expected_sequence_number_of_milestone_four_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_four_for_linked_submittal);
             throw e;
         }
     	
@@ -1163,7 +1262,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone five for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_five_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1173,7 +1272,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(31);
     }
@@ -1201,7 +1301,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned date of Milestone five for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_of_milestone_five_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1211,7 +1311,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(32);
     }
@@ -1238,7 +1339,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected date of Milestone five for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_of_milestone_five_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1248,7 +1349,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(33);
     }
@@ -1276,7 +1378,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number of Milestone five for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_of_milestone_five_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1286,7 +1388,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(34);
     }
@@ -1314,7 +1417,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Actual Float for Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_actual_float_for_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1324,7 +1427,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(35);
     }
@@ -1349,7 +1453,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Spec section number of Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_spec_section_number_of_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1359,7 +1463,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(36);
     }
@@ -1386,7 +1491,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive workflow status of Linked Submittal")
     public void user_calls_materials_by_project_api_to_retrive_workflow_status_of_linked_submittal() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1396,7 +1501,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(37);
     }
@@ -1420,7 +1526,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive assigned Manufacturer")
     public void user_calls_materials_by_project_api_to_retrive_assigned_manufacturer() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1430,7 +1536,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(38);
     }
@@ -1454,7 +1561,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Material Size")
     public void user_calls_materials_by_project_api_to_retrive_material_size() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1464,7 +1571,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(39);
     }
@@ -1488,7 +1596,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Workflow state of Material")
     public void user_calls_materials_by_project_api_to_retrive_workflow_state_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1498,7 +1606,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(40);
     }
@@ -1522,7 +1631,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Next Action for Material")
     public void user_calls_materials_by_project_api_to_retrive_next_action_for_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1532,7 +1641,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(41);
     }
@@ -1556,7 +1666,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive next Planned Deadline")
     public void user_calls_materials_by_project_api_to_retrive_next_planned_deadline() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1566,7 +1676,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(42);
     }
@@ -1590,7 +1701,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Material Number")
     public void user_calls_materials_by_project_api_to_retrive_material_number() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1600,7 +1711,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(43);
     }
@@ -1624,7 +1736,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive part number")
     public void user_calls_materials_by_project_api_to_retrive_part_number() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1634,7 +1746,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(44);
     }
@@ -1658,7 +1771,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned Float")
     public void user_calls_materials_by_project_api_to_retrive_planned_float() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1668,7 +1781,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(45);
     }
@@ -1692,7 +1806,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Project ID")
     public void user_calls_materials_by_project_api_to_retrive_project_id() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1702,7 +1816,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(46);
     }
@@ -1726,7 +1841,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive name of Project Location")
     public void user_calls_materials_by_project_api_to_retrive_name_of_project_location() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1736,7 +1851,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(47);
     }
@@ -1761,7 +1877,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected Last Milestone Date")
     public void user_calls_materials_by_project_api_to_retrive_projected_last_milestone_date() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1771,7 +1887,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(48);
     }
@@ -1795,7 +1912,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Purchase order")
     public void user_calls_materials_by_project_api_to_retrive_purchase_order() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1805,7 +1922,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(49);
     }
@@ -1829,7 +1947,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive quantity of Material")
     public void user_calls_materials_by_project_api_to_retrive_quantity_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1839,7 +1957,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(50);
     }
@@ -1863,7 +1982,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Quantity unit of Material")
     public void user_calls_materials_by_project_api_to_retrive_quantity_unit_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1873,7 +1992,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(51);
     }
@@ -1897,7 +2017,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Responsible contractor Name")
     public void user_calls_materials_by_project_api_to_retrive_responsible_contractor_name() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1907,7 +2027,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(52);
     }
@@ -1931,7 +2052,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Risk for Material")
     public void user_calls_materials_by_project_api_to_retrive_risk_for_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1941,7 +2062,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(53);
     }
@@ -1965,7 +2087,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence ID of Material")
     public void user_calls_materials_by_project_api_to_retrive_sequence_id_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -1975,7 +2097,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(54);
     }
@@ -1999,7 +2122,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Serial number of Material")
     public void user_calls_materials_by_project_api_to_retrive_serial_number_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2009,7 +2132,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(55);
     }
@@ -2033,7 +2157,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Shipping location name for Material")
     public void user_calls_materials_by_project_api_to_retrive_shipping_location_name_for_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2043,7 +2167,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(56);
     }
@@ -2067,7 +2192,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive  Material size unit")
     public void user_calls_materials_by_project_api_to_retrive_material_size_unit() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2077,7 +2202,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(57);
     }
@@ -2101,7 +2227,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Spec Section Name")
     public void user_calls_materials_by_project_api_to_retrive_spec_section_name() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2111,7 +2237,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(58);
     }
@@ -2135,7 +2262,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Spec section number")
     public void user_calls_materials_by_project_api_to_retrive_spec_section_number() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2145,7 +2272,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(59);
     }
@@ -2169,7 +2297,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive tag name of Material")
     public void user_calls_materials_by_project_api_to_retrive_tag_name_of_material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2179,7 +2307,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(60);
     }
@@ -2202,7 +2331,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Template Name of Material")
     public void user_calls_materials_by_project_api_to_retrive_Template_Name_of_Material() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2212,7 +2341,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(61);
     }
@@ -2236,7 +2366,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Material Title")
     public void user_calls_materials_by_project_api_to_retrive_material_title() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2246,7 +2376,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(62);
     }
@@ -2270,7 +2401,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive name of Responsible Contractor")
     public void user_calls_materials_by_project_api_to_retrive_name_of_responsible_contractor() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2280,7 +2411,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(63);
     }
@@ -2304,7 +2436,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive warranty")
     public void user_calls_materials_by_project_api_to_retrive_warranty() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2314,7 +2446,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(64);
     }
@@ -2338,7 +2471,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Workflow Status")
     public void user_calls_materials_by_project_api_to_retrive_workflow_status() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2348,7 +2481,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(65);
     }
@@ -2373,7 +2507,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone one")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2383,7 +2517,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(66);
     }
@@ -2407,7 +2542,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Actual Date for Milestone one")
     public void user_calls_materials_by_project_api_to_retrive_actual_date_for_milestone_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2417,7 +2552,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(67);
     }
@@ -2441,7 +2577,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned Date for Milestone one")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_for_milestone_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2451,7 +2587,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(68);
     }
@@ -2474,7 +2611,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected Date for Milestone one")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_for_milestone_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2484,7 +2621,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(69);
     }
@@ -2508,7 +2646,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number for Milestone one")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_for_milestone_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2518,7 +2656,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(70);
     }
@@ -2542,7 +2681,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone two")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2552,7 +2691,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(71);
     }
@@ -2575,7 +2715,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Actual Date for Milestone two")
     public void user_calls_materials_by_project_api_to_retrive_actual_date_for_milestone_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2585,7 +2725,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(72);
     }
@@ -2609,7 +2750,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned Date for Milestone two")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_for_milestone_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2619,7 +2760,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(73);
     }
@@ -2643,7 +2785,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected Date for Milestone two")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_for_milestone_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2653,7 +2795,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(74);
     }
@@ -2677,7 +2820,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number for Milestone two")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_for_milestone_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2687,7 +2830,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(75);
     }
@@ -2711,7 +2855,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone three")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2721,7 +2865,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(76);
     }
@@ -2745,7 +2890,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Actual Date for Milestone three")
     public void user_calls_materials_by_project_api_to_retrive_actual_date_for_milestone_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2755,7 +2900,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(77);
     }
@@ -2779,7 +2925,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned Date for Milestone three")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_for_milestone_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2789,7 +2935,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(78);
     }
@@ -2813,7 +2960,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected Date for Milestone three")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_for_milestone_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2823,7 +2970,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(79);
     }
@@ -2847,7 +2995,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number for Milestone three")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_for_milestone_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2857,7 +3005,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(80);
     }
@@ -2880,7 +3029,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Milestone four")
     public void user_calls_materials_by_project_api_to_retrive_name_of_milestone_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2890,7 +3039,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(81);
     }
@@ -2914,7 +3064,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Actual Date for Milestone four")
     public void user_calls_materials_by_project_api_to_retrive_actual_date_for_milestone_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2924,7 +3074,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(82);
     }
@@ -2948,7 +3099,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Planned Date for Milestone four")
     public void user_calls_materials_by_project_api_to_retrive_planned_date_for_milestone_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2958,7 +3109,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(83);
     }
@@ -2982,7 +3134,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Projected Date for Milestone four")
     public void user_calls_materials_by_project_api_to_retrive_projected_date_for_milestone_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -2992,7 +3144,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(84);
     }
@@ -3015,7 +3168,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Sequence number for Milestone four")
     public void user_calls_materials_by_project_api_to_retrive_sequence_number_for_milestone_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3025,7 +3178,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(85);
     }
@@ -3049,7 +3203,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Duration of Offset one")
     public void user_calls_materials_by_project_api_to_retrive_duration_of_offset_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3059,7 +3213,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(86);
     }
@@ -3083,7 +3238,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Offset one")
     public void user_calls_materials_by_project_api_to_retrive_name_of_offset_one() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3093,7 +3248,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(87);
     }
@@ -3117,7 +3273,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Duration of Offset two")
     public void user_calls_materials_by_project_api_to_retrive_duration_of_offset_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3127,7 +3283,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(88);
     }
@@ -3151,7 +3308,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Offset two")
     public void user_calls_materials_by_project_api_to_retrive_name_of_offset_two() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3161,7 +3318,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(89);
     }
@@ -3185,7 +3343,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Duration of Offset three")
     public void user_calls_materials_by_project_api_to_retrive_duration_of_offset_three()  throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3195,7 +3353,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(90);
     }
@@ -3219,7 +3378,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Offset three")
     public void user_calls_materials_by_project_api_to_retrive_name_of_offset_three() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3229,7 +3388,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(91);
     }
@@ -3253,7 +3413,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Duration of Offset four")
     public void user_calls_materials_by_project_api_to_retrive_duration_of_offset_four() throws Exception {
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3263,7 +3423,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(92);
     }
@@ -3287,7 +3448,7 @@ public class MaterialValidationSteps {
     @Given("user calls Materials by Project API to retrive Name of Offset four")
     public void user_calls_materials_by_project_api_to_retrive_name_of_offset_four() throws Exception{
     	// Call your existing method
-       	String apiResponse = LoginSteps.create_Materials_by_Project_API_inputs();
+       	String apiResponse = LoginSteps.validate_materials_data_by_project__API_inputs();
     	System.out.println("The API Response is:"+apiResponse);
    
         // Parse JSON directly
@@ -3297,7 +3458,8 @@ public class MaterialValidationSteps {
 
         // Read Excel (first row)
         List<Map<String, String>> excelData =
-        		ExcelUtil.readExcel("MaterialData/Material_data.xlsx");
+        		ExcelUtil.readExcel("data/Material_data.xlsx");
+
 
         excelRow = excelData.get(93);
     }
