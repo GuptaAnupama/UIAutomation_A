@@ -1277,7 +1277,7 @@ System.out.println("");
 
         excelRow = excelData.get(31);
     }
-    @Then("validate Name of Milestone five for Linked Submittal with excel")
+    @Then("Validate Name of Milestone five for Linked Submittal with excel")
     public void validate_name_of_milestone_five_for_linked_submittal_with_excel() {
         
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -1316,7 +1316,7 @@ System.out.println("");
 
         excelRow = excelData.get(32);
     }
-    @Then("validate Planned date of Milestone five for Linked Submittal with excel")
+    @Then("Validate Planned date of Milestone five for Linked Submittal with excel")
     public void validate_planned_date_of_milestone_five_for_linked_submittal_with_excel() throws Exception {
     	
     	JSONArray milestonelinkedSubmittals = material.getJSONArray("linked_submittals");
@@ -1401,14 +1401,14 @@ System.out.println("");
     	JSONArray milestones = linkedSubmittal.getJSONArray("milestones");
     	
     	String expected_sequence_number_of_milestone_five_for_linked_submittal = excelRow.get("Expected_Value");
-
-        String actual_sequence_number_of_milestone_five_for_linked_submittal = String.valueOf(milestones.getJSONObject(3).getString("sequence_no"));
+System.out.println("");
+        String actual_sequence_number_of_milestone_five_for_linked_submittal = String.valueOf(milestones.getJSONObject(4).getInt("sequence_no"));
         
         try {
             Assert.assertEquals(actual_sequence_number_of_milestone_five_for_linked_submittal, expected_sequence_number_of_milestone_five_for_linked_submittal);
-            System.out.println("✔ PASS - Sequence number of Milestone five for Linked Submittal is matched" +" Excel Value: "+expected_sequence_number_of_milestone_five_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_five_for_linked_submittal);
+            System.out.println("✔ PASS - Sequence number of Milestone two for Linked Submittal is matched"+" Excel Value: "+expected_sequence_number_of_milestone_five_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_five_for_linked_submittal);
         } catch (AssertionError e) {
-            System.out.println("✘ FAIL - Sequence number of Milestone five for Linked Submittal is mismatch" +" Excel Value: "+expected_sequence_number_of_milestone_five_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_five_for_linked_submittal);
+            System.out.println("✘ FAIL - Sequence number of Milestone two for Linked Submittal is mismatch"+" Excel Value: "+expected_sequence_number_of_milestone_five_for_linked_submittal+" API Value: "+actual_sequence_number_of_milestone_five_for_linked_submittal);
             throw e;
         }
     	
@@ -1439,7 +1439,7 @@ System.out.println("");
     	
     	String expected_actual_float_for_linked_submittal = excelRow.get("Expected_Value");
 
-        String actual_actual_float_for_linked_submittal = String.valueOf(linkedSubmittals.getJSONObject(0).getString("actual_float"));
+        String actual_actual_float_for_linked_submittal = String.valueOf(linkedSubmittals.getJSONObject(0).getInt("actual_float"));
         
         try {
             Assert.assertEquals(actual_actual_float_for_linked_submittal,expected_actual_float_for_linked_submittal);
@@ -1471,12 +1471,14 @@ System.out.println("");
     @Then("Validate Spec section number of Linked Submittal with excel")
     public void validate_spec_section_number_of_linked_submittal_with_excel() throws Exception {
     	
-    	JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
-       
     	String expected_spec_section_number_of_linked_submittal = excelRow.get("Expected_Value");
+    	JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
+    	JSONObject linkedSubmittal = linkedSubmittals.getJSONObject(0);
 
-        String actual_spec_section_number_of_linked_submittal = String.valueOf(linkedSubmittals.getJSONObject(0).getString("section_number"));
-        
+    	JSONArray specSections = linkedSubmittal.getJSONArray("spec_sections");
+    	JSONObject specSection = specSections.getJSONObject(0);
+
+    	String actual_spec_section_number_of_linked_submittal = specSection.getString("section_number");
         try {
             Assert.assertEquals(actual_spec_section_number_of_linked_submittal,expected_spec_section_number_of_linked_submittal);
             System.out.println("✔ PASS - Spec section number of Linked Submittal is matched" +" Excel Value: "+expected_spec_section_number_of_linked_submittal+" API Value: "+actual_spec_section_number_of_linked_submittal);
@@ -1509,10 +1511,16 @@ System.out.println("");
     @Then("Validate workflow status of Linked Submittal with excel")
     public void validate_workflow_status_of_linked_submittal_with_excel() {
         
+//    	String expected_workflow_status_of_linked_submittal = excelRow.get("Expected_Value");
+//
+//        String actual_workflow_status_of_linked_submittal = String.valueOf(material.get("linked_submittals[0].workflow_status"));
+      
+    	JSONArray linkedSubmittals = material.getJSONArray("linked_submittals");
     	String expected_workflow_status_of_linked_submittal = excelRow.get("Expected_Value");
 
-        String actual_workflow_status_of_linked_submittal = String.valueOf(material.get("linked_submittals[0].workflow_status"));
-        
+    	        String actual_workflow_status_of_linked_submittal = 
+    	String.valueOf(linkedSubmittals.getJSONObject(0).getString("workflow_status"));    	
+    	
         try {
             Assert.assertEquals(actual_workflow_status_of_linked_submittal, expected_workflow_status_of_linked_submittal);
             System.out.println("✔ PASS - workflow status of Linked Submittal is matched" +" Excel Value: "+expected_workflow_status_of_linked_submittal+" API Value: "+actual_workflow_status_of_linked_submittal);
