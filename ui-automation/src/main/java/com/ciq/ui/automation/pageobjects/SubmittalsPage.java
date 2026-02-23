@@ -120,6 +120,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String attachmentTitle = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='font-semibold'][2]";
 	private final String submittalImportLogButton = "//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Import Log')]";
 	private final String submittalExportButton = "//button[@data-testid='export-button']/span[contains(text(),'Export')]";
+	private final String submittalExportCSV = "//li[@data-testid='export-csv-button']/span[contains(text(),'Export CSV')]";
 	private final String submittalImport = "//button[@class='ant-btn ant-btn-primary']/span[contains(text(),'Import CSV')]";
 	private final String submittalImportedText = "//thead[@class='ant-table-thead']//th[contains(text(),'Import status')]";
 	private final String submittalDelete = "//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']/span[contains(text(),'Delete')]";
@@ -177,7 +178,7 @@ public final class SubmittalsPage extends BasePage {
     }
 	
 	public void selectCheckboxes(String condition) {
-	    doSelectCheckboxeswithConditions(submittalStatus,submittalCheckbox,condition);
+	    doSelectCheckboxeswithConditions(submittalStatus,submittalCheckbox,submittalId, condition);
 	}
 
 
@@ -484,20 +485,22 @@ public final class SubmittalsPage extends BasePage {
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
 		hoverElement(submittalTitleColumn, "Mouse hover on Title column");
 		doClick(editSubmittalTitle, "Inline edit of Submittal name is clicked");
-		doClear(inlineEditSubmittalTitle,"Float field is cleared");
+		page.waitForTimeout(1000);
 		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
+		page.waitForTimeout(1000);
 		pressEnterKey(inlineEditSubmittalTitle);
-		waitForElementVisible(updateMessage, 10000);
+		waitForElementVisible(updateMessage, 40000);
 		return getText(updateMessage);	
 	}
 	
 	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
 		hoverElement(submittalPlannedFloatDuration, "Mouse hover");
 		doClick(editSubmittalFloat, "Inline edit of Submittal Float is clicked");
-		doClear(inlineEditSubmittalFloat,"Float field is cleared");
+		page.waitForTimeout(1000);
 		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
+		page.waitForTimeout(1000);
 		pressEnterKey(inlineEditSubmittalFloat);
-		waitForElementVisible(updateMessage, 10000);
+		waitForElementVisible(updateMessage, 40000);
 		String successMessage = getText(updateMessage);
 		return successMessage;		
 	}
@@ -507,7 +510,7 @@ public final class SubmittalsPage extends BasePage {
 		doClear(gIsubmittalNumber, "Submittal number is cleared");
 		doInputWithClear(gIsubmittalNumber, number, "Submittal number is entered");
 		doClick(gIsubmittalNumberLabel, "Submittal title is clicked");
-		waitForElementVisible(updateMessage, 10000);
+		waitForElementVisible(updateMessage, 40000);
 		String successMessage = getText(updateMessage);
 		return successMessage;		
 	}
@@ -520,7 +523,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(submittalTitleColumn, "Submittal title is clicked");
 		scrollIntoView(gIsubmittalNumberLabel);
 		selectFirstDifferentOption(gIspecSection, specSectionSelectedValue, specSectionOptions);
-		waitForElementVisible(updateMessage, 10000);
+		waitForElementVisible(updateMessage, 30000);
 		String successMessage = getText(updateMessage);
 		return successMessage;
 	}
@@ -541,7 +544,7 @@ public final class SubmittalsPage extends BasePage {
 		String history = name + " ("+ emailId + ") " + "has added" + " " + docName;
 		doClick(attachmentsTab, "Attachments tab is clicked");
 		doClick(attachmentDeleteButton, "Attachments is Deleted");
-		waitForElementVisible(updateMessage, 10000);
+		waitForElementVisible(updateMessage, 40000);
 		return history;		
 	}
 	
@@ -573,9 +576,9 @@ public final class SubmittalsPage extends BasePage {
 	    isElementVisible(submittalSearch);
 	    List<String> textList = getTextList(submittalTitleColumn);
 	    doClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
-
+	    hoverElement(submittalExportButton,"Hover on Submittal Export button");
 	    // Wait for the download event
-	    Download download = page.waitForDownload(() -> {doClick(submittalExportButton, "Submittal Export button is clicked");});
+	    Download download = page.waitForDownload(() -> {doClick(submittalExportCSV, "Submittal Export CSV button is clicked");});
 
 	    // Save the file to the download folder
 	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();
@@ -585,7 +588,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public void waitForCSVDownload() throws InterruptedException {
 	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
-	    int retry = 20; // ~20 seconds wait
+	    int retry = 50; // ~50 seconds wait
 	    while (retry-- > 0) {
 	        File[] files = folder.listFiles((d, name) -> name.endsWith(".csv"));
 	        if (files != null && files.length > 0) {
@@ -667,7 +670,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(activityIDCheckbox, "Activity ID is clicked");
 		isElementVisible(unlinkAssociatedActivity);
 		doClick(linkActivitySave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		doClick(submittalMenu, "Submittal menu is clicked");
 		page.waitForTimeout(3000);

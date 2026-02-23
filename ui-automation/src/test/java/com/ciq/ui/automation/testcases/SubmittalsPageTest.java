@@ -36,7 +36,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	 */
 	
 		
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 1, groups = { "UITest", "BulkEdit" })
 	public void verifySubmittalBulkEditPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -50,7 +50,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 2, groups = { "UITest", "BulkEdit" })
 	public void verifySubmittalBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -64,7 +64,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 3, groups = { "UITest", "BulkEdit" })
 	public void verifySubmittalBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -78,7 +78,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 4, groups = { "UITest", "BulkEdit" })
 	public void verifySubmittalBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -92,7 +92,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 5, groups = { "UITest", "BulkEdit" })
 	public void verifySubmittalBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -106,7 +106,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 6, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -128,7 +128,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 7, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditType(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -150,7 +150,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 8, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -171,7 +171,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 9, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditSubmitter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -192,7 +192,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 10, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditGeneralContractor(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -213,7 +213,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 11, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditDesignReviewer(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -234,7 +234,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 12, groups = { "BulkEdit" })
 	public void verifyBulkEditForCompletedSubmittals(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -249,7 +249,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 13, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditPrepDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -270,7 +270,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 14, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditGCDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -291,7 +291,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 		
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 15, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditFloatDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -312,7 +312,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 16, groups = { "BulkEdit" })
 	public void verifyBulkEditDurationForCompletedSubmittal(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -328,7 +328,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 17, groups = { "Functional" })
 	public void verifySubmittalCreateView(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -343,7 +343,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}	
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 18, groups = { "Functional" })
 	public void verifySubmittalStatusFilter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -358,7 +358,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 19, groups = { "Functional" })
 	public void verifySubmittalStateFilter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -375,7 +375,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 20, groups = { "Functional" })
 	public void verifySubmittalIDSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -390,7 +390,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 21, groups = { "Functional" })
 	public void verifySubmittalStatusSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -405,7 +405,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 22, groups = { "Functional" })
 	public void verifyNewSubmittalCreation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -419,7 +419,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}                          
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 23, groups = { "Functional" })
 	public void verifySubmittalnextDeadlineSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -438,7 +438,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 24, groups = { "Functional" })
 	public void verifyInlineEditSubmittalTitle(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -455,7 +455,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 25, groups = { "Functional" })
 	public void verifyInlineEditSubmittalFloat(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -474,7 +474,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 26, groups = { "Functional" })
 	public void verifySubmittalDetailsGInumber(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -494,7 +494,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 27, groups = { "Functional" })
 	public void verifySubmittalDetailsGIspecSection(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -510,7 +510,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 28, groups = { "Functional" })
 	public void verifySubmittalAttachments(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -524,7 +524,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 29, groups = { "Functional" })
 	public void verifySubmittalImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -540,7 +540,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 30, groups = { "Functional" })
 	public void verifySubmittalExport(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -561,7 +561,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 31, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditLinkWithMaterial(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -587,7 +587,7 @@ public final class SubmittalsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
 	@Test(priority = 32, groups = { "BulkEdit" })
 	public void verifySubmittalBulkEditLinkWithActivity(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

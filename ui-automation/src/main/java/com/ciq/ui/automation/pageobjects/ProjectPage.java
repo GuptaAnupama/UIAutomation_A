@@ -35,8 +35,8 @@ public final class ProjectPage extends BasePage  {
 	    private final String managementMode = "text=Submittal Management Mode";
 	    private final String createProjectButton = "//button[@type='submit']";
 	    private final String listOfProjects = "//a[@data-testid='index-link-project-submittal-list']//div[@class='truncated-text-container truncate max-w-full w-full ']";
-	    private final String deleteProjectIcon = "//span[@aria-label='delete']";
-	    private final String deleteProjectButton = "//span[normalize-space()='Delete']";
+	    private final String deleteProjectIcon = "//span[@aria-label='delete']/*[@data-icon='delete']";
+	    private final String deleteProjectButton = "//div[@class='ant-modal-body']//button[@class='ant-btn ant-btn-primary']";
 	    private final String projectDeleteMessage = "//div[@class='ant-message-custom-content ant-message-success']";
 	    private final String projectListing = "//a[@href='/projects']";
 	    private final String timeZone = "//label[@title='Select Time Zone']//following::span[@class='ant-select-selection-item']";
@@ -150,7 +150,7 @@ public final class ProjectPage extends BasePage  {
 	        page.waitForURL(url -> url.contains("new-project"));
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
 	        doInputWithClear(projectDetails, "Test Project", "Project Details");
-	        doRandomInput(projectNumber, "Project Number");
+	        doInputWithClear(projectNumber,nameOfProject, "Project Number");
 	        doClick(timeZone, "Time zone dropdown");
 	        selectDropdownOption(timeZoneValue,"Alaska Time", "Select Alaska Time");
 	        scrollIntoView(managementMode);
@@ -158,7 +158,7 @@ public final class ProjectPage extends BasePage  {
 	        doClick(createProjectButton, "Create Project");
 	        page.waitForURL(url -> url.contains("project-users"));
 	        page.waitForSelector(projectLogo);
-	        isElementVisible(projectLogo);
+	        waitForElementVisible(projectLogo,10000);
 	        return nameOfProject;
 	    }
 	    
@@ -168,11 +168,12 @@ public final class ProjectPage extends BasePage  {
 
 	    public String deleteProject(String projectName) {
 	    	isElementVisible(searchProjects);
-	    	doInputWithClear(searchProjects, projectName, "Search Project");
+	    	doInputWithoutClear(searchProjects, projectName, "Search Project");
+	    	page.waitForTimeout(2000);
 	        doClick(deleteProjectIcon, "Delete Icon");
 	        isElementVisible(deleteProjectButton);
 	        doClick(deleteProjectButton, "Delete Confirm Button");
-	        isElementVisible(projectDeleteMessage);
+	        waitForElementVisible(projectDeleteMessage,10000);
 	        return getText(projectDeleteMessage);
 	    }
 

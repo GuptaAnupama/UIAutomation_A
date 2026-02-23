@@ -40,8 +40,8 @@ public final class LoginPage extends BasePage {
     }
 
     public LoginPage enterPassword(String password) {
-    	//doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
-    	doInputWithClear(textboxPassword, password, "Password");
+    	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
+    	//doInputWithClear(textboxPassword, password, "Password");
         return this;
     }
 
@@ -54,11 +54,10 @@ public final class LoginPage extends BasePage {
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
-    	//doInputWithClear(textboxPassword, password, "Password");
     	doClick(buttonLogin, "Login Button");
-    	//isElementVisible(subscrptionSearch);
     	doClick(subscrptionSearch, "Subscription Search");
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
+    	//doClickByRoleAndText("Continue", "Continue Button");
         page.waitForTimeout(1000);
         return this;
     }

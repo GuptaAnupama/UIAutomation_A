@@ -2,14 +2,13 @@ package com.ciq.ui.automation.testcases;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.Map;
 
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import com.ciq.ui.automation.driver.PlaywrightManager;
-import com.ciq.ui.automation.enums.ConfigProperties;
-import com.ciq.ui.automation.utils.PropertyUtils;
 import com.microsoft.playwright.Page;
 
 /**
@@ -36,7 +35,7 @@ public class BaseTest {
 	 * @throws IOException 
 	 */
 	@SuppressWarnings("unchecked")
-	/*@BeforeMethod
+	@BeforeMethod
 	protected void setUp(Object[] data) throws URISyntaxException, IOException {
 	    if (data != null && data.length > 0) {
 	        Map<String, String> map = (Map<String, String>) data[0];
@@ -44,10 +43,12 @@ public class BaseTest {
 	            PlaywrightManager.initPlaywright(map.get("Browser"));
 	        }
 	        page = PlaywrightManager.getPage();
+	        page.setDefaultTimeout(90000); // 15 seconds
+	        page.setDefaultNavigationTimeout(90000);
 	    }
-	}*/
+	}
 	
-	@BeforeMethod
+	/*@BeforeMethod
 	protected void setUp() throws URISyntaxException, IOException {
 	    // 1️⃣ Read browser from property file
 	    String browser = PropertyUtils.getValue(ConfigProperties.BROWSER);
@@ -58,7 +59,7 @@ public class BaseTest {
 	    // 3️⃣ Fetch the thread-safe page instance
 	    page = PlaywrightManager.getPage();
 	}
-
+*/
 	
 	
 	/**

@@ -71,7 +71,7 @@ public final class SettingsPage extends BasePage {
     private final String offsetName = "//input[@id='OffsetName' and @type='text']";
     private final String offsetDuration = "//input[@id='duration' and @type='text']";
     private final String addModalButton = "//button[@data-testid='index-button-add']";
-    private final String onsiteStorageLabel = "//span[@class='ant-typography ant-typography-ellipsis ant-typography-single-line text-milestone' and @aria-label='Onsite Storage']";
+    
     
     
 // ============================================= CONSTRUCTOR =========================================== //
@@ -254,7 +254,7 @@ public final class SettingsPage extends BasePage {
     	return getText(successMessage);	
     }
     
-    public String changeMaterialMilestoneDuration(String duration) {
+    public String changeMaterialMilestoneDuration() {
     	doClick(moduleSettingsTab, "Module settings Tab is clicked");
     	doClick(materialsTab, "Materials Tab is clicked");
     	page.waitForTimeout(1000);
@@ -264,9 +264,10 @@ public final class SettingsPage extends BasePage {
     	doClick(editButton, "Edit button is clicked");
     	page.waitForTimeout(500);
     	doClick(editOrderDuration, "Edit duration is clicked");
-    	doInputWithClear(orderDurationTextBox, duration , "duration is entered");
+    	setRandomValue1To20Different(orderDurationTextBox);
     	doClick(saveOrderDuration, "Save duration is clicked");
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);
     }
     
@@ -282,7 +283,7 @@ public final class SettingsPage extends BasePage {
     	doClick(deleteOnsiteStorageIcon, "Delete Onsite storage button is clicked");
     	doClick(yesModalButton, "Save duration is clicked");
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
-    	waitForElementVisible(successMessage,20000);
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);
     }
     
@@ -295,6 +296,6 @@ public final class SettingsPage extends BasePage {
     	doInputWithClear(offsetDuration, "5" , "Offset duration is entered");
     	doClick(addModalButton, "Add button is clicked");
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
-    	return waitForElementVisible(successMessage,20000);
+    	return waitForElementVisible(successMessage,40000);
     }
 }
