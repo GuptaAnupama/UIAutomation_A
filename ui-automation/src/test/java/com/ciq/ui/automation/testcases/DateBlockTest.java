@@ -27,7 +27,7 @@ public final class DateBlockTest extends BaseTest {
 	@Test(priority = 1, groups = { "UITest" })
 	public void RefreshExcel(Map<String, String> data) throws InterruptedException, IOException {
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.excelRefresh();		
+		dateBlockPage.selectDatefromDatePicker(20);		
 	}
 	
 	

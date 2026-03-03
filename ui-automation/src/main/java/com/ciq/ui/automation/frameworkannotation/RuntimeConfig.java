@@ -21,7 +21,6 @@ public class RuntimeConfig {
         if ((value == null || value.isBlank()) && fallbackKey != null) {
             value = PropertyUtils.getValue(fallbackKey);
         }
-
         return value;
     }
 

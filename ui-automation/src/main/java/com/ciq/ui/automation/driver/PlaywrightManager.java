@@ -105,9 +105,9 @@ public final class PlaywrightManager {
 			// -------------------------
 			// 4. Launch browser
 			// -------------------------
-			Browser browserInstance = browserTypeObj.launch(new BrowserType.LaunchOptions().setHeadless(isHeadless)
-					.setArgs(java.util.Arrays.asList("--start-maximized", "--no-sandbox", "--disable-dev-shm-usage",
-							"--window-size=1920,1080"))); // IMPORTANT for headless
+			Browser browserInstance = browserTypeObj.launch(new BrowserType.LaunchOptions()
+					.setHeadless(isHeadless)
+					.setArgs(java.util.Arrays.asList("--start-maximized", "--no-sandbox", "--disable-dev-shm-usage","--window-size=1920,1080"))); // IMPORTANT for headless
 			setBrowser(browserInstance);
 
 			// -------------------------
@@ -135,11 +135,13 @@ public final class PlaywrightManager {
 			// -------------------------
 			// 7. Navigate to URL
 			// -------------------------
-			String url = FrameworkConfig.baseUrl();
+			/*String url = FrameworkConfig.baseUrl();
 			if (url == null || url.isEmpty()) {
 				url = PropertyUtils.getValue(ConfigProperties.URL);
 			}
-			pageInstance.navigate(url);
+			pageInstance.navigate(url);*/
+			
+			pageInstance.navigate(FrameworkConfig.baseUrl());
 
 		} catch (Exception e) {
 			throw new BrowserInovkationFailedException("Browser invocation failed: " + e.getMessage(), e);
