@@ -36,21 +36,7 @@ public class BasePage {
 
     protected void doClick(String locator, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         page.waitForTimeout(1000);
         elem.click();
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
@@ -58,42 +44,14 @@ public class BasePage {
     
     protected void doClickByRoleAndText(String text, String elementName) {
         Locator elem = page().getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions().setHasText(text));
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.click();
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
     
     protected void doClickRadioButton(String text, String elementName) {
         Locator elem = page().getByRole(AriaRole.RADIO,new Page.GetByRoleOptions().setName(text));
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.check(); 
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
@@ -102,21 +60,7 @@ public class BasePage {
         for (int i = 0; i < retries; i++) {
             try {
                 Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
                 elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-                elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-                elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
                 elem.click();
                 ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
                 return;
@@ -132,21 +76,7 @@ public class BasePage {
 
     protected void doInputWithClear(String locator, String inputText, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.clear();
         elem.fill(inputText);
         ExtentLogger.pass("Entered '" + inputText + "' successfully in " + elementName, true);
@@ -154,21 +84,7 @@ public class BasePage {
 
     protected void doInputWithoutClear(String locator, String inputText, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(510000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(510000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.fill(inputText);
         ExtentLogger.pass("Entered '" + inputText + "' successfully in " + elementName, true);
     }
@@ -183,21 +99,7 @@ public class BasePage {
 
     protected void doClear(String locator, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.clear();
         ExtentLogger.pass("Cleared text in " + elementName, true);
     }
@@ -216,21 +118,7 @@ public class BasePage {
     protected void selectDropdownOption(String locator, String optionText, String elementName) {
         try {
             Locator option = page().locator(locator).filter(new Locator.FilterOptions().setHasText(optionText)).first();
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
             option.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-            option.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-            option.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
             option.click();
             ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
         } catch (Exception e) {
@@ -241,58 +129,17 @@ public class BasePage {
      
     public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
         Locator selectedVal = page.locator(selectedValueLocator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
-        selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
->>>>>>> Stashed changes
-=======
-=======
-        selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
->>>>>>> Stashed changes
         page.waitForTimeout(1000);
         String current = selectedVal.textContent().trim();
 
         Locator dropdown = page.locator(dropdownLocator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         dropdown.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        dropdown.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        dropdown.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         dropdown.click();
 
         Locator options = page.locator(optionsLocator);
         page.waitForTimeout(1000);   // small buffer
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        options.last().waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
-=======
-        options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 
         int count = options.count();
         if (count == 0) {
@@ -368,20 +215,7 @@ public class BasePage {
     
     public String setRandomValue1To20Different(String locator) {
         Locator input = page.locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
-        input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
->>>>>>> Stashed changes
-=======
-=======
-        input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
->>>>>>> Stashed changes
 
         String currentVal = "";
         try {
@@ -412,42 +246,14 @@ public class BasePage {
 
     protected void hoverElement(String locator, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.hover();
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
     protected void moveToAndClick(String locator, String elementName) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.hover();
         elem.click();
         ExtentLogger.pass("Moved to and clicked on " + elementName, true);
@@ -508,46 +314,14 @@ public class BasePage {
 
     protected String getText(String locator) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(5000));
-=======
-        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         return elem.textContent();
     }
 
     protected boolean isElementVisible(String locator) {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
     	Locator element = page().locator(locator);
     	element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
     	return element.isVisible();
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-       	        Locator element = page().locator(locator);
-    	        element.waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
-    	        return element.isVisible();
-=======
-    	Locator element = page().locator(locator);
-    	element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
-    	return element.isVisible();
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     }
     
     protected boolean waitForElementVisible(String locator, int timeoutMs) {
@@ -585,21 +359,7 @@ public class BasePage {
 
     protected void pressEnterKey(String locator) {
         Locator elem = page().locator(locator);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
         elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
-        elem.waitFor((new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE)));
-=======
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
->>>>>>> Stashed changes
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         elem.press("Enter");
     }
 
