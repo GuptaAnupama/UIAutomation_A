@@ -2,6 +2,17 @@ name: execute_windows-ui-automation
 
 on:
   workflow_dispatch:
+    inputs:
+      env:
+        description: "Target environment"
+        required: true
+        type: choice
+        default: QA
+        options:
+          - DEMO
+          - QA
+          - PERF
+          - PROD
 
 jobs:
   execute-ui-automation-workflow-dispatch:
@@ -35,11 +46,15 @@ jobs:
         # Clean up existing reports
         Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
 
-        # Run the tests
-        mvn -q clean test "-DsuiteXmlFile=testng.xml"|| Write-Host "Tests finished with failures."
-      working-directory: ./ui-automation
+        # Run the tests from repo root against the ui-automation module
+        mvn -q -pl ui-automation clean test `
+          "-DsuiteXmlFile=testng.xml" `
+          "-Denv=${{ github.event.inputs.env }}" `
+          "-Dusername=${{ secrets.UI_AUTOMATION_USERNAME }}" `
+          "-Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}" `
+          || Write-Host "Tests finished with failures."
       continue-on-error: true
-    
+
     - name: Extract test results from HTML report
       id: extract-results
       shell: pwsh
@@ -53,13 +68,13 @@ jobs:
           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           exit 0
         }
-    
+
         # Prefer the *_index.html if present; else any .html
         $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
         if (-not $reportFile) {
           $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
         }
-    
+
         if (-not $reportFile) {
           Write-Host "No HTML report found in $ReportDir"
           "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -67,25 +82,25 @@ jobs:
           "status=No report found" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           exit 0
         }
-    
+
         Write-Host "Parsing report: $($reportFile.FullName)"
         $content = Get-Content -Raw -LiteralPath $reportFile.FullName
-    
+
         $passed = 0
         $failed = 0
-    
-        # Detect if the file uses escaped tags (&lt;h3&gt;) or real tags (<h3>)
-        $isEscaped = $content -like "*&lt;*"
-    
+
+        # Detect if the file uses escaped tags (&amp;lt;h3&amp;gt;) or real tags (&lt;h3&gt;)
+        $isEscaped = $content -like "*&amp;lt;*"
+
         if ($isEscaped) {
-          # DOTALL with (?s); capture "pass|fail" label + the number between &lt;h3&gt;...&lt;/h3&gt;
-          $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
+          # DOTALL with (?s); capture "pass|fail" label + the number between &amp;lt;h3&amp;gt;...&amp;lt;/h3&amp;gt;
+          $regex = [regex]'(?s)text-(pass|fail)".*?&amp;lt;h3&amp;gt;\s*(\d+)\s*&amp;lt;/h3&amp;gt;'
         } else {
-          $regex = [regex]'(?s)text-(pass|fail)".*?<h3>\s*(\d+)\s*</h3>'
+          $regex = [regex]'(?s)text-(pass|fail)".*?&lt;h3&gt;\s*(\d+)\s*&lt;/h3&gt;'
         }
-    
+
         $all = $regex.Matches($content)
-    
+
         foreach ($m in $all) {
           $label = $m.Groups[1].Value  # "pass" or "fail"
           $num   = [int]$m.Groups[2].Value
@@ -94,19 +109,18 @@ jobs:
             'fail' { $failed = $num }
           }
         }
-    
+
         Write-Host "Tests Passed: $passed"
         Write-Host "Tests Failed: $failed"
-    
+
         "passed=$passed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         "failed=$failed" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-    
+
         if ($failed -gt 0) {
           "status=FAILED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         } else {
           "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
         }
-
 
     - name: Send Adaptive Card to Teams (Windows/PowerShell)
       shell: pwsh
@@ -126,7 +140,7 @@ jobs:
                     type   = "TextBlock"
                     weight = "Bolder"
                     size   = "Medium"
-                    text   = "Playwright Test Summary"
+                    text   = "UI Automation Test Summary"
                   },
                   @{
                     type  = "FactSet"
@@ -134,6 +148,7 @@ jobs:
                       @{ title = "Repository:";   value = "${{ github.repository }}" }
                       @{ title = "Workflow:";     value = "${{ github.workflow }}" }
                       @{ title = "Triggered by:"; value = "${{ github.actor }}" }
+                      @{ title = "Env:";          value = "${{ github.event.inputs.env }}" }
                       @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
                       @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
                       @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
@@ -141,19 +156,14 @@ jobs:
                   },
                   @{
                     type = "TextBlock"
-                    # Valid Markdown link (no stray quotes)
-                    text = "View Workflow Run"
-                    wrap = $true
-                  }
-                )
-              }
+                    text = "[View Workflow Run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run       }
             }
           )
         }
-    
+
         # Convert to compact JSON (Teams requires proper JSON)
         $json = $card | ConvertTo-Json -Depth 10 -Compress
-    
+
         # Send to Teams Incoming Webhook
         $uri = "${{ secrets.TEAMS_WEBHOOK }}"
         try {
@@ -166,63 +176,6 @@ jobs:
           Write-Host $json
           throw
         }
-  
-
-  
-    # - name: Send Adaptive Card to Teams
-    #   continue-on-error: true
-    #   run: |
-    #     echo '{
-    #       "type": "message",
-    #       "attachments": [{
-    #         "contentType": "application/vnd.microsoft.card.adaptive",
-    #         "content": {
-    #           "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-    #           "type": "AdaptiveCard",
-    #           "version": "1.4",
-    #           "body": [
-    #             {
-    #               "type": "TextBlock",
-    #               "weight": "Bolder",
-    #               "size": "Medium",
-    #               "text": "Playwright Test Summary"
-    #             },
-    #             {
-    #               "type": "FactSet",
-    #               "facts": [
-    #                 {
-    #                   "title": "Repository:",
-    #                   "value": "${{ github.repository }}"
-    #                 },
-    #                 {
-    #                   "title": "Workflow:",
-    #                   "value": "${{ github.workflow }}"
-    #                 },
-    #                 {
-    #                   "title": "Triggered by:",
-    #                   "value": "${{ github.actor }}"
-    #                 },
-    #                 {
-    #                   "title": "Tests Passed:",
-    #                   "value": "${{ steps.extract-results.outputs.passed }}"
-    #                 },
-    #                 {
-    #                   "title": "Tests Failed:",
-    #                   "value": "${{ steps.extract-results.outputs.failed }}"
-    #                 }
-
-    #               ]
-    #             },
-    #             {
-    #               "type": "TextBlock",
-    #               "text": "[View Workflow Run]('${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')",
-    #               "wrap": true
-    #             }
-    #           ]
-    #         }
-    #       }]
-    #     }' > card.json
-    #       curl -H "Content-Type: application/json" -d @card.json "${{ secrets.TEAMS_WEBHOOK }}"      
 
     - name: Read HTML Report and Send Email
       id: read-html
@@ -254,15 +207,3 @@ jobs:
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_REGION: ${{ vars.AWS_REGION }}
-
-
-
-
-
-
-
-
-
-
-
-
