@@ -36,7 +36,7 @@ public final class DashboardPageTest extends BaseTest {
 	 */
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard, CategoryType.Dashboard })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -48,7 +48,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -60,7 +60,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -72,7 +72,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -84,7 +84,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

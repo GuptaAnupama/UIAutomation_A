@@ -15,7 +15,7 @@ public final class ProjectPageTest extends BaseTest {
 	private ProjectPageTest() {}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyUsersLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();	
@@ -26,7 +26,7 @@ public final class ProjectPageTest extends BaseTest {
 
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyCompaniesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();	
@@ -36,7 +36,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyProjectsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();	
@@ -46,7 +46,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifySettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();		
@@ -56,7 +56,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyProjectSearchPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();		
@@ -66,7 +66,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 6, groups = { "UITest" })
 	public void verifyAddProjectBtnPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -76,35 +76,37 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
 	@Test(priority = 7, groups = { "UITest" })
 	public void verifyNewProjectWithWorkflowMode(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
-		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
-		Assertions.assertThat(projectName).isEqualTo(new ProjectPage().fetchProjectName());
+		ProjectPage pp = new ProjectPage();
+		String projectName = pp.createProject(data.get("SubmittalMode"));
+		Assertions.assertThat(projectName).isEqualTo(pp.fetchProjectName());
 		
-		new ProjectPage().clickOnConstructivIQ();
-		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		pp.clickOnConstructivIQ();
+		String deleteMessage = pp.deleteProject(projectName);
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Integration })	
 	@Test(priority = 8, groups = { "UITest" })
 	public void verifyNewProjectWithIntegrationMode(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
 		
-		String projectName = new ProjectPage().createProject(data.get("SubmittalMode"));
-		Assertions.assertThat(projectName).isEqualTo(new ProjectPage().fetchProjectName());
+		ProjectPage pp = new ProjectPage();
+		String projectName = pp.createProject(data.get("SubmittalMode"));
+		Assertions.assertThat(projectName).isEqualTo(pp.fetchProjectName());
 		
-		new ProjectPage().clickOnConstructivIQ();
-		String deleteMessage = new ProjectPage().deleteProject(projectName);
+		pp.clickOnConstructivIQ();
+		String deleteMessage = pp.deleteProject(projectName);
 		Assertions.assertThat(deleteMessage).isEqualTo("Project deleted successfully.");
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Integration })	
 	@Test(priority = 9, groups = { "UITest" })
 	public void verifySyncACCIntegration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -133,7 +135,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings })	
 	@Test(priority = 10, groups = { "UITest" })
 	public void verifyUserSubscriptionCompanyChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();	
@@ -146,7 +148,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings })	
 	@Test(priority = 11, groups = { "UITest" })
 	public void verifyAddNewSubscriptionCompany(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -160,7 +162,7 @@ public final class ProjectPageTest extends BaseTest {
 	}
 		
 		
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings })	
 	@Test(priority = 12, groups = { "UITest" })
 	public void verifyAddNewSubscriptionUser(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

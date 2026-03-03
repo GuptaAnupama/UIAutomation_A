@@ -1,7 +1,10 @@
 package com.ciq.ui.automation.enums;
 
 public enum ConfigProperties {
-	URL,
+	QA_URL,
+	PROD_URL,
+	DEMO_URL,
+	PERF_URL,
 	BROWSER,
 	USERNAME,
 	PASSWORD,

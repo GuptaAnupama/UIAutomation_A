@@ -36,6 +36,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String nextDeadlineDates = "//div[@col-id='next_planned_deadline']//div[contains(@class,'truncated-text-container truncate max-w-full w-full')]";
 	private final String editMaterialName = "//span[@class='anticon anticon-edit cell-edit-icon px-2']";
 	private final String updateMessage = "//div[@class='ant-message-custom-content ant-message-success']//span[2]";
+	private final String bulkRequestLeadTimesButton = "//span[@class='ant-dropdown-menu-title-content' and text()='Request Lead Times']";
 	
 	private final String inlineEditMaterialName = "//div[@class='ag-cell-edit-wrapper']//input[contains(@class,'ag-text-field-input')]";
 	private final String materialFloatColumn = "//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ']";
@@ -103,7 +104,8 @@ public final class MaterialsPage extends BasePage   {
 	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
 	
 	private final String materialImportLogButton = "//button[@class='ant-btn ant-btn-default']/span[contains(text(),'Import')]";
-	private final String materialExportButton = "//button[@class='ant-btn ant-btn-default']/span[contains(text(),'Export')]";
+	private final String materialExportButton = "//button[@class='ant-btn ant-btn-default ant-dropdown-trigger ant-dropdown-open' or @data-testid='material-header-export']/span[contains(text(),'Export')]";
+	private final String materialExportCSV = "//li[@data-testid='material-header-export-csv']/span[contains(text(),'Export CSV')]";
 	private final String importUpload = "//input[@type='file']";
 	private final String materialImport = "//div[@class='flex justify-center']//button[@class='ant-btn ant-btn-primary']/span";
 	private final String materialAddedText = "//div[@class='w-18 font-semibold'][contains(text(),'Materials Added')]";
@@ -116,7 +118,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String descriptionLabel = "//label[@title='Material Description']";
 	private final String submittalsLink = "//div[@class='flex items-center ml-4'][contains(text(),'Submittals')]";
 	private final String materialsLink = "//div[@class='flex items-center ml-4'][contains(text(),'Materials')]";
-	private final String giPurchaseOrder = "//input[@placeholder='Enter Purchase Order'][@class='ant-input']";
+	private final String giPurchaseOrder = "//input[@placeholder='Enter Purchase Order' and @data-testid='material-general-info-purchase-order-input']";
 	private final String logPurchaseOrder = "//div[@col-id='purchase_order']//div[@class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialMenu = "//div[@class='flex items-center space-x-2 ']//div[contains(text(),'Materials')]";
 	
@@ -148,6 +150,11 @@ public final class MaterialsPage extends BasePage   {
 	private final String activityIDCheckbox = "//div[@col-id='end_date']//input[@data-testid='activitylisting-checkbox-date' and @type='checkbox']";
 	private final String unlinkAssociatedActivity = "//div[contains(@class,'unlink-button grow-none')]//div";
 	private final String linkActivitySave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][1]//button[@data-testid='linkedfeatureitems-button-save']";
+	private final String requestLeadTimeHeader = "//div[@class='ant-modal-header']//div[@class='font-semibold text-sm']";
+	private final String materialLeadTimeList = "//div[contains(@data-testid,'material-list-item')]";
+	private final String bulkSendRequestLeadTimeButton = "//button[@data-testid='send-requests-btn' and @class='ant-btn ant-btn-primary']";
+	private final String sendRequestLeadActionButton = "//button[contains(@class,'ciq-icon-button') and @data-testid='index-button-person-check-request-duration']";
+	private final String singleSendRequestLeadTimeButton = "//button[@data-testid='send-request-button' and @class='ant-btn ant-btn-primary']";
 	
 	
 	
@@ -164,8 +171,8 @@ public final class MaterialsPage extends BasePage   {
         return doRetrieveValues(materialStatus, materialCheckbox, materialId, columnLocator, "Not Started");
     }
 	
-	public void selectCheckboxes(String condition ) {
-	    doSelectCheckboxeswithConditions(materialStatus, materialCheckbox, condition);
+	public List<String> selectCheckboxes(String condition ) {
+	    return doSelectCheckboxeswithConditions(materialStatus, materialCheckbox, materialTitleColumn, condition);
 	}
 	
 //============================================= PAGE METHODS ===========================================// 
@@ -213,6 +220,12 @@ public final class MaterialsPage extends BasePage   {
 		isElementVisible(mBulkEditButton);
 		doClick(mBulkEditButton,  "Actions button is clicked");
 		doClick(mBulkEditLinksButton,  "Bulk Edit Durations button is clicked");		
+	}
+	
+	public void clickMaterialBulkRequestLeadTimes() {
+		isElementVisible(mBulkEditButton);
+		doClick(mBulkEditButton,  "Actions button is clicked");
+		doClick(bulkRequestLeadTimesButton,  "Bulk Request Lead times button is clicked");		
 	}
 	
 	public void clickNotStartedMaterialsCheckbox() throws InterruptedException {
@@ -354,10 +367,11 @@ public final class MaterialsPage extends BasePage   {
 		hoverElement(statusColumnLabel, "Hover on header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter is clicked");
-		doClick(statusFilterAll, "Status filter is clicked");		
+		doClick(statusFilterAll, "Status filter is clicked");
 		doClick(statusFilterMaterialDelievered, "Status filter is clicked");
 		doClick(statusFilterImg, "Status filter is clicked");
 		isElementVisible(filterButton);
+		page.waitForTimeout(1000);
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
@@ -372,7 +386,7 @@ public final class MaterialsPage extends BasePage   {
 		isElementVisible(filterButton);
 		doClick(filterButton, "Filter button is clicked");
 		isElementVisible(filterClearButton);
-		doClick(filterClearButton, "Filter is cleared");		
+		doClick(filterClearButton, "Filter is cleared");
 	}
 	
 	public void viewSelect() throws InterruptedException {
@@ -403,6 +417,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public List<String> FilteredStatusElementsList() {
+		page.waitForTimeout(1000);
 		return getTextList(materialStatus);		
 	}
 	
@@ -512,9 +527,9 @@ public final class MaterialsPage extends BasePage   {
 		isElementVisible(materialSearch);
 	    List<String> textList = getTextList(materialTitleColumn);
 	    doClick(allMaterialCheckbox, "Material checkbox is clicked");
-
+	    hoverElement(materialExportButton,"Hover on Material Export button");
 	    // Wait for the download event
-	    Download download = page.waitForDownload(() -> {doClick(materialExportButton, "Material Export button is clicked");});
+	    Download download = page.waitForDownload(() -> {doClick(materialExportCSV, "Material Export CSV button is clicked");});
 
 	    // Save the file to the download folder
 	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();
@@ -556,16 +571,29 @@ public final class MaterialsPage extends BasePage   {
 	public String materialGIPurchaseOrder() throws InterruptedException {
 		doClick(materialTitleColumn,  "Material title is clicked");
 		scrollIntoView(descriptionLabel);
-		doInputWithClear(giPurchaseOrder, materialTitle, "Purchase order is entered");
-		doClick(descriptionLabel,  "Material title is clicked");		
-		return materialTitle;
+		page.waitForTimeout(1000);
+		String po = doRandomInput(giPurchaseOrder, "Purchase order is entered");
+		doClick(descriptionLabel,  "Material title is clicked");
+		waitForElementVisible(updateMessage,20000);
+		return po;
 	}
 	
 	public String materialLogPurchaseOrder(String material) throws Exception {
 		doClick(materialMenu, "Back to log page button is clicked");	
-		doInputWithoutClear(materialSearch,material, "Search text is entered");		
-		String text = getText(logPurchaseOrder);
-		return text;
+		doInputWithoutClear(materialSearch,material, "Search text is entered");	
+		page.waitForTimeout(1000);
+		return getText(logPurchaseOrder);
+	}
+	
+	public void clearMaterialPO() {
+		doClick(materialTitleColumn,  "Material title is clicked");
+		scrollIntoView(descriptionLabel);
+		page.waitForTimeout(1000);
+		clearInput(giPurchaseOrder, "PO is cleared");
+		doClick(descriptionLabel,  "Material title is clicked");
+		waitForElementVisible(updateMessage,20000);
+		//doClick(materialMenu, "Material menu is clicked");
+		page.waitForTimeout(3000);
 	}
 	
 	public Map<String, String> validateLinkedSubmittal() {
@@ -631,6 +659,29 @@ public final class MaterialsPage extends BasePage   {
 		page.waitForTimeout(2000);
 		doClick(materialMenu, "Material menu is clicked");
 		page.waitForTimeout(3000);
+	}
+	
+	public List<String> bulkRequestLeadTimeMaterialList() {
+		isElementVisible(requestLeadTimeHeader);
+		List<String> materialList = getTextList(materialLeadTimeList);
+		return materialList;
+	}
+	
+	public String bulkSendRequestLeadTimes() {
+		isElementVisible(requestLeadTimeHeader);
+		doClick(bulkSendRequestLeadTimeButton, "Send Request button is clicked");
+		waitForElementVisible(updateMessage,20000);
+		return getText(updateMessage);
+	}
+	
+	public String singleSendRequestLeadTimes(String material) {
+		doInputWithoutClear(materialSearch,material, "Search text is entered");
+		page.waitForTimeout(2000);
+		doClick(sendRequestLeadActionButton, "Send Request action button is clicked");
+		isElementVisible(requestLeadTimeHeader);
+		doClick(singleSendRequestLeadTimeButton, "Send Request button is clicked");
+		waitForElementVisible(updateMessage,20000);
+		return getText(updateMessage);
 	}
 	
 	
