@@ -36,21 +36,13 @@ jobs:
       - name: Set up Maven (Pre-installed on Windows runners)
         shell: pwsh
         run: mvn -v
-
-      # (Optional but recommended)
-      # - name: Configure AWS Credentials (official action)
-      #   uses: aws-actions/configure-aws-credentials@v4
-      #   with:
-      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      #     aws-region: ${{ vars.AWS_REGION }}
-
+      
       - name: Configure AWS Credentials
-        shell: pwsh
-        run: |
-          aws configure set aws_access_key_id "${{ secrets.AWS_ACCESS_KEY_ID }}"
-          aws configure set aws_secret_access_key "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
-          aws configure set region "${{ vars.AWS_REGION }}"
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
+          aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
+          aws-region: us-east-1
 
       - name: Run Maven TestNG Tests
         shell: pwsh
@@ -225,4 +217,5 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ vars.AWS_REGION }}
+
 
