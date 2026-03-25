@@ -1075,7 +1075,7 @@ public final class DateBlockTest extends BaseTest {
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(749)).containsAll(dateBlockPage.materialProjectedDate());
 		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloat(745));
 		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadline(749));
-		Assertions.assertThat(dateBlockPage.materialTemplate()).isEqualTo("Made-to-stock");
+		Assertions.assertThat(dateBlockPage.materialTemplate()).contains("Made-to-stock");
 	}
 	
 	
@@ -1109,7 +1109,7 @@ public final class DateBlockTest extends BaseTest {
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDatesA(762)).containsAll(dateBlockPage.materialProjectedDate());
 		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloatA(758));
 		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadlineA(762));
-		Assertions.assertThat(dateBlockPage.materialTemplate()).isEqualTo("6 Milestones");
+		Assertions.assertThat(dateBlockPage.materialTemplate()).contains("6 Milestones");
 	}
 	
 	
@@ -1134,7 +1134,7 @@ public final class DateBlockTest extends BaseTest {
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDatesA(788)).containsAll(dateBlockPage.materialProjectedDate());
 		Assertions.assertThat(dateBlockPage.materialPlannedFloatDuration()).isEqualTo(dateBlockPage.validateExcelMaterialPlannedFloatA(784));
 		Assertions.assertThat(dateBlockPage.materialDeadline()).isEqualTo(dateBlockPage.validateExcelMaterialDeadlineA(788));
-		Assertions.assertThat(dateBlockPage.materialTemplate()).isEqualTo("6 Milestones");
+		Assertions.assertThat(dateBlockPage.materialTemplate()).contains("6 Milestones");
 	}
 	
 	

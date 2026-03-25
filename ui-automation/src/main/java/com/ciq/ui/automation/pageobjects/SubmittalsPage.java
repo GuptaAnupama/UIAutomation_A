@@ -39,7 +39,8 @@ public final class SubmittalsPage extends BasePage {
 	private final String durationXbutton = "//span[@class='anticon anticon-close ant-modal-close-icon']";
 	private final String submittalStatus = "//div[@col-id='status']//div[@class='leading-normal']";
 	private final String submittalState = "//div[@col-id='state']//span[@class='ag-cell-value']";
-	private final String newSubmittalButton = "//button[@data-testid='new-submittal-button']//span";
+	private final String addSubmittalButton = "//button[@data-testid='new-submittal-button' and @title='Add Submittal']";
+	private final String individualSubmittalCreation = "//div[@class='font-medium text-black text-opacity-90' and contains(text(),'Create Individually')]";
 	private final String newSubmittalTitle = "//input[@placeholder='Enter Submittal title']";
 	private final String newSubmittalDescription = "//textarea[@placeholder='Fill the Description']";
 	private final String createSubmittalButton = "//button[@type='submit' or @data-testid='button-create-submittal']";
@@ -118,9 +119,9 @@ public final class SubmittalsPage extends BasePage {
 	private final String userName = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='font-semibold'][1]";
 	private final String userId = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='text-neutral-600 text-xs']";
 	private final String attachmentTitle = "//div[@data-testid='feature-history-item-wrapper'][1]//div[@data-testid='feature-history-item-description']//span[@class='font-semibold'][2]";
-	private final String submittalImportLogButton = "//button[@data-testid='import-log-button'][@class='ant-btn ant-btn-default']/span[contains(text(),'Import Log')]";
+	private final String submittalImportLogButton = "//div[@class='font-medium text-black text-opacity-90' and contains(text(),'Import Submittals')]";
 	private final String submittalExportButton = "//button[@data-testid='export-button']/span[contains(text(),'Export')]";
-	private final String submittalExportCSV = "//li[@data-testid='export-csv-button']/span[contains(text(),'Export CSV')]";
+	//private final String submittalExportCSV = "//li[@data-testid='export-csv-button']/span[contains(text(),'Export CSV')]";
 	private final String submittalImport = "//button[@class='ant-btn ant-btn-primary']/span[contains(text(),'Import CSV')]";
 	private final String submittalImportedText = "//thead[@class='ant-table-thead']//th[contains(text(),'Import status')]";
 	private final String submittalDelete = "//button[@class='ant-btn ant-btn-default bottomBarBtn'][@title='Delete']/span[contains(text(),'Delete')]";
@@ -369,8 +370,11 @@ public final class SubmittalsPage extends BasePage {
 		hoverElement(statusColumnLabel, "Hover on column header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter is clicked");
+		page.waitForTimeout(500);
 		doClick(statusFilterAll, "All Status is clicked");
+		page.waitForTimeout(500);
 		doClick(statusFilterClosedDistributed, "Closed Status is clicked");	
+		page.waitForTimeout(500);
 		doClick(statusFilterImg, "Status filter is clicked");
 	}
 	
@@ -462,7 +466,10 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String newSubmittalCreation(String spec) throws InterruptedException {
-		doClick(newSubmittalButton, "New Submittal button is clicked");
+		hoverElement(addSubmittalButton, "New Submittal button is clicked");
+		page.waitForTimeout(1000);
+		moveToAndClick(individualSubmittalCreation,"Spec section is clicked");
+		page.waitForTimeout(1000);
 		doInputWithClear(newSubmittalTitle,submittalTitle,"Name is entered");
 		doClick(bulkEditSpecification,"Spec section is clicked");	
 		selectDropdownOption(newSpecificationsList,spec, "Spec section dropdown value is selected");
@@ -483,25 +490,26 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
+		page.waitForTimeout(1000);
 		hoverElement(submittalTitleColumn, "Mouse hover on Title column");
 		doClick(editSubmittalTitle, "Inline edit of Submittal name is clicked");
-		page.waitForTimeout(1000);
 		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
-		page.waitForTimeout(1000);
 		pressEnterKey(inlineEditSubmittalTitle);
 		waitForElementVisible(updateMessage, 40000);
-		return getText(updateMessage);	
+		String successMessage = getText(updateMessage);
+		page.waitForTimeout(1000);
+		return successMessage;		
 	}
 	
 	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
+		page.waitForTimeout(1000);
 		hoverElement(submittalPlannedFloatDuration, "Mouse hover");
 		doClick(editSubmittalFloat, "Inline edit of Submittal Float is clicked");
-		page.waitForTimeout(1000);
 		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
-		page.waitForTimeout(1000);
 		pressEnterKey(inlineEditSubmittalFloat);
 		waitForElementVisible(updateMessage, 40000);
 		String successMessage = getText(updateMessage);
+		page.waitForTimeout(1000);
 		return successMessage;		
 	}
 	
@@ -549,7 +557,10 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String importSubmittal() throws InterruptedException, AWTException, IOException {
-		doClick(submittalImportLogButton, "Submittal import log is clicked");
+		hoverElement(addSubmittalButton, "New Submittal button is clicked");
+		page.waitForTimeout(1000);
+		moveToAndClick(submittalImportLogButton,"Spec section is clicked");
+		page.waitForTimeout(1000);
 		uploadFileDirect(attachmentAddButton, FrameworkConstants.getSubmittalImportCSVPath());
 		doClick(submittalImport, "Submittal import log is uploaded");
 		page.waitForTimeout(2000);
@@ -576,9 +587,9 @@ public final class SubmittalsPage extends BasePage {
 	    isElementVisible(submittalSearch);
 	    List<String> textList = getTextList(submittalTitleColumn);
 	    doClick(allSubmittalCheckbox, "Submittal checkbox is clicked");
-	    hoverElement(submittalExportButton,"Hover on Submittal Export button");
+	    //hoverElement(submittalExportButton,"Hover on Submittal Export button");
 	    // Wait for the download event
-	    Download download = page.waitForDownload(() -> {doClick(submittalExportCSV, "Submittal Export CSV button is clicked");});
+	    Download download = page.waitForDownload(() -> {doClick(submittalExportButton, "Submittal Export CSV button is clicked");});
 
 	    // Save the file to the download folder
 	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();

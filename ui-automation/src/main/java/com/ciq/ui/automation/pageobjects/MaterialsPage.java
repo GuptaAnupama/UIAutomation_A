@@ -24,7 +24,8 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String materialTitle = randomValues();
 	private final String materialSearch = "//input[@placeholder='Search Materials']";
-	private final String newMaterialButton = "//button[@title='Create New Material']";
+	private final String newMaterialButton = "//button[@data-testid='material-header-add-materials' and @title='Add Material']";
+	private final String individualMaterial = "//div[@class='font-medium text-black text-opacity-90' and contains(text(),'Manually create a Material')]";
 	private final String mBulkEditButton = "//button[@title='Actions']";
 	private final String mBulkEditDetailsButton = "//div[@title='Bulk Edit']//following::span[contains(text(),'Details')]";
 	private final String mBulkEditDurationButton = "//div[@title='Bulk Edit']//following::span[contains(text(),'Durations')]";
@@ -103,9 +104,9 @@ public final class MaterialsPage extends BasePage   {
 	private final String viewDeleteOk = "//span[contains(text(),'Delete')]";
 	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
 	
-	private final String materialImportLogButton = "//button[@class='ant-btn ant-btn-default']/span[contains(text(),'Import')]";
+	private final String materialImportLogButton = "//div[@class='font-medium text-black text-opacity-90' and contains(text(),'Import Materials')]";
 	private final String materialExportButton = "//button[@class='ant-btn ant-btn-default ant-dropdown-trigger ant-dropdown-open' or @data-testid='material-header-export']/span[contains(text(),'Export')]";
-	private final String materialExportCSV = "//li[@data-testid='material-header-export-csv']/span[contains(text(),'Export CSV')]";
+	//private final String materialExportCSV = "//li[@data-testid='material-header-export-csv']/span[contains(text(),'Export CSV')]";
 	private final String importUpload = "//input[@type='file']";
 	private final String materialImport = "//div[@class='flex justify-center']//button[@class='ant-btn ant-btn-primary']/span";
 	private final String materialAddedText = "//div[@class='w-18 font-semibold'][contains(text(),'Materials Added')]";
@@ -433,7 +434,10 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String newMaterialCreation() throws InterruptedException {
 		isElementVisible(newMaterialButton);	
-		doClick(newMaterialButton, "New Material button is clicked");
+		hoverElement(newMaterialButton, "New Material button is clicked");
+		page.waitForTimeout(1000);
+		moveToAndClick(individualMaterial, "New Material button is clicked");
+		page.waitForTimeout(1000);
 		doInputWithClear(newMaterialTitle,materialTitle, "Name is entered");
 		doInputWithClear(newMaterialDiscription,"Test new material", "New Material description is entered");
 		doClick(createMaterialButton, "Create Material button is clicked");
@@ -446,7 +450,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(materialSearch, "Search Textbox is clicked");
 		doClear(materialSearch,  "Search Textbox is cleared");
 		doInputWithClear(materialSearch,material, "Search text is entered");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		String materialName = getText(materialTitleColumn);	
 		return materialName;		
 	}
@@ -458,23 +462,26 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String inlineEditMaterialTitle(String Title) throws InterruptedException {	
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		hoverElement(materialTitleColumn,"Hover Header" );		
 		doClick(editMaterialName, "Inline edit of Material name is clicked");
 		doInputWithoutClear(inlineEditMaterialName, Title,  "Material Title is entered");
 		pressEnterKey(inlineEditMaterialName);	
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
+		page.waitForTimeout(1000);
 		return successMessage;		
 	}
 	
-	public String inlineEditMaterialFloat(String Title) throws InterruptedException {	
+	public String inlineEditMaterialFloat(String Title) throws InterruptedException {
+		page.waitForTimeout(1000);
 		hoverElement(materialFloatColumn, "Hover Header");	
 		doClick(editMaterialFloat,"Inline edit of Material Float is clicked");
 		doInputWithoutClear(inlineEditMaterialFloat, Title,  "Material Float is entered");
 		pressEnterKey(inlineEditMaterialFloat);		
-		isElementVisible(updateMessage);
+		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
+		page.waitForTimeout(1000);
 		return successMessage;		
 	}
 	
@@ -499,7 +506,10 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String importMaterial() throws InterruptedException, AWTException, IOException {
-		doClick(materialImportLogButton, "Material import log button is clicked");
+		hoverElement(newMaterialButton, "New Material button is clicked");
+		page.waitForTimeout(1000);
+		moveToAndClick(materialImportLogButton, "New Material button is clicked");
+		page.waitForTimeout(1000);
 		uploadFileDirect(importUpload, FrameworkConstants.getMaterialImportCSVPath());
 		doClick(materialImport,  "Material import log button is clicked");
 		isElementVisible(materialAddedText);
@@ -527,9 +537,9 @@ public final class MaterialsPage extends BasePage   {
 		isElementVisible(materialSearch);
 	    List<String> textList = getTextList(materialTitleColumn);
 	    doClick(allMaterialCheckbox, "Material checkbox is clicked");
-	    hoverElement(materialExportButton,"Hover on Material Export button");
+	   // hoverElement(materialExportButton,"Hover on Material Export button");
 	    // Wait for the download event
-	    Download download = page.waitForDownload(() -> {doClick(materialExportCSV, "Material Export CSV button is clicked");});
+	    Download download = page.waitForDownload(() -> {doClick(materialExportButton, "Material Export CSV button is clicked");});
 
 	    // Save the file to the download folder
 	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();

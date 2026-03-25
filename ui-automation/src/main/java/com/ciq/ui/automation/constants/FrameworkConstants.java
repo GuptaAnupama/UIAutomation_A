@@ -2,8 +2,6 @@ package com.ciq.ui.automation.constants;
 
 import java.io.File;
 import java.nio.file.Paths;
-import java.time.Duration;
-
 import com.ciq.ui.automation.enums.ConfigProperties;
 import com.ciq.ui.automation.utils.PropertyUtils;
 
@@ -33,15 +31,11 @@ public final class FrameworkConstants {
 
 	public static final String BATCH_FILE_PATH = RESOURCES_FOLDER_PATH+"/RefreshDateBlockExcel.bat";
 	
-	private static final Duration EXPLICIT_WAIT_TIME = Duration.ofSeconds(10);
+
 	private static String extentReporFilePath = "";
 
 	public static String getConfigFilePath() {
 		return CONFIG_FILE_PATH;
-	}
-
-	public static Duration getExplicitWaitTime() {
-		return EXPLICIT_WAIT_TIME;
 	}
 
 	public static String getTestDataExcelPath() {

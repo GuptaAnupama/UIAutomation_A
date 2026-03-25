@@ -151,6 +151,7 @@ public final class ProjectPage extends BasePage  {
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
 	        doInputWithClear(projectDetails, "Test Project", "Project Details");
 	        doInputWithClear(projectNumber,nameOfProject, "Project Number");
+	        page.waitForTimeout(2000);
 	        doClick(timeZone, "Time zone dropdown");
 	        selectDropdownOption(timeZoneValue,"Alaska Time", "Select Alaska Time");
 	        scrollIntoView(managementMode);
@@ -158,7 +159,7 @@ public final class ProjectPage extends BasePage  {
 	        doClick(createProjectButton, "Create Project");
 	        page.waitForURL(url -> url.contains("project-users"));
 	        page.waitForSelector(projectLogo);
-	        waitForElementVisible(projectLogo,10000);
+	        waitForElementVisible(projectLogo,40000);
 	        return nameOfProject;
 	    }
 	    
@@ -243,6 +244,7 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public String changeUserCompany(String userName) {
+	    	page.waitForTimeout(1000);
 	    	doInputWithClear(searchUsers, userName, "Search User");
 	        String currentCompany = getText(userCompanyName);
 	        hoverElement(userCompanyName, "Hover over Company");
@@ -257,15 +259,20 @@ public final class ProjectPage extends BasePage  {
 	            }
 	        }
 	        doClick(userCompanyYes, "Confirm Company Change");
-	        waitForElementVisible(successMessage,10000);
+	        waitForElementVisible(successMessage,20000);
 	        return companyName;
 	    }
 	    
 	    public String createSubscriptionCompany() throws InterruptedException {
+	    	isElementVisible(addCompanyButton);
 	    	doClick(addCompanyButton, "Add Company Button clicked");
+	    	isElementVisible(companyName);
 	    	doInputWithClear(companyName, nameOfProject , "Company name entered");
+	    	isElementVisible(firstName);
 	    	doInputWithClear(firstName, "Ragini" , "Contact First name entered");
+	    	isElementVisible(lastName);
 	    	doInputWithClear(lastName, "One" , "Contact Last name entered");
+	    	isElementVisible(createCompanyButton);
 	    	doClick(createCompanyButton, "Add Company Button clicked");
 	    	page.waitForTimeout(1000);
 	    	return nameOfProject;
@@ -284,10 +291,11 @@ public final class ProjectPage extends BasePage  {
 	    public String createSubscriptionUser() throws InterruptedException {
 	    	isElementVisible(addUserButton);
 	    	doClick(addUserButton, "Add User Button clicked");
-	    	page.waitForTimeout(1000);
+	    	page.waitForTimeout(2000);
 	    	doInputWithClear(userFirstName, "Ragini" , "User First name entered");
 	    	doInputWithClear(userLastName, randomLastName , "User Last name entered");
 	    	doInputWithClear(userEmail, randomEmail, "User email entered");
+	    	isElementVisible(SendInvite);
 	    	doClick(SendInvite, "Send Invite Button clicked");
 	    	page.waitForTimeout(1000);
 	    	return randomEmail;

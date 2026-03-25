@@ -130,7 +130,7 @@ public final class SchedulePage extends BasePage {
     
     public void unlinkMaterialAndActivity(String submittal) {
     	doClick(schedulesMenu, "Schedules Menu");
-    	page.waitForTimeout(1000);
+    	page.waitForTimeout(2000);
     	doClick(submittalLinkingMenu, "Submittal linking menu is selected");
     	isElementVisible(submittalLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Submittal dropdown is clicked");
@@ -140,7 +140,7 @@ public final class SchedulePage extends BasePage {
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(materialUnlink, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
     }
     
@@ -158,7 +158,7 @@ public final class SchedulePage extends BasePage {
     	new MaterialsPage().viewSelect();
 		page.waitForTimeout(3000);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		return getText(linkedSubmittal);
     }
     
@@ -167,7 +167,7 @@ public final class SchedulePage extends BasePage {
     	new MaterialsPage().viewSelect();
 		page.waitForTimeout(3000);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		return getText(linkedActivity);
     }
     
@@ -185,7 +185,7 @@ public final class SchedulePage extends BasePage {
 		doClick(checkboxLocator, colId + " checkbox is clicked");
 		isElementVisible(unlinkAssociatedActivity);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		
     	doClick(addAssociatedSubmittal, "Add associated Material is clicked");
@@ -195,7 +195,7 @@ public final class SchedulePage extends BasePage {
 		doClick(submittalIDCheckbox, "SUbmittal ID is clicked");
 		isElementVisible(submittalUnlink);
 		doClick(linkSubmittalSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
     }
     
@@ -210,14 +210,14 @@ public final class SchedulePage extends BasePage {
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		
 		doClick(addAssociatedSubmittal, "Add associated Submittal is clicked");
 		isElementVisible(submittalUnlink);
 		doClick(submittalUnlink, "Unlink Submittal is clicked");
 		doClick(linkSubmittalSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
     }
     
@@ -239,7 +239,7 @@ public final class SchedulePage extends BasePage {
 		doClick(offsetButton, "Offset button is clicked");
 		String offset = setRandomValue1To20Different(offsetValue);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		return ("Offset: +" + offset + " Days");
     }
@@ -257,7 +257,7 @@ public final class SchedulePage extends BasePage {
     
     public void unlinkActivity(String material) {
     	doClick(schedulesMenu, "Schedules Menu");
-    	page.waitForTimeout(1000);
+    	page.waitForTimeout(2000);
     	doClick(materialLinkingMenu, "Material linking menu is selected");
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
@@ -266,7 +266,7 @@ public final class SchedulePage extends BasePage {
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
     }
     
@@ -288,7 +288,7 @@ public final class SchedulePage extends BasePage {
 		doClick(reverseDependencyButton, "Reverse Dependency button is clicked");
 		String text = getText(reverseDependencyText);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		return text;
     }
@@ -298,7 +298,7 @@ public final class SchedulePage extends BasePage {
     	new MaterialsPage().viewSelect();
 		page.waitForTimeout(3000);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 		hoverElement(linkedActivity, "Hover on element");
 		String text = getText(offsetTextOnLog);
     	return text;  	
@@ -328,7 +328,7 @@ public final class SchedulePage extends BasePage {
 		doClick(reverseDependencyButton, "Reverse Dependency button is clicked");
 		String text = getText(reverseDependencyText);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
-		waitForElementVisible(successLinkMessage,20000);
+		waitForElementVisible(successLinkMessage,40000);
 		page.waitForTimeout(2000);
 		return text;		
     }

@@ -391,13 +391,13 @@ public final class MaterialsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
-		new MaterialsPage().searchMaterial("M1");
+		new MaterialsPage().searchMaterial("M5");
 		
 		String message = new MaterialsPage().inlineEditMaterialTitle("TestMaterial");		
 		Assertions.assertThat(message).contains("Updated successfully");		
 		
 		new MaterialsPage().searchMaterial("TestMaterial");
-		new MaterialsPage().inlineEditMaterialTitle("M1");
+		new MaterialsPage().inlineEditMaterialTitle("M5");
 	}
 	
 	

@@ -445,13 +445,13 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("S1");
+		new SubmittalsPage().searchSubmittal("S5");
 		String message = new SubmittalsPage().inlineEditSubmittalTitle("TestSubmittal");
 		
 		Assertions.assertThat(message).isEqualToIgnoringCase("Updated successfully.");
 		
 		new SubmittalsPage().searchSubmittal("TestSubmittal");
-		new SubmittalsPage().inlineEditSubmittalTitle("S1");
+		new SubmittalsPage().inlineEditSubmittalTitle("S5");
 	}
 	
 	
@@ -517,7 +517,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("S3");
+		new SubmittalsPage().searchSubmittal("S2");
 		String history = new SubmittalsPage().submittalHistory();
 		
 		Assertions.assertThat(history).isEqualTo("Ragini Saxena (ragini@constructiviq.com) has added Sample.pdf");
