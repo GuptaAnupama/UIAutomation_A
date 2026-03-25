@@ -23,7 +23,7 @@ public final class SettingsPageTest extends BaseTest {
 		new DashboardPage().clickOnSettingsMenu();
 		
 		SettingsPage sp = new SettingsPage();
-		String invitedUserName = sp.inviteUserToProject("Subcontractor Inc", "SC Project Admin/Manager/Engineer");
+		String invitedUserName = sp.inviteUserToProject("Contractor Ltd", "SC Project Admin/Manager/Engineer");
 		String addedUserName = sp.searchUser(invitedUserName);
 		
 		Assertions.assertThat(invitedUserName).isEqualTo(addedUserName);	
@@ -39,7 +39,7 @@ public final class SettingsPageTest extends BaseTest {
 		new DashboardPage().clickOnSettingsMenu();
 		
 		SettingsPage sp = new SettingsPage();
-		String invitedUserName = sp.inviteUserToProject("UC Davis", "Architect");
+		String invitedUserName = sp.inviteUserToProject("Architect Ltd", "Architect");
 		String addedUserName = sp.searchUser(invitedUserName);
 		
 		Assertions.assertThat(invitedUserName).isEqualTo(addedUserName);	

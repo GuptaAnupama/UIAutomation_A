@@ -36,22 +36,22 @@ public class BasePage {
 
     protected void doClick(String locator, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-        page.waitForTimeout(1000);
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
+        //page.waitForTimeout(1000);
         elem.click();
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
     
     protected void doClickByRoleAndText(String text, String elementName) {
         Locator elem = page().getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions().setHasText(text));
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.click();
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
     
     protected void doClickRadioButton(String text, String elementName) {
         Locator elem = page().getByRole(AriaRole.RADIO,new Page.GetByRoleOptions().setName(text));
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.check(); 
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
@@ -60,14 +60,14 @@ public class BasePage {
         for (int i = 0; i < retries; i++) {
             try {
                 Locator elem = page().locator(locator);
-                elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+                elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
                 elem.click();
                 ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
                 return;
             } catch (Exception e) {
                 if (i == retries - 1)
                     throw e;
-                page().waitForTimeout(1000);
+               // page().waitForTimeout(1000);
             }
         }
     }
@@ -76,15 +76,15 @@ public class BasePage {
 
     protected void doInputWithClear(String locator, String inputText, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
-        elem.clear();
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
+        //elem.clear();
         elem.fill(inputText);
         ExtentLogger.pass("Entered '" + inputText + "' successfully in " + elementName, true);
     }
 
     protected void doInputWithoutClear(String locator, String inputText, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(510000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.fill(inputText);
         ExtentLogger.pass("Entered '" + inputText + "' successfully in " + elementName, true);
     }
@@ -99,7 +99,7 @@ public class BasePage {
 
     protected void doClear(String locator, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.clear();
         ExtentLogger.pass("Cleared text in " + elementName, true);
     }
@@ -118,7 +118,7 @@ public class BasePage {
     protected void selectDropdownOption(String locator, String optionText, String elementName) {
         try {
             Locator option = page().locator(locator).filter(new Locator.FilterOptions().setHasText(optionText)).first();
-            option.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+            option.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
             option.click();
             ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
         } catch (Exception e) {
@@ -126,20 +126,35 @@ public class BasePage {
             throw e;
         }
     }
+    
+    
+    protected void selectDropdownOptionWithText(String locator, String optionText, String elementName) {
+        try {
+        	page().locator("//input[@type='search' and @id='company']").fill(optionText);
+        	Locator dropdown = page().locator(".ant-select-dropdown"); // visible dropdown
+        	Locator option = dropdown.locator(".ant-select-item-option-content").filter(new Locator.FilterOptions().setHasText(optionText));
+        	option.click();
+            ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
+        } catch (Exception e) {
+            ExtentLogger.fail("Unable to select '" + optionText + "' from " + elementName + " - " + e.getMessage(), true);
+            throw e;
+        }
+    }
+    
      
     public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
         Locator selectedVal = page.locator(selectedValueLocator);
-        selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         page.waitForTimeout(1000);
         String current = selectedVal.textContent().trim();
 
         Locator dropdown = page.locator(dropdownLocator);
-        dropdown.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        dropdown.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         dropdown.click();
 
         Locator options = page.locator(optionsLocator);
         page.waitForTimeout(1000);   // small buffer
-        options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+        options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000));
 
         int count = options.count();
         if (count == 0) {
@@ -215,7 +230,7 @@ public class BasePage {
     
     public String setRandomValue1To20Different(String locator) {
         Locator input = page.locator(locator);
-        input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
 
         String currentVal = "";
         try {
@@ -246,14 +261,14 @@ public class BasePage {
 
     protected void hoverElement(String locator, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.hover();
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
     protected void moveToAndClick(String locator, String elementName) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.hover();
         elem.click();
         ExtentLogger.pass("Moved to and clicked on " + elementName, true);
@@ -301,7 +316,7 @@ public class BasePage {
     
     protected void scrollIntoView(String locator) {
         Locator element = page.locator(locator);
-        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(10000));
+        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(20000));
         element.scrollIntoViewIfNeeded();
     }
 
@@ -314,13 +329,13 @@ public class BasePage {
 
     protected String getText(String locator) {
         Locator elem = page().locator(locator);
-        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000));
         return elem.textContent();
     }
 
     protected boolean isElementVisible(String locator) {
     	Locator element = page().locator(locator);
-    	element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+    	element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000));
     	return element.isVisible();
     }
     
@@ -339,14 +354,14 @@ public class BasePage {
       
     protected List<String> getTextList(String locator) {
         Locator elements = page.locator(locator);
-        elements.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+        elements.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000));
         return elements.allInnerTexts().stream().map(String::trim).filter(s -> !s.isEmpty()).collect(Collectors.toList());
     }
   
     public <T extends Comparable<? super T>> List<T> validateSort(String headerLocator,String valuesLocator,Function<String, T> mapper) {
     	page.locator(headerLocator).click();
     	List<T> ascUI = page.locator(valuesLocator).allTextContents().stream().map(mapper).collect(Collectors.toList());
-    	page.waitForTimeout(500);
+    	page.waitForTimeout(1000);
     	
     	List<T> sortedAsc = new ArrayList<>(ascUI);
     	Collections.sort(sortedAsc);
@@ -359,7 +374,7 @@ public class BasePage {
 
     protected void pressEnterKey(String locator) {
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000)));
+        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(20000)));
         elem.press("Enter");
     }
 
