@@ -2,7 +2,7 @@
 
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Suite" data-provider-thread-count="1">
+<suite name="Suite" parallel="classes" thread-count="3" data-provider-thread-count="1">
   <listeners>
 		<listener class-name="com.ciq.ui.automation.listeners.ListenersClass" />
 		<listener class-name="com.ciq.ui.automation.listeners.MethodInterceptor" />
@@ -14,11 +14,11 @@
 			<class name="com.ciq.ui.automation.testcases.LoginPageTest" />
 			<class name="com.ciq.ui.automation.testcases.DashboardPageTest" />
 			<class name="com.ciq.ui.automation.testcases.ProjectPageTest" />
-			<class name="com.ciq.ui.automation.testcases.SchedulePageTest" />
 			<class name="com.ciq.ui.automation.testcases.SubmittalsPageTest" />
-			<class name="com.ciq.ui.automation.testcases.MaterialsPageTest" />
-			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />
+			<class name="com.ciq.ui.automation.testcases.SchedulePageTest" />
 			<class name="com.ciq.ui.automation.testcases.SettingsPageTest" />
+			<class name="com.ciq.ui.automation.testcases.MaterialsPageTest" />
+			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />		
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->
