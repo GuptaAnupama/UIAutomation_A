@@ -611,4 +611,18 @@ public final class SubmittalsPageTest extends BaseTest {
 		Map<String,String> map3 = new SubmittalsPage().validateLinkedActivities();
 		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
 	}
+	
+	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Submittals })	
+	@Test(priority = 33, groups = { "Functional" })
+	public void verifyDateBlockTriggerScenarioOne(Map<String, String> data) throws InterruptedException, AWTException, IOException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnSubmittalsMenu();
+		new SubmittalsPage().searchSubmittal("Scenario 101");
+		new SubmittalsPage().clickSubmittalTitleColumn();
+		
+	}
+	
 }
