@@ -29,13 +29,7 @@ public final class FrameworkConstants {
 	private static final String SCHEDULE_IMPORT_CSV_PATH = RESOURCES_FOLDER_PATH +"/CSV/Schedule_Log.csv";
 	private static final String ATTACHMENT_FILE_PATH = RESOURCES_FOLDER_PATH+"/Sample.pdf";
 	public static final String DOWNLOAD_FOLDER_PATH =  System.getProperty("user.dir") + File.separator + "download" + File.separator;
-
 	public static final String BATCH_FILE_PATH = RESOURCES_FOLDER_PATH+"/RefreshDateBlockExcel.bat";
-<<<<<<< Updated upstream
-	
-=======
->>>>>>> Stashed changes
-
 	private static String extentReporFilePath = "";
 
 	
