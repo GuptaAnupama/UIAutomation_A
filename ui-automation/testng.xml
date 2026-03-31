@@ -12,13 +12,14 @@
 	<test name="Test" >
 		<classes>
 			<class name="com.ciq.ui.automation.testcases.LoginPageTest" />
-			<class name="com.ciq.ui.automation.testcases.DashboardPageTest" />
 			<class name="com.ciq.ui.automation.testcases.ProjectPageTest" />
+			<class name="com.ciq.ui.automation.testcases.DashboardPageTest" />
 			<class name="com.ciq.ui.automation.testcases.SubmittalsPageTest" />
 			<class name="com.ciq.ui.automation.testcases.SchedulePageTest" />
 			<class name="com.ciq.ui.automation.testcases.SettingsPageTest" />
 			<class name="com.ciq.ui.automation.testcases.MaterialsPageTest" />
 			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />		
+			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

@@ -27,7 +27,6 @@ public final class SubmittalsPage extends BasePage {
 	
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
 	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
-  //private final String allSubmittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field ag-header-select-all']//div[@class='ag-wrapper ag-input-wrapper ag-checkbox-input-wrapper']";
 	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
 	private final String bulkEditButton = "//button[@title='Actions']";
 	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";
@@ -699,5 +698,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(submittalMenu, "Submittal menu is clicked");
 		page.waitForTimeout(3000);
 	}
+	
+
 	
 }
