@@ -145,7 +145,6 @@ jobs:
     timeout-minutes: 90
 
     env:
-      AWS_REGION: ${{ env.AWS_REGION }}
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.playwright-browsers
       TEST_ENV: PERF
 
