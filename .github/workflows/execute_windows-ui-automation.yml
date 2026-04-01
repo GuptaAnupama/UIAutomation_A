@@ -62,9 +62,7 @@ jobs:
       - name: Install Playwright Chromium browser
         shell: pwsh
         run: |
-          mvn -B -pl ui-automation exec:java `
-            -Dexec.mainClass=com.microsoft.playwright.CLI `
-            -Dexec.args="install chromium"
+          mvn -B -pl ui-automation exec:java "-Dexec.args=install chromium"
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -84,10 +82,10 @@ jobs:
           Remove-Item -Path .\ui-automation\videos\* -Recurse -Force -ErrorAction SilentlyContinue
 
           mvn -B -pl ui-automation clean test `
-            -DsuiteXmlFile=testng.xml `
-            -Denv=${{ github.event.inputs.env }} `
-            -Dusername=${{ secrets.UI_AUTOMATION_USERNAME }} `
-            -Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}
+            "-DsuiteXmlFile=testng.xml" `
+            "-Denv=${{ github.event.inputs.env }}" `
+            "-Dusername=${{ secrets.UI_AUTOMATION_USERNAME }}" `
+            "-Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}"
 
           if ($LASTEXITCODE -ne 0) {
             Write-Host "Tests finished with failures."
@@ -142,7 +140,6 @@ jobs:
           $passed = 0
           $failed = 0
 
-          # Detect if the file uses escaped tags or real tags
           $isEscapedTriple = $content -like "*&amp;amp;amp;lt;*"
           $isEscapedDouble = $content -like "*&amp;amp;lt;*"
 
