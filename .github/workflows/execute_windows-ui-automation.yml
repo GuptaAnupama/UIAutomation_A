@@ -25,10 +25,12 @@ permissions:
 jobs:
   execute-ui-automation-workflow-dispatch:
     name: execute-ui-automation-workflow-dispatch
-    runs-on: windows-latest
-    # If you want to run against the selected environment (ensure it exists in repo settings):
-    # environment:
-    #   name: ${{ github.event.inputs.env }}
+    runs-on: windows-2022
+    timeout-minutes: 90
+
+    env:
+      AWS_REGION: us-east-1
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.playwright-browsers
 
     steps:
       - name: Checkout repository
@@ -40,34 +42,79 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Maven (Pre-installed on Windows runners)
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify Maven
         shell: pwsh
         run: mvn -v
-      
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright Chromium browser
+        shell: pwsh
+        run: |
+          mvn -B -pl ui-automation exec:java `
+            -Dexec.mainClass=com.microsoft.playwright.CLI `
+            -Dexec.args="install chromium"
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
           aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
-          aws-region: us-east-1
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Run Maven TestNG Tests
         shell: pwsh
-        run: |
-          # Clean up existing reports
-          Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
-
-          # Run the tests from repo root against the ui-automation module
-          mvn -q -pl ui-automation clean test "-DsuiteXmlFile=testng.xml -Denv=${{ github.event.inputs.env }} -Dusername=${{ secrets.UI_AUTOMATION_USERNAME }} -Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}" || Write-Host "Tests finished with failures."
-        working-directory: .
         continue-on-error: true
+        run: |
+          Remove-Item -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+          Remove-Item -Path .\ui-automation\extent-output\*.html -ErrorAction SilentlyContinue
+          Remove-Item -Path .\ui-automation\trace.zip -ErrorAction SilentlyContinue
+          Remove-Item -Path .\ui-automation\screenshots\* -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item -Path .\ui-automation\videos\* -Recurse -Force -ErrorAction SilentlyContinue
+
+          mvn -B -pl ui-automation clean test `
+            -DsuiteXmlFile=testng.xml `
+            -Denv=${{ github.event.inputs.env }} `
+            -Dusername=${{ secrets.UI_AUTOMATION_USERNAME }} `
+            -Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}
+
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "Tests finished with failures."
+            exit 1
+          }
+
+      - name: Upload Playwright artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts-${{ github.run_id }}
+          path: |
+            ui-automation/trace.zip
+            ui-automation/extent-output/**
+            ui-automation/screenshots/**
+            ui-automation/videos/**
+            ui-automation/target/surefire-reports/**
+          if-no-files-found: warn
 
       - name: Extract test results from HTML report
         id: extract-results
+        if: always()
         shell: pwsh
         continue-on-error: true
         run: |
           $ReportDir = "./ui-automation/extent-output"
+
           if (-not (Test-Path $ReportDir)) {
             Write-Host "Directory not found: $ReportDir"
             "passed=0" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -76,7 +123,6 @@ jobs:
             exit 0
           }
 
-          # Prefer the *_index.html if present; else any .html
           $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *_index.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $reportFile) {
             $reportFile = Get-ChildItem -LiteralPath $ReportDir -Filter *.html -File -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -96,20 +142,23 @@ jobs:
           $passed = 0
           $failed = 0
 
-          # Detect if the file uses escaped tags (&amp;amp;lt;h3&amp;amp;gt;) or real tags (&amp;lt;h3&amp;gt;)
-          $isEscaped = $content -like "*&amp;amp;lt;*"
+          # Detect if the file uses escaped tags or real tags
+          $isEscapedTriple = $content -like "*&amp;amp;amp;lt;*"
+          $isEscapedDouble = $content -like "*&amp;amp;lt;*"
 
-          if ($isEscaped) {
-            # DOTALL with (?s); capture "pass|fail" label + the number between &amp;amp;lt;h3&amp;amp;gt;...&amp;amp;lt;/h3&amp;amp;gt;
+          if ($isEscapedTriple) {
+            $regex = [regex]'(?s)text-(pass|fail)".*?&amp;amp;amp;lt;h3&amp;amp;amp;gt;\s*(\d+)\s*&amp;amp;amp;lt;/h3&amp;amp;amp;gt;'
+          }
+          elseif ($isEscapedDouble) {
             $regex = [regex]'(?s)text-(pass|fail)".*?&amp;amp;lt;h3&amp;amp;gt;\s*(\d+)\s*&amp;amp;lt;/h3&amp;amp;gt;'
-          } else {
-            $regex = [regex]'(?s)text-(pass|fail)".*?&amp;lt;h3&amp;gt;\s*(\d+)\s*&amp;lt;/h3&amp;gt;'
+          }
+          else {
+            $regex = [regex]'(?s)text-(pass|fail)".*?<h3>\s*(\d+)\s*</h3>'
           }
 
           $all = $regex.Matches($content)
-
           foreach ($m in $all) {
-            $label = $m.Groups[1].Value  # "pass" or "fail"
+            $label = $m.Groups[1].Value
             $num   = [int]$m.Groups[2].Value
             switch ($label) {
               'pass' { $passed = $num }
@@ -129,12 +178,12 @@ jobs:
             "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
 
-      - name: Send Adaptive Card to Teams (Windows/PowerShell)
+      - name: Send Adaptive Card to Teams
         if: always()
         shell: pwsh
         run: |
           $runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          # Build the Adaptive Card as a PowerShell object
+
           $card = @{
             type        = "message"
             attachments = @(
@@ -165,40 +214,39 @@ jobs:
                     },
                     @{
                       type = "TextBlock"
-                      text = "[View Workflow Run]($run               }
+                      wrap = $true
+                      text = "$runUrl"
+                    }
                   )
                 }
               }
             )
           }
 
-          # Convert to compact JSON (Teams requires proper JSON)
           $json = $card | ConvertTo-Json -Depth 10 -Compress
-
-          # Send to Teams Incoming Webhook
           $uri = "${{ secrets.TEAMS_WEBHOOK }}"
+
           try {
-            $resp = Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
+            Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
             Write-Host "Teams webhook sent successfully."
           }
           catch {
             Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
-            Write-Host "Payload for debugging (redact webhook in logs if needed):"
+            Write-Host "Payload for debugging:"
             Write-Host $json
             throw
           }
 
       - name: Read HTML Report and Send Email
-        id: read-html
         if: always()
         shell: pwsh
         run: |
           $reportFiles = Get-ChildItem -Path .\ui-automation\extent-output\*_index.html -ErrorAction SilentlyContinue
+
           if ($reportFiles.Count -gt 0) {
             $reportFile = $reportFiles[0].FullName
             python -m pip install --disable-pip-version-check --no-input boto3
 
-            # Send email with attachment
             python .\py\email-report.py `
               "ciq-alerts-non-prod@constructivIQ.com" `
               "ciq-alerts-non-prod@constructivIQ.com" `
@@ -207,19 +255,11 @@ jobs:
               "$reportFile"
           }
           else {
-            echo "No HTML report found."
+            Write-Host "No HTML report found."
+
             aws ses send-email `
               --from "ciq-alerts-non-prod@constructivIQ.com" `
               --destination "ToAddresses=ciq-alerts-non-prod@constructivIQ.com" `
-              --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=,Charset=UTF-8},Html={Data=&lt;html&gt;&lt;body&gt;&lt;p&gt;The UI automation run has failed, please check the workflow logs.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;,Charset=UTF-8}}" `
+              --message "Subject={Data=UI automation test run failed,Charset=UTF-8},Body={Text={Data=The UI automation run has failed,Charset=UTF-8},Html={Data=<html><body><p>The UI automation run has failed, please check the workflow logs.</p></body></html>,Charset=UTF-8}}" `
               --region $env:AWS_REGION
-            exit 1
           }
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ vars.AWS_REGION }}
-
-
-
-
