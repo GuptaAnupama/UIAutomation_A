@@ -41,12 +41,10 @@ public final class DataProviderUtils {
 		}
 		List<Map<String, String>> requiredDataList = new ArrayList<>();
 		for(int i=0; i<datalist.size(); i++) {
-			if(datalist.get(i).get("TestName").equalsIgnoreCase(testname) &&
-					datalist.get(i).get("Execute").equalsIgnoreCase("yes")) {
+			if(datalist.get(i).get("TestName").equalsIgnoreCase(testname) && datalist.get(i).get("Execute").equalsIgnoreCase("yes")) {
 				requiredDataList.add(datalist.get(i));
 			}
 		}
-
 		return requiredDataList.toArray();	
 	}
 

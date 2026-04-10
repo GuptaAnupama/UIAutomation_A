@@ -141,8 +141,8 @@ public final class ProjectPageTest extends BaseTest {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();	
 		new ProjectPage().clickUserMenu();
 		
-		String oldCompany = new ProjectPage().fetchUserCompany("Sagar");
-		String newCompany = new ProjectPage().changeUserCompany("Sagar");
+		String oldCompany = new ProjectPage().fetchUserCompany("User");
+		String newCompany = new ProjectPage().changeUserCompany("User");
 		
 		Assertions.assertThat(oldCompany).isNotEqualTo(newCompany);
 	}

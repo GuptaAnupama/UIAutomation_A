@@ -43,7 +43,7 @@ public class BaseTest {
 	            PlaywrightManager.initPlaywright(map.get("Browser"));
 	        }
 	        page = PlaywrightManager.getPage();
-	        page.setDefaultTimeout(90000); // 15 seconds
+	        page.setDefaultTimeout(90000); 
 	        page.setDefaultNavigationTimeout(90000);
 	    }
 	}

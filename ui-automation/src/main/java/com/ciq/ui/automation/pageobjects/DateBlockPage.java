@@ -36,7 +36,7 @@ public final class DateBlockPage extends BasePage {
 	private final String materialDeadlineDate = "//div[@class='flex flex-col'][2]//div[@class='font-semibold flex space-x-1 items-center']/child::div[1]";
 	private final String submittalDeadlineDate = "//div[@class='flex flex-col'][1]//div[@class='font-semibold flex space-x-1 items-center']/child::div[1]";
 	private final String currentDelay = "//div[@class='flex items-center justify-center lowercase']//span[1]";
-	private final String materialTitleColumn = "//div[@col-id='name']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name']";
+	private final String materialTitleColumn = "//div[@col-id='name']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='name']";
 	private final String materialSearch = "//input[@placeholder='Search Materials']";
 	private final String materialSchedule = "//div[@class='flex items-center space-x-4']/div[contains(text(),'Material Schedule')]";
 	private final String addLinkIcon = "//span[@class='anticon anticon-link']";

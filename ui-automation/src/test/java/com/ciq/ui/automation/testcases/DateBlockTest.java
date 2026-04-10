@@ -212,7 +212,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("38");
+		dateBlockPage.clickSubmittalTitle("Scenario38");
 
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(96));	
 		Assertions.assertThat(dateBlockPage.submittalActualDate()).isEqualTo(dateBlockPage.validateExcelActualDate(100));
@@ -234,7 +234,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("39");
+		dateBlockPage.clickSubmittalTitle("Scenario39");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(109));	
 		Assertions.assertThat(dateBlockPage.submittalActualDate()).isEqualTo(dateBlockPage.validateExcelActualDate(113));
@@ -257,7 +257,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("40");
+		dateBlockPage.clickSubmittalTitle("Scenario40");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(122));	
 		Assertions.assertThat(dateBlockPage.submittalActualDate()).isEqualTo(dateBlockPage.validateExcelActualDate(126));
@@ -279,7 +279,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("41");
+		dateBlockPage.clickSubmittalTitle("Scenario41");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(135));	
 					
@@ -304,7 +304,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("42");
+		dateBlockPage.clickSubmittalTitle("Scenario42");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(148));	
 					
@@ -330,7 +330,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("43");
+		dateBlockPage.clickSubmittalTitle("Scenario43");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(161));	
 					
@@ -356,7 +356,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("44");
+		dateBlockPage.clickSubmittalTitle("Scenario44");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(174));	
 					
@@ -382,7 +382,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("45");
+		dateBlockPage.clickSubmittalTitle("Scenario45");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(187));	
 					
@@ -406,7 +406,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("46");
+		dateBlockPage.clickSubmittalTitle("Scenario46");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(200));	
 		Assertions.assertThat(dateBlockPage.submittalProjectedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(202));
@@ -433,7 +433,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("47");
+		dateBlockPage.clickSubmittalTitle("Scenario47");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(225));	
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(227)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -461,7 +461,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("48");
+		dateBlockPage.clickSubmittalTitle("Scenario48");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(250));	
 		Assertions.assertThat(dateBlockPage.submittalProjectedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(252));
@@ -488,7 +488,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("49");
+		dateBlockPage.clickSubmittalTitle("Scenario49");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(275));	
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(277)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -680,7 +680,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickSubmittalTitle("58");
+		dateBlockPage.clickSubmittalTitle("Scenario58");
 		
 		Assertions.assertThat(dateBlockPage.submittalPlannedDate()).isEqualTo(dateBlockPage.validateSubmittalExcelDates(404));	
 		Assertions.assertThat(dateBlockPage.submittalActualDate()).isEqualTo(dateBlockPage.validateExcelActualDate(408));
@@ -797,7 +797,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M64");
+		dateBlockPage.clickMaterialTitle("Material64");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(530));
 		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(532));	
@@ -816,7 +816,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M65");
+		dateBlockPage.clickMaterialTitle("Material65");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(543));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(545)).containsAll(dateBlockPage.materialProjectedDate());
@@ -836,7 +836,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M66");
+		dateBlockPage.clickMaterialTitle("Material66");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(556));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(558)).containsAll(dateBlockPage.materialProjectedDate());
@@ -856,7 +856,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M67");
+		dateBlockPage.clickMaterialTitle("Material67");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(569));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(571)).containsAll(dateBlockPage.materialProjectedDate());
@@ -875,7 +875,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M68");
+		dateBlockPage.clickMaterialTitle("Material68");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(582));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(584)).containsAll(dateBlockPage.materialProjectedDate());
@@ -895,7 +895,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M69");
+		dateBlockPage.clickMaterialTitle("Material69");
 			
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(595));
 		Assertions.assertThat(dateBlockPage.materialActualDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(599));
@@ -913,7 +913,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M70");
+		dateBlockPage.clickMaterialTitle("Material70");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(608));
 		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(610));
@@ -933,7 +933,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M71");
+		dateBlockPage.clickMaterialTitle("Material71");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(633));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(635)).containsAll(dateBlockPage.materialProjectedDate());
@@ -953,7 +953,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M72");
+		dateBlockPage.clickMaterialTitle("Material72");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(658));
 		Assertions.assertThat(dateBlockPage.materialProjectedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(660));
@@ -972,7 +972,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M73");
+		dateBlockPage.clickMaterialTitle("Material73");
 		
 		Assertions.assertThat(dateBlockPage.materialPlannedDate()).isEqualTo(dateBlockPage.validateMaterialExcelDates(683));
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(685)).containsAll(dateBlockPage.materialProjectedDate());
@@ -991,7 +991,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M74");
+		dateBlockPage.clickMaterialTitle("Material74");
 		
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(708)).containsAll(dateBlockPage.materialPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(710)).containsAll(dateBlockPage.materialProjectedDate());
@@ -1009,7 +1009,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M75");
+		dateBlockPage.clickMaterialTitle("Material75");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(721)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(723)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1036,7 +1036,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M76");
+		dateBlockPage.clickMaterialTitle("Material76");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(734)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(736)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1062,7 +1062,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M77");
+		dateBlockPage.clickMaterialTitle("Material77");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(747)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(749)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1088,7 +1088,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M78");
+		dateBlockPage.clickMaterialTitle("Material78");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(760)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(762)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1122,7 +1122,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M79");
+		dateBlockPage.clickMaterialTitle("Material79");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(786)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(788)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1147,7 +1147,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M80");
+		dateBlockPage.clickMaterialTitle("Material80");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(799)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(801)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1172,7 +1172,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M81");
+		dateBlockPage.clickMaterialTitle("Material81");
 		
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(824)).containsAll(dateBlockPage.submittalPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateSubmittalExcelDates(826)).containsAll(dateBlockPage.submittalProjectedDate());
@@ -1199,7 +1199,7 @@ public final class DateBlockTest extends BaseTest {
 		new DashboardPage().clickOnMaterialsMenu();
 		
 		DateBlockPage dateBlockPage = new DateBlockPage();
-		dateBlockPage.clickMaterialTitle("M82");
+		dateBlockPage.clickMaterialTitle("Material82");
 			
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(849)).containsAll(dateBlockPage.materialPlannedDate());
 		Assertions.assertThat(dateBlockPage.validateMaterialExcelDates(851)).containsAll(dateBlockPage.materialProjectedDate());

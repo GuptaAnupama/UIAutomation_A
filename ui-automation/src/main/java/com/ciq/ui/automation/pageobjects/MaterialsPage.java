@@ -71,7 +71,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialAssignee = "//div[@col-id='assignee']//div[@data-testid='assignee' and @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialGC = "//div[@col-id='gc_representative']//div[@data-testid='gc_representative' and @class='truncated-text-container truncate max-w-full w-full ']";
 	private final String materialtemplate = "//div[@col-id='date_block_template_name']//div[@data-testid='date_block_template_name' and @class='truncated-text-container truncate max-w-full w-full ']";
-	private final String materialOrderDuration = "//div[@data-testid='offset_name_1' and @class='truncated-text-container truncate max-w-full w-full ']";
+	private final String materialOrderDuration = "//div[@col-id='name_offset_1']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name_offset_1' and contains(text(),'Order Duration')]";
 	private final String materialFloatDuration = "//div[@col-id='planned_float']//child::div//span[@class='ag-cell-value']";
 	private final String manufacturerLabel = "//label[@title='Manufacturer']";
 
@@ -100,7 +100,8 @@ public final class MaterialsPage extends BasePage   {
 	private final String saveView = "//button[contains(@data-testid,'index-button' )and @class='ant-btn ant-btn-primary']/span[contains(text(),'Save')]";
 	private final String viewName = "//input[@placeholder='Enter name' and @data-testid='index-view-name-input']";
 	private final String viewSuccessMessage = "//span[contains(text(),'Successfully added')]";
-	private final String viewDelete = "//div[contains(@class,'w-full flex items-center')][2]//span[@aria-label='delete' and @data-testid='button-delete']";
+	private final String viewOptions = "//div[contains(@class,'w-full flex items-center px-4 py-3 justify-between')][2]//span[@data-testid='button-view-actions' and contains(@class,'ant-dropdown-trigger cursor-pointer text')]";
+	private final String viewDelete = "//span[@class='ant-dropdown-menu-title-content']/span[contains(text(),'Delete') and @data-testid='button-delete']";
 	private final String viewDeleteOk = "//span[contains(text(),'Delete')]";
 	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
 	
@@ -407,6 +408,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String viewDelete() throws InterruptedException {
+		doClick(viewOptions, "View delete button is clicked");
 		doClick(viewDelete,  "View delete button is clicked");
 		doClick(viewDeleteOk,  "View delete Ok button is clicked");
 		isElementVisible(viewRemoveMessage);

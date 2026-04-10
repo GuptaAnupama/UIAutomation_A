@@ -1,0 +1,19 @@
+TestName,Duration(ms),Timestamp
+Login_LoadTime,9463,2026-04-10 13:53:52
+DashboardPage_LoadTime,5388,2026-04-10 13:54:06
+SubmittalLogPage_LoadTime,1733,2026-04-10 13:54:19
+SubmittalDetailsPage_LoadTime,4470,2026-04-10 13:54:36
+MaterialLogPage_LoadTime,2166,2026-04-10 13:54:49
+MaterialDetailsPage_LoadTime,4080,2026-04-10 13:55:04
+Login_LoadTime,7190,2026-04-10 14:11:19
+DashboardPage_LoadTime,4904,2026-04-10 14:11:32
+SubmittalLogPage_LoadTime,2321,2026-04-10 14:11:46
+SubmittalDetailsPage_LoadTime,5012,2026-04-10 14:12:02
+MaterialLogPage_LoadTime,2303,2026-04-10 14:12:17
+MaterialDetailsPage_LoadTime,3733,2026-04-10 14:12:31
+Login_LoadTime,6856,2026-04-10 14:45:13
+DashboardPage_LoadTime,4508,2026-04-10 14:45:26
+SubmittalLogPage_LoadTime,2359,2026-04-10 14:45:39
+SubmittalDetailsPage_LoadTime,4591,2026-04-10 14:45:55
+MaterialLogPage_LoadTime,2173,2026-04-10 14:46:09
+MaterialDetailsPage_LoadTime,3623,2026-04-10 14:46:24

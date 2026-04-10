@@ -58,8 +58,8 @@ public final class SubmittalsPage extends BasePage {
 	private final String submittalSubmitter = "//div[@col-id='submitter']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='submitter']";
 	private final String submittalGC = "//div[@col-id='gc_reviewer']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='gc_reviewer']";
 	private final String submittalDesignReviewer = "//div[@col-id='design_reviewer']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='design_reviewer']";
-	private final String submittalPrep = "//div[@col-id='offset_duration_1']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='offset_duration_1']";
-	private final String submittalGCDuration = "//div[@col-id='offset_duration_2']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='offset_duration_2']";
+	private final String submittalPrep = "//div[@col-id='name_offset_1']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name_offset_1' and contains(text(),'SC Submittal Prep')]";
+	private final String submittalGCDuration = "//div[@col-id='name_offset_2']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name_offset_2' and contains(text(),'GC Review')]";
 	private final String submittalPlannedFloatDuration = "//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='planned_float']";
 
 	private final String bulkEditSpecification = "//label[@title='Spec Section']//following::div[1]//span[@class='ant-select-selection-item']";
@@ -98,8 +98,9 @@ public final class SubmittalsPage extends BasePage {
 	private final String viewName = "//input[@placeholder='Enter name' and @data-testid='index-view-name-input']";
 	private final String viewSelect = "//div[contains(@class,'w-full flex items-center')][1]//div[contains(@class,'truncated-text-container truncate max-w-full w-full text-sm')]";
 	private final String viewSuccessMessage = "//span[contains(text(),'Successfully added')]";
-	private final String viewDelete = "//div[contains(@class,'w-full flex items-center')][2]//span[@aria-label='delete' and @data-testid='button-delete']";
-	private final String viewDeleteOk = "//span[contains(text(),'Delete')]";
+	private final String viewOptions = "//div[contains(@class,'w-full flex items-center px-4 py-3 justify-between')][2]//span[@data-testid='button-view-actions' and contains(@class,'ant-dropdown-trigger cursor-pointer text')]";
+	private final String viewDelete = "//span[@class='ant-dropdown-menu-title-content']/span[contains(text(),'Delete') and @data-testid='button-delete']";
+	private final String viewDeleteOk = "//button//span[contains(text(),'Delete')]";
 	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
 	
 	private final String submittalTitleHeader = "//span[@class='ag-header-cell-text'][contains(text(),'Submittal Title')]";
@@ -111,6 +112,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String workflowHistoryLabel = "//div[@class='ant-card-head-title'][contains(text(),'Workflow History')]";
 	private final String attachmentsTab = "//div[@class='ant-segmented-item-label'][contains(text(),'Attachments')]";
 	private final String submittalDetailsTab = "//div[@class='ant-segmented-item-label'][contains(text(),'Details')]";
+	private final String submittalDetailsHeader = "//div[@class='text-xl font-semibold'][contains(text(),'Submittal Details') and @data-testid='submittal-header-title']";
 	private final String attachmentAddButton = "//input[@type='file']";
 	private final String attachmentDeleteButton = "//span[@aria-label='delete']";
 	private final String newVersionButton = "//span[contains(text(),'+ New version')]";
@@ -160,7 +162,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String unlinkAssociatedActivity = "//div[contains(@class,'unlink-button grow-none')]//div";
 	private final String linkActivitySave = "//div[contains(@class,'flex flex-col relative w-full transition-all duration')][2]//button[@data-testid='linkedfeatureitems-button-save']";
 	
-	
+	private final String manageLabel = "//div[@class='ant-card-head-title'][contains(text(),'Links')]//following::a[@data-testid='submittal-cards-manage-link']"; 
 	
 	
 	
@@ -369,12 +371,10 @@ public final class SubmittalsPage extends BasePage {
 		hoverElement(statusColumnLabel, "Hover on column header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter is clicked");
-		page.waitForTimeout(500);
 		doClick(statusFilterAll, "All Status is clicked");
-		page.waitForTimeout(500);
 		doClick(statusFilterClosedDistributed, "Closed Status is clicked");	
-		page.waitForTimeout(500);
 		doClick(statusFilterImg, "Status filter is clicked");
+		page.waitForTimeout(1000);
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
@@ -438,6 +438,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String viewDelete() throws InterruptedException {
+		doClick(viewOptions, "View delete button is clicked");
 		doClick(viewDelete, "View delete button is clicked");
 		doClick(viewDeleteOk, "View delete Ok button is clicked");
 		isElementVisible(viewRemoveMessage);
@@ -699,6 +700,13 @@ public final class SubmittalsPage extends BasePage {
 		page.waitForTimeout(3000);
 	}
 	
-
+	public void clickManage() {
+		isElementVisible(submittalDetailsHeader);
+		scrollIntoView(manageLabel);
+		doClick(manageLabel, "Manage link is clicked");
+		switchToWindow(1);
+		isElementVisible(submittalLinkingHeader);
+	}
+	
 	
 }

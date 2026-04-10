@@ -622,6 +622,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		new SubmittalsPage().searchSubmittal("Scenario 101");
 		new SubmittalsPage().clickSubmittalTitleColumn();
+		new SubmittalsPage().clickManage();
 		
 	}
 	
