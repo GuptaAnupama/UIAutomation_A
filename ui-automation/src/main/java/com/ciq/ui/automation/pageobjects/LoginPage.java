@@ -57,7 +57,7 @@ public final class LoginPage extends BasePage {
     	doClick(buttonLogin, "Login Button");
     	doClick(subscrptionSearch, "Subscription Search");
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
-    	//doClickByRoleAndText("Continue", "Continue Button");
+    	doClickByRoleAndText("Continue", "Continue Button");
         page.waitForTimeout(1000);
         return this;
     }

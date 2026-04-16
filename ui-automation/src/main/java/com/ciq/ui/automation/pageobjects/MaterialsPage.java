@@ -621,6 +621,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(addAssociatedSubmittal, "Add associated Submittal is clicked");
 		isElementVisible(searchSubmittalID);
 		doInputWithClear(searchSubmittalID, material, "Submittal ID is searched");
+		page.waitForTimeout(1000);
 		isElementVisible(submittalIDCheckbox);
 		doClick(submittalIDCheckbox, "Submittal ID is clicked");
 		isElementVisible(submittalUnlink);
@@ -650,6 +651,7 @@ public final class MaterialsPage extends BasePage   {
 		isElementVisible(addAssociatedActivity);
 		doClick(addAssociatedActivity, "Add associated Activity button is clicked");
 		isElementVisible(searchActivityID);
+		page.waitForTimeout(1000);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
 		doClick(activityIDCheckbox, "Activity ID is clicked");
 		isElementVisible(unlinkAssociatedActivity);

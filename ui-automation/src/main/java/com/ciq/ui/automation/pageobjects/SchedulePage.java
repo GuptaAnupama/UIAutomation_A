@@ -107,10 +107,13 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(submittalLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Submittal dropdown is clicked");
     	doInputWithClear(searchSubmittalFromDropdown, submittal, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Submittal for Linking from dropdown");
+    	
     	doClick(addAssociatedMaterial, "Add associated Material is clicked");
 		isElementVisible(searchMaterialID);
 		doInputWithClear(searchMaterialID, material, "Material ID is searched");
+		page.waitForTimeout(1000);
 		isElementVisible(materialIDCheckbox);
 		doClick(materialIDCheckbox, "Material ID is clicked");
 		isElementVisible(materialUnlink);
@@ -135,6 +138,7 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(submittalLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Submittal dropdown is clicked");
     	doInputWithClear(searchSubmittalFromDropdown, submittal, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Submittal for Linking from dropdown");
     	doClick(addAssociatedMaterial, "Edit associated Activity is clicked");  	
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
@@ -176,11 +180,12 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
     	doInputWithClear(searchMaterialFromDropdown, material, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Material for Linking from dropdown");
-    	
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
 		isElementVisible(searchActivityID);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
+		page.waitForTimeout(1000);
 		String checkboxLocator = String.format(activityDateCheckbox, colId);
 		doClick(checkboxLocator, colId + " checkbox is clicked");
 		isElementVisible(unlinkAssociatedActivity);
@@ -191,6 +196,7 @@ public final class SchedulePage extends BasePage {
     	doClick(addAssociatedSubmittal, "Add associated Material is clicked");
     	isElementVisible(searchSubmittalID);
 		doInputWithClear(searchSubmittalID, submittal, "Submittal ID is searched");
+		page.waitForTimeout(1000);
 		isElementVisible(submittalIDCheckbox);
 		doClick(submittalIDCheckbox, "SUbmittal ID is clicked");
 		isElementVisible(submittalUnlink);
@@ -205,9 +211,13 @@ public final class SchedulePage extends BasePage {
     	doClick(materialLinkingMenu, "Material linking menu is selected");
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
+    	page.waitForTimeout(1000);
     	doInputWithClear(searchMaterialFromDropdown, material, "Submittal searched");
+    	page.waitForTimeout(500);
     	doClick(selectSubmittalForLink, "Select Material for Linking from dropdown");
+    	page.waitForTimeout(1000);
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
+    	page.waitForTimeout(500);
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
@@ -226,8 +236,9 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
     	doInputWithClear(searchMaterialFromDropdown, material, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Material for Linking from dropdown");
-    	
+    	page.waitForTimeout(1000);
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
 		isElementVisible(searchActivityID);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
@@ -275,8 +286,9 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
     	doInputWithClear(searchMaterialFromDropdown, material, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Material for Linking from dropdown");
-    	
+    	page.waitForTimeout(1000);
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
 		isElementVisible(searchActivityID);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
@@ -309,7 +321,9 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(submittalLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Submittal dropdown is clicked");
     	doInputWithClear(searchSubmittalFromDropdown, submittal, "Submittal searched");
+    	page.waitForTimeout(1000);
     	doClick(selectSubmittalForLink, "Select Submittal for Linking from dropdown");
+    	page.waitForTimeout(1000);
     	doClick(addAssociatedMaterial, "Add associated Material is clicked");
 		isElementVisible(searchMaterialID);
 		doInputWithClear(searchMaterialID, material, "Material ID is searched");
