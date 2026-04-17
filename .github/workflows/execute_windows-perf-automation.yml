@@ -28,6 +28,7 @@ env:
 
 jobs:
   start-infra:
+    if: github.event_name == 'schedule'
     name: Start AWS infra (Ubuntu)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -142,6 +143,12 @@ jobs:
     name: Execute UI Tests (Windows)
     runs-on: windows-2022
     needs: start-infra
+    if: |
+      always() &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        needs.start-infra.result == 'success'
+      )
     timeout-minutes: 90
 
     env:
@@ -384,6 +391,7 @@ jobs:
           exit 2
 
   stop-infra:
+    if: github.event_name == 'schedule'  
     name: Stop AWS infra (Ubuntu)
     runs-on: ubuntu-latest
     needs: [start-infra, ui-tests]
