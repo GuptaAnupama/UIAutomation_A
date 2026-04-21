@@ -496,6 +496,7 @@ public final class MaterialsPageTest extends BaseTest {
 		MaterialsPage mp = new MaterialsPage();
 		
 		List<String> listA = mp.exportMaterial().stream().sorted().collect(Collectors.toList());
+		mp.waitForCSVDownload(); 
 		List<String> listB = mp.readMaterialExportCSV().stream().sorted().collect(Collectors.toList());
 		
 		Assertions.assertThat(listA).isEqualTo(listB);

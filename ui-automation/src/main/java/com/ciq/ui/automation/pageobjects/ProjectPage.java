@@ -126,6 +126,7 @@ public final class ProjectPage extends BasePage  {
 
 	    public String performExistingProjectSearch(String project) {
 	    	selectDropdownOption(listOfProjects, project, "Project is present");
+	    	page.waitForURL(url -> url.contains("dashboard"));
 	        return project;
 	    }
 

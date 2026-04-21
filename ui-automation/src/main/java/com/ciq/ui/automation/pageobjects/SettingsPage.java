@@ -276,11 +276,12 @@ public final class SettingsPage extends BasePage {
     
     public String deleteOnsiteStorageMilestone() {
     	doClick(moduleSettingsTab, "Module settings Tab is clicked");
+    	page.waitForURL(url->url.contains("settings/modules"));
     	doClick(materialsTab, "Materials Tab is clicked");
-    	//page.waitForTimeout(1000);
-    	//isElementVisible(materialTemplateTabHeader);
+    	page.waitForURL(url->url.contains("settings/modules/materials"));
     	waitForElementVisible(madeToStockTemplateButton,40000);
     	doClick(madeToStockTemplateButton, "Materials template name button is clicked");
+    	isElementVisible(materialTemplateTabHeader);
     	doClick(editButton, "Edit button is clicked");
     	waitForElementVisible(deleteOnsiteStorageIcon,40000);
     	doClick(deleteOnsiteStorageIcon, "Delete Onsite storage button is clicked");

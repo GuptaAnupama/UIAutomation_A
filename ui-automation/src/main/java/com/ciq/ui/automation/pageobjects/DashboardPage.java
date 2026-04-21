@@ -31,7 +31,8 @@ public final class DashboardPage extends BasePage {
 	    }
 
 	    public boolean isSubmittalsMenuVisible() {
-	        boolean visible = isElementVisible(submittalsMenu);
+	        //boolean visible = isElementVisible(submittalsMenu);
+	        boolean visible = waitForElementVisible(submittalsMenu,40000);
 	        ExtentLogger.pass("Submittals menu visibility: " + visible, true);
 	        return visible;
 	    }
@@ -43,19 +44,22 @@ public final class DashboardPage extends BasePage {
 	    }
 
 	    public boolean isSchedulesMenuVisible() {
-	        boolean visible = isElementVisible(schedulesMenu);
+	        //boolean visible = isElementVisible(schedulesMenu);
+	    	boolean visible = waitForElementVisible(schedulesMenu,40000);
 	        ExtentLogger.pass("Schedules menu visibility: " + visible, true);
 	        return visible;
 	    }
 
 	    public boolean isReportsMenuVisible() {
-	        boolean visible = isElementVisible(reportsMenu);
+	        //boolean visible = isElementVisible(reportsMenu);
+	        boolean visible = waitForElementVisible(reportsMenu,40000);
 	        ExtentLogger.pass("Reports menu visibility: " + visible, true);
 	        return visible;
 	    }
 
 	    public boolean isSettingsMenuVisible() {
-	        boolean visible = isElementVisible(settingsMenu);
+	        //boolean visible = isElementVisible(settingsMenu);
+	        boolean visible = waitForElementVisible(settingsMenu,40000);
 	        ExtentLogger.pass("Settings menu visibility: " + visible, true);
 	        return visible;
 	    }

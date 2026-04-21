@@ -46,7 +46,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialEarlyStartIcon = "//div[contains(@class,'min-w-0 pl-1 items-center flex')]";
 	private final String earlyStartReason = "//textarea[@placeholder='Please enter reason to start early.']";
 	private final String earlyCalendar = "//div[@class='ant-modal-body']//div[3]//child::div//child::div[@class='form-item-required']//following::div[2]//button//span[@class='anticon anticon-calendar']";
-	private final String selectDate = "//td[contains(@class,'ant-picker-cell ant-picker-cell-in-view ant-picker-cell-today')][1]";
+	private final String selectDate = "//td[contains(@class,'ant-picker-cell') and contains(@class,'ant-picker-cell-in-view') and not(contains(@class,'ant-picker-cell-disabled'))]";
 	private final String confirmButton = "//button[@class='ant-btn ant-btn-primary w-24']";
 	private final String clearButton = "//span[contains(text(),'Clear All')]";
 	private final String actualCalendar = "//div[contains(@class,'min-w-0 pl-1 items-center flex')]";
@@ -101,8 +101,8 @@ public final class MaterialsPage extends BasePage   {
 	private final String viewName = "//input[@placeholder='Enter name' and @data-testid='index-view-name-input']";
 	private final String viewSuccessMessage = "//span[contains(text(),'Successfully added')]";
 	private final String viewOptions = "//div[contains(@class,'w-full flex items-center px-4 py-3 justify-between')][2]//span[@data-testid='button-view-actions' and contains(@class,'ant-dropdown-trigger cursor-pointer text')]";
-	private final String viewDelete = "//span[@class='ant-dropdown-menu-title-content']/span[contains(text(),'Delete') and @data-testid='button-delete']";
-	private final String viewDeleteOk = "//span[contains(text(),'Delete')]";
+	private final String viewDelete = "//span[@class='ant-dropdown-menu-title-content']//span[contains(text(),'Delete') and @data-testid='button-delete']";
+	private final String viewDeleteOk = "//div[@class='ant-modal-confirm-btns']//span[contains(text(),'Delete')]";
 	private final String viewRemoveMessage = "//span[contains(text(),'Successfully removed')]";
 	
 	private final String materialImportLogButton = "//div[@class='font-medium text-black text-opacity-90' and contains(text(),'Import Materials')]";
@@ -492,7 +492,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(materialEarlyStartIcon, "Early start icon is clicked");
 		doInputWithClear(earlyStartReason,"Material workflow starting early", "Early start reason entered");
 		doClick(earlyCalendar, "Calendar icon is clicked");
-		doClick(selectDate, "Date is clicked");
+		page.locator(selectDate).first().click();
 		doClick(confirmButton, "Confirm button is clicked");
 		page.waitForTimeout(1000);
 		isElementVisible(updateMessage);
@@ -542,7 +542,6 @@ public final class MaterialsPage extends BasePage   {
 	   // hoverElement(materialExportButton,"Hover on Material Export button");
 	    // Wait for the download event
 	    Download download = page.waitForDownload(() -> {doClick(materialExportButton, "Material Export CSV button is clicked");});
-
 	    // Save the file to the download folder
 	    String downloadedFilePath = FrameworkConstants.DOWNLOAD_FOLDER_PATH + download.suggestedFilename();
 	    download.saveAs(Paths.get(downloadedFilePath));
@@ -553,14 +552,27 @@ public final class MaterialsPage extends BasePage   {
 		File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
 
 	    //Filter to find the CSV file
-	    File[] files = folder.listFiles((dir, name) -> name.toLowerCase().equalsIgnoreCase("Materials_log__UIAutomation_Project01.csv"));
+	    File[] files = folder.listFiles((dir, name) -> name.contains("Materials_log_UIAutomation_Project01"));
 	    if (files == null || files.length == 0) {
 	        throw new InvalidExcelPathException("No CSV file found in download folder!");
 	    }
-
 	    File csvFile = files[0]; // first CSV found
 	    List<String> materialNames = CSVUtils.csvColumnReader(1, csvFile.getAbsolutePath(), ",");
 	    return materialNames.stream().map(s -> s.replace("\"", "")).sorted().collect(Collectors.toList());
+	}
+	
+	public void waitForCSVDownload() throws InterruptedException {
+	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
+	    int retry = 50; // ~50 seconds wait
+	    while (retry-- > 0) {
+	        File[] files = folder.listFiles((d, name) -> name.endsWith(".csv"));
+	        if (files != null && files.length > 0) {
+	            Thread.sleep(2000); // buffer to ensure write completed
+	            return;
+	        }
+	        Thread.sleep(2000);
+	    }
+	    throw new InvalidExcelPathException("CSV file not found in download folder after waiting!");
 	}
 	
 	public void cleanDownloadFolder() {

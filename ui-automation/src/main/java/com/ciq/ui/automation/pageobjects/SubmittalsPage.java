@@ -30,7 +30,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
 	private final String bulkEditButton = "//button[@title='Actions']";
 	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";
-	private final String bulkEditDurationButton = "//li[@data-testid='bulk-edit-durations-button']//span[contains(text(),'Durations')]";
+	private final String bulkEditDurationButton = "//span[@data-testid='bulk-edit-durations-button' and contains(text(),'Durations')]";
 	private final String bulkEditLinks = "//span[contains(text(),'Links')]";
 	private final String bulkEditDetailsTitle = "//div[@class='ant-modal-title']";
 	private final String durationEditButton = "//button[@class='ant-btn ant-btn-primary ant-btn-sm px-4']";
@@ -615,7 +615,7 @@ public final class SubmittalsPage extends BasePage {
 	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
 
 	    //Filter to find the CSV file
-	    File[] files = folder.listFiles((dir, name) -> name.toLowerCase().equalsIgnoreCase("Submittal Log_UIAutomation_Project01.csv"));
+	    File[] files = folder.listFiles((dir, name) -> name.toLowerCase().contains("Submittal_Log_UIAutomation_Project01"));
 	    if (files == null || files.length == 0) {
 	        throw new InvalidExcelPathException("No CSV file found in download folder!");
 	    }

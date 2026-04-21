@@ -273,6 +273,7 @@ public final class SchedulePage extends BasePage {
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
     	doInputWithClear(searchMaterialFromDropdown, material, "Submittal searched");
+    	page.waitForTimeout(2000);
     	doClick(selectSubmittalForLink, "Select Material for Linking from dropdown");
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
@@ -292,6 +293,7 @@ public final class SchedulePage extends BasePage {
     	doClick(addAssociatedActivity, "Link Material Save button is clicked");
 		isElementVisible(searchActivityID);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
+		page.waitForTimeout(1000);
 		String checkboxLocator = String.format(activityDateCheckbox, colId);
 		doClick(checkboxLocator, colId + " checkbox is clicked");
 		isElementVisible(unlinkAssociatedActivity);
@@ -327,6 +329,7 @@ public final class SchedulePage extends BasePage {
     	doClick(addAssociatedMaterial, "Add associated Material is clicked");
 		isElementVisible(searchMaterialID);
 		doInputWithClear(searchMaterialID, material, "Material ID is searched");
+		page.waitForTimeout(1000);
 		isElementVisible(materialIDCheckbox);
 		doClick(materialIDCheckbox, "Material ID is clicked");
 		isElementVisible(materialUnlink);
@@ -334,6 +337,7 @@ public final class SchedulePage extends BasePage {
 		doClick(materialAssociatedActivity, "Link Material Save button is clicked");
 		isElementVisible(searchActivityID);
 		doInputWithClear(searchActivityID, activity, "Activity ID is searched");
+		page.waitForTimeout(1000);
 		String checkboxLocator = String.format(activityDateCheckbox, colId);
 		doClick(checkboxLocator, colId + " checkbox is clicked");
 		isElementVisible(unlinkAssociatedActivity);
