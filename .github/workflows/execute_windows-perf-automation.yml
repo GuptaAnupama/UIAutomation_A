@@ -3,6 +3,7 @@ name: execute_windows-perf-automation
 on:
   schedule:
     - cron: '30 16 * * 1-5' # 4:30 PM UTC on weekdays
+  workflow_dispatch:
 
 concurrency:
   group: ui-automation-perf
@@ -390,115 +391,160 @@ jobs:
           Write-Error "UI tests reported failures."
           exit 2
 
-  # trigger-locust-perf:
-  #     name: Trigger Locust Performance Tests (PERF only)
-  #     runs-on: ubuntu-latest
-  #     needs: ui-tests
-  #     outputs:
-  #       dispatch_time: ${{ steps.mark.outputs.time }}
-  #     steps:
-  #       - name: Record dispatch timestamp
-  #         id: mark
-  #         run: echo "time=$(date -u +%s)" >> $GITHUB_OUTPUT
+  trigger-locust-perf:
+      name: Trigger Locust Performance Tests (PERF only)
+      runs-on: ubuntu-latest
+      needs: ui-tests
+      outputs:
+        dispatch_time: ${{ steps.mark.outputs.time }}
+      steps:
+        - name: Record dispatch timestamp
+          id: mark
+          run: echo "time=$(date -u +%s)" >> $GITHUB_OUTPUT
   
-  #       - name: Trigger Locust workflow
-  #         env:
-  #           GH_TOKEN: ${{ secrets.LOCUST_TRIGGER_TOKEN }}
-  #         run: |
-  #           curl -X POST \
-  #             -H "Accept: application/vnd.github+json" \
-  #             -H "Authorization: Bearer $GH_TOKEN" \
-  #             https://api.github.com/repos/<ORG>/<LOCUST_REPO>/actions/workflows/execute-locust-performance-tests.yml/dispatches \
-  #             -d '{
-  #               "ref": "main",
-  #               "inputs": {
-  #                 "env": "PERF",
-  #                 "users": "10",
-  #                 "spawn_rate": "2",
-  #                 "run_time": "2m"
-  #               }
-  #             }'
+        - name: Trigger Locust workflow
+          env:
+            GH_TOKEN: ${{ secrets.LOCUST_TRIGGER_TOKEN }}
+          run: |
+            curl -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              https://api.github.com/repos/<ORG>/<LOCUST_REPO>/actions/workflows/execute-locust-performance-tests.yml/dispatches \
+              -d '{
+                "ref": "main",
+                "inputs": {
+                  "env": "PERF",
+                  "users": "10",
+                  "spawn_rate": "2",
+                  "run_time": "2m"
+                }
+              }'
 
-  # wait-for-locust:
-  #     name: Wait for Locust workflow to complete
-  #     runs-on: ubuntu-latest
-  #     needs: trigger-locust-perf
+  wait-for-locust:
+      name: Wait for Locust workflow to complete
+      runs-on: ubuntu-latest
+      needs: trigger-locust-perf
   
-  #     if: needs.trigger-locust-perf.result == 'success'
+      if: needs.trigger-locust-perf.result == 'success'
   
-  #     steps:
-  #       - name: Wait for Locust workflow
-  #         env:
-  #           GH_TOKEN: ${{ secrets.PA_TOKEN }}
-  #           DISPATCH_TIME: ${{ needs.trigger-locust-perf.outputs.dispatch_time }}
-  #         run: |
-  #           set -euo pipefail
+      steps:
+        - name: Wait for Locust workflow
+          env:
+            GH_TOKEN: ${{ secrets.PA_TOKEN }}
+            DISPATCH_TIME: ${{ needs.trigger-locust-perf.outputs.dispatch_time }}
+          run: |
+            set -euo pipefail
   
-  #           OWNER="ConstructivIQ"
-  #           REPO="ciq-performance-testing"
-  #           WORKFLOW_FILE="execute-locust-performance-tests.yml"
+            OWNER="ConstructivIQ"
+            REPO="ciq-performance-testing"
+            WORKFLOW_FILE="execute-locust-performance-tests.yml"
   
-  #           echo "Looking for Locust run after timestamp: $DISPATCH_TIME"
+            echo "Looking for Locust run after timestamp: $DISPATCH_TIME"
   
-  #           run_id=""
+            run_id=""
   
-  #           # Find the workflow run triggered after dispatch
-  #           for i in {1..20}; do
-  #             runs=$(curl -s \
-  #               -H "Authorization: Bearer $GH_TOKEN" \
-  #               -H "Accept: application/vnd.github+json" \
-  #               "https://api.github.com/repos/$OWNER/$REPO/actions/workflows/$WORKFLOW_FILE/runs?event=workflow_dispatch&per_page=5")
+            # Find the workflow run triggered after dispatch
+            for i in {1..20}; do
+              runs=$(curl -s \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$OWNER/$REPO/actions/workflows/$WORKFLOW_FILE/runs?event=workflow_dispatch&per_page=5")
   
-  #             run_id=$(echo "$runs" | jq -r \
-  #               ".workflow_runs[]
-  #               | select(.created_at | fromdateiso8601 > $DISPATCH_TIME)
-  #               | .id" | head -n1)
+              run_id=$(echo "$runs" | jq -r \
+                ".workflow_runs[]
+                | select(.created_at | fromdateiso8601 > $DISPATCH_TIME)
+                | .id" | head -n1)
   
-  #             if [[ -n "$run_id" && "$run_id" != "null" ]]; then
-  #               echo "✅ Found Locust run id: $run_id"
-  #               break
-  #             fi
+              if [[ -n "$run_id" && "$run_id" != "null" ]]; then
+                echo "✅ Found Locust run id: $run_id"
+                break
+              fi
   
-  #             echo "Waiting for workflow run to appear..."
-  #             sleep 15
-  #           done
+              echo "Waiting for workflow run to appear..."
+              sleep 15
+            done
   
-  #           if [[ -z "$run_id" || "$run_id" == "null" ]]; then
-  #             echo "❌ Timed out waiting for Locust workflow to start"
-  #             exit 1
-  #           fi
+            if [[ -z "$run_id" || "$run_id" == "null" ]]; then
+              echo "❌ Timed out waiting for Locust workflow to start"
+              exit 1
+            fi
   
-  #           # Poll until completion
-  #           while :; do
-  #             response=$(curl -s \
-  #               -H "Authorization: Bearer $GH_TOKEN" \
-  #               -H "Accept: application/vnd.github+json" \
-  #               "https://api.github.com/repos/$OWNER/$REPO/actions/runs/$run_id")
+            # Poll until completion
+            while :; do
+              response=$(curl -s \
+                -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$OWNER/$REPO/actions/runs/$run_id")
   
-  #             status=$(echo "$response" | jq -r '.status')
-  #             conclusion=$(echo "$response" | jq -r '.conclusion')
+              status=$(echo "$response" | jq -r '.status')
+              conclusion=$(echo "$response" | jq -r '.conclusion')
   
-  #             echo "Status: $status | Conclusion: $conclusion"
+              echo "Status: $status | Conclusion: $conclusion"
   
-  #             if [[ "$status" == "completed" ]]; then
-  #               if [[ "$conclusion" == "success" ]]; then
-  #                 echo "✅ Locust tests completed successfully"
-  #                 exit 0
-  #               else
-  #                 echo "❌ Locust tests failed: $conclusion"
-  #                 exit 1
-  #               fi
-  #             fi
+              if [[ "$status" == "completed" ]]; then
+                if [[ "$conclusion" == "success" ]]; then
+                  echo "✅ Locust tests completed successfully"
+                  exit 0
+                else
+                  echo "❌ Locust tests failed: $conclusion"
+                  exit 1
+                fi
+              fi
   
-  #             sleep 30
-  #           done
+              sleep 30
+            done
+
+  perf-qa-test:
+      name: Execute PERF QA Tests
+      runs-on: windows-2022
+      needs: trigger-locust-perf
+      timeout-minutes: 90
+      env:
+        TEST_ENV: PERF
+  
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+  
+        - name: Set up JDK 17
+          uses: actions/setup-java@v4
+          with:
+            java-version: '17'
+            distribution: 'temurin'
+  
+        - name: Set up Python 3.11
+          uses: actions/setup-python@v5
+          with:
+            python-version: '3.11'
+  
+        - name: Verify Maven
+          shell: pwsh
+          run: mvn -v
+  
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            aws-access-key-id: ${{ secrets.INFRA_NONPROD_ACCESS_KEY }}
+            aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
+            aws-region: ${{ env.AWS_REGION }}
+  
+        - name: Wait 1 minute before running PERF QA tests
+          shell: pwsh
+          run: |
+            Write-Host "Waiting 60 seconds before executing PERF QA tests..."
+            Start-Sleep -Seconds 60
+  
+        - name: Run PERF QA Maven Tests
+          shell: pwsh
+          run: |
+            mvn -B -pl perf-qa-test clean test `
+              "-Denv=$env:TEST_ENV"            
 
   stop-infra:
-    if: github.event_name == 'schedule'  
+    if: github.event_name == 'schedule' && always()    
     name: Stop AWS infra (Ubuntu)
     runs-on: ubuntu-latest
-    needs: [start-infra, ui-tests]
-    if: ${{ always() }}
+    needs: [start-infra, ui-tests,trigger-locust-perf,wait-for-locust,perf-qa-test]
     timeout-minutes: 30
 
     steps:
