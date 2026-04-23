@@ -493,8 +493,8 @@ jobs:
               sleep 30
             done
 
-  perf-qa-test:
-      name: Execute PERF QA Tests
+  perf-automation:
+      name: Execute perf-automation
       runs-on: windows-2022
       needs: trigger-locust-perf
       timeout-minutes: 90
@@ -536,7 +536,7 @@ jobs:
         - name: Run PERF QA Maven Tests
           shell: pwsh
           run: |
-            mvn -B -pl perf-qa-test clean test `
+            mvn -B -pl perf-automation clean test `
               "-Denv=$env:TEST_ENV"     
 
         - name: Send PERF QA Performance Report to Teams
@@ -626,7 +626,7 @@ jobs:
     if: github.event_name == 'schedule' && always()    
     name: Stop AWS infra (Ubuntu)
     runs-on: ubuntu-latest
-    needs: [start-infra, trigger-locust-perf,wait-for-locust,perf-qa-test]
+    needs: [start-infra, trigger-locust-perf,wait-for-locust,perf-automation]
     timeout-minutes: 30
 
     steps:
