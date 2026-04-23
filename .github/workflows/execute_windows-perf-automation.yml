@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ui-automation-perf
+  group: ui-automation-perf-test
   cancel-in-progress: false
 
 permissions:
