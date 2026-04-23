@@ -392,7 +392,7 @@ jobs:
       #     exit 2
 
   trigger-locust-perf:
-      name: Trigger Locust Performance Tests (PERF only)
+      name: Trigger Locust Performance Tests
       runs-on: ubuntu-latest
       outputs:
         dispatch_time: ${{ steps.mark.outputs.time }}
@@ -403,7 +403,7 @@ jobs:
   
         - name: Trigger Locust workflow
           env:
-            GH_TOKEN: ${{ secrets.LOCUST_TRIGGER_TOKEN }}
+            GH_TOKEN: ${{ secrets.PA_TOKEN }}
           run: |
             curl -X POST \
               -H "Accept: application/vnd.github+json" \
