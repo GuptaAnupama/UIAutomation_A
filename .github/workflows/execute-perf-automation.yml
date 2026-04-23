@@ -1,4 +1,4 @@
-name: execute_windows-perf-automation
+name: execute-perf-automation
 
 on:
   schedule:
@@ -141,7 +141,7 @@ jobs:
       #     exit 1
 
   ui-tests:
-    name: Execute UI Tests (Windows)
+    name: Execute UI Tests
     runs-on: windows-2022
     needs: start-infra
     if: github.event_name == 'schedule'
