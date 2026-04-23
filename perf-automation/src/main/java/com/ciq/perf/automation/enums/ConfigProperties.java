@@ -16,5 +16,10 @@ public enum ConfigProperties {
 	FAILEDTESTRETRYCOUNT,
 	RUNMODE,
 	AUTOREPORTOPEN,
-	HEADMODE
+	HEADMODE,
+	// Added keys for test data driven from config file
+	SUBSCRIPTION,
+	PROJECT_NAME,
+	SUBMITTAL_SEARCH,
+	MATERIAL_SEARCH
 }
