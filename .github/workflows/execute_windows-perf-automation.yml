@@ -425,9 +425,12 @@ jobs:
       name: Wait for Locust workflow to complete
       runs-on: ubuntu-latest
       needs: trigger-locust-perf
-  
-      if: needs.trigger-locust-perf.result == 'success'
-  
+      if: |
+        always() &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          needs.trigger-locust-perf.result == 'success'
+        )
       steps:
         - name: Wait for Locust workflow
           env:
@@ -499,6 +502,12 @@ jobs:
       name: Execute perf-automation
       runs-on: windows-2022
       needs: trigger-locust-perf
+      if: |
+        always() &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          needs.trigger-locust-perf.result == 'success'
+        )      
       timeout-minutes: 90
       env:
         TEST_ENV: PERF
