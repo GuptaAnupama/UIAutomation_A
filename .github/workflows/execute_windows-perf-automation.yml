@@ -538,17 +538,26 @@ jobs:
             aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
             aws-region: ${{ env.AWS_REGION }}
   
-        - name: Wait 1 minute before running PERF QA tests
+        - name: Wait before running PERF QA tests
           shell: pwsh
           run: |
-            Write-Host "Waiting 60 seconds before executing PERF QA tests..."
-            Start-Sleep -Seconds 60
+            Write-Host "Waiting 30 seconds before executing PERF QA tests..."
+            Start-Sleep -Seconds 30
   
         - name: Run PERF QA Maven Tests
           shell: pwsh
           run: |
             mvn -B -pl perf-automation clean test `
               "-Denv=$env:TEST_ENV"     
+
+        - name: Upload PERF QA Performance Report
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: perf-qa-performance-report-${{ github.run_id }}
+            path: perf-automation/reports/performance.csv
+            if-no-files-found: warn
+            retention-days: 7              
 
         - name: Send PERF QA Performance Report to Teams
           if: always()
