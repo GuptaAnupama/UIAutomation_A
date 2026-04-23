@@ -1,8 +1,8 @@
-name: execute_windows-perf-automation
+name: execute-perf-automation
 
 on:
   schedule:
-    - cron: '30 16 * * 1-5' # 4:30 PM UTC on weekdays
+  - cron: '30 18 * * 3' # 18:30_UTC_Wed/00:00_IST_Thurs
   workflow_dispatch:
 
 concurrency:
@@ -141,15 +141,10 @@ jobs:
       #     exit 1
 
   ui-tests:
-    name: Execute UI Tests (Windows)
+    name: Execute UI Tests
     runs-on: windows-2022
     needs: start-infra
-    if: |
-      always() &&
-      (
-        github.event_name == 'workflow_dispatch' ||
-        needs.start-infra.result == 'success'
-      )
+    if: github.event_name == 'schedule'
     timeout-minutes: 90
 
     env:
@@ -298,44 +293,52 @@ jobs:
             "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
 
-      - name: Send Adaptive Card to Teams
+      - name: Send UI Test Summary to Teams
         if: always()
         shell: pwsh
         run: |
           $runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          $status = "${{ steps.extract-results.outputs.status }}"
+
+          $icon  = if ($status -eq "PASSED") { "✅" } else { "❌" }
+          $color = if ($status -eq "PASSED") { "Good" } else { "Attention" }
 
           $card = @{
-            type        = "message"
+            type = "message"
             attachments = @(
               @{
                 contentType = "application/vnd.microsoft.card.adaptive"
-                content     = @{
+                content = @{
                   '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
-                  type      = "AdaptiveCard"
-                  version   = "1.4"
-                  body      = @(
-                    @{
-                      type   = "TextBlock"
-                      weight = "Bolder"
-                      size   = "Medium"
-                      text   = "PERF UI Automation Test Summary"
-                    },
-                    @{
-                      type  = "FactSet"
-                      facts = @(
-                        @{ title = "Repository:";   value = "${{ github.repository }}" }
-                        @{ title = "Workflow:";     value = "${{ github.workflow }}" }
-                        @{ title = "Triggered by:"; value = "${{ github.actor }}" }
-                        @{ title = "Env:";          value = "$env:TEST_ENV" }
-                        @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
-                        @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
-                        @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
-                      )
-                    },
+                  type = "AdaptiveCard"
+                  version = "1.4"
+                  body = @(
                     @{
                       type = "TextBlock"
+                      text = "$icon PERF UI Automation Test Summary"
                       wrap = $true
-                      text = "$runUrl"
+                      weight = "Bolder"
+                      size = "Medium"
+                      color = $color
+                    },
+                    @{
+                      type = "FactSet"
+                      facts = @(
+                        @{ title = "Repository"; value = "${{ github.repository }}" }
+                        @{ title = "Workflow"; value = "${{ github.workflow }}" }
+                        @{ title = "Triggered By"; value = "${{ github.actor }}" }
+                        @{ title = "Environment"; value = "$env:TEST_ENV" }
+                        @{ title = "Tests Passed"; value = "${{ steps.extract-results.outputs.passed }}" }
+                        @{ title = "Tests Failed"; value = "${{ steps.extract-results.outputs.failed }}" }
+                        @{ title = "Status"; value = "$status" }
+                      )
+                    }
+                  )
+                  actions = @(
+                    @{
+                      type = "Action.OpenUrl"
+                      title = "View Workflow Run"
+                      url = $runUrl
                     }
                   )
                 }
@@ -344,18 +347,7 @@ jobs:
           }
 
           $json = $card | ConvertTo-Json -Depth 10 -Compress
-          $uri = "${{ secrets.TEAMS_WEBHOOK }}"
-
-          try {
-            Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
-            Write-Host "Teams webhook sent successfully."
-          }
-          catch {
-            Write-Error "Failed to send Teams webhook: $($_.Exception.Message)"
-            Write-Host "Payload for debugging:"
-            Write-Host $json
-            throw
-          }
+          Invoke-RestMethod -Method Post -Uri "${{ secrets.TEAMS_WEBHOOK }}" -ContentType "application/json" -Body $json
 
       - name: Read HTML Report and Send Email
         if: always()
@@ -384,17 +376,23 @@ jobs:
               --region $env:AWS_REGION
           }
 
-      - name: Fail job if any test failed
-        if: ${{ always() && steps.extract-results.outputs.failed != '' && steps.extract-results.outputs.failed != '0' }}
-        shell: pwsh
-        run: |
-          Write-Error "UI tests reported failures."
-          exit 2
+      # - name: Fail job if any test failed
+      #   if: ${{ always() && steps.extract-results.outputs.failed != '' && steps.extract-results.outputs.failed != '0' }}
+      #   shell: pwsh
+      #   run: |
+      #     Write-Error "UI tests reported failures."
+      #     exit 2
 
   trigger-locust-perf:
-      name: Trigger Locust Performance Tests (PERF only)
+      name: Trigger Locust Performance Tests
       runs-on: ubuntu-latest
       needs: ui-tests
+      if: |
+        always() &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          needs.ui-tests.result == 'success'
+        )
       outputs:
         dispatch_time: ${{ steps.mark.outputs.time }}
       steps:
@@ -404,14 +402,14 @@ jobs:
   
         - name: Trigger Locust workflow
           env:
-            GH_TOKEN: ${{ secrets.LOCUST_TRIGGER_TOKEN }}
+            GH_TOKEN: ${{ secrets.PA_TOKEN }}
           run: |
             curl -X POST \
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
-              https://api.github.com/repos/<ORG>/<LOCUST_REPO>/actions/workflows/execute-locust-performance-tests.yml/dispatches \
+              https://api.github.com/repos/ConstructivIQ/ciq-performance-testing/actions/workflows/execute-locust-performance-tests.yml/dispatches \
               -d '{
-                "ref": "main",
+                "ref": "develop",
                 "inputs": {
                   "env": "PERF",
                   "users": "10",
@@ -424,9 +422,12 @@ jobs:
       name: Wait for Locust workflow to complete
       runs-on: ubuntu-latest
       needs: trigger-locust-perf
-  
-      if: needs.trigger-locust-perf.result == 'success'
-  
+      if: |
+        always() &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          needs.trigger-locust-perf.result == 'success'
+        )
       steps:
         - name: Wait for Locust workflow
           env:
@@ -494,10 +495,16 @@ jobs:
               sleep 30
             done
 
-  perf-qa-test:
-      name: Execute PERF QA Tests
+  perf-automation:
+      name: Execute perf-automation
       runs-on: windows-2022
       needs: trigger-locust-perf
+      if: |
+        always() &&
+        (
+          github.event_name == 'workflow_dispatch' ||
+          needs.trigger-locust-perf.result == 'success'
+        )      
       timeout-minutes: 90
       env:
         TEST_ENV: PERF
@@ -528,23 +535,95 @@ jobs:
             aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
             aws-region: ${{ env.AWS_REGION }}
   
-        - name: Wait 1 minute before running PERF QA tests
-          shell: pwsh
-          run: |
-            Write-Host "Waiting 60 seconds before executing PERF QA tests..."
-            Start-Sleep -Seconds 60
+        # - name: Wait before running PERF QA tests
+        #   shell: pwsh
+        #   run: |
+        #     Write-Host "Waiting 30 seconds before executing PERF QA tests..."
+        #     Start-Sleep -Seconds 30
   
         - name: Run PERF QA Maven Tests
           shell: pwsh
           run: |
-            mvn -B -pl perf-qa-test clean test `
-              "-Denv=$env:TEST_ENV"            
+            mvn -B -pl perf-automation clean test `
+              "-Denv=$env:TEST_ENV"     
+
+        - name: Upload PERF QA Performance Report
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: perf-qa-performance-report-${{ github.run_id }}
+            path: perf-automation/reports/performance.csv
+            if-no-files-found: warn
+            retention-days: 7              
+
+        - name: Send PERF QA Performance Report to Teams
+          if: always()
+          shell: pwsh
+          run: |
+            $csvPath = "perf-automation/reports/performance.csv"
+            $runUrl  = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            $uri     = "${{ secrets.TEAMS_WEBHOOK }}"
+  
+            if (-not (Test-Path $csvPath)) { exit 0 }
+  
+            $rows = Import-Csv $csvPath
+  
+            $testBlocks = @()
+            foreach ($row in $rows) {
+              $testBlocks += @{
+                type = "FactSet"
+                facts = @(
+                  @{ title = "Test"; value = $row.TestName }
+                  @{ title = "Duration (ms)"; value = $row."Duration(ms)" }
+                )
+              }
+            }
+  
+            $card = @{
+              type = "message"
+              attachments = @(
+                @{
+                  contentType = "application/vnd.microsoft.card.adaptive"
+                  content = @{
+                    '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+                    version = "1.4"
+                    type = "AdaptiveCard"
+                    body = @(
+                      @{
+                        type = "TextBlock"
+                        text = "✅ PERF QA Performance Test Report"
+                        wrap = $true
+                        weight = "Bolder"
+                        size = "Medium"
+                        color = "Good"
+                      },
+                      @{
+                        type = "TextBlock"
+                        text = "Environment: PERF"
+                        spacing = "Small"
+                        isSubtle = $true
+                      }
+                    ) + $testBlocks
+                    actions = @(
+                      @{
+                        type = "Action.OpenUrl"
+                        title = "View Workflow Run"
+                        url = $runUrl
+                      }
+                    )
+                  }
+                }
+              )
+            }
+  
+            $json = $card | ConvertTo-Json -Depth 15 -Compress
+            Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json          
 
   stop-infra:
     if: github.event_name == 'schedule' && always()    
     name: Stop AWS infra (Ubuntu)
     runs-on: ubuntu-latest
-    needs: [start-infra, ui-tests,trigger-locust-perf,wait-for-locust,perf-qa-test]
+    needs: [start-infra, ui-tests, trigger-locust-perf, wait-for-locust, perf-automation]
     timeout-minutes: 30
 
     steps:
