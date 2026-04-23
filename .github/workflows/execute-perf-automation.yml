@@ -2,7 +2,7 @@ name: execute-perf-automation
 
 on:
   schedule:
-  - cron: '30 18 * * 3'
+  - cron: '30 18 * * 3' # 18:30_UTC_Wed/00:00_IST_Thurs
   workflow_dispatch:
 
 concurrency:
