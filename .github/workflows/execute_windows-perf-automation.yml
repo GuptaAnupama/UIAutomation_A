@@ -408,9 +408,9 @@ jobs:
             curl -X POST \
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
-              https://api.github.com/repos/<ORG>/<LOCUST_REPO>/actions/workflows/execute-locust-performance-tests.yml/dispatches \
+              https://api.github.com/repos/ConstructivIQ/ciq-performance-testing/actions/workflows/execute-locust-performance-tests.yml/dispatches \
               -d '{
-                "ref": "main",
+                "ref": "develop",
                 "inputs": {
                   "env": "PERF",
                   "users": "10",
