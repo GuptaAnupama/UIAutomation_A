@@ -537,7 +537,90 @@ jobs:
           shell: pwsh
           run: |
             mvn -B -pl perf-qa-test clean test `
-              "-Denv=$env:TEST_ENV"            
+              "-Denv=$env:TEST_ENV"     
+
+        - name: Send PERF QA Performance Report to Teams
+          if: always()
+          shell: pwsh
+          run: |
+            $csvPath = "perf-automation/reports/performance.csv"
+            $uri     = "${{ secrets.TEAMS_WEBHOOK }}"
+            $runUrl  = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+  
+            if (-not (Test-Path $csvPath)) {
+              Write-Error "Performance CSV not found at $csvPath"
+              exit 0
+            }
+  
+            $rows = Import-Csv $csvPath
+  
+            if ($rows.Count -eq 0) {
+              Write-Error "CSV exists but contains no rows"
+              exit 0
+            }
+  
+            # Build Adaptive Card rows dynamically
+            $testItems = @()
+            foreach ($row in $rows) {
+              $testItems += @{
+                type = "FactSet"
+                facts = @(
+                  @{ title = "Test:"; value = $row."TestName" }
+                  @{ title = "Duration (ms):"; value = $row."Duration(ms)" }
+                )
+              }
+            }
+  
+            $card = @{
+              type        = "message"
+              attachments = @(
+                @{
+                  contentType = "application/vnd.microsoft.card.adaptive"
+                  content     = @{
+                    '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+                    type      = "AdaptiveCard"
+                    version   = "1.4"
+                    body      = @(
+                      @{
+                        type   = "TextBlock"
+                        text   = "PERF QA Performance Test Report"
+                        weight = "Bolder"
+                        size   = "Medium"
+                      },
+                      @{
+                        type = "TextBlock"
+                        text = "Environment: PERF"
+                        spacing = "Small"
+                      }
+                    ) + $testItems + @(
+                      @{
+                        type    = "TextBlock"
+                        spacing = "Medium"
+                        wrap    = $true
+                        text    = "🔗 View full workflow run: $runUrl"
+                      }
+                    )
+                  }
+                }
+              )
+            }
+  
+            $json = $card | ConvertTo-Json -Depth 15 -Compress
+  
+            try {
+              Invoke-RestMethod `
+                -Method Post `
+                -Uri $uri `
+                -ContentType "application/json" `
+                -Body $json
+  
+              Write-Host "✅ PERF QA performance report sent to Teams"
+            }
+            catch {
+              Write-Error "❌ Failed to send Teams notification"
+              Write-Host $json
+              throw
+            }              
 
   stop-infra:
     if: github.event_name == 'schedule' && always()    
