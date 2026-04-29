@@ -2,8 +2,24 @@ name: execute-perf-automation
 
 on:
   schedule:
-  - cron: '30 18 * * 3' # 18:30_UTC_Wed/00:00_IST_Thurs
+    - cron: '30 18 * * 3' # 18:30 UTC Wed / 00:00 IST Thurs
   workflow_dispatch:
+    inputs:
+      users:
+        description: "Number of Locust users"
+        required: false
+        default: "10"
+        type: string
+      spawn_rate:
+        description: "Locust spawn rate"
+        required: false
+        default: "2"
+        type: string
+      run_time:
+        description: "Locust run time (for example: 2m, 10m, 1h)"
+        required: false
+        default: "2m"
+        type: string
 
 concurrency:
   group: ui-automation-perf
@@ -395,10 +411,20 @@ jobs:
         )
       outputs:
         dispatch_time: ${{ steps.mark.outputs.time }}
+      env:
+        LOCUST_USERS: ${{ github.event.inputs.users || '10' }}
+        LOCUST_SPAWN_RATE: ${{ github.event.inputs.spawn_rate || '2' }}
+        LOCUST_RUN_TIME: ${{ github.event.inputs.run_time || '2m' }}
       steps:
         - name: Record dispatch timestamp
           id: mark
           run: echo "time=$(date -u +%s)" >> $GITHUB_OUTPUT
+  
+        - name: Show selected Locust inputs
+          run: |
+            echo "Locust users      : $LOCUST_USERS"
+            echo "Locust spawn_rate : $LOCUST_SPAWN_RATE"
+            echo "Locust run_time   : $LOCUST_RUN_TIME"
   
         - name: Trigger Locust workflow
           env:
@@ -408,15 +434,16 @@ jobs:
               -H "Accept: application/vnd.github+json" \
               -H "Authorization: Bearer $GH_TOKEN" \
               https://api.github.com/repos/ConstructivIQ/ciq-performance-testing/actions/workflows/execute-locust-performance-tests.yml/dispatches \
-              -d '{
-                "ref": "develop",
-                "inputs": {
-                  "env": "PERF",
-                  "users": "10",
-                  "spawn_rate": "2",
-                  "run_time": "2m"
+              -d "{
+                \"ref\": \"develop\",
+                \"inputs\": {
+                  \"env\": \"PERF\",
+                  \"users\": \"$LOCUST_USERS\",
+                  \"spawn_rate\": \"$LOCUST_SPAWN_RATE\",
+                  \"run_time\": \"$LOCUST_RUN_TIME\"
                 }
-              }'
+              }"
+
 
   wait-for-locust:
       name: Wait for Locust workflow to complete
