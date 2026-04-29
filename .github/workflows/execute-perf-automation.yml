@@ -525,12 +525,12 @@ jobs:
   perf-automation:
       name: Execute perf-automation
       runs-on: windows-2022
-      needs: wait-for-locust
+      needs: trigger-locust-perf
       if: |
         always() &&
         (
           github.event_name == 'workflow_dispatch' ||
-          needs.wait-for-locust.result == 'success'
+          needs.trigger-locust-perf.result == 'success'
         )
       timeout-minutes: 90
       env:
