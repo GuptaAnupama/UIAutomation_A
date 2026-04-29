@@ -11,7 +11,7 @@ on:
         default: "10"
         type: string
       spawn_rate:
-        description: "Locust spawn rate"
+        description: "Locust spawn rate (per sec)"
         required: false
         default: "2"
         type: string
