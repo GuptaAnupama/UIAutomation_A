@@ -24,7 +24,7 @@ public class MetricsLogger {
 
 	                // ✅ Write header only once
 	                if (isNewFile) {
-	                    writer.write("TestName,Duration(ms),Timestamp");
+	                    writer.write("TestName,Duration(seconds),Timestamp");
 	                    writer.newLine();
 	                }
 

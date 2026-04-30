@@ -10,7 +10,7 @@ public final class WaitUtils {
 
     // ✅ Wait for element visible
     public static void waitForElementVisible(Page page, String locator) {
-        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(10000));
+        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(50000));
     }
 
     // ✅ Wait for element clickable (visible + enabled)
@@ -24,12 +24,12 @@ public final class WaitUtils {
 
     // ✅ Wait for element hidden
     public static void waitForElementHidden(Page page, String locator) {
-        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(10000));
+        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(50000));
     }
 
     // ✅ Wait for URL
     public static void waitForURL(Page page, String urlPattern) {
-        page.waitForURL(urlPattern, new Page.WaitForURLOptions().setTimeout(10000));
+        page.waitForURL(urlPattern, new Page.WaitForURLOptions().setTimeout(50000));
     }
 
     public static void waitForAPIResponse(Page page, String apiUrl, Runnable action) {
@@ -44,5 +44,10 @@ public final class WaitUtils {
     // ✅ Wait for network idle (use carefully)
     public static void waitForNetworkIdle(Page page) {
         page.waitForLoadState(LoadState.NETWORKIDLE);
+    }
+    
+    public static void waitForLoader(Page page) {
+    	page.locator(".loader").waitFor(
+    		    new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
     }
 }

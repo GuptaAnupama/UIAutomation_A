@@ -7,9 +7,11 @@ public final class PerformanceUtils {
     public static long measureActionTime(String actionName, Runnable action) {
         long start = System.currentTimeMillis();
         action.run();
-        long duration = System.currentTimeMillis() - start;
+        long durationMs = System.currentTimeMillis() - start;
 
-        MetricsLogger.log(actionName, duration); // ✅ central logging
-        return duration;
+        long durationSec = durationMs / 1000; // convert to seconds
+
+        MetricsLogger.log(actionName, durationSec);
+        return durationSec;
     }
 }

@@ -35,6 +35,8 @@ public final class LoginPageTest extends BaseTest {
 		WaitUtils.waitForURL(page, "**/projects");
 		WaitUtils.waitForElementVisible(page, "[data-testid='feature-entity-name']");
 		WaitUtils.waitForNetworkIdle(page);
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 
@@ -47,8 +49,10 @@ public final class LoginPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(PROJECT_NAME);
 		
 		WaitUtils.waitForURL(page, "**/dashboard");
-		WaitUtils.waitForElementVisible(page, "text=Dashboards");	
+		WaitUtils.waitForElementVisible(page, "text=Missing Submittals");	
 		WaitUtils.waitForNetworkIdle(page);
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -61,8 +65,11 @@ public final class LoginPageTest extends BaseTest {
 		
 		PerformanceUtils.measureActionTime("SubmittalLogPage_LoadTime", () -> {		
 		new DashboardPage().clickOnSubmittalsMenu();
+		WaitUtils.waitForElementVisible(page, "(//button[@data-testid='submittal-link-button'])[1]");
 		WaitUtils.waitForURL(page, "**/submittals");	
 		WaitUtils.waitForNetworkIdle(page);
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -76,11 +83,14 @@ public final class LoginPageTest extends BaseTest {
 		PerformanceUtils.measureActionTime("SubmittalDetailsPage_LoadTime", () -> {		
 		new DashboardPage().clickOnSubmittalsMenu();
 		try {
-			new DashboardPage().searchSubmittal(SUBMITTAL_SEARCH);
+			new DashboardPage().searchSubmittal("1403");
 			new DashboardPage().clickSubmittalTitle();
 		} catch (InterruptedException e) {}
 
+		WaitUtils.waitForElementVisible(page, "[data-testid='slts-title-section']");
 		WaitUtils.waitForNetworkIdle(page);
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -93,9 +103,12 @@ public final class LoginPageTest extends BaseTest {
 		
 		PerformanceUtils.measureActionTime("MaterialLogPage_LoadTime", () -> {		
 		new DashboardPage().clickOnMaterialsMenu();
+		
+		WaitUtils.waitForElementVisible(page, "(//button[@data-testid='action-button-material-comments'])[1]");
 		WaitUtils.waitForURL(page, "**/materials");	
 		WaitUtils.waitForNetworkIdle(page);
-		
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -109,11 +122,14 @@ public final class LoginPageTest extends BaseTest {
 		PerformanceUtils.measureActionTime("MaterialDetailsPage_LoadTime", () -> {		
 		new DashboardPage().clickOnMaterialsMenu();
 		try {
-			new DashboardPage().searchMaterial(MATERIAL_SEARCH);
+			new DashboardPage().searchMaterial("718");
 			new DashboardPage().clickMaterialTitle();
 		} catch (InterruptedException e) {}
 
+		WaitUtils.waitForElementVisible(page, "[data-testid='slts-title-section']");
 		WaitUtils.waitForNetworkIdle(page);
+		WaitUtils.waitForLoader(page);
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	

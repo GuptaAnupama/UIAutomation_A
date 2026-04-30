@@ -2,7 +2,6 @@ package com.ciq.perf.automation.pageobjects;
 
 import com.ciq.perf.automation.pageobjects.LoginPage;
 import com.ciq.perf.automation.driver.PlaywrightManager;
-import com.ciq.perf.automation.utils.DecodeUtils;
 import com.microsoft.playwright.Page;
 
 public final class LoginPage extends BasePage {
@@ -13,18 +12,9 @@ public final class LoginPage extends BasePage {
 
     private final String textboxUsername = "#email";
     private final String textboxPassword = "#password";
-    private final String buttonLogin = "//button[@type='submit']//span[text()='Login']";
-    private final String buttonSubmit = "//button[@type='submit']//span[text()='Submit']";
-    private final String forgetPassword = "text=Forgot password?";
-    private final String loginLabel = "//h3[contains(text(),'Login')]";
-    private final String unSignedUserErrMsgB = "//*[contains(text(),'User does not exist')]";
-    private final String unSignedUserErrMsgA = "//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]";
-    private final String successEmailMsg = "//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]";
+    private final String buttonLogin = "//button[@type='submit']//span[text()='Login']";  
     private final String subscrptionSearch = "//label[@title='Choose a subscription']//following::div[@class='ant-form-item-control-input']";
     private final String subscriptionDropdwn = "//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[contains(@class,'ant-select-item-option-content')]";
-    private final String invalidUsername = "//div[@class='ant-modal-confirm-content']";
-    private final String okButton = "//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]";
-    private final String invalidCredentials = "//div[@class='ant-alert-content']/div[@class='ant-alert-message']";
 
     // ============================================= CONSTRUCTOR =========================================== //
 
@@ -34,21 +24,6 @@ public final class LoginPage extends BasePage {
 
     // ============================================= PAGE METHODS =========================================== //
 
-    public LoginPage enterUsername(String username) {
-    	doInputWithClear(textboxUsername, username, "Username");
-        return this;
-    }
-
-    public LoginPage enterPassword(String password) {
-    	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
-    	//doInputWithClear(textboxPassword, password, "Password");
-        return this;
-    }
-
-    public LoginPage clickLoginBtn() {
-    	doClick(buttonLogin, "Login Button");
-        return this;
-    }
     
     public LoginPage doLogin(String username, String password, String subscription) {
     	doInputWithClear(textboxUsername, username, "Username");
@@ -62,32 +37,6 @@ public final class LoginPage extends BasePage {
         return this;
     }
     
-    public LoginPage clickSubmitBtn() {
-    	doClick(buttonSubmit, "Submit Button");
-    	return this;
-    }
-    
-    public boolean checkEmailPresence() {
-        return isElementVisible(textboxUsername);
-    }
-
-    public boolean checkPasswordPresence() {
-        return isElementVisible(textboxPassword);
-    }
-
-    public boolean checkLoginButtonPresence() {
-        return isElementVisible(buttonLogin);
-    }
-
-    public boolean checkForgotPasswordPresence() {
-        return isElementVisible(forgetPassword);
-    }
-
-    public LoginPage clickForgotPasswordLink() {
-        doClick(forgetPassword, "Forgot Password Link");
-        return this;
-    }
-
     public void clickContinueBtn() {
     	doClickByRoleAndText("Continue", "Continue Button");
     }
@@ -98,36 +47,4 @@ public final class LoginPage extends BasePage {
         return this;
     }
 
-    public String getTitle() {
-        return page.title();
-    }
-
-    public String errorMsgUserNotSigned() {
-        return getText(unSignedUserErrMsgA);
-    }
-
-    public String errorMsgUserNotExist() {
-        return getText(unSignedUserErrMsgB);
-    }
-
-    public String successMsg() {
-        return getText(successEmailMsg);
-    }
-
-    public String loginPageLabel() {
-        return getText(loginLabel);
-    }
-
-    public String errorMsgInvalidUsername() {
-    	isElementVisible(invalidUsername);
-        String msg = getText(invalidUsername);
-        doClick(okButton, "OK Button");
-        return msg;
-    }
-    
-    public String errorMsgInvalidCredentials() {
-    	isElementVisible(invalidCredentials);
-        String msg = getText(invalidCredentials);
-        return msg;
-    }
 }

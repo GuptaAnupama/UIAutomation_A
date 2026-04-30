@@ -70,7 +70,7 @@ public final class PlaywrightManager {
             String url = System.getProperty("baseUrl");
 
             if (url == null || url.isEmpty()) {
-                url = PropertyUtils.getValue(ConfigProperties.DEMO_URL);
+                url = PropertyUtils.getValue(ConfigProperties.PERF_URL);
             }
 
             if (url == null || url.isEmpty()) {
@@ -92,10 +92,10 @@ public final class PlaywrightManager {
                     new BrowserType.LaunchOptions()
                             .setHeadless(isHeadless)
                             .setArgs(java.util.Arrays.asList(
-                                    "--start-maximized",
+                            		"--start-maximized",
+                            		"--window-size=1920,1080",
                                     "--no-sandbox",
-                                    "--disable-dev-shm-usage",
-                                    "--window-size=1920,1080"
+                                    "--disable-dev-shm-usage"                           
                             ))
             );
 
@@ -108,7 +108,7 @@ public final class PlaywrightManager {
                     .setAcceptDownloads(true)
                     .setRecordHarPath(Paths.get("reports/har/network-" + System.currentTimeMillis() + ".har"));
 
-            contextOptions.setViewportSize(1920, 1080);
+            contextOptions.setViewportSize(null);
 
             BrowserContext contextInstance = browserInstance.newContext(contextOptions);
             setContext(contextInstance);

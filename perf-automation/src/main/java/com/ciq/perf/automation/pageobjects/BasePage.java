@@ -122,7 +122,7 @@ public class BasePage {
             option.click();
             ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
         } catch (Exception e) {
-            ExtentLogger.fail("Unable to select '" + optionText + "' from " + elementName + " - " + e.getMessage(), true);
+            //ExtentLogger.fail("Unable to select '" + optionText + "' from " + elementName + " - " + e.getMessage(), true);
             throw e;
         }
     }
@@ -145,7 +145,7 @@ public class BasePage {
     public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
         Locator selectedVal = page.locator(selectedValueLocator);
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
-        page.waitForTimeout(1000);
+        page.waitForTimeout(2000);
         String current = selectedVal.textContent().trim();
 
         Locator dropdown = page.locator(dropdownLocator);
@@ -153,7 +153,7 @@ public class BasePage {
         dropdown.click();
 
         Locator options = page.locator(optionsLocator);
-        page.waitForTimeout(1000);   // small buffer
+        page.waitForTimeout(2000);   // small buffer
         options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         int count = options.count();
@@ -168,6 +168,69 @@ public class BasePage {
             }
         }
         throw new RuntimeException("No different option found from: " + current);
+    }
+    
+    public String selectFirstDifferentOptionLogic(String dropdownLocator,
+    		String selectedValueLocator,
+    		String optionsLocator) {
+
+    	String current = null;
+
+    	// Step 1: Try to get current value safely
+    	if (selectedValueLocator != null && !selectedValueLocator.isEmpty()) {
+    		Locator selectedVal = page.locator(selectedValueLocator);
+
+    		if (selectedVal.count() > 0 && selectedVal.first().isVisible()) {
+    			current = selectedVal.first().textContent();
+    			if (current != null) {
+    				current = current.trim();
+    			}
+    		}
+    	}
+
+    	// Step 2: Open dropdown
+    	Locator dropdown = page.locator(dropdownLocator);
+    	dropdown.waitFor(new Locator.WaitForOptions()
+    			.setState(WaitForSelectorState.VISIBLE)
+    			.setTimeout(60000));
+    	dropdown.click();
+
+    	// Step 3: Wait for options
+    	Locator options = page.locator(optionsLocator);
+    	options.first().waitFor(new Locator.WaitForOptions()
+    			.setState(WaitForSelectorState.VISIBLE)
+    			.setTimeout(60000));
+
+    	int count = options.count();
+    	if (count == 0) {
+    		throw new RuntimeException("No options found in dropdown!");
+    	}
+
+    	// Step 4: Select logic
+    	for (int i = 0; i < count; i++) {
+    		Locator option = options.nth(i);
+    		String text = option.textContent();
+
+    		if (text != null) {
+    			text = text.trim();
+    		}
+
+    		// Case 1: No current value → pick first non-empty
+    		if (current == null || current.isEmpty()) {
+    			if (text != null && !text.isEmpty()) {
+    				option.click();
+    				return text;
+    			}
+    		}
+
+    		// Case 2: Pick different value
+    		else if (!text.equalsIgnoreCase(current) && !text.isEmpty()) {
+    			option.click();
+    			return text;
+    		}
+    	}
+
+    	throw new RuntimeException("No suitable option found. Current value: " + current);
     }
 
     
@@ -260,9 +323,18 @@ public class BasePage {
 /** ------------------------------------ MOUSE ACTIONS ------------------------------------------- **/
 
     protected void hoverElement(String locator, String elementName) {
+
         Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
-        elem.hover();
+
+        elem.waitFor(new Locator.WaitForOptions()
+                .setState(WaitForSelectorState.ATTACHED)
+                .setTimeout(60000));
+
+        elem.scrollIntoViewIfNeeded(); // 🔥 critical for hover
+
+        elem.hover(new Locator.HoverOptions()
+                .setForce(true)); // helps when overlay issues exist
+
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
