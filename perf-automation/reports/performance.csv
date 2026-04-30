@@ -1,0 +1,4 @@
+TestName,Duration(seconds),Timestamp
+MaterialsBulkEditDetails_LoadTime,5838,2026-04-30 12:45:44
+MaterialsBulkEditDuration_LoadTime,3433,2026-04-30 12:46:23
+MaterialsBulkEditFloatDuration_LoadTime,3126,2026-04-30 12:47:00
