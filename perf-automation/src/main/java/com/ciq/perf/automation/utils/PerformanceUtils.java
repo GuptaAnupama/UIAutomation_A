@@ -9,9 +9,9 @@ public final class PerformanceUtils {
         action.run();
         long durationMs = System.currentTimeMillis() - start;
 
-        //long durationSec = durationMs / 1000; // convert to seconds
+        long durationSec = durationMs / 1000; // convert to seconds
 
-        MetricsLogger.log(actionName, durationMs);
-        return durationMs;
+        MetricsLogger.log(actionName, durationSec);
+        return durationSec;
     }
 }

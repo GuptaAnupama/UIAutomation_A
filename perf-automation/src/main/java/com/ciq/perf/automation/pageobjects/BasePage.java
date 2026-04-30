@@ -145,7 +145,7 @@ public class BasePage {
     public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
         Locator selectedVal = page.locator(selectedValueLocator);
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
-        page.waitForTimeout(2000);
+        page.waitForTimeout(1000);
         String current = selectedVal.textContent().trim();
 
         Locator dropdown = page.locator(dropdownLocator);
@@ -153,7 +153,7 @@ public class BasePage {
         dropdown.click();
 
         Locator options = page.locator(optionsLocator);
-        page.waitForTimeout(2000);   // small buffer
+        page.waitForTimeout(1000);   // small buffer
         options.last().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         int count = options.count();

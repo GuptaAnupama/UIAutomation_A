@@ -155,7 +155,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().searchSubmittal("1259");
 		new SubmittalsPage().clickSubmittalTitle();
 		
-		PerformanceUtils.measureActionTime("ManualDateForSubmittalLinkedWithEightMaterial_LoadTime", () -> { 
+		PerformanceUtils.measureActionTime("ManualDateForSubmittalLinkedWithNoMaterial_LoadTime", () -> { 
 			try {
 				new SubmittalsPage().addSubmittalDeadlineManually();
 			} catch (InterruptedException e) {
@@ -180,7 +180,7 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().searchSubmittal("1239");
 		new SubmittalsPage().clickSubmittalTitle();
 		
-		PerformanceUtils.measureActionTime("ManualDateForSubmittalLinkedWithEightMaterial_LoadTime", () -> { 
+		PerformanceUtils.measureActionTime("ManualDateForSubmittalLinkedWithTwoMaterial_LoadTime", () -> { 
 			try {
 				new SubmittalsPage().addSubmittalDeadlineManually();
 			} catch (InterruptedException e) {
