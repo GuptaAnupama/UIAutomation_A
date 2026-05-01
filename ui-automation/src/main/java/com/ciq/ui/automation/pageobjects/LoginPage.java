@@ -3,6 +3,7 @@ package com.ciq.ui.automation.pageobjects;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.utils.DecodeUtils;
+import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Page;
 
 public final class LoginPage extends BasePage {
@@ -53,11 +54,14 @@ public final class LoginPage extends BasePage {
     public LoginPage doLogin(String username, String password, String subscription) {
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
+    	WaitUtils.waitForElementVisible(page, textboxPassword);
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
+    	WaitUtils.waitForElementClickable(page, buttonLogin);
     	doClick(buttonLogin, "Login Button");
+    	WaitUtils.waitForElementClickable(page, subscrptionSearch);
     	doClick(subscrptionSearch, "Subscription Search");
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
-    	//doClickByRoleAndText("Continue", "Continue Button");
+        page.locator(".ant-select-item-option-content").first().waitFor();
         page.waitForTimeout(1000);
         return this;
     }

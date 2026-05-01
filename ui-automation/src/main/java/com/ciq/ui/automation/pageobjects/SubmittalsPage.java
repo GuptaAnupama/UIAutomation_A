@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
 import com.ciq.ui.automation.utils.CSVUtils;
+import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.LoadState;
@@ -79,8 +80,8 @@ public final class SubmittalsPage extends BasePage {
 	private final String submittalPlannedFloatBox = "//span[@aria-label='Submittal Planned Float']//following::input[@id='name'][1]";
 	private final String submittalPlannedFloatCheck = "//span[@aria-label='Submittal Planned Float']//following::span[@aria-label='check'][1]";
 
-	private final String columnsSideButton = "//div[@class='ag-side-button-icon-wrapper']";
-	private final String searchColumnCheckboxes = "//input[@placeholder='Search...']";
+	private final String columnsSideButton = "//span[@class='ag-side-button-label' and contains(text(),'Columns')]";
+	private final String searchColumnCheckboxes = "//input[@placeholder='Search...' and @aria-label='Filter Columns Input']";
 	private final String columnCheckboxes = "//div[@class='ag-virtual-list-item ag-column-select-virtual-list-item']//input[@class='ag-input-field-input ag-checkbox-input']";
 	private final String statusColumnLabel = "//span[@class='ag-header-cell-text'][contains(text(),'Status')]";
 	private final String statusFilterIcon = "//div[@col-id='status']//span[@class='ag-icon ag-icon-menu']";
@@ -341,13 +342,32 @@ public final class SubmittalsPage extends BasePage {
 		return value;
 	}
 		
+	/*public void selectSubmittalGridColumn(String columnName) {
+		page.waitForTimeout(500);
+	    doClick(columnsSideButton, "Column section is clicked");
+	    
+	    Locator searchBox = page.locator(searchColumnCheckboxes);
+	    searchBox.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(30000));
+
+	    doInputWithClear(searchColumnCheckboxes, columnName, "Column name searched");
+
+	    // ✅ Wait AFTER search
+	    Locator firstCheckbox = page.locator(columnCheckboxes).first();
+
+	    firstCheckbox.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(30000));
+	    if (!firstCheckbox.isChecked()) {
+	        firstCheckbox.click();
+	    }
+	    doClick(columnsSideButton, "Column section is clicked");
+	}*/
+	
 	public void selectSubmittalGridColumn(String columnName) throws InterruptedException {
-	    page.waitForTimeout(500);
+		page.waitForTimeout(2000);
 	    doClick(columnsSideButton, "Column section is clicked");
 
 	    page.locator(searchColumnCheckboxes).waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
 	    doInputWithClear(searchColumnCheckboxes, columnName, "Column name searched");
-
+	    page.waitForTimeout(2000);
 	    Locator allCheckboxes = page.locator(columnCheckboxes);
 	    allCheckboxes.first().waitFor(new Locator.WaitForOptions().setTimeout(5000).setState(WaitForSelectorState.VISIBLE));
 	   
@@ -367,10 +387,11 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void filterForStatusClosed() throws InterruptedException {
-		isElementVisible(statusColumnLabel);
+		WaitUtils.waitForElementVisible(page, statusColumnLabel);
 		hoverElement(statusColumnLabel, "Hover on column header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter is clicked");
+		WaitUtils.waitForElementVisible(page, statusFilterClosedDistributed);
 		doClick(statusFilterAll, "All Status is clicked");
 		doClick(statusFilterClosedDistributed, "Closed Status is clicked");	
 		doClick(statusFilterImg, "Status filter is clicked");
@@ -378,19 +399,21 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void filterForStatusOpen() throws InterruptedException {
-		isElementVisible(statusColumnLabel);
+		WaitUtils.waitForElementVisible(page, statusColumnLabel);
 		hoverElement(statusColumnLabel, "Hover on column header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter icon is clicked");
+		WaitUtils.waitForElementVisible(page, statusFilterClosedDistributed);
 		doClick(statusFilterClosedDistributed, "Status filter closed is clicked");
 		doClick(statusFilterImg, "Status filter image is clicked");
 	}
 	
 	public void filterForStateOpen() throws InterruptedException {
-		isElementVisible(stateColumnLabel);
+		WaitUtils.waitForElementVisible(page, statusColumnLabel);
 		hoverElement(stateColumnLabel, "Hover on column header");
 		isElementVisible(stateFilterIcon);
 		doClick(stateFilterIcon, "State filter icon is clicked");
+		WaitUtils.waitForElementVisible(page, stateFilterOpen);
 		doClick(statusFilterAll, "State filter All is clicked");
 		doClick(stateFilterOpen, "State filter Open is clicked");
 		doClick(statusFilterImg, "State filter image is clicked");
@@ -405,10 +428,11 @@ public final class SubmittalsPage extends BasePage {
 	}
 
 	public void clearFilter() throws InterruptedException {
+		WaitUtils.waitForElementVisible(page, filterButton);
 		doClick(filterButton, "Filter button is clicked");
-		isElementVisible(filterClearButton);
+		WaitUtils.waitForElementVisible(page, filterClearButton);
 		doClick(filterClearButton, "Filter is cleared");
-		page.waitForTimeout(500);
+		page.waitForTimeout(1000);
 	}
 	
 	public String completedSubmittalsText() {
@@ -490,8 +514,9 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {
-		page.waitForTimeout(1000);
+		waitForElementVisible(submittalTitleColumn,10000);
 		hoverElement(submittalTitleColumn, "Mouse hover on Title column");
+		waitForElementVisible(editSubmittalTitle,10000);
 		doClick(editSubmittalTitle, "Inline edit of Submittal name is clicked");
 		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
 		pressEnterKey(inlineEditSubmittalTitle);
@@ -502,8 +527,9 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String inlineEditSubmittalFloat(String floatValue) throws InterruptedException {
-		page.waitForTimeout(1000);
+		waitForElementVisible(submittalPlannedFloatDuration,10000);
 		hoverElement(submittalPlannedFloatDuration, "Mouse hover");
+		waitForElementVisible(editSubmittalFloat,10000);
 		doClick(editSubmittalFloat, "Inline edit of Submittal Float is clicked");
 		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
 		pressEnterKey(inlineEditSubmittalFloat);
@@ -514,7 +540,9 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public String submittalNumber(String number) throws InterruptedException {
+		waitForElementVisible(submittalTitleColumn,10000);
 		doClick(submittalTitleColumn, "Submittal title is clicked");
+		waitForElementVisible(gIsubmittalNumber,10000);
 		doClear(gIsubmittalNumber, "Submittal number is cleared");
 		doInputWithClear(gIsubmittalNumber, number, "Submittal number is entered");
 		doClick(gIsubmittalNumberLabel, "Submittal title is clicked");
@@ -615,7 +643,7 @@ public final class SubmittalsPage extends BasePage {
 	    File folder = new File(FrameworkConstants.DOWNLOAD_FOLDER_PATH);
 
 	    //Filter to find the CSV file
-	    File[] files = folder.listFiles((dir, name) -> name.toLowerCase().contains("Submittal_Log_UIAutomation_Project01"));
+	    File[] files = folder.listFiles((dir, name) -> name.contains("Submittal_Log_UIAutomation_Project01"));
 	    if (files == null || files.length == 0) {
 	        throw new InvalidExcelPathException("No CSV file found in download folder!");
 	    }

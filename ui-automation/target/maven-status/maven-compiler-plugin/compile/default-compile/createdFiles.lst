@@ -9,6 +9,7 @@ com\ciq\ui\automation\exceptions\InvalidExcelPathException.class
 com\ciq\ui\automation\listeners\MethodInterceptor.class
 com\ciq\ui\automation\pageobjects\SettingsPage.class
 com\ciq\ui\automation\utils\DataProviderUtils.class
+com\ciq\ui\automation\utils\WaitUtils.class
 com\ciq\ui\automation\reports\ExtentLogger.class
 com\ciq\ui\automation\utils\DynamicXpathUtils.class
 com\ciq\ui\automation\frameworkannotation\FrameworkAnnotations.class
