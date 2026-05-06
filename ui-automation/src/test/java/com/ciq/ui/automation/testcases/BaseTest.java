@@ -10,6 +10,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import com.ciq.ui.automation.driver.PlaywrightManager;
+import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Page;
 
 /**
@@ -44,11 +45,10 @@ public class BaseTest {
 	            PlaywrightManager.initPlaywright(map.get("Browser"));
 	        }
 	        page = PlaywrightManager.getPage();
+	        WaitUtils.waitForNetworkIdle(page);
+
 	        page.setDefaultTimeout(60000); 
 	        page.setDefaultNavigationTimeout(60000);
-	        System.out.println(page.url());
-	        page.screenshot(new Page.ScreenshotOptions()
-	        	    .setPath(Paths.get("failure.png")));
 	    }
 	}
 	
