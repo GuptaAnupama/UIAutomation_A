@@ -1,179 +1,127 @@
 package com.ciq.ui.automation.driver;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 import com.ciq.ui.automation.enums.ConfigProperties;
 import com.ciq.ui.automation.exceptions.BrowserInovkationFailedException;
 import com.ciq.ui.automation.frameworkannotation.FrameworkConfig;
 import com.ciq.ui.automation.utils.PropertyUtils;
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.BrowserContext;
-import com.microsoft.playwright.BrowserType;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.LoadState;
 
-/**
- * <p>
- * PlaywrightManager class is responsible for handling thread safety for
- * Playwright instances.
- * </p>
- * <p>
- * Manages Playwright, Browser, BrowserContext, and Page objects using
- * ThreadLocal for thread safety.
- * </p>
- */
 public final class PlaywrightManager {
 
-	/**
-	 * Private constructor to avoid external instantiation
-	 */
-	private PlaywrightManager() {
-	}
+	private PlaywrightManager() {}
 
 	private static ThreadLocal<Playwright> playwright = new ThreadLocal<>();
 	private static ThreadLocal<Browser> browser = new ThreadLocal<>();
 	private static ThreadLocal<BrowserContext> context = new ThreadLocal<>();
 	private static ThreadLocal<Page> page = new ThreadLocal<>();
 
-	/**
-	 * @return {@link com.microsoft.playwright.Playwright} instance fetched from
-	 *         ThreadLocal variable.
-	 */
-	public static Playwright getPlaywright() {
-		return playwright.get();
-	}
+	public static Playwright getPlaywright() { return playwright.get(); }
+	public static Browser getBrowser() { return browser.get(); }
+	public static BrowserContext getContext() { return context.get(); }
+	public static Page getPage() { return page.get(); }
 
-	public static Browser getBrowser() {
-		return browser.get();
-	}
+	public static void setPlaywright(Playwright pw) { playwright.set(pw); }
+	public static void setBrowser(Browser b) { browser.set(b); }
+	public static void setContext(BrowserContext c) { context.set(c); }
+	public static void setPage(Page p) { page.set(p); }
 
-	public static BrowserContext getContext() {
-		return context.get();
-	}
-
-	public static Page getPage() {
-		return page.get();
-	}
-
-	public static void setPlaywright(Playwright playwrightInstance) {
-		playwright.set(playwrightInstance);
-	}
-
-	public static void setBrowser(Browser browserInstance) {
-		browser.set(browserInstance);
-	}
-
-	public static void setContext(BrowserContext contextInstance) {
-		context.set(contextInstance);
-	}
-
-	public static void setPage(Page pageInstance) {
-		page.set(pageInstance);
-	}
-
-	public static void initPlaywright(String browserType) {
+	public static void initPlaywright(String browserTypeInput) {
 		try {
-			// -------------------------
-			// 1. Read browser name
-			// -------------------------
-			String browser = System.getProperty("browser");
-			if (browser == null || browser.isEmpty()) {
-				browser = browserType; // fallback to parameter
+
+			// ---------------- Browser selection ----------------
+			String browserType = System.getProperty("browser");
+			if (browserType == null || browserType.isEmpty()) {
+				browserType = browserTypeInput;
 			}
 
-			// -------------------------
-			// 2. Read HEADLESS mode
-			// -------------------------
+			// ---------------- Headless mode ----------------
 			String headlessMode = System.getProperty("headless");
 			if (headlessMode == null || headlessMode.isEmpty()) {
 				try {
 					headlessMode = PropertyUtils.getValue(ConfigProperties.HEADMODE);
 				} catch (Exception e) {
-					headlessMode = "false"; // default
+					headlessMode = "true"; // safer default for CI
 				}
 			}
-			boolean isHeadless = headlessMode.equalsIgnoreCase("true") || headlessMode.equalsIgnoreCase("yes");
+			boolean isHeadless = headlessMode.equalsIgnoreCase("true");
 
-			// -------------------------
-			// 3. Create Playwright
-			// -------------------------
+			// ---------------- Playwright init ----------------
 			Playwright pw = Playwright.create();
 			setPlaywright(pw);
 
-			BrowserType browserTypeObj = getBrowserType(pw, browser);
+			BrowserType browserTypeObj = getBrowserType(pw, browserType);
 
-			// -------------------------
-			// 4. Launch browser
-			// -------------------------
-			Browser browserInstance = browserTypeObj.launch(new BrowserType.LaunchOptions()
+			// ---------------- Browser launch ----------------
+			Browser browserInstance = browserTypeObj.launch(
+				new BrowserType.LaunchOptions()
 					.setHeadless(isHeadless)
-					.setArgs(java.util.Arrays.asList("--start-maximized", "--no-sandbox", "--disable-dev-shm-usage","--window-size=1920,1080"))); // IMPORTANT for headless
+					.setArgs(Arrays.asList(
+						"--disable-gpu",
+						"--no-sandbox",
+						"--disable-dev-shm-usage"
+					))
+			);
+
 			setBrowser(browserInstance);
 
-			// -------------------------
-			// 5. Create BrowserContext
-			// -------------------------
-			Browser.NewContextOptions contextOptions = new Browser.NewContextOptions().setAcceptDownloads(true);
+			// ---------------- Context (IMPORTANT FIX) ----------------
+			BrowserContext contextInstance = browserInstance.newContext(
+				new Browser.NewContextOptions()
+					.setViewportSize(1920, 1080)
+					.setAcceptDownloads(true)
+			);
 
-			if (isHeadless) {
-				// Headless requires explicit viewport
-				contextOptions.setViewportSize(1920, 1080);
-			} else {
-				// Headed: let the browser window define size
-				contextOptions.setViewportSize(null);
-			}
-
-			BrowserContext contextInstance = browserInstance.newContext(contextOptions);
 			setContext(contextInstance);
 
-			// -------------------------
-			// 6. Create page
-			// -------------------------
+			// ---------------- Page ----------------
 			Page pageInstance = contextInstance.newPage();
 			setPage(pageInstance);
 
-			// -------------------------
-			// 7. Navigate to URL
-			// -------------------------
-			/*String url = FrameworkConfig.baseUrl();
+			// ---------------- Navigation ----------------
+			String url = FrameworkConfig.baseUrl();
 			if (url == null || url.isEmpty()) {
 				url = PropertyUtils.getValue(ConfigProperties.URL);
 			}
-			pageInstance.navigate(url);*/
-			
-			pageInstance.navigate(FrameworkConfig.baseUrl());
+
+			pageInstance.navigate(url);
+
+			// ---------------- CRITICAL STABILITY FIX ----------------
+			pageInstance.waitForLoadState(LoadState.DOMCONTENTLOADED);
+			pageInstance.waitForLoadState(LoadState.NETWORKIDLE);
+
+			// ---------------- Debug logs (pipeline visibility) ----------------
+			System.out.println("Navigated URL: " + pageInstance.url());
+			System.out.println("Page Title: " + pageInstance.title());
+			System.out.println("HTML Size: " + pageInstance.content().length());
 
 		} catch (Exception e) {
-			throw new BrowserInovkationFailedException("Browser invocation failed: " + e.getMessage(), e);
+			throw new BrowserInovkationFailedException(
+				"Browser invocation failed: " + e.getMessage(), e
+			);
 		}
 	}
 
-	/**
-	 * Gets the BrowserType based on browser string
-	 * 
-	 * @param pw      Playwright instance
-	 * @param browser Browser name (chrome/chromium, firefox, edge/webkit)
-	 * @return BrowserType instance
-	 */
 	private static BrowserType getBrowserType(Playwright pw, String browser) {
-		String browserLower = browser.toLowerCase();
+		if (browser == null) return pw.chromium();
 
-		if (browserLower.equals("chrome") || browserLower.equals("chromium")) {
-			return pw.chromium();
-		} else if (browserLower.equals("firefox")) {
-			return pw.firefox();
-		} else if (browserLower.equals("edge") || browserLower.equals("webkit")) {
-			// Edge uses Chromium in Playwright, but webkit is available
-			return pw.webkit();
-		} else {
-			// Default to chromium
-			return pw.chromium();
+		switch (browser.toLowerCase()) {
+			case "chrome":
+			case "chromium":
+				return pw.chromium();
+			case "firefox":
+				return pw.firefox();
+			case "edge":
+			case "webkit":
+				return pw.webkit();
+			default:
+				return pw.chromium();
 		}
 	}
 
-	/**
-	 * Closes the browser context, browser, and playwright instances
-	 */
 	public static void closePlaywright() {
 		if (Objects.nonNull(page.get())) {
 			page.get().close();
@@ -193,11 +141,6 @@ public final class PlaywrightManager {
 		}
 	}
 
-	/**
-	 * Calling remove method on ThreadLocal variables ensures to set the default
-	 * value to ThreadLocal variable. It is much safer than assigning null value to
-	 * ThreadLocal variable.
-	 */
 	public static void unload() {
 		page.remove();
 		context.remove();
