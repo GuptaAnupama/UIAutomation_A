@@ -45,7 +45,7 @@ public class BaseTest {
 	            PlaywrightManager.initPlaywright(map.get("Browser"));
 	        }
 	        page = PlaywrightManager.getPage();
-	        WaitUtils.waitForNetworkIdle(page);
+	        WaitUtils.waitForPageLoad(page);
 
 	        page.setDefaultTimeout(60000); 
 	        page.setDefaultNavigationTimeout(60000);
