@@ -1,4 +1,5 @@
 name: execute_windows-ui-automation
+run-name: Execute UI Automation for ${{ github.event.inputs.env }}
 
 on:
   workflow_dispatch:
