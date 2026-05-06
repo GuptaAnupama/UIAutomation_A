@@ -2,6 +2,7 @@ package com.ciq.ui.automation.testcases;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.Paths;
 import java.util.Map;
 
 import org.testng.ITestResult;
@@ -45,6 +46,9 @@ public class BaseTest {
 	        page = PlaywrightManager.getPage();
 	        page.setDefaultTimeout(60000); 
 	        page.setDefaultNavigationTimeout(60000);
+	        System.out.println(page.url());
+	        page.screenshot(new Page.ScreenshotOptions()
+	        	    .setPath(Paths.get("failure.png")));
 	    }
 	}
 	
