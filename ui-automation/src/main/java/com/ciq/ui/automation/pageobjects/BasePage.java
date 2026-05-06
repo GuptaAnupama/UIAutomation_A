@@ -638,14 +638,23 @@ public class BasePage {
         }
     }
     
-    protected Locator getReadyElement(String locator) {
-        Locator elem = page().locator(locator);
-        // 1. Wait for DOM presence
-        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(60000));
-        // 2. Scroll into view (critical for CI + virtual lists)
-        elem.first().scrollIntoViewIfNeeded();
-        // 3. Wait for visibility AFTER scroll
-        elem.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
-        return elem.first();
+    public Locator getReadyElement(String locator) {
+
+        Locator element = page().locator(locator);
+
+        // 🔥 DEBUG BLOCK (add here)
+        System.out.println("FINAL URL: " + page().url());
+        System.out.println("TITLE: " + page().title());
+        System.out.println("CONTENT LENGTH: " + page().content().length());
+
+        page().screenshot(new Page.ScreenshotOptions()
+            .setPath(Paths.get("debug_final.png"))
+            .setFullPage(true));
+
+        element.waitFor(new Locator.WaitForOptions()
+            .setState(WaitForSelectorState.VISIBLE)
+            .setTimeout(60000));
+
+        return element;
     }
 }
