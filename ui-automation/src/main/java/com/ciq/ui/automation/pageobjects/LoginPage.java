@@ -12,8 +12,8 @@ public final class LoginPage extends BasePage {
 
     // ============================================= PAGE LOCATORS =========================================== //
 
-    private final String textboxUsername = "#email";
-    private final String textboxPassword = "#password";
+    private final String textboxUsername = "//input[@placeholder='Enter Email' and @id='email']";
+    private final String textboxPassword = "//input[@placeholder='Enter Password' and @id='password']";
     private final String buttonLogin = "//button[@type='submit']//span[text()='Login']";
     private final String buttonSubmit = "//button[@type='submit']//span[text()='Submit']";
     private final String forgetPassword = "text=Forgot password?";
