@@ -53,6 +53,7 @@ public final class LoginPage extends BasePage {
     }
     
     public LoginPage doLogin(String username, String password, String subscription) {
+    	waitForElementVisible(textboxPassword,10000);
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
     	isElementVisible(textboxPassword);
