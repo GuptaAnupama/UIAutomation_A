@@ -12,6 +12,7 @@ import org.testng.annotations.BeforeMethod;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.LoadState;
 
 /**
  * <p>Acts as a parent class for all the test classes in this framework.
@@ -45,7 +46,8 @@ public class BaseTest {
 	            PlaywrightManager.initPlaywright(map.get("Browser"));
 	        }
 	        page = PlaywrightManager.getPage();
-	        WaitUtils.waitForPageLoad(page);
+	        page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+	        page.waitForLoadState(LoadState.NETWORKIDLE);
 
 	        page.setDefaultTimeout(60000); 
 	        page.setDefaultNavigationTimeout(60000);
