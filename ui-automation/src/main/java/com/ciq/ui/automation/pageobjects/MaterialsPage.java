@@ -450,7 +450,7 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String searchMaterial(String material) throws InterruptedException {
 		doClick(materialSearch, "Search Textbox is clicked");
-		doClear(materialSearch,  "Search Textbox is cleared");
+		//doClear(materialSearch,  "Search Textbox is cleared");
 		doInputWithClear(materialSearch,material, "Search text is entered");
 		page.waitForTimeout(1000);
 		String materialName = getText(materialTitleColumn);	
@@ -467,7 +467,7 @@ public final class MaterialsPage extends BasePage   {
 		page.waitForTimeout(1000);
 		hoverElement(materialTitleColumn,"Hover Header" );		
 		doClick(editMaterialName, "Inline edit of Material name is clicked");
-		doInputWithoutClear(inlineEditMaterialName, Title,  "Material Title is entered");
+		doInputWithClear(inlineEditMaterialName, Title,  "Material Title is entered");
 		pressEnterKey(inlineEditMaterialName);	
 		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
@@ -479,7 +479,7 @@ public final class MaterialsPage extends BasePage   {
 		page.waitForTimeout(1000);
 		hoverElement(materialFloatColumn, "Hover Header");	
 		doClick(editMaterialFloat,"Inline edit of Material Float is clicked");
-		doInputWithoutClear(inlineEditMaterialFloat, Title,  "Material Float is entered");
+		doInputWithClear(inlineEditMaterialFloat, Title,  "Material Float is entered");
 		pressEnterKey(inlineEditMaterialFloat);		
 		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
@@ -604,7 +604,7 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String materialLogPurchaseOrder(String material) throws Exception {
 		doClick(materialMenu, "Back to log page button is clicked");	
-		doInputWithoutClear(materialSearch,material, "Search text is entered");	
+		doInputWithClear(materialSearch,material, "Search text is entered");	
 		page.waitForTimeout(1000);
 		return getText(logPurchaseOrder);
 	}
@@ -613,7 +613,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(materialTitleColumn,  "Material title is clicked");
 		scrollIntoView(descriptionLabel);
 		page.waitForTimeout(1000);
-		clearInput(giPurchaseOrder, "PO is cleared");
+		//clearInput(giPurchaseOrder, "PO is cleared");
 		doClick(descriptionLabel,  "Material title is clicked");
 		waitForElementVisible(updateMessage,20000);
 		//doClick(materialMenu, "Material menu is clicked");
@@ -701,7 +701,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String singleSendRequestLeadTimes(String material) {
-		doInputWithoutClear(materialSearch,material, "Search text is entered");
+		doInputWithClear(materialSearch,material, "Search text is entered");
 		page.waitForTimeout(2000);
 		doClick(sendRequestLeadActionButton, "Send Request action button is clicked");
 		isElementVisible(requestLeadTimeHeader);

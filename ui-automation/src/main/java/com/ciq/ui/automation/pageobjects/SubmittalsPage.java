@@ -518,7 +518,7 @@ public final class SubmittalsPage extends BasePage {
 		hoverElement(submittalTitleColumn, "Mouse hover on Title column");
 		waitForElementVisible(editSubmittalTitle,10000);
 		doClick(editSubmittalTitle, "Inline edit of Submittal name is clicked");
-		doInputWithoutClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
+		doInputWithClear(inlineEditSubmittalTitle, Title,"Submittal Title is entered");
 		pressEnterKey(inlineEditSubmittalTitle);
 		waitForElementVisible(updateMessage, 40000);
 		String successMessage = getText(updateMessage);
@@ -531,7 +531,7 @@ public final class SubmittalsPage extends BasePage {
 		hoverElement(submittalPlannedFloatDuration, "Mouse hover");
 		waitForElementVisible(editSubmittalFloat,10000);
 		doClick(editSubmittalFloat, "Inline edit of Submittal Float is clicked");
-		doInputWithoutClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
+		doInputWithClear(inlineEditSubmittalFloat, floatValue, "Submittal Float is entered");
 		pressEnterKey(inlineEditSubmittalFloat);
 		waitForElementVisible(updateMessage, 40000);
 		String successMessage = getText(updateMessage);
@@ -543,7 +543,7 @@ public final class SubmittalsPage extends BasePage {
 		waitForElementVisible(submittalTitleColumn,10000);
 		doClick(submittalTitleColumn, "Submittal title is clicked");
 		waitForElementVisible(gIsubmittalNumber,10000);
-		doClear(gIsubmittalNumber, "Submittal number is cleared");
+		//doClear(gIsubmittalNumber, "Submittal number is cleared");
 		doInputWithClear(gIsubmittalNumber, number, "Submittal number is entered");
 		doClick(gIsubmittalNumberLabel, "Submittal title is clicked");
 		waitForElementVisible(updateMessage, 40000);

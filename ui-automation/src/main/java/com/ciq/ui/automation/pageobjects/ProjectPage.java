@@ -87,6 +87,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String searchUser = "//input[@type='text' and @data-testid='ciq-ag-search-input' or @placeholder='Search Users']";
 	    private final String userEmailLog = "//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='email']";
 	    private final String successMessage = "//div[@class='ant-message-custom-content ant-message-success']";
+	    private final String projectSearchBadge = "//div[contains(@class,'flex flex-wrap items-center border') and contains(text(),'1 of')]";
 	   
 //============================================= CONSTRUCTOR =========================================== //
 
@@ -184,9 +185,8 @@ public final class ProjectPage extends BasePage  {
 
 	    public String deleteProject(String projectName) {
 	    	isElementVisible(actionColumn);
-	    	isElementVisible(searchProjects);
-	    	doInputWithoutClear(searchProjects, projectName, "Search Project");
-	    	page.waitForTimeout(2000);
+	    	doInputWithClear(searchProjects, projectName, "Search Project");
+	    	waitForElementVisible(projectSearchBadge,10000);
 	        doClick(deleteProjectIcon, "Delete Icon");
 	        isElementVisible(deleteProjectButton);
 	        doClick(deleteProjectButton, "Delete Confirm Button");

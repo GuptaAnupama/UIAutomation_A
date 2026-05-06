@@ -22,7 +22,8 @@ public final class LoginPage extends BasePage {
     private final String unSignedUserErrMsgA = "//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]";
     private final String successEmailMsg = "//*[contains(text(),'Email link to reset the password will be sent if a valid and registered email address is entered')]";
     private final String subscrptionSearch = "//label[@title='Choose a subscription']//following::div[@class='ant-form-item-control-input']";
-    private final String subscriptionDropdwn = "//div[contains(@class,'rc-virtual-list-holder-inner')]//child::div[contains(@class,'ant-select-item-option-content')]";
+    private final String subscrptionTitle = "//label[@title='Choose a subscription']";
+    private final String subscriptionDropdwn = "//div[contains(@class,'rc-virtual-list-holder')]//child::div[contains(@class,'ant-select-item-option-content')]";
     private final String invalidUsername = "//div[@class='ant-modal-confirm-content']";
     private final String okButton = "//button[@class='ant-btn ant-btn-primary']//span[contains(text(),'OK')]";
     private final String invalidCredentials = "//div[@class='ant-alert-content']/div[@class='ant-alert-message']";
@@ -58,10 +59,10 @@ public final class LoginPage extends BasePage {
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
     	WaitUtils.waitForElementClickable(page, buttonLogin);
     	doClick(buttonLogin, "Login Button");
-    	WaitUtils.waitForElementClickable(page, subscrptionSearch);
+    	WaitUtils.waitForElementVisible(page, subscrptionTitle);
     	doClick(subscrptionSearch, "Subscription Search");
+    	WaitUtils.waitForNetworkIdle(page);
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
-        page.locator(".ant-select-item-option-content").first().waitFor();
         page.waitForTimeout(1000);
         return this;
     }
