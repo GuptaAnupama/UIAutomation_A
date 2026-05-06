@@ -14,9 +14,6 @@ on:
           - PERF
           - PROD
 
-concurrency:
-  group: ui-automation-dev
-  cancel-in-progress: false
 
 permissions:
   contents: read
