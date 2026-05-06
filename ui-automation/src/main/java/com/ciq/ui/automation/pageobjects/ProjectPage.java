@@ -27,6 +27,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String settingsMenu = "//a[@href='/settings' and text()='Settings']";
 	    private final String searchProjects = "//input[@placeholder='Search Projects']";
 	    private final String addProjectButton = "//span[normalize-space()='Add Project']";
+	    private final String actionColumn = "//span[@class='ag-header-cell-text' and contains(text(),'Actions')]";
 	    
 	    private final String projectLogo = "//a[@data-testid='navbar-link-project-logo']//div[@class = 'truncated-text-container truncate max-w-full w-full ']";
 	    private final String projectName = "#name";
@@ -65,6 +66,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String loginLabel = "//h3[contains(text(),'Login')]";
 
 	    private final String searchUsers = "//input[@placeholder='Search Users']";
+	    private final String inviteStatusColumn = "//span[@class='ag-header-cell-text' and contains(text(),'Invite Status')]";
 	    private final String userCompanyName = "//div[@col-id='company']//div[@class='truncated-text-container truncate max-w-full w-full ']";
 	    private final String companyInlineEdit = "//div[@col-id='company']//span[@aria-label='edit']";
 	    private final String userCompanyList = "//div[@class='ant-select-item-option-content']";
@@ -95,50 +97,61 @@ public final class ProjectPage extends BasePage  {
 //============================================= PAGE METHODS =========================================== //
 
 	    public boolean checkUserMenuPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(usersMenu);
 	    }
 
 	    public boolean checkCompaniesMenuPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(companiesMenu);
 	    }
 
 	    public boolean checkProjectMenuPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(projectsMenu);
 	    }
 
 	    public boolean checkSettingsMenuPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(settingsMenu);
 	    }
 
 	    public boolean checkProjectSearchPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(searchProjects);
 	    }
 
 	    public boolean checkAddProjectBtnPresence() {
+	    	isElementVisible(actionColumn);
 	        return isElementVisible(addProjectButton);
 	    }
 
 	    public String performNewProjectSearch() {
+	    	isElementVisible(actionColumn);
 	    	doInputWithClear(searchProjects, nameOfProject, "Search Project");
 	    	selectDropdownOption(listOfProjects, nameOfProject, "Project is present");
 	        return nameOfProject;
 	    }
 
 	    public String performExistingProjectSearch(String project) {
+	    	isElementVisible(actionColumn);
 	    	selectDropdownOption(listOfProjects, project, "Project is present");
 	    	page.waitForURL(url -> url.contains("dashboard"));
 	        return project;
 	    }
 
 	    public void clickUserMenu() {
+	    	isElementVisible(actionColumn);
 	        doClick(usersMenu, "Users Menu");
 	    }
 	    
 	    public void clickCompaniesMenu() {
+	    	isElementVisible(actionColumn);
 	        doClick(companiesMenu, "Companies Menu");
 	    }
 	    	    
 	    public void clickSubscritptionSettingsMenu() {
+	    	isElementVisible(actionColumn);
 	        doClick(subscriptionSettingsMenu, "Subscription Settings Menu");
 	    }
 
@@ -147,6 +160,7 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public String createProject(String submittalMode) throws InterruptedException {
+	    	isElementVisible(actionColumn);
 	        doClick(addProjectButton, "Add Project Button");
 	        page.waitForURL(url -> url.contains("new-project"));
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
@@ -169,6 +183,7 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public String deleteProject(String projectName) {
+	    	isElementVisible(actionColumn);
 	    	isElementVisible(searchProjects);
 	    	doInputWithoutClear(searchProjects, projectName, "Search Project");
 	    	page.waitForTimeout(2000);
@@ -240,12 +255,14 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public String fetchUserCompany(String userName) {
+	    	page.waitForURL(url -> url.contains("users"));
+	    	isElementVisible(inviteStatusColumn);
 	    	doInputWithClear(searchUsers, userName, "Search User");
 	        return getText(userCompanyName);
 	    }
 
 	    public String changeUserCompany(String userName) {
-	    	page.waitForTimeout(1000);
+	    	isElementVisible(inviteStatusColumn);
 	    	doInputWithClear(searchUsers, userName, "Search User");
 	        String currentCompany = getText(userCompanyName);
 	        hoverElement(userCompanyName, "Hover over Company");
@@ -275,7 +292,7 @@ public final class ProjectPage extends BasePage  {
 	    	doInputWithClear(lastName, "One" , "Contact Last name entered");
 	    	isElementVisible(createCompanyButton);
 	    	doClick(createCompanyButton, "Add Company Button clicked");
-	    	page.waitForTimeout(1000);
+	    	waitForElementVisible(successMessage,20000);
 	    	return nameOfProject;
 	    }
 	    
