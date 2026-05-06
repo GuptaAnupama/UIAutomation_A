@@ -73,6 +73,7 @@ public final class PlaywrightManager {
 				new Browser.NewContextOptions()
 					.setViewportSize(1920, 1080)
 					.setAcceptDownloads(true)
+					.setStorageStatePath(null)
 			);
 
 			setContext(contextInstance);

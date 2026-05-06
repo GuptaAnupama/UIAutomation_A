@@ -55,13 +55,13 @@ public final class LoginPage extends BasePage {
     public LoginPage doLogin(String username, String password, String subscription) {
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
-    	WaitUtils.waitForElementVisible(page, textboxPassword);
+    	isElementVisible(textboxPassword);
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
-    	WaitUtils.waitForElementClickable(page, buttonLogin);
+    	isElementVisible(buttonLogin);
     	doClick(buttonLogin, "Login Button");
-    	WaitUtils.waitForElementVisible(page, subscrptionTitle);
+    	isElementVisible(subscrptionTitle);
     	doClick(subscrptionSearch, "Subscription Search");
-    	WaitUtils.waitForNetworkIdle(page);
+    	page.waitForLoadState();
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
         page.waitForTimeout(1000);
         return this;
