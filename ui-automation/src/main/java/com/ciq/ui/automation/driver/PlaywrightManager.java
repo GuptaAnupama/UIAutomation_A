@@ -99,16 +99,7 @@ public final class PlaywrightManager {
 			System.out.println("Navigated URL: " + pageInstance.url());
 			System.out.println("Page Title: " + pageInstance.title());
 			System.out.println("HTML Size: " + pageInstance.content().length());
-			int contentLength = pageInstance.content().length();
-			 
-			if (contentLength < 5000) {
-			    System.out.println("WARNING: Page not fully loaded!");
-			    pageInstance.screenshot(new Page.ScreenshotOptions()
-			        .setPath(Paths.get("broken_page.png"))
-			        .setFullPage(true));
-			 
-			    throw new RuntimeException("Page content too small: " + contentLength);
-			}
+			
 
 		} catch (Exception e) {
 			throw new BrowserInovkationFailedException(

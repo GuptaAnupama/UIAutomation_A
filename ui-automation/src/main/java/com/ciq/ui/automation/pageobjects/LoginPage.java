@@ -52,7 +52,7 @@ public final class LoginPage extends BasePage {
         return this;
     }
     
-    public LoginPage doLogin(String username, String password, String subscription) {
+   /* public LoginPage doLogin(String username, String password, String subscription) {
     	waitForElementVisible(textboxPassword,10000);
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
@@ -65,6 +65,45 @@ public final class LoginPage extends BasePage {
     	page.waitForLoadState();
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
         page.waitForTimeout(1000);
+        return this;
+    }*/
+    
+    public LoginPage doLogin(String username, String password, String subscription) {
+    	
+    	 
+        // ✅ Step 1: Wait for login page HYDRATION (CRITICAL FIX)
+        page.waitForSelector(textboxUsername,
+            new Page.WaitForSelectorOptions().setTimeout(60000));
+     
+        System.out.println("Login page ready. HTML size: " + page.content().length());
+     
+        // ✅ Step 2: Enter username
+        doInputWithClear(textboxUsername, username, "Username");
+     
+        // ✅ Step 3: Click Continue
+        doClickByRoleAndText("Continue", "Continue Button");
+     
+        // ✅ Step 4: Wait for password field (AFTER continue)
+        page.waitForSelector(textboxPassword,
+            new Page.WaitForSelectorOptions().setTimeout(60000));
+     
+        // ✅ Step 5: Enter password
+        doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
+     
+        // ✅ Step 6: Click login + wait for API (optional but strong)
+        page.waitForResponse(
+            r -> r.url().contains("/login") && r.status() == 200,
+            () -> doClick(buttonLogin, "Login Button")
+        );
+     
+        // ✅ Step 7: Wait for post-login UI
+        page.waitForSelector(subscrptionTitle,
+            new Page.WaitForSelectorOptions().setTimeout(60000));
+     
+        // ✅ Step 8: Select subscription
+        doClick(subscrptionSearch, "Subscription Search");
+        selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
+     
         return this;
     }
     
