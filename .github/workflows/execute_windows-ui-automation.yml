@@ -15,7 +15,6 @@ on:
           - PERF
           - PROD
 
-
 permissions:
   contents: read
   id-token: write
@@ -33,6 +32,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # ✅ NEW — ensure real Chrome is available
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Verify Chrome
+        shell: pwsh
+        run: chrome --version
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -57,10 +64,17 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-playwright-
 
-      - name: Install Playwright Chromium browser
+      # ✅ NEW — fix corrupted Playwright temp issues
+      - name: Clean Playwright temp cache
         shell: pwsh
         run: |
-          mvn -B -pl ui-automation exec:java "-Dexec.args=install chromium"
+          Remove-Item "$env:TEMP\playwright-java-*" -Recurse -Force -ErrorAction SilentlyContinue
+
+      # ✅ FIXED — install all browsers properly
+      - name: Install Playwright browsers
+        shell: pwsh
+        run: |
+          mvn -B -pl ui-automation exec:java "-Dexec.args=install"
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -79,7 +93,10 @@ jobs:
           Remove-Item -Path .\ui-automation\screenshots\* -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item -Path .\ui-automation\videos\* -Recurse -Force -ErrorAction SilentlyContinue
 
+          # ✅ CRITICAL FIX — force Chrome usage
           mvn -B -pl ui-automation clean test `
+            "-Dbrowser=chrome" `
+            "-Dheadless=true" `
             "-DsuiteXmlFile=testng.xml" `
             "-Denv=${{ github.event.inputs.env }}" `
             "-Dusername=${{ secrets.UI_AUTOMATION_USERNAME }}" `
