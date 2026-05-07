@@ -93,6 +93,14 @@ jobs:
           Remove-Item -Path .\ui-automation\screenshots\* -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item -Path .\ui-automation\videos\* -Recurse -Force -ErrorAction SilentlyContinue
 
+          echo "curl"
+          
+          curl -I https://app.constructiviq.com/config.js
+
+          echo "curl playwrite"
+
+          curl -H "User-Agent: Playwright" https://app.constructiviq.com/config.js
+
           # ✅ CRITICAL FIX — force Chrome usage
           mvn -B -pl ui-automation clean test `
             "-Dbrowser=chrome" `
