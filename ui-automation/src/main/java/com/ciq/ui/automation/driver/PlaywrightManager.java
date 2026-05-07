@@ -2,6 +2,7 @@ package com.ciq.ui.automation.driver;
 
 import java.nio.file.Paths;
 import java.util.Arrays;
+import java.util.Map;
 import java.util.Objects;
 
 import com.ciq.ui.automation.enums.ConfigProperties;
@@ -70,11 +71,13 @@ public final class PlaywrightManager {
 			setBrowser(browserInstance);
 
 			// ---------------- Context (IMPORTANT FIX) ----------------
-			BrowserContext contextInstance = browserInstance.newContext(
-				new Browser.NewContextOptions()
-					.setViewportSize(1920, 1080)
-					.setAcceptDownloads(true)
-					.setStorageStatePath(null)
+			BrowserContext contextInstance =  browserInstance.newContext(
+				    new Browser.NewContextOptions()
+			        .setViewportSize(1920, 1080)
+			        .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36")
+			        .setExtraHTTPHeaders(Map.of(
+			            "Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+			        ))
 			);
 
 			setContext(contextInstance);
@@ -89,6 +92,14 @@ public final class PlaywrightManager {
 			
 			pageInstance.onRequestFailed(req -> {
 			    System.out.println("REQUEST FAILED: " + req.url() + " → " + req.failure());
+			});
+			
+			pageInstance.onResponse(r -> {
+			    if (r.url().contains("config.js") || r.url().contains("assets")) {
+			        System.out.println("ASSET: " + r.url() +
+			            " | Status: " + r.status() +
+			            " | Content-Type: " + r.headers().get("content-type"));
+			    }
 			});
 
 			// ---------------- Navigation ----------------
