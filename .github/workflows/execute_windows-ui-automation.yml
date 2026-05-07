@@ -101,6 +101,10 @@ jobs:
 
           curl -H "User-Agent: Playwright" https://app.constructiviq.com/config.js
 
+          echo "curl browser"
+
+          curl -H "User-Agent: Mozilla/5.0" https://app.constructiviq.com/config.js
+
           # ✅ CRITICAL FIX — force Chrome usage
           mvn -B -pl ui-automation clean test `
             "-Dbrowser=chrome" `
