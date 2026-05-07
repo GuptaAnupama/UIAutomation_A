@@ -99,6 +99,7 @@ public final class PlaywrightManager {
 			System.out.println("Page Title: " + pageInstance.title());
 			System.out.println("HTML Size: " + pageInstance.content().length());
 
+
 		} catch (Exception e) {
 			throw new BrowserInovkationFailedException(
 				"Browser invocation failed: " + e.getMessage(), e
