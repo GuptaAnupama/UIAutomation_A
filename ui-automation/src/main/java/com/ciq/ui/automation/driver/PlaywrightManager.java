@@ -82,6 +82,14 @@ public final class PlaywrightManager {
 			// ---------------- Page ----------------
 			Page pageInstance = contextInstance.newPage();
 			setPage(pageInstance);
+			
+			pageInstance.onConsoleMessage(msg -> {
+			    System.out.println("BROWSER LOG: " + msg.type() + " → " + msg.text());
+			});
+			
+			pageInstance.onRequestFailed(req -> {
+			    System.out.println("REQUEST FAILED: " + req.url() + " → " + req.failure());
+			});
 
 			// ---------------- Navigation ----------------
 			String url = FrameworkConfig.baseUrl();
