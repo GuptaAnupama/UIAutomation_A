@@ -1,6 +1,7 @@
 package com.ciq.perf.automation.pageobjects;
 
 import com.ciq.perf.automation.pageobjects.LoginPage;
+import com.ciq.perf.automation.utils.WaitUtils;
 import com.ciq.perf.automation.driver.PlaywrightManager;
 import com.microsoft.playwright.Page;
 
@@ -33,7 +34,7 @@ public final class LoginPage extends BasePage {
     	doClick(subscrptionSearch, "Subscription Search");
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
     	//doClickByRoleAndText("Continue", "Continue Button");
-        page.waitForTimeout(1000);
+        WaitUtils.waitForNetworkIdle(page);
         return this;
     }
     

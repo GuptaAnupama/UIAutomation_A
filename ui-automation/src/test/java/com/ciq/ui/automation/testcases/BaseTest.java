@@ -48,9 +48,7 @@ public class BaseTest {
 	        page = PlaywrightManager.getPage();
 	        page.waitForLoadState(LoadState.DOMCONTENTLOADED);
 	        page.waitForLoadState(LoadState.NETWORKIDLE);
-	        System.out.println(page.content());
-	        page.setDefaultTimeout(60000); 
-	        page.setDefaultNavigationTimeout(60000);
+	        //System.out.println(page.content());
 	    }
 	}
 	

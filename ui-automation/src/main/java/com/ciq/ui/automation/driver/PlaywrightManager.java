@@ -59,21 +59,22 @@ public final class PlaywrightManager {
 
 			// ---------------- Browser launch ----------------
 			Browser browserInstance = browserTypeObj.launch(
-				new BrowserType.LaunchOptions()
-					.setHeadless(isHeadless)
-					.setArgs(Arrays.asList(
-						"--disable-gpu",
-						"--no-sandbox",
-						"--disable-dev-shm-usage"
-					))
+			        new BrowserType.LaunchOptions()
+			                .setHeadless(isHeadless)
+			                .setArgs(Arrays.asList(
+			                        "--disable-gpu",
+			                        "--no-sandbox",
+			                        "--disable-dev-shm-usage",
+			                        "--disable-blink-features=AutomationControlled",
+			                        "--start-maximized"
+			                ))
 			);
-
 			setBrowser(browserInstance);
 
 			// ---------------- Context (IMPORTANT FIX) ----------------
 			BrowserContext contextInstance =  browserInstance.newContext(
 				    new Browser.NewContextOptions()
-			        .setViewportSize(1920, 1080)
+			        .setViewportSize(null)
 			        .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Safari/537.36")
 			        .setExtraHTTPHeaders(Map.of(
 			            "Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
@@ -84,9 +85,11 @@ public final class PlaywrightManager {
 
 			// ---------------- Page ----------------
 			Page pageInstance = contextInstance.newPage();
+			pageInstance.setDefaultTimeout(60000);
+			pageInstance.setDefaultNavigationTimeout(60000);
 			setPage(pageInstance);
 			
-			pageInstance.onConsoleMessage(msg -> {
+			/*pageInstance.onConsoleMessage(msg -> {
 			    System.out.println("BROWSER LOG: " + msg.type() + " → " + msg.text());
 			});
 			
@@ -100,7 +103,7 @@ public final class PlaywrightManager {
 			            " | Status: " + r.status() +
 			            " | Content-Type: " + r.headers().get("content-type"));
 			    }
-			});
+			});*/
 
 			// ---------------- Navigation ----------------
 			String url = FrameworkConfig.baseUrl();
@@ -115,9 +118,9 @@ public final class PlaywrightManager {
 			pageInstance.waitForLoadState(LoadState.NETWORKIDLE);
 
 			// ---------------- Debug logs (pipeline visibility) ----------------
-			System.out.println("Navigated URL: " + pageInstance.url());
+			/*System.out.println("Navigated URL: " + pageInstance.url());
 			System.out.println("Page Title: " + pageInstance.title());
-			System.out.println("HTML Size: " + pageInstance.content().length());
+			System.out.println("HTML Size: " + pageInstance.content().length());*/
 			
 
 		} catch (Exception e) {

@@ -35,8 +35,6 @@ public final class LoginPageTest extends BaseTest {
 		WaitUtils.waitForURL(page, "**/projects");
 		WaitUtils.waitForElementVisible(page, "[data-testid='feature-entity-name']");
 		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForLoader(page);
-		WaitUtils.waitForPageLoad(page);
 		});
 	}
 
@@ -50,8 +48,6 @@ public final class LoginPageTest extends BaseTest {
 		
 		WaitUtils.waitForURL(page, "**/dashboard");
 		WaitUtils.waitForElementVisible(page, "text=Missing Submittals");	
-		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForLoader(page);
 		WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -67,8 +63,6 @@ public final class LoginPageTest extends BaseTest {
 		new DashboardPage().clickOnSubmittalsMenu();
 		WaitUtils.waitForElementVisible(page, "(//button[@data-testid='submittal-link-button'])[1]");
 		WaitUtils.waitForURL(page, "**/submittals");	
-		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForLoader(page);
 		WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -106,8 +100,6 @@ public final class LoginPageTest extends BaseTest {
 		
 		WaitUtils.waitForElementVisible(page, "(//button[@data-testid='action-button-material-comments'])[1]");
 		WaitUtils.waitForURL(page, "**/materials");	
-		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForLoader(page);
 		WaitUtils.waitForPageLoad(page);
 		});
 	}

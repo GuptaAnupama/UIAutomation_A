@@ -124,7 +124,7 @@ public final class ProjectPage extends BasePage  {
 
 	    public boolean checkAddProjectBtnPresence() {
 	    	isElementVisible(actionColumn);
-	        return isElementVisible(addProjectButton);
+	        return waitForElementVisible(addProjectButton,5000);
 	    }
 
 	    public String performNewProjectSearch() {

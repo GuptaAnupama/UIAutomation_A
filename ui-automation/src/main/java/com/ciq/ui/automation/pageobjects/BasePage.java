@@ -6,6 +6,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -49,7 +50,7 @@ public class BasePage {
         Locator elems = page().getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions().setHasText(text));
 
         // Step 1: Ensure at least one element is present
-        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(60000));
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         Locator elem = elems.first();
 
@@ -72,7 +73,7 @@ public class BasePage {
         Locator elems = page().getByRole(AriaRole.RADIO,new Page.GetByRoleOptions().setName(text));
 
         // Step 1: Ensure present in DOM
-        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(60000));
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         Locator elem = elems.first();
 
         // Step 2: Scroll (important for CI + virtual lists)
@@ -160,19 +161,12 @@ public class BasePage {
     
     protected void selectDropdownOption(String locator, String text, String elementName) {
         try {
-            Locator element = page().locator(locator)
-                    .filter(new Locator.FilterOptions().setHasText(text))
-                    .first();
+            Locator element = page().locator(locator).filter(new Locator.FilterOptions().setHasText(text)).first();
 
-            element.waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.VISIBLE)
-                    .setTimeout(30000));
-
+            element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(30000));
             element.scrollIntoViewIfNeeded();
             element.click();
-
             ExtentLogger.pass("Clicked '" + text + "' from " + elementName, true);
-
         } catch (Exception e) {
             ExtentLogger.fail("Unable to click '" + text + "' from " + elementName + " - " + e.getMessage(), true);
             throw e;
@@ -193,8 +187,8 @@ public class BasePage {
     }
     
      
-    /*public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
-        Locator selectedVal = page.locator(selectedValueLocator);
+    public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
+        Locator selectedVal = getReadyElement(selectedValueLocator);
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(120000)));
         page.waitForTimeout(1000);
         String current = selectedVal.textContent().trim();
@@ -219,9 +213,9 @@ public class BasePage {
             }
         }
         throw new RuntimeException("No different option found from: " + current);
-    }*/
+    }
 
-    public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String elementName) {
+    /*public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String elementName) {
 
         // Step 1: Get current value
         Locator selectedVal = getReadyElement(selectedValueLocator);
@@ -233,7 +227,6 @@ public class BasePage {
 
         // Step 3: Target active dropdown panel (Ant Design safe)
         Locator dropdownPanel = page().locator(".ant-select-dropdown").last();
-
         dropdownPanel.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         // Step 4: Get options from ACTIVE dropdown only
@@ -241,17 +234,13 @@ public class BasePage {
 
         // Step 5: Iterate with scroll support
         for (int scroll = 0; scroll < 5; scroll++) {
-
             int count = options.count();
-
             for (int i = 0; i < count; i++) {
                 Locator option = options.nth(i);
                 String text = option.textContent().trim();
 
                 if (!text.equalsIgnoreCase(current) && !text.isEmpty()) {
-
                     option.scrollIntoViewIfNeeded();
-
                     try {
                         option.click();
                     } catch (Exception e) {
@@ -268,7 +257,7 @@ public class BasePage {
         }
 
         throw new RuntimeException("No different option found from: " + current);
-    }
+    }*/
     
   
     
@@ -279,30 +268,56 @@ public class BasePage {
         return value == null ? "" : value.trim();
     }   
     
-    protected Map<String, String> doRetrieveValues(String statusLocator,String checkboxLocator,String idLocator,String columnLocator,String expectedStatus) {
-    	page.waitForTimeout(2000);
-        Locator status = page.locator(statusLocator);
+    protected Map<String, String> doRetrieveValues(
+            String statusLocator,
+            String checkboxLocator,
+            String idLocator,
+            String columnLocator,
+            String expectedStatus) {
+
+        Locator statuses = page.locator(statusLocator);
         Locator checkboxes = page.locator(checkboxLocator);
         Locator ids = page.locator(idLocator);
-        Locator column = page.locator(columnLocator);
+        Locator columns = page.locator(columnLocator);
 
+        Map<String, String> result = new LinkedHashMap<>();
 
-        Map<String, String> result = new HashMap<>();
-        int count = status.count();
+        // Wait until at least one status is visible
+        //statuses.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
+        statuses.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
+        int count = statuses.count();
         int selected = 0;
-        	for (int i = 0; i < count; i++) {
-        		String currentStatus = status.nth(i).textContent().trim();
-        			if (currentStatus.equalsIgnoreCase(expectedStatus) && selected < 3) {
-        				checkboxes.nth(i).click();
-        				String idValue = ids.nth(i).textContent().trim();
-        				//String colValue = column.nth(i).textContent().trim();
-        				String colValue = getCellTextOrEmpty(column, i);
-        				result.put(idValue, colValue);
-        				selected++;
-        			}
-        			if (selected == 3) break;
-        	}
-        	return result;
+
+        for (int i = 0; i < count; i++) {
+
+            String currentStatus = statuses.nth(i).textContent();
+
+            if (currentStatus != null &&
+                    currentStatus.trim().equalsIgnoreCase(expectedStatus)) {
+
+                // Ensure checkbox is visible before click
+                checkboxes.nth(i).scrollIntoViewIfNeeded();
+                checkboxes.nth(i).click();
+
+                String idValue = safeText(ids.nth(i));
+                String colValue = safeText(columns.nth(i));
+
+                result.put(idValue, colValue);
+
+                selected++;
+
+                if (selected == 3) {
+                    break;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private String safeText(Locator locator) {
+        String text = locator.textContent();
+        return text != null ? text.trim() : "";
     }
     
     protected List<String> doSelectCheckboxeswithConditions(String statusLocator, String checkboxLocator, String titleLocator, String condition) {
@@ -329,7 +344,7 @@ public class BasePage {
     
     public String setRandomValue1To20Different(String locator) {
         Locator input = page.locator(locator);
-        input.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(60000));
+        input.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         //input.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
 
         String currentVal = "";
@@ -360,23 +375,17 @@ public class BasePage {
 /** ------------------------------------ MOUSE ACTIONS ------------------------------------------- **/
 
     protected void hoverElement(String locator, String elementName) {
-
         Locator elems = page().locator(locator);
 
         // Step 1: Ensure element exists
-        elems.first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
-
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         Locator elem = elems.first();
 
         // Step 2: Scroll into view (critical)
         elem.scrollIntoViewIfNeeded();
 
         // Step 3: Wait for visible after scroll
-        elem.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(60000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         // Step 4: Try hover, fallback to force hover via JS if needed
         try {
@@ -385,28 +394,21 @@ public class BasePage {
             // Fallback: simulate hover using JS (for stubborn CI cases)
             page().evaluate("el => el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))", elem);
         }
-
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
     protected void moveToAndClick(String locator, String elementName) {
-
         Locator elems = page().locator(locator);
 
         // Step 1: Ensure element exists
-        elems.first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
-
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         Locator elem = elems.first();
 
         // Step 2: Scroll into view (critical)
         elem.scrollIntoViewIfNeeded();
 
         // Step 3: Wait for visible
-        elem.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(60000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         // Step 4: Try direct click first (avoid hover dependency)
         try {
@@ -423,7 +425,6 @@ public class BasePage {
                 elem.click(new Locator.ClickOptions().setForce(true));
             }
         }
-
         ExtentLogger.pass("Clicked on " + elementName, true);
     }
 
@@ -469,7 +470,7 @@ public class BasePage {
     
     protected void scrollIntoView(String locator) {
         Locator element = page.locator(locator);
-        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(120000));
+        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         element.scrollIntoViewIfNeeded();
     }
 
@@ -481,34 +482,26 @@ public class BasePage {
 /** --------------------------------------------- TEXT & VALIDATIONS ---------------------------------- **/
 
     protected String getText(String locator) {
-
         Locator elems = page().locator(locator);
 
         // Step 1: Ensure element exists
-        elems.first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
-
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         Locator elem = elems.first();
 
         // Step 2: Scroll into view
         elem.scrollIntoViewIfNeeded();
 
         // Step 3: Wait for visible
-        elem.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(60000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         // Step 4: Wait for non-empty text (important for CI)
         for (int i = 0; i < 3; i++) {
             try {
                 String text = elem.textContent();
-
                 if (text != null && !text.trim().isEmpty()) {
                     return text.trim();
                 }
             } catch (Exception ignored) {}
-
             page().waitForTimeout(300); // small retry buffer
         }
 
@@ -521,12 +514,8 @@ public class BasePage {
             Locator element = page().locator(locator).first();
 
             // Wait briefly instead of instant check (CI-safe)
-            element.waitFor(new Locator.WaitForOptions()
-                    .setState(WaitForSelectorState.VISIBLE)
-                    .setTimeout(60000)); // short, controlled wait
-
+            element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)); // short, controlled wait
             return true;
-
         } catch (Exception e) {
             return false;
         }
@@ -534,11 +523,7 @@ public class BasePage {
     
     protected boolean waitForElementVisible(String locator, int timeoutMs) {
         try {
-            page().locator(locator).first().waitFor(
-                    new Locator.WaitForOptions()
-                            .setState(WaitForSelectorState.VISIBLE)
-                            .setTimeout(timeoutMs)
-            );
+            page().locator(locator).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(timeoutMs));
             return true;
         } catch (PlaywrightException e) {
             return false;
@@ -546,43 +531,31 @@ public class BasePage {
     }
 
     protected List<Locator> filterElements(String locator, String text) {
-
         Locator elems = page().locator(locator);
-
+        
         // Step 1: Ensure at least one element exists
-        elems.first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
-
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
+       
         // Step 2: Use Playwright's built-in filter (much faster & stable)
-        Locator filtered = elems.filter(
-                new Locator.FilterOptions().setHasText(text)
-        );
-
+        Locator filtered = elems.filter(new Locator.FilterOptions().setHasText(text));
+       
         // Step 3: Return as list
         return filtered.all();
     }
       
     protected List<String> getTextList(String locator) {
-
         Locator elems = page().locator(locator);
 
         // Step 1: Ensure at least one element exists
-        elems.first().waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
-
+        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(60000));
         List<String> results = new ArrayList<>();
 
         // Step 2: Scroll and collect (handles virtual lists)
         for (int scroll = 0; scroll < 5; scroll++) {
-
             int count = elems.count();
-
             for (int i = 0; i < count; i++) {
                 try {
                     String text = elems.nth(i).innerText();
-
                     if (text != null) {
                         text = text.trim();
                         if (!text.isEmpty() && !results.contains(text)) {
@@ -591,11 +564,9 @@ public class BasePage {
                     }
                 } catch (Exception ignored) {}
             }
-
             // Scroll to load more elements
             page().mouse().wheel(0, 1000);
         }
-
         return results;
     }
   
@@ -642,19 +613,16 @@ public class BasePage {
 
         Locator element = page().locator(locator);
 
-        // 🔥 DEBUG BLOCK (add here)
+        /* 🔥 DEBUG BLOCK (add here)
         System.out.println("FINAL URL: " + page().url());
         System.out.println("TITLE: " + page().title());
         System.out.println("CONTENT LENGTH: " + page().content().length());
 
         page().screenshot(new Page.ScreenshotOptions()
             .setPath(Paths.get("debug_final.png"))
-            .setFullPage(true));
+            .setFullPage(true));*/
 
-        element.waitFor(new Locator.WaitForOptions()
-            .setState(WaitForSelectorState.VISIBLE)
-            .setTimeout(60000));
-
+        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         return element;
     }
 }

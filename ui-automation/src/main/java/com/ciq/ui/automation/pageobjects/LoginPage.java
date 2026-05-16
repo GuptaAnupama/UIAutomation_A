@@ -3,7 +3,6 @@ package com.ciq.ui.automation.pageobjects;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.utils.DecodeUtils;
-import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Page;
 
 public final class LoginPage extends BasePage {
@@ -52,7 +51,7 @@ public final class LoginPage extends BasePage {
         return this;
     }
     
-   /* public LoginPage doLogin(String username, String password, String subscription) {
+    public LoginPage doLogin(String username, String password, String subscription) {
     	waitForElementVisible(textboxPassword,10000);
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
@@ -66,10 +65,9 @@ public final class LoginPage extends BasePage {
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
         page.waitForTimeout(1000);
         return this;
-    }*/
+    }
     
-    public LoginPage doLogin(String username, String password, String subscription) {
-    	
+  /*  public LoginPage doLogin(String username, String password, String subscription) {
     	 
         // ✅ Step 1: Wait for login page HYDRATION (CRITICAL FIX)
         page.waitForSelector(textboxUsername,
@@ -105,7 +103,7 @@ public final class LoginPage extends BasePage {
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
      
         return this;
-    }
+    }*/
     
     public LoginPage clickSubmitBtn() {
     	doClick(buttonSubmit, "Submit Button");

@@ -177,6 +177,7 @@ public final class SubmittalsPage extends BasePage {
 //============================================= COMMON METHODS ====================================================================================// 
 	
 	private Map<String, String> validateColumn(String columnLocator) {
+		waitForElementVisible(submittalCheckbox, 10000);
         return doRetrieveValues(submittalStatus,submittalCheckbox,submittalId,columnLocator,"Pending SC Assignment");
     }
 	
