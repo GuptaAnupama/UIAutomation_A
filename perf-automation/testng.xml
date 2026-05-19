@@ -10,10 +10,9 @@
 
 	<test name="Test" >
 		<classes>
-			
+			<class name="com.ciq.perf.automation.testcases.SubmittalsPageTest" />
 			<class name="com.ciq.perf.automation.testcases.MaterialsPageTest" />
 			<class name="com.ciq.perf.automation.testcases.LoginPageTest" />
-			<class name="com.ciq.perf.automation.testcases.SubmittalsPageTest" />
 			<class name="com.ciq.perf.automation.testcases.SchedulePageTest" />
 		</classes>
 	</test> <!-- Test -->

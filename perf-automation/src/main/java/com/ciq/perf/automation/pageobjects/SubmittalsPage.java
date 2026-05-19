@@ -16,6 +16,7 @@ import com.ciq.perf.automation.utils.CSVUtils;
 import com.ciq.perf.automation.utils.WaitUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
@@ -62,7 +63,8 @@ public final class SubmittalsPage extends BasePage {
 	private final String submittalPrep = "//div[@col-id='name_offset_1']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name_offset_1' and contains(text(),'SC Submittal Prep')]";
 	private final String submittalGCDuration = "//div[@col-id='name_offset_2']//div[@class='truncated-text-container truncate max-w-full w-full ' and @data-testid='name_offset_2' and contains(text(),'GC Review')]";
 	private final String submittalPlannedFloatDuration = "//div[@col-id='planned_float']//div[@class='truncated-text-container truncate max-w-full w-full ' or @data-testid='planned_float']";
-
+	private final String submittalPlannedFloatDurationHeader = "//div[@col-id='planned_float']//span[@class='ag-header-cell-text']";
+	
 	private final String bulkEditSpecification = "//label[@title='Spec Section']//following::div[1]//span[@class='ant-select-selection-item']";
 	private final String newSpecificationsList = "//span[@class='ant-select-item-option-state']//preceding::div[1][contains(@class,'ant-select-item-option-content')]";
 	private final String applyButton = "//span[contains(text(),'Apply')]";
@@ -172,6 +174,7 @@ public final class SubmittalsPage extends BasePage {
 	private final String milestoneDurationEditButton = "//div[@data-testid='dsme-submittal-section']//div[contains(@data-testid,'timeline-durations-milestone-block')][2]//span[@aria-label='edit']";
 	private final String milestoneDurationInput = "//input[@data-testid='rename-popup-input' and @id='duration']";
 	private final String milestoneDurationSave = "//button[@data-testid='rename-popup-ok-btn' and @class='ant-btn ant-btn-primary']";
+	private final String logItemsCountText = "//div[@data-testid='log-items-count' and contains(text(),'1 of')]";
 	
 	
 // ============================================= CONSTRUCTOR =========================================== //
@@ -296,9 +299,9 @@ public final class SubmittalsPage extends BasePage {
     
     public void clearSubmittalDeadlineManually()  {
 		doClick(submittalDeadline, "Edit icon for submittal deadline is clicked");
-		WaitUtils.waitForElementClickable(page, deadlineClearButton);
+		WaitUtils.waitForElementVisible(page, deadlineClearButton);
 		doClick(deadlineClearButton, "Clear button is clicked");
-		page.waitForTimeout(500);
+		WaitUtils.waitForNetworkIdle(page);
 		waitForElementVisible(updateMessage,40000);
 	}
     
@@ -378,7 +381,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 		
 	public void selectSubmittalGridColumn(String columnName) throws InterruptedException {
-	    page.waitForTimeout(500);
+	    page.waitForSelector(columnsSideButton, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
 	    doClick(columnsSideButton, "Column section is clicked");
 
 	    page.locator(searchColumnCheckboxes).waitFor(new Locator.WaitForOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
@@ -400,6 +403,7 @@ public final class SubmittalsPage extends BasePage {
 	        }
 	    }
 	    doClick(columnsSideButton, "Column section is clicked");
+	    WaitUtils.waitForPageLoad(page);
 	}
 	
 	public void filterForStatusClosed() throws InterruptedException {
@@ -454,7 +458,7 @@ public final class SubmittalsPage extends BasePage {
 		doClick(filterButton, "Filter button is clicked");
 		isElementVisible(filterClearButton);
 		doClick(filterClearButton, "Filter is cleared");
-		page.waitForTimeout(500);
+		WaitUtils.waitForPageLoad(page);
 	}
 	
 	public String completedSubmittalsText() {
@@ -478,10 +482,10 @@ public final class SubmittalsPage extends BasePage {
 	public void viewSelect() throws InterruptedException {
 		isElementVisible(viewButton);
 		doClick(viewButton, "View button is clicked");
-		page.waitForTimeout(1000);
+		WaitUtils.waitForElementVisible(page, viewSelect);
 		doClick(viewSelect, "View is clicked");
 		WaitUtils.waitForElementVisible(page, "(//button[@data-testid='submittal-link-button'])[1]");
-		page.waitForTimeout(1000);
+		WaitUtils.waitForPageLoad(page);		
 	}
 	
 	public String viewDelete() throws InterruptedException {
@@ -531,7 +535,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	public String searchSubmittal(String submittal) throws InterruptedException {
 		doInputWithClear(submittalSearch,submittal,"Text to search is entered");
-		page.waitForTimeout(500);
+		WaitUtils.waitForElementVisible(page, logItemsCountText);
 		String submittalName = getText(submittalTitleColumn);
 		return submittalName;		
 	}
@@ -561,7 +565,7 @@ public final class SubmittalsPage extends BasePage {
 	}
 	
 	public void submittalInlineEditDeadlineDate() throws InterruptedException {
-		page.waitForTimeout(1000);
+		page.waitForSelector(submittalDeadlineDate, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
 		hoverElement(submittalDeadlineDate, "Mouse hover");
 		doClick(editSubmittalDeadlineDate, "Inline edit of Submittal Deadline date is clicked");
 		page.locator(selectDate).first().click();
@@ -570,7 +574,7 @@ public final class SubmittalsPage extends BasePage {
 	
 	
 	public void clearSubmittalInlineEditDeadlineDate() {
-		page.waitForTimeout(1000);
+		page.waitForSelector(submittalDeadlineDate, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
 		hoverElement(submittalDeadlineDate, "Mouse hover");
 		doClick(editSubmittalDeadlineDate, "Inline edit of Submittal Deadline date is clicked");
 		page.locator("text=Clear Date").click();

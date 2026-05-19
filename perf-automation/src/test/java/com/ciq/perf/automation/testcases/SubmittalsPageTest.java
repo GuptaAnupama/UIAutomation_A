@@ -45,7 +45,6 @@ public final class SubmittalsPageTest extends BaseTest {
 			} 
 			new SubmittalsPage().bulkEditSpecSection();
 			WaitUtils.waitForURL(page, "/submittals");
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 		
@@ -59,8 +58,8 @@ public final class SubmittalsPageTest extends BaseTest {
 		new ProjectPage().performExistingProjectSearch(PROJECT_NAME);
 		new DashboardPage().clickOnSubmittalsMenu();
 		new SubmittalsPage().viewSelect();
-		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL PLANNED FLOAT");
 		new SubmittalsPage().filterForStatusPendingAssignment();
+		new SubmittalsPage().selectSubmittalGridColumn("SUBMITTAL PLANNED FLOAT");	
 		new SubmittalsPage().validateSubmittalFloatDuration();
 
 		PerformanceUtils.measureActionTime("SubmittalBulkEditFloatDuration_LoadTime", () -> {
@@ -76,9 +75,7 @@ public final class SubmittalsPageTest extends BaseTest {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-
 			WaitUtils.waitForURL(page, "**/submittals");
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -193,5 +190,4 @@ public final class SubmittalsPageTest extends BaseTest {
 
 		new SubmittalsPage().clearSubmittalDeadlineManually();
 	}
-
 }

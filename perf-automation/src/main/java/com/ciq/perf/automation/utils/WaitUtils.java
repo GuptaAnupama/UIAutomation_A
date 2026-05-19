@@ -47,7 +47,6 @@ public final class WaitUtils {
     }
     
     public static void waitForLoader(Page page) {
-    	page.locator(".loader").waitFor(
-    		    new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+    	page.locator(".loader").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
     }
 }

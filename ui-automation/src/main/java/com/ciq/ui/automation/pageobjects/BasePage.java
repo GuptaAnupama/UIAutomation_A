@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,58 +36,40 @@ public class BasePage {
 
     protected void doClick(String locator, String elementName) {
         Locator elem = getReadyElement(locator);
-        try {
-            elem.click();
-        } catch (Exception e) {
-            // Fallback for CI issues (overlay, animation, hover issues)
-            elem.click(new Locator.ClickOptions().setForce(true));
-        }
+	        try {
+	            elem.click();
+	        } catch (Exception e) {
+	            elem.click(new Locator.ClickOptions().setForce(true));
+	        }
         ExtentLogger.pass("Clicked on " + elementName, true);
     }
     
     protected void doClickByRoleAndText(String text, String elementName) {
         Locator elems = page().getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions().setHasText(text));
-
-        // Step 1: Ensure at least one element is present
         elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         Locator elem = elems.first();
-
-        // Step 2: Scroll into view (critical for CI + virtual DOM)
         elem.scrollIntoViewIfNeeded();
-
-        // Step 3: Wait for visibility AFTER scroll
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
-
-        // Step 4: Click with fallback
-        try {
-            elem.click();
-        } catch (Exception e) {
-            elem.click(new Locator.ClickOptions().setForce(true));
-        }
+	        try {
+	            elem.click();
+	        } catch (Exception e) {
+	            elem.click(new Locator.ClickOptions().setForce(true));
+	        }
         ExtentLogger.pass("Clicked on " + elementName + " successfully", true);
     }
     
     protected void doClickRadioButton(String text, String elementName) {
         Locator elems = page().getByRole(AriaRole.RADIO,new Page.GetByRoleOptions().setName(text));
-
-        // Step 1: Ensure present in DOM
         elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
         Locator elem = elems.first();
-
-        // Step 2: Scroll (important for CI + virtual lists)
         elem.scrollIntoViewIfNeeded();
-
-        // Step 3: Ensure visible after scroll
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
-
-        // Step 4: Try check, fallback to click
-        try {
-            elem.check();   // works if it's a real input[type=radio]
-        } catch (Exception e) {
-            elem.click(new Locator.ClickOptions().setForce(true));
-        }
-
+	        try {
+	            elem.check(); 
+	        } catch (Exception e) {
+	            elem.click(new Locator.ClickOptions().setForce(true));
+	        }
         ExtentLogger.pass("Selected radio button: " + elementName, true);
     }
 
@@ -118,46 +99,9 @@ public class BasePage {
         return randomText;
     }
 
-   /* protected void doClear(String locator, String elementName) {
-        Locator elem = page().locator(locator);
-        elem.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(120000)));
-        elem.clear();
-        ExtentLogger.pass("Cleared text in " + elementName, true);
-    }
-
-    public void clearInput(String locator, String elementName) {
-        Locator input = page.locator(locator);
-        input.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
-        input.fill("");
-        ExtentLogger.pass("Cleared value in " + elementName, true);
-    }*/
-
     
     
 /** ------------------------------------- DROPDOWN HANDLING ------------------------------------ **/
-
-   /* protected void selectDropdownOption(String inputLocator, String optionText, String elementName) {
-        // 2️⃣ Wait for dropdown to OPEN
-        Locator dropdown = page().locator(".ant-select-dropdown").last();
-
-        dropdown.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(10000));
-
-        // 3️⃣ Wait for options to load
-        Locator option = dropdown.locator(".ant-select-item-option-content")
-                .filter(new Locator.FilterOptions().setHasText(optionText))
-                .first();
-
-        option.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(10000));
-
-        // 4️⃣ Click FAST before dropdown disappears
-        option.click(new Locator.ClickOptions().setTimeout(5000));
-
-        ExtentLogger.pass("Selected '" + optionText + "' from " + elementName, true);
-    }*/
     
     protected void selectDropdownOption(String locator, String text, String elementName) {
         try {

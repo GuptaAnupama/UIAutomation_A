@@ -137,7 +137,7 @@ public final class SchedulePageTest extends BaseTest {
 			sp.unlinkMaterialToSubmittal();
 			WaitUtils.waitForNetworkIdle(page);
 		});
-	}
+	} 
 }
 	
 	

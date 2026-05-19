@@ -1,6 +1,5 @@
 package com.ciq.ui.automation.driver;
 
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;

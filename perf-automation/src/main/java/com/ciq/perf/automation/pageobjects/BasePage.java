@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import com.ciq.perf.automation.driver.PlaywrightManager;
 import com.ciq.perf.automation.reports.ExtentLogger;
+import com.ciq.perf.automation.utils.WaitUtils;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
@@ -239,12 +240,15 @@ public class BasePage {
 /** ------------------------------------- CHECKBOX / RADIO ------------------------------------- **/
     
     private String getCellTextOrEmpty(Locator locator, int index) {
+        if (locator.count() <= index) {
+            return "";
+        }
         String value = locator.nth(index).textContent();
         return value == null ? "" : value.trim();
-    }   
+    }  
     
     protected Map<String, String> doRetrieveValues(String statusLocator,String checkboxLocator,String idLocator,String columnLocator,String expectedStatus) {
-    	page.waitForTimeout(2000);
+    	WaitUtils.waitForPageLoad(page);
         Locator status = page.locator(statusLocator);
         Locator checkboxes = page.locator(checkboxLocator);
         Locator ids = page.locator(idLocator);
@@ -269,8 +273,11 @@ public class BasePage {
         	return result;
     }
     
+    
+    
+    
     protected List<String> doSelectCheckboxeswithConditions(String statusLocator, String checkboxLocator, String titleLocator, String condition) {
-    	page.waitForSelector(statusLocator);
+    	page.waitForSelector(statusLocator, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
         Locator statusList = page.locator(statusLocator);
         Locator checkboxList = page.locator(checkboxLocator);
         Locator title = page.locator(titleLocator);
@@ -323,18 +330,11 @@ public class BasePage {
 /** ------------------------------------ MOUSE ACTIONS ------------------------------------------- **/
 
     protected void hoverElement(String locator, String elementName) {
-
         Locator elem = page().locator(locator);
-
-        elem.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.ATTACHED)
-                .setTimeout(60000));
+        elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         elem.scrollIntoViewIfNeeded(); // 🔥 critical for hover
-
-        elem.hover(new Locator.HoverOptions()
-                .setForce(true)); // helps when overlay issues exist
-
+        elem.hover(new Locator.HoverOptions().setForce(true)); // helps when overlay issues exist
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
