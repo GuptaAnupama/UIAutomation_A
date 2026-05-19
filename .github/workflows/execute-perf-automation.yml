@@ -609,7 +609,7 @@ jobs:
                 type = "FactSet"
                 facts = @(
                   @{ title = "Test"; value = $row.TestName }
-                  @{ title = "Duration (ms)"; value = $row."Duration(ms)" }
+                  @{ title = "Duration (ms)"; value = $row."Duration(sec)" }
                 )
               }
             }
