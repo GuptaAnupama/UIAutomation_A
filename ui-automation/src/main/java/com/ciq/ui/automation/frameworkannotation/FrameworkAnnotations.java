@@ -8,32 +8,21 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
 import com.ciq.ui.automation.enums.CategoryType;
-
+import com.ciq.ui.automation.enums.Environment;
+import com.ciq.ui.automation.enums.TestSuite;
 
 /**
- * <p>Framework Annotation is user built annotation which is annotated on top of test methods 
- * to log the author details and category details to the extent report.</p>
- * 
- * <p>Runtime retention value indicate that this annotation will be available at run time for
- * reflection operations.</p>
- **/
-
+ * Method-level metadata for tests. Single source of truth for ExtentReports
+ * categorization, suite assignment, and environment scoping. The
+ * AnnotationTransformer listener bridges suites/environments to TestNG
+ * groups and env-conditional execution at registration time.
+ */
 @Retention(RUNTIME)
 @Target(METHOD)
 @Documented
-
 public @interface FrameworkAnnotations {
-	
-	/**
-	 * @return Store author name who created test as String[]
-	 */
-	
-	public String[] author();
-	
-	/**
-	 * @return Stores the category in form of Enum Array.
-	 */
-	public CategoryType[] category();
-
-
+    String[] author();
+    CategoryType[] category();
+    TestSuite[] suites() default {};
+    Environment[] environments() default { Environment.ALL };
 }
