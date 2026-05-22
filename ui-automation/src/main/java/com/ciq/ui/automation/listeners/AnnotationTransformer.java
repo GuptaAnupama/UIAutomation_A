@@ -36,9 +36,17 @@ public class AnnotationTransformer implements IAnnotationTransformer {
             groups.add(toGroupName(suite.name()));
         }
         boolean runsInAllEnvs = Arrays.asList(fa.environments()).contains(Environment.ALL);
+        String currentEnv = System.getProperty("env");
         if (!runsInAllEnvs) {
             for (Environment env : fa.environments()) {
                 groups.add("env-" + env.name());
+            }
+            if (currentEnv != null && !currentEnv.isEmpty()) {
+                boolean matchesCurrent = Arrays.stream(fa.environments())
+                    .anyMatch(e -> e.name().equalsIgnoreCase(currentEnv));
+                if (!matchesCurrent) {
+                    annotation.setEnabled(false);
+                }
             }
         }
         if (!groups.isEmpty()) {

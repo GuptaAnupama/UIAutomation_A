@@ -45,6 +45,40 @@ public class AnnotationTransformerTest {
         assertThat(captor.getValue()).contains("env-QA");
     }
 
+    @Test
+    public void disablesTestWhenSystemEnvDoesNotMatch() throws Exception {
+        System.setProperty("env", "DEMO");
+        try {
+            AnnotationTransformer transformer = new AnnotationTransformer();
+            ITestAnnotation annotation = mock(ITestAnnotation.class);
+            when(annotation.getGroups()).thenReturn(new String[] { "UITest" });
+            Method method = TestFixtures.class.getDeclaredMethod("qaOnlyTest");
+
+            transformer.transform(annotation, null, null, method);
+
+            verify(annotation).setEnabled(false);
+        } finally {
+            System.clearProperty("env");
+        }
+    }
+
+    @Test
+    public void leavesTestEnabledWhenEnvironmentsContainsAll() throws Exception {
+        System.setProperty("env", "PROD");
+        try {
+            AnnotationTransformer transformer = new AnnotationTransformer();
+            ITestAnnotation annotation = mock(ITestAnnotation.class);
+            when(annotation.getGroups()).thenReturn(new String[] { "UITest" });
+            Method method = TestFixtures.class.getDeclaredMethod("anyEnvTest");
+
+            transformer.transform(annotation, null, null, method);
+
+            verify(annotation, org.mockito.Mockito.never()).setEnabled(false);
+        } finally {
+            System.clearProperty("env");
+        }
+    }
+
     private static class TestFixtures {
         @FrameworkAnnotations(
             author = {"unit"},
