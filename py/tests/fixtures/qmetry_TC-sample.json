@@ -1,0 +1,25 @@
+{
+  "id": 84021,
+  "key": "TC-sample",
+  "summary": "Verify login with valid credentials",
+  "steps": [
+    {
+      "order": 1,
+      "description": "Navigate to the login page",
+      "expectedResult": "Login form with email field is displayed",
+      "inputData": ""
+    },
+    {
+      "order": 2,
+      "description": "Enter a valid username and click Continue",
+      "expectedResult": "Password field becomes visible",
+      "inputData": "qa.user@constructiviq.com"
+    },
+    {
+      "order": 3,
+      "description": "Enter a valid password and click Login",
+      "expectedResult": "User lands on the dashboard",
+      "inputData": "ValidPass123"
+    }
+  ]
+}
