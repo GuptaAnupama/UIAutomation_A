@@ -27,6 +27,7 @@ This is the chosen alternative to a fully autonomous CI-driven agentic flow: lig
 | 10 | `suite` subcommand emits `testng-*.xml` from suite + env conditions | On-demand suites without hand-editing XML |
 | 11 | Primary AI consumers = Antigravity + Cursor (both browser-MCP-capable). Claude Code is an equal third. Copilot Chat / Gemini work in degraded mode (no browser MCP) | Matches the user's actual tool population |
 | 12 | Target host = read from `URLConstants` via existing `-Denv=QA\|DEMO\|PERF\|PROD`; default `QA` → `qa.constructiviq.com` | One source of truth for env URLs |
+| 13 | Phase 5 ships a **per-tool trigger layer** for Claude Code, Cursor, and Antigravity. All three discovery files point to the same Python CLI | Developer pastes a QMetry/Jira reference in chat → AI tool auto-invokes the CLI without manual `@file` reference |
 
 ## Architecture
 
@@ -82,15 +83,49 @@ python -m ai_generator suite --suite REGRESSION                     # all envs
 
 ### How developers consume the pack
 
-| AI tool | Browser MCP capable? | Workflow |
-|---|---|---|
-| Antigravity | Yes (Playwright MCP / Chrome DevTools MCP) | `@.ai-generator/<KEY>/prompt.md`; agent navigates `qa.constructiviq.com`, logs in, captures selectors live, writes test + page object, runs `mvn`, opens PR |
-| Cursor | Yes | Same as Antigravity |
-| Claude Code | Yes (Phase-5 skill optional but available) | Same; the skill is a guided wrapper, not a unique capability |
-| Copilot Chat | No (today) | Paste `prompt.md`; dev fills `// LOCATOR:` stubs via Playwright codegen externally |
-| Gemini Code Assist | No (today) | Same as Copilot |
+| AI tool | Browser MCP capable? | Phase-5 trigger layer | Workflow |
+|---|---|---|---|
+| Antigravity | Yes (Playwright MCP / Chrome DevTools MCP) | Workspace instruction | Dev pastes QMetry/Jira reference → trigger layer invokes CLI → agent navigates `qa.constructiviq.com`, logs in, captures selectors live, writes test + page object, runs `mvn`, opens PR |
+| Cursor | Yes | `.cursor/rules/qmetry-automation.mdc` | Same as Antigravity |
+| Claude Code | Yes | `.claude/skills/qmetry-automation/SKILL.md` | Same as Antigravity |
+| Copilot Chat | No (today) | None — manual fallback | Paste `prompt.md`; dev fills `// LOCATOR:` stubs via Playwright codegen externally |
+| Gemini Code Assist | No (today) | None — manual fallback | Same as Copilot |
 
 The pack is **capability-conditional** — its instructions explicitly say "if a browser MCP is configured, capture selectors live; otherwise leave LOCATOR stubs."
+
+## Auto-discovery trigger layer (Phase 5)
+
+The Python CLI is a script — it doesn't auto-discover. To let a developer paste a QMetry/Jira reference in chat and have the AI tool start working without manual `@file` referencing, Phase 5 ships a thin **trigger layer per AI tool**. All three discovery files point to the same CLI underneath; only the metadata format differs.
+
+| Tool | Discovery file | Trigger mechanism |
+|---|---|---|
+| Claude Code | `.claude/skills/qmetry-automation/SKILL.md` with frontmatter `description: Use when the user references a QMetry case ID (TC-XXXX), a Jira key (CIQ-XXXX), or a constructiviq.atlassian.net Jira/QMetry URL` | Claude reads the frontmatter `description` to decide when to invoke |
+| Cursor | `.cursor/rules/qmetry-automation.mdc` with description + trigger globs | Cursor scans rule descriptions when an agent task begins |
+| Antigravity | Workspace instruction / Knowledge file declaring the trigger pattern | Antigravity's agent loop reads workspace instructions per turn |
+
+### Reference patterns the trigger parses
+
+The trigger layer recognizes any of:
+
+- `TC-1234`, `TC1234` — QMetry case ID (regex `TC-?\d+`)
+- `CIQ-11316` — Jira issue key (regex `CIQ-\d+`)
+- `https://constructiviq.atlassian.net/browse/CIQ-XXXX` — Jira URL
+- `https://constructiviq.atlassian.net/jira/apps/<uuid>/<uuid>/Manage/TestCase?...projectKey=CIQ&...TC-1234` — QMetry app URL with embedded case ID
+- Natural language: "automate CIQ-11316", "build automation for TC-1234"
+
+Parsed reference maps to CLI flags: `--jira CIQ-XXXX`, `--qmetry TC-XXXX`, or both when both are present.
+
+### Behavior after trigger
+
+1. Trigger layer parses the reference and runs the CLI:
+   `python -m ai_generator generate --jira CIQ-11316 --env QA` (or `--qmetry TC-1234`).
+2. CLI writes `.ai-generator/<KEY>/` (`prompt.md` + structured artifacts).
+3. AI tool loads `prompt.md` and follows its capability-conditional instructions — uses browser MCP if available, leaves LOCATOR stubs otherwise.
+4. AI tool writes test class + page object, runs `mvn`, opens PR.
+
+### Manual fallback
+
+`@.ai-generator/<KEY>/prompt.md` always works for AI tools that don't pick up the trigger automatically, or when a developer wants explicit control.
 
 ## Framework changes (Java)
 
@@ -228,7 +263,7 @@ The existing `execute_windows-ui-automation.yml` workflow gets a new input `suit
 | 2 | Python CLI core | `jira_client`, `qmetry_client`, `framework_index`, `context_pack`, `refactor_planner`; README with per-tool usage | 3–4 |
 | 3 | Suite generator | `suite` subcommand; workflow accepts a `suite` input | 1 |
 | 4 | First end-to-end pilot | Run on the sample story → feed pack to Antigravity / Cursor → browser MCP captures selectors → test green → PR + auto-run evidence | 2 |
-| 5 | Claude Code skill (optional) | `.claude/skills/generate-automation/SKILL.md` wraps the CLI; equal front door | 2 |
+| 5 | Per-tool trigger layer | Ship discovery/trigger files for Claude Code (`.claude/skills/qmetry-automation/SKILL.md`), Cursor (`.cursor/rules/qmetry-automation.mdc`), and Antigravity (workspace instruction). All three parse QMetry/Jira references in chat and invoke the same CLI | 2 |
 | 6 | POC report | CIQ-11316 deliverables 3–5: metrics + findings + feasibility recommendation | 1 |
 
 Total ≈ 11 focused days; parallelizable in places (e.g., Phase 1 + early Phase 2 can run together).
