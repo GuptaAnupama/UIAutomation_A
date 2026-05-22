@@ -16,6 +16,7 @@ import com.ciq.perf.automation.utils.CSVUtils;
 import com.ciq.perf.automation.utils.WaitUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
 public final class MaterialsPage extends BasePage   {
@@ -171,6 +172,7 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialMilestoneDurationEditButton = "//div[@data-testid='dsme-material-section']//div[contains(@data-testid,'timeline-durations-milestone-block')][2]//span[@aria-label='edit']";
 	private final String materialMilestoneDurationInput = "//input[@data-testid='rename-popup-input' and @id='duration']";
 	private final String materialMilestoneDurationSave = "//button[@data-testid='rename-popup-ok-btn' and @class='ant-btn ant-btn-primary']";
+	private final String logItemsCountText = "//div[@data-testid='material-header-stats'] //div[contains(text(),'1 of')]";
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	   
@@ -225,6 +227,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String clickMBulkEditDurations() throws InterruptedException {
+		page.waitForSelector(mBulkEditButton, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
 		doClick(mBulkEditButton,  "Bulk Edit button is clicked");
 		doClick(mBulkEditDurationButton,  "Bulk Edit Durations button is clicked");	
 		return getText(mBulkEditDetailsTitle);
@@ -246,7 +249,7 @@ public final class MaterialsPage extends BasePage   {
 		selectCheckboxes("Not Started");
 	}
 	
-	public void selectMaterialGridColumn(String columnName) throws InterruptedException {
+	/*public void selectMaterialGridColumn(String columnName) throws InterruptedException {
 		page.waitForTimeout(1000);
 	    doClick(searchColumnsButton, "Column section is clicked");
 
@@ -269,21 +272,44 @@ public final class MaterialsPage extends BasePage   {
 	        }
 	    }
 	    doClick(searchColumnsButton, "Column section is clicked");
-	}	
+	}*/	
+	
+	public void selectMaterialGridColumn(String columnName) throws InterruptedException {
+	    page.waitForSelector(searchColumnsButton, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
+	    doClick(searchColumnsButton, "Column section is clicked");
+
+	    page.locator(searchColumnCheckboxes).waitFor(new Locator.WaitForOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
+	    doInputWithClear(searchColumnCheckboxes, columnName, "Column name searched");
+	    page.waitForTimeout(500);
+	    Locator allCheckboxes = page.locator(columnCheckboxes);
+	    allCheckboxes.first().waitFor(new Locator.WaitForOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
+	   
+	    int total = allCheckboxes.count();
+	    for (int i = 0; i < total; i++) {
+	        Locator chk = allCheckboxes.nth(i);
+	        if (chk.isVisible()) {
+	            chk.waitFor(new Locator.WaitForOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
+	            page.waitForCondition(() -> chk.isEnabled());
+	            if (!chk.isChecked()) {
+	                chk.click(new Locator.ClickOptions().setTimeout(10000));
+	            }
+	            break;
+	        }
+	    }
+	    doClick(searchColumnsButton, "Column section is clicked");
+	    WaitUtils.waitForPageLoad(page);
+	}
 	
 	public Map<String, String> validateSpecifications() {
         return validateColumn(materialSpecification);
     }
 	
-	public String bulkEditMaterialSpecifications() {
-		page.waitForTimeout(3000);
-        String selectedSpecification = selectFirstDifferentOptionLogic(specSectionDropdown,specSectionSelectedValue, specSectionOptions);
+	public String bulkEditMaterialSpecifications() throws InterruptedException {
+        String selectedSpecification = selectFirstDifferentOption(specSectionDropdown,specSectionSelectedValue, specSectionOptions);
+        WaitUtils.waitForElementClickable(page, applyButton);
         doClick(applyButton, "Apply button is clicked");
-        page.waitForTimeout(1000);
 	    return selectedSpecification;
     }
-	
-	
 		
 	public Map<String, String> validateQuantity() {
         return validateColumn(materialQuantity);
@@ -477,22 +503,19 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String searchMaterial(String material) throws InterruptedException {
-		doClick(materialSearch, "Search Textbox is clicked");
-		doClear(materialSearch,  "Search Textbox is cleared");
 		doInputWithClear(materialSearch,material, "Search text is entered");
-		page.waitForTimeout(1000);
+		WaitUtils.waitForElementVisible(page, logItemsCountText);
 		String materialName = getText(materialTitleColumn);	
 		return materialName;		
 	}
 	
 	
 	public void materialInlineEditDeadlineDate() throws InterruptedException {
-		page.waitForTimeout(1000);
+		WaitUtils.waitForPageLoad(page);
 		hoverElement(materialDeadlineDate, "Mouse hover");
 		doClick(editMaterialDeadlineDate, "Inline edit of Material Deadline date is clicked");
 		page.locator(selectDate).first().click();
 		waitForElementVisible(updateMessage, 40000);
-		//waitForElementVisible(".truncated-text-container.truncate.max-w-full.w-full", 40000);
 	}
 	
 	public void clearMaterialInlineEditDeadlineDate() {
@@ -757,14 +780,15 @@ public final class MaterialsPage extends BasePage   {
 	public void addMaterialDeadlineManually() throws InterruptedException {
 		doClick(materialDeadline, "Edit icon for material deadline is clicked");
 		page.locator(selectDate).first().click();
-		page.waitForTimeout(500);
+		WaitUtils.waitForPageLoad(page);
 		waitForElementVisible(updateMessage,40000);
 	}
     
     public void clearMaterialDeadlineManually()  {
 		doClick(materialDeadline, "Edit icon for material deadline is clicked");
 		doClick(materialDeadlineClearButton, "Clear button is clicked");
-		page.waitForTimeout(500);
+		//page.waitForTimeout(500);
+		WaitUtils.waitForPageLoad(page);
 		waitForElementVisible(updateMessage,40000);
 	}
     
@@ -772,7 +796,7 @@ public final class MaterialsPage extends BasePage   {
     	doClick(materialMilestoneDurationEditButton, "Milestone duration edit button is clicked");
     	setRandomValue1To20Different(materialMilestoneDurationInput);
     	doClick(materialMilestoneDurationSave, "Save button is clicked");
-    	page.waitForTimeout(500);
+    	WaitUtils.waitForPageLoad(page);
     	waitForElementVisible(updateMessage,40000);
     }
 	

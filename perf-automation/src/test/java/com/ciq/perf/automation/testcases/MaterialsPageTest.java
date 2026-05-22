@@ -44,9 +44,13 @@ public final class MaterialsPageTest extends BaseTest {
 			catch(InterruptedException e) { // TODO Auto-generated catch block
 			e.printStackTrace(); 
 			} 
-			new MaterialsPage().bulkEditMaterialSpecifications();
+			try {
+				new MaterialsPage().bulkEditMaterialSpecifications();
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			WaitUtils.waitForURL(page, "**/materials");
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -77,7 +81,6 @@ public final class MaterialsPageTest extends BaseTest {
 				e.printStackTrace();
 			}
 			WaitUtils.waitForURL(page, "**/materials");
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -108,7 +111,6 @@ public final class MaterialsPageTest extends BaseTest {
 				e.printStackTrace();
 			}
 			WaitUtils.waitForURL(page, "**/materials");
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 	}
@@ -132,9 +134,7 @@ public final class MaterialsPageTest extends BaseTest {
 			e.printStackTrace();
 		}
 		//new MaterialsPage().clearMaterialInlineEditDeadlineDate();
-	
-		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForPageLoad(page);
+		//WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -155,8 +155,7 @@ public final class MaterialsPageTest extends BaseTest {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		WaitUtils.waitForNetworkIdle(page);
-		WaitUtils.waitForPageLoad(page);
+		//WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -178,22 +177,19 @@ public final class MaterialsPageTest extends BaseTest {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 		
 		PerformanceUtils.measureActionTime("ClearManualDateForMaterial_LoadTime", () -> {
 			new MaterialsPage().clearMaterialDeadlineManually();
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
 		
 		PerformanceUtils.measureActionTime("UpdateMileStoneDurationOfMaterial_LoadTime", () -> {
 			new MaterialsPage().changeMaterialMilestoneDuration();
-			WaitUtils.waitForNetworkIdle(page);
 			WaitUtils.waitForPageLoad(page);
 		});
-	}
+	} 
 }	
 
 

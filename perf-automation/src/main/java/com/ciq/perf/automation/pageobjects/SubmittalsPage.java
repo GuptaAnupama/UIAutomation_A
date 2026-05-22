@@ -284,7 +284,7 @@ public final class SubmittalsPage extends BasePage {
         return validateColumn(submittalPlannedFloatDuration);
     }
     
-    public String bulkEditSpecSection() {
+    public String bulkEditSpecSection() throws InterruptedException {
         String selectedSpecification = selectFirstDifferentOptionLogic(specSectionDropdown, specSectionSelectedValue, specSectionOptions);
         doClick(applyButton, "Apply button is clicked");
 	    return selectedSpecification;

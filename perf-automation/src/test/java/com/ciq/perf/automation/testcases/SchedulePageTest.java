@@ -77,7 +77,7 @@ public final class SchedulePageTest extends BaseTest {
 			WaitUtils.waitForNetworkIdle(page);
 		});
 		
-		PerformanceUtils.measureActionTime("SubmittalToMaterialAndActivityULinking_LoadTime", () -> {	
+		PerformanceUtils.measureActionTime("SubmittalToMaterialAndActivityUnLinking_LoadTime", () -> {	
 			sp.unlinkMaterialAndActivity();
 			WaitUtils.waitForNetworkIdle(page);
 		});

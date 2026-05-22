@@ -144,9 +144,9 @@ public class BasePage {
     
      
     public String selectFirstDifferentOption(String dropdownLocator, String selectedValueLocator, String optionsLocator) {
+    	page.waitForTimeout(1000);
         Locator selectedVal = page.locator(selectedValueLocator);
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
-        page.waitForTimeout(1000);
         String current = selectedVal.textContent().trim();
 
         Locator dropdown = page.locator(dropdownLocator);
@@ -171,12 +171,10 @@ public class BasePage {
         throw new RuntimeException("No different option found from: " + current);
     }
     
-    public String selectFirstDifferentOptionLogic(String dropdownLocator,
-    		String selectedValueLocator,
-    		String optionsLocator) {
+   public String selectFirstDifferentOptionLogic(String dropdownLocator,String selectedValueLocator,String optionsLocator) throws InterruptedException {
 
     	String current = null;
-
+    	page.waitForTimeout(1000);
     	// Step 1: Try to get current value safely
     	if (selectedValueLocator != null && !selectedValueLocator.isEmpty()) {
     		Locator selectedVal = page.locator(selectedValueLocator);
@@ -188,19 +186,15 @@ public class BasePage {
     			}
     		}
     	}
-
+    	
     	// Step 2: Open dropdown
     	Locator dropdown = page.locator(dropdownLocator);
-    	dropdown.waitFor(new Locator.WaitForOptions()
-    			.setState(WaitForSelectorState.VISIBLE)
-    			.setTimeout(60000));
+    	dropdown.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
     	dropdown.click();
-
+    	page.waitForTimeout(1000);
     	// Step 3: Wait for options
     	Locator options = page.locator(optionsLocator);
-    	options.first().waitFor(new Locator.WaitForOptions()
-    			.setState(WaitForSelectorState.VISIBLE)
-    			.setTimeout(60000));
+    	options.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
     	int count = options.count();
     	if (count == 0) {
@@ -233,8 +227,6 @@ public class BasePage {
 
     	throw new RuntimeException("No suitable option found. Current value: " + current);
     }
-
-    
   
     
 /** ------------------------------------- CHECKBOX / RADIO ------------------------------------- **/
@@ -273,9 +265,7 @@ public class BasePage {
         	return result;
     }
     
-    
-    
-    
+ 
     protected List<String> doSelectCheckboxeswithConditions(String statusLocator, String checkboxLocator, String titleLocator, String condition) {
     	page.waitForSelector(statusLocator, new Page.WaitForSelectorOptions().setTimeout(10000).setState(WaitForSelectorState.VISIBLE));
         Locator statusList = page.locator(statusLocator);
