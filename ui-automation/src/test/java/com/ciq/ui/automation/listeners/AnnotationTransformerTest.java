@@ -31,6 +31,20 @@ public class AnnotationTransformerTest {
         assertThat(captor.getValue()).contains("Sanity");
     }
 
+    @Test
+    public void addsEnvQaGroupWhenQaEnvironmentAnnotated() throws Exception {
+        AnnotationTransformer transformer = new AnnotationTransformer();
+        ITestAnnotation annotation = mock(ITestAnnotation.class);
+        when(annotation.getGroups()).thenReturn(new String[] { "UITest" });
+        Method method = TestFixtures.class.getDeclaredMethod("qaOnlyTest");
+
+        transformer.transform(annotation, null, null, method);
+
+        ArgumentCaptor<String[]> captor = ArgumentCaptor.forClass(String[].class);
+        verify(annotation).setGroups(captor.capture());
+        assertThat(captor.getValue()).contains("env-QA");
+    }
+
     private static class TestFixtures {
         @FrameworkAnnotations(
             author = {"unit"},

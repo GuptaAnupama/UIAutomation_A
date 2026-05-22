@@ -9,6 +9,7 @@ import java.util.List;
 import org.testng.IAnnotationTransformer;
 import org.testng.annotations.ITestAnnotation;
 
+import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.utils.DataProviderUtils;
@@ -33,6 +34,12 @@ public class AnnotationTransformer implements IAnnotationTransformer {
         }
         for (TestSuite suite : fa.suites()) {
             groups.add(toGroupName(suite.name()));
+        }
+        boolean runsInAllEnvs = Arrays.asList(fa.environments()).contains(Environment.ALL);
+        if (!runsInAllEnvs) {
+            for (Environment env : fa.environments()) {
+                groups.add("env-" + env.name());
+            }
         }
         if (!groups.isEmpty()) {
             annotation.setGroups(groups.toArray(new String[0]));
