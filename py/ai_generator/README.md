@@ -74,6 +74,38 @@ python -m ai_generator suite --suite SANITY --env QA --out ui-automation/testng-
 mvn -pl ui-automation test -DsuiteXmlFile=testng-sanity-qa.xml -Denv=QA
 ```
 
+## How auto-discovery works
+
+When the Plan C trigger files are installed, pasting a QMetry/Jira reference into your AI tool's chat causes the tool to run the CLI automatically — no `@file` referencing needed.
+
+| Tool | Trigger file | Where it lives |
+|---|---|---|
+| Claude Code | `qmetry-automation` skill | `.claude/skills/qmetry-automation/SKILL.md` |
+| Cursor | `qmetry-automation` rule | `.cursor/rules/qmetry-automation.mdc` |
+| Antigravity (and other tools that read `AGENTS.md`) | Workspace agent instructions | `AGENTS.md` (repo root) |
+
+### Recognised reference forms
+
+All three trigger files recognise the same patterns:
+
+- QMetry case ID: `TC-1234`, `TC1234`
+- Jira issue key: `CIQ-11316`
+- Jira URL: `https://constructiviq.atlassian.net/browse/CIQ-11316`
+- QMetry app URL with embedded case: `https://constructiviq.atlassian.net/jira/apps/.../Manage/TestCase?...`
+- Natural language: "automate CIQ-11316", "build automation for TC-1234"
+
+### What happens
+
+1. The trigger file activates.
+2. The agent extracts the Jira key and/or QMetry ID.
+3. The agent runs `python -m ai_generator generate ...`.
+4. The agent reads `.ai-generator/<KEY>/prompt.md` and follows it.
+5. The agent writes the test class + page object, runs `mvn`, and opens a PR.
+
+### Manual fallback
+
+If the trigger doesn't fire (older tool version, or you prefer explicit control), reference the pack directly: `@.ai-generator/<KEY>/prompt.md`.
+
 ## Running the tests
 
 ```bash
