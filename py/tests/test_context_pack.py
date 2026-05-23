@@ -1,0 +1,66 @@
+from ai_generator import context_pack
+from ai_generator.jira_client import JiraStory, JiraComment
+from ai_generator.qmetry_client import QmetryCase, QmetryStep
+from ai_generator.framework_index import MethodIndex, MethodInfo
+from ai_generator.refactor_planner import RefactorPlan, StepMatch
+
+
+def test_renders_prompt_with_jira_story_and_qmetry_steps(tmp_path):
+    story = JiraStory(
+        key="CIQ-11316", summary="Sample story",
+        description="As a user I want X", comments=[JiraComment(author="A", body="ok")],
+    )
+    cases = [QmetryCase(case_id="TC-1", summary="Login", steps=[
+        QmetryStep(order=1, action="Log in", expected_result="Dashboard"),
+    ])]
+    index = MethodIndex(methods=[
+        MethodInfo(file="LoginPage.java", class_name="LoginPage",
+                   name="doLogin", params="String u,String p,String s",
+                   body="{}", log_messages=["Logged in user"]),
+    ])
+    plan = RefactorPlan(step_matches=[StepMatch(
+        step_order=1, step_action="Log in",
+        method_name="doLogin", method_class="LoginPage", score=0.5,
+    )])
+
+    out_dir = context_pack.write_pack(
+        out_root=tmp_path,
+        key="CIQ-11316",
+        env="QA",
+        env_url="https://qa.constructiviq.com",
+        jira_story=story,
+        qmetry_cases=cases,
+        index=index,
+        refactor_plan=plan,
+        requires_login=True,
+    )
+
+    prompt = (out_dir / "prompt.md").read_text(encoding="utf-8")
+    assert "CIQ-11316" in prompt
+    assert "Sample story" in prompt
+    assert "TC-1" in prompt
+    assert "qa.constructiviq.com" in prompt
+    assert "LoginPage.doLogin" in prompt
+    assert "AuthenticatedBaseTest" in prompt
+
+    # Structured files
+    assert (out_dir / "framework-index.json").exists()
+    assert (out_dir / "qmetry-steps.md").exists()
+    assert (out_dir / "jira-story.md").exists()
+
+
+def test_omits_jira_story_section_when_absent(tmp_path):
+    cases = [QmetryCase(case_id="TC-1", summary="x", steps=[])]
+    out_dir = context_pack.write_pack(
+        out_root=tmp_path, key="TC-1", env="QA",
+        env_url="https://qa.constructiviq.com",
+        jira_story=None,
+        qmetry_cases=cases,
+        index=MethodIndex(),
+        refactor_plan=RefactorPlan(),
+        requires_login=False,
+    )
+    prompt = (out_dir / "prompt.md").read_text(encoding="utf-8")
+    assert "Jira Story" not in prompt
+    assert not (out_dir / "jira-story.md").exists()
+    assert (out_dir / "qmetry-steps.md").exists()
