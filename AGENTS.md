@@ -1,0 +1,61 @@
+# Repository Agent Instructions
+
+This file gives agentic AI tools (Antigravity, and any other tool that reads `AGENTS.md`) workspace-level instructions for working in `qa-automation`.
+
+## Project context
+
+`qa-automation` is a Maven-multi-module Playwright Java test framework for the ConstructivIQ web app at `qa.constructiviq.com` (QA env, the default automation target). Key modules:
+
+- `ui-automation` — Playwright UI tests; POM (BasePage/AuthenticatedBaseTest patterns); TestNG.
+- `api-automation` — Playwright `APIRequestContext` tests.
+- `automation-core` — shared utilities placeholder.
+- `perf-automation` — perf tests.
+- `py/ai_generator` — Python CLI that turns a Jira story + QMetry test case into a context pack consumable by AI tools for code generation.
+
+## Generation trigger
+
+Activate when the user message references ANY of:
+
+- QMetry case ID: `TC-?\d+`
+- Jira issue key: `CIQ-\d+`
+- Jira URL: `https://constructiviq.atlassian.net/browse/CIQ-\d+`
+- QMetry app URL: `https://constructiviq.atlassian.net/jira/apps/.../Manage/TestCase?...`
+- Natural language: "automate CIQ-...", "build automation for TC-...", etc.
+
+## What to do
+
+1. Extract the Jira key and/or QMetry case ID. Ask only if ambiguous.
+2. Run the CLI:
+   ```bash
+   cd /home/ashoksand/workspace/qa-automation
+   source py/.venv/bin/activate
+   python -m ai_generator generate --jira CIQ-11316 --env QA --login
+   # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
+   ```
+3. Read `.ai-generator/<KEY>/prompt.md` — treat it as the authoritative spec.
+4. Reuse existing framework methods listed in the pack before creating new ones.
+5. If the pack has a "Page-Object Refactor Plan", ship the refactor as commit 1, then the new test as commit 2.
+6. Generated test class: `extends AuthenticatedBaseTest` (post-login) or `extends BaseTest` (pre-login).
+7. Generated page object: `extends BasePage` — call only its existing protected helpers.
+8. Add the new test class to `ui-automation/testng.xml`.
+9. Selectors: use the configured browser MCP (Playwright MCP / Chrome DevTools MCP) to navigate `qa.constructiviq.com`, log in with `UI_AUTOMATION_USERNAME`/`UI_AUTOMATION_PASSWORD`, capture selectors. Otherwise leave `// LOCATOR: <element>` stubs.
+10. Run the new test:
+    ```bash
+    mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA
+    ```
+11. If green: branch (never push to `develop` directly), commit, `gh pr create`.
+
+## Hard constraints
+
+- Never auto-merge.
+- Never push to `develop` directly — always via branch + PR.
+- If the user provides neither a Jira key nor a QMetry ID, ask for one.
+- If the CLI errors with `MissingCredentialsError`, walk the user through `py/ai_generator/README.md` § "Configure credentials".
+
+## Repo conventions
+
+- Java 17 + Maven; tests run via TestNG `testng.xml`.
+- `@FrameworkAnnotations(author, category, suites, environments)` on every `@Test`.
+- ExtentReports + Allure for reporting; logging via `ExtentLogger.pass(...)`.
+- Data flows in via `Map<String, String>` from an Excel-backed DataProvider — the `data` argument on every test method.
+- Existing page objects already provide rich action verbs in `BasePage` — `doClick`, `doInput`, `selectDropdownOption`, etc. Reuse them; do not write raw `page.locator(...)` calls in new tests.
