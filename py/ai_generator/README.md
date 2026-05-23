@@ -1,0 +1,82 @@
+# ai_generator — AI-tool-agnostic Playwright automation generator
+
+Turns a QMetry test case (optionally + Jira story) into a context pack that
+any AI dev tool can feed into a code-generation prompt to produce a
+Playwright Java test class + page object aligned with this repo's
+framework conventions.
+
+## Install
+
+```bash
+cd py
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Configure credentials
+
+```bash
+mkdir -p ~/.config/jira ~/.config/qmetry
+echo -n "ashok@constructiviq.com"      > ~/.config/jira/email
+echo -n "<jira-api-token>"             > ~/.config/jira/api_token
+echo -n "<qmetry-api-key>"             > ~/.config/qmetry/api_key
+echo -n "https://qtmcloud.qmetry.com/rest/qtm4j/automation/v2" > ~/.config/qmetry/base_url
+chmod 600 ~/.config/jira/* ~/.config/qmetry/*
+```
+
+> The QMetry base URL above is the common QTM4J Cloud shape — replace it with
+> the exact value from your QMetry config screen ("Sample request" / "Base URL").
+
+## Generate a context pack
+
+```bash
+python -m ai_generator generate --jira CIQ-11316 --env QA --login
+python -m ai_generator generate --qmetry TC-1234
+python -m ai_generator generate --jira CIQ-11316 --qmetry TC-1234 --touched-class ProjectPage
+```
+
+Output lands in `.ai-generator/<KEY>/`:
+- `prompt.md` — paste this into your AI tool's chat.
+- `framework-index.json`, `qmetry-steps.md`, `jira-story.md` — referenceable via `@file`.
+
+## Per-tool usage
+
+### Antigravity / Cursor
+
+Both ship with browser MCP support. Reference the pack and let the agent drive:
+
+```
+@.ai-generator/CIQ-11316/prompt.md
+Generate the test and page object per these instructions. Use the browser MCP to capture real selectors against qa.constructiviq.com.
+```
+
+### Claude Code
+
+Use the `qmetry-automation` skill (Plan C) to auto-discover from a chat
+mention of a QMetry/Jira reference; or invoke manually with `@file` like
+Cursor.
+
+### GitHub Copilot Chat / Gemini Code Assist
+
+No browser MCP today. Paste `prompt.md` body into chat and ask for
+generation. Fill `// LOCATOR:` stubs externally via Playwright codegen:
+
+```bash
+cd ui-automation
+npx playwright codegen https://qa.constructiviq.com
+```
+
+## Emit a TestNG suite
+
+```bash
+python -m ai_generator suite --suite SANITY --env QA --out ui-automation/testng-sanity-qa.xml
+mvn -pl ui-automation test -DsuiteXmlFile=testng-sanity-qa.xml -Denv=QA
+```
+
+## Running the tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
