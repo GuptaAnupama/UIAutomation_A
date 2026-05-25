@@ -102,3 +102,75 @@ def build_index(root: Path) -> MethodIndex:
             # Skip unparseable file; framework will note this in the pack
             continue
     return index
+
+
+import re as _re
+
+TESTGRAPH_PATTERN = _re.compile(r"@TestGraph\s*\((?P<args>.*?)\)\s*(?:public|final|abstract|class|@)",
+                                _re.DOTALL)
+
+
+@dataclass
+class TestGraphMeta:
+    file: str
+    class_name: str
+    page_under_test: str = ""
+    pages_touched: List[str] = field(default_factory=list)
+    depends_on: List[str] = field(default_factory=list)
+    produces: List[str] = field(default_factory=list)
+    consumes: List[str] = field(default_factory=list)
+    requirement_links: List[str] = field(default_factory=list)
+    precondition: str = ""
+    postcondition: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "file": self.file, "class": self.class_name,
+            "pageUnderTest": self.page_under_test, "pagesTouched": self.pages_touched,
+            "dependsOn": self.depends_on, "produces": self.produces,
+            "consumes": self.consumes, "requirementLinks": self.requirement_links,
+            "precondition": self.precondition, "postcondition": self.postcondition,
+        }
+
+
+def _str_arg(args: str, name: str) -> str:
+    m = _re.search(name + r'\s*=\s*"([^"]*)"', args)
+    return m.group(1) if m else ""
+
+
+def _arr_arg(args: str, name: str) -> List[str]:
+    m = _re.search(name + r'\s*=\s*\{([^}]*)\}', args)
+    if not m:
+        return []
+    return [s.group(1) for s in _re.finditer(r'"([^"]*)"', m.group(1))]
+
+
+def parse_testgraph_file(path: Path) -> List["TestGraphMeta"]:
+    text = path.read_text(encoding="utf-8")
+    class_match = CLASS_NAME_PATTERN.search(text)
+    class_name = class_match.group(1) if class_match else path.stem
+    metas: list[TestGraphMeta] = []
+    for m in TESTGRAPH_PATTERN.finditer(text):
+        args = m.group("args")
+        metas.append(TestGraphMeta(
+            file=str(path), class_name=class_name,
+            page_under_test=_str_arg(args, "pageUnderTest"),
+            pages_touched=_arr_arg(args, "pagesTouched"),
+            depends_on=_arr_arg(args, "dependsOn"),
+            produces=_arr_arg(args, "produces"),
+            consumes=_arr_arg(args, "consumes"),
+            requirement_links=_arr_arg(args, "requirementLinks"),
+            precondition=_str_arg(args, "precondition"),
+            postcondition=_str_arg(args, "postcondition"),
+        ))
+    return metas
+
+
+def build_testgraph_index(root: Path) -> List["TestGraphMeta"]:
+    metas: list[TestGraphMeta] = []
+    for java_file in sorted(root.rglob("*.java")):
+        try:
+            metas.extend(parse_testgraph_file(java_file))
+        except Exception:
+            continue
+    return metas
