@@ -1,4 +1,4 @@
-"""CLI entry point — dispatches `generate` and `suite` subcommands."""
+"""CLI entry point — dispatches `generate`, `suite`, and `impact` subcommands."""
 from __future__ import annotations
 
 import argparse
