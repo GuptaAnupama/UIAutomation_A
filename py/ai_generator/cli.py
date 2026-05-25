@@ -8,6 +8,10 @@ from typing import List, Optional
 
 from ai_generator import config, jira_client, qmetry_client
 from ai_generator import framework_index, refactor_planner, context_pack, suite_builder
+from ai_generator import dependency_graph, impact as impact_mod
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+TESTCASES_DIR = _REPO_ROOT / "ui-automation/src/test/java/com/ciq/ui/automation/testcases"
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -27,6 +31,16 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--env", default=None, choices=["DEMO", "QA", "PERF", "PROD"])
     s.add_argument("--out", required=True, help="Output XML path")
 
+    imp = sub.add_parser("impact", help="Select tests impacted by a change and emit a suite")
+    imp.add_argument("--component", help="Changed component/page name")
+    imp.add_argument("--jira", help="Changed Jira issue key (CIQ-XXXX)")
+    imp.add_argument("--changed-components", help="Comma-separated component list")
+    imp.add_argument("--scan-dir", default=None,
+                     help="Dir to scan for @TestGraph (default: ui-automation testcases)")
+    imp.add_argument("--out", help="Output suite XML path")
+    imp.add_argument("--print", action="store_true", dest="print_only",
+                     help="List impacted tests instead of writing a suite")
+
     return p
 
 
@@ -44,7 +58,34 @@ def main(argv: Optional[List[str]] = None) -> int:
             raise SystemExit(2)
         return _generate(args)
 
+    if args.cmd == "impact":
+        return _impact(args)
+
     return 1
+
+
+def _impact(args) -> int:
+    scan_dir = Path(args.scan_dir) if args.scan_dir else TESTCASES_DIR
+    metas = framework_index.build_testgraph_index(scan_dir)
+    graph = dependency_graph.build_graph(metas)
+    changed = [c.strip() for c in args.changed_components.split(",")] if args.changed_components else None
+    seeds = impact_mod.resolve_seeds(graph, component=args.component,
+                                     jira=args.jira, changed=changed)
+    if not seeds:
+        print("error: change did not resolve to any known graph node", file=sys.stderr)
+        return 2
+    tests = impact_mod.impacted_tests(graph, seeds)
+    if not tests:
+        print("error: no impacted tests found for the given change", file=sys.stderr)
+        return 2
+    if args.print_only or not args.out:
+        print("Impacted tests:")
+        for t in tests:
+            print(f"  - {t}")
+        return 0
+    suite_builder.write_suite_from_classes(Path(args.out), tests, suite_name="Impact")
+    print(f"Wrote {args.out} with {len(tests)} impacted test(s)")
+    return 0
 
 
 def _generate(args) -> int:
