@@ -55,6 +55,21 @@ public final class PlaywrightManager {
 			Playwright pw = Playwright.create();
 			setPlaywright(pw);
 
+			// ---------------- Test-id attribute (configurable; default data-testid) ----------------
+			// Page objects prefer getByTestId() against this attribute, falling back to
+			// XPath when an element has no test id. Change the key in config.properties
+			// (testidattribute) if the app adopts a different attribute name.
+			String testIdAttribute;
+			try {
+				testIdAttribute = PropertyUtils.getValue(ConfigProperties.TESTIDATTRIBUTE);
+			} catch (Exception e) {
+				testIdAttribute = null;
+			}
+			if (testIdAttribute == null || testIdAttribute.isEmpty()) {
+				testIdAttribute = "data-testid";
+			}
+			pw.selectors().setTestIdAttribute(testIdAttribute);
+
 			BrowserType browserTypeObj = getBrowserType(pw, browserType);
 
 			// ---------------- Browser launch ----------------

@@ -4,6 +4,7 @@
     <test name="UnitTests">
         <classes>
             <class name="com.ciq.ui.automation.listeners.AnnotationTransformerTest"/>
+            <class name="com.ciq.ui.automation.config.TestIdAttributeConfigTest"/>
         </classes>
     </test>
 </suite>
