@@ -73,14 +73,32 @@ _No duplication detected in the touched page object._
 
 ## Locator Strategy
 
+**Prefer the configured test-id attribute first; fall back to XPath.**
+The framework configures Playwright's test-id attribute via
+`config.properties` → `testidattribute` (default `data-testid`), applied in
+`PlaywrightManager` with `selectors().setTestIdAttribute(...)`. So:
+
+1. **First choice — test id.** If the element exposes the configured test-id
+   attribute (`data-testid` by default), locate it with
+   `page.getByTestId("<value>")`. Most stable; survives markup/styling changes.
+2. **Fallback — XPath.** Only when an element has no test id, use an XPath
+   (or role/text) locator via the existing `BasePage` helpers (`doClick`,
+   `doInput`, etc.), exactly as the existing page objects do.
+
+Do not hardcode the literal `data-testid` string in Java — use
+`getByTestId(...)` so the configurable attribute name is honoured.
+
+### Capturing selectors
+
 If a browser MCP (Playwright MCP / Chrome DevTools MCP) is configured in your
 AI tool, navigate to `{{ env_url }}`, log in with the QA credentials
 (`UI_AUTOMATION_USERNAME` / `UI_AUTOMATION_PASSWORD` env vars), reach the
-feature under test, and capture real selectors directly.
+feature under test, and inspect each element: record its `data-testid` if
+present, otherwise derive a robust XPath.
 
 If no browser MCP is available, leave `// LOCATOR: <element name>` stubs in
-the new page object and notify the developer to fill them via Playwright
-codegen externally.
+the new page object (noting "test-id preferred") and notify the developer to
+fill them via Playwright codegen externally.
 
 ## Generation Instructions
 
