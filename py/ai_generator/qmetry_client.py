@@ -1,8 +1,18 @@
-"""QMetry Open API client for QTM4J Cloud.
+"""QMetry Test Management for Jira (QTM4J) Cloud Open API client.
 
-Endpoint paths are the most common QTM4J shape — adjust to your tenant's
-config screen if they differ. The 5xx / 429 retry loop uses simple exponential
-backoff (1s / 4s / 16s).
+Confirmed contract (2026-05-25):
+- Base URL: https://qtmcloud.qmetry.com/rest/api/latest  (US; AU = syd-qtmcloud)
+  stored in ~/.config/qmetry/base_url
+- Auth: header `apiKey: <key>` alone authorises GET/read calls. (Jira Basic
+  auth is only required for write operations.)
+- A test case id is QMetry's encoded id (e.g. gK9bfoKkCQEjZ2 == CIQ-TC-27).
+
+Read flow for one test case:
+  1. GET  /testcases/{id}                         -> [ {versionNo, isLatestVersion} ]
+  2. GET  /testcases/{id}/versions/{no}           -> { data: {key, summary, ...} }
+  3. POST /testcases/{id}/versions/{no}/teststeps/search  body {startAt,maxResults}
+                                                  -> { data: [ {seqNo, stepDetails,
+                                                       testData, expectedResult} ] }
 """
 from __future__ import annotations
 
@@ -34,21 +44,21 @@ class QmetryCase:
     steps: List[QmetryStep] = field(default_factory=list)
 
 
-def _get(url: str, creds: QmetryCredentials, params=None) -> dict:
+def _request(method: str, url: str, creds: QmetryCredentials, json_body=None):
     backoff = [1, 4, 16]
     for i, wait in enumerate([0] + backoff):
         if wait:
             time.sleep(wait)
-        resp = requests.get(
-            url,
+        resp = requests.request(
+            method, url,
             headers={"apiKey": creds.api_key, "Accept": "application/json"},
-            params=params or {},
+            json=json_body,
             timeout=30,
         )
         if resp.status_code == 404:
             raise QmetryNotFoundError(f"Not found: {url}")
         if resp.status_code in (401, 403):
-            raise QmetryAuthError(f"QMetry auth failed: {resp.status_code}")
+            raise QmetryAuthError(f"QMetry auth failed ({resp.status_code}) for {url}")
         if resp.status_code == 429 and i < len(backoff):
             continue
         resp.raise_for_status()
@@ -56,42 +66,54 @@ def _get(url: str, creds: QmetryCredentials, params=None) -> dict:
     raise QmetryError(f"Exhausted retries for {url}")
 
 
+def _latest_version(versions: list) -> int:
+    if not versions:
+        return 1
+    for v in versions:
+        if isinstance(v, dict) and v.get("isLatestVersion"):
+            return int(v.get("versionNo", 1))
+    return max(int(v.get("versionNo", 1)) for v in versions if isinstance(v, dict))
+
+
 def fetch_case(case_id: str, creds: QmetryCredentials) -> QmetryCase:
-    url = f"{creds.base_url}/testcase/{case_id}"
-    data = _get(url, creds)
-    return _to_case(case_id, data)
+    """Fetch a QTM4J test case (latest version) with its steps."""
+    base = creds.base_url
+    versions = _request("GET", f"{base}/testcases/{case_id}", creds)
+    no = _latest_version(versions if isinstance(versions, list) else [])
+
+    detail = _request("GET", f"{base}/testcases/{case_id}/versions/{no}", creds)
+    data = detail.get("data", {}) if isinstance(detail, dict) else {}
+    key = data.get("key") or case_id
+    summary = data.get("summary") or data.get("name") or ""
+
+    steps_resp = _request(
+        "POST",
+        f"{base}/testcases/{case_id}/versions/{no}/teststeps/search",
+        creds,
+        json_body={"startAt": 0, "maxResults": 200},
+    )
+    steps_raw = steps_resp.get("data", []) if isinstance(steps_resp, dict) else []
+    steps = [
+        QmetryStep(
+            order=int(s.get("seqNo") or idx),
+            action=str(s.get("stepDetails") or "").strip(),
+            expected_result=str(s.get("expectedResult") or "").strip(),
+            data=str(s.get("testData") or "").strip(),
+        )
+        for idx, s in enumerate(steps_raw, start=1)
+        if isinstance(s, dict)
+    ]
+    return QmetryCase(case_id=key, summary=summary, steps=steps)
 
 
 def linked_cases(jira_key: str, creds: QmetryCredentials) -> List[str]:
-    url = f"{creds.base_url}/linkedtestcases"
-    data = _get(url, creds, params={"issueKey": jira_key})
-    # Tolerant shape extraction — covers common QMetry response variants
-    cases = data.get("testCases") or data.get("cases") or data.get("data") or []
-    if isinstance(cases, dict):
-        cases = cases.get("items") or []
-    ids: list[str] = []
-    for c in cases:
-        if isinstance(c, dict):
-            cid = c.get("key") or c.get("testCaseKey") or c.get("id")
-            if cid:
-                ids.append(str(cid))
-    return ids
+    """Best-effort discovery of QTM4J test cases linked to a Jira issue.
 
-
-def _to_case(case_id: str, data: dict) -> QmetryCase:
-    summary = data.get("summary") or data.get("name") or ""
-    steps_raw = data.get("steps") or data.get("testCaseSteps") or []
-    if isinstance(steps_raw, dict):
-        steps_raw = steps_raw.get("items") or []
-    steps: list[QmetryStep] = []
-    for idx, s in enumerate(steps_raw, start=1):
-        if not isinstance(s, dict):
-            continue
-        steps.append(QmetryStep(
-            order=int(s.get("order") or idx),
-            action=str(s.get("description") or s.get("action") or s.get("step") or "").strip(),
-            expected_result=str(s.get("expectedResult") or s.get("expected") or "").strip(),
-            data=str(s.get("inputData") or s.get("data") or "").strip(),
-        ))
-    return QmetryCase(case_id=str(data.get("key") or data.get("id") or case_id),
-                      summary=summary, steps=steps)
+    QTM4J links test cases to Jira issues via "requirements". Resolving a Jira
+    key to its linked test cases requires the requirement-id mapping, which is
+    not yet verified against a live linked example. Until confirmed, return an
+    empty list so the --jira flow degrades gracefully (developer passes
+    --qmetry explicitly). fetch_case (the QMetry-first critical path) is fully
+    verified against the live API.
+    """
+    return []
