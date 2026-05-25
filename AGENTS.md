@@ -12,6 +12,39 @@ This file gives agentic AI tools (Antigravity, and any other tool that reads `AG
 - `perf-automation` — perf tests.
 - `py/ai_generator` — Python CLI that turns a Jira story + QMetry test case into a context pack consumable by AI tools for code generation.
 
+## Prerequisites — check first, set up any that are missing
+
+**1. Python env:**
+```bash
+cd /home/ashoksand/workspace/qa-automation/py
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+```
+
+**2. QMetry + Jira credentials:**
+```bash
+ls ~/.config/qmetry/api_key ~/.config/qmetry/base_url 2>/dev/null || echo "QMETRY CONFIG MISSING"
+mkdir -p ~/.config/qmetry ~/.config/jira
+printf '%s' '<qmetry-open-api-key>'                       > ~/.config/qmetry/api_key
+printf '%s' 'https://qtmcloud.qmetry.com/rest/api/latest' > ~/.config/qmetry/base_url
+printf '%s' 'you@constructiviq.com'                       > ~/.config/jira/email   # --jira only
+printf '%s' '<jira-api-token>'                            > ~/.config/jira/api_token
+chmod 600 ~/.config/qmetry/* ~/.config/jira/*
+```
+
+**3. Browser MCP (recommended for selector capture).** Add Chrome DevTools MCP
+(or Playwright MCP) via Antigravity's MCP settings (Settings → Tools/MCP), or
+its MCP config JSON, with this server block:
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": { "command": "npx", "args": ["chrome-devtools-mcp@latest"] }
+  }
+}
+```
+After adding, confirm the server shows as connected in Antigravity's MCP panel.
+Without a browser MCP you can still generate — leave `// LOCATOR:` stubs and
+fill them via `npx playwright codegen https://qa.constructiviq.com`.
+
 ## Generation trigger
 
 Activate when the user message references ANY of:

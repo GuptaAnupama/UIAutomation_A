@@ -14,6 +14,38 @@ recognise the reference the user pasted, run the CLI, and then follow the
 produced `prompt.md` to write the test class + page object aligned with this
 repo's framework conventions.
 
+## Prerequisites — check first, set up any that are missing
+
+**1. Python env:**
+```bash
+cd /home/ashoksand/workspace/qa-automation/py
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+```
+
+**2. QMetry + Jira credentials:**
+```bash
+ls ~/.config/qmetry/api_key ~/.config/qmetry/base_url 2>/dev/null || echo "QMETRY CONFIG MISSING"
+mkdir -p ~/.config/qmetry ~/.config/jira
+printf '%s' '<qmetry-open-api-key>'                       > ~/.config/qmetry/api_key
+printf '%s' 'https://qtmcloud.qmetry.com/rest/api/latest' > ~/.config/qmetry/base_url
+printf '%s' 'you@constructiviq.com'                       > ~/.config/jira/email   # --jira only
+printf '%s' '<jira-api-token>'                            > ~/.config/jira/api_token
+chmod 600 ~/.config/qmetry/* ~/.config/jira/*
+```
+
+**3. Browser MCP (recommended for selector capture).** Add Chrome DevTools MCP
+(or Playwright MCP) to Cursor's MCP config at `~/.cursor/mcp.json` (global) or
+`.cursor/mcp.json` (project):
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": { "command": "npx", "args": ["chrome-devtools-mcp@latest"] }
+  }
+}
+```
+Reload Cursor (Settings → MCP shows it green). Without a browser MCP you can
+still generate — leave `// LOCATOR:` stubs and fill via `npx playwright codegen`.
+
 ## Trigger patterns
 
 Activate when ANY of these appears in the user message:

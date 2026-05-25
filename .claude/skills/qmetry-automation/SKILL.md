@@ -7,6 +7,38 @@ description: Use when the user references a QMetry test case ID (TC-XXXX), a Jir
 
 You are helping a QA engineer generate Playwright Java automation from a QMetry test case (and optionally a Jira story). This repo has a Python CLI that does the deterministic data fetching; your job is to (1) recognise the reference the user pasted, (2) run the CLI, (3) follow the resulting `prompt.md`, and (4) optionally drive the browser via the MCP servers configured in the user's Claude Code.
 
+## Prerequisites — check these first, set up any that are missing
+
+Before running the CLI, verify the environment. If something is missing, walk the user through the fix, then continue.
+
+**1. Python env (one-time):**
+```bash
+cd /home/ashoksand/workspace/qa-automation/py
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+```
+
+**2. QMetry + Jira credentials (one-time):** check the files exist; if not, create them.
+```bash
+ls ~/.config/qmetry/api_key ~/.config/qmetry/base_url 2>/dev/null || echo "QMETRY CONFIG MISSING"
+# Create if missing (QTM4J Cloud Open API key from Jira → QMetry → Configuration → Open API):
+mkdir -p ~/.config/qmetry ~/.config/jira
+printf '%s' '<qmetry-open-api-key>'                       > ~/.config/qmetry/api_key
+printf '%s' 'https://qtmcloud.qmetry.com/rest/api/latest' > ~/.config/qmetry/base_url
+# Jira creds only needed for the --jira enrichment flow:
+printf '%s' 'you@constructiviq.com'                       > ~/.config/jira/email
+printf '%s' '<jira-api-token>'                            > ~/.config/jira/api_token
+chmod 600 ~/.config/qmetry/* ~/.config/jira/*
+```
+(US server shown; for Australia use `https://syd-qtmcloud.qmetry.com/rest/api/latest`.)
+
+**3. Browser MCP for selector capture (recommended).** Claude Code needs a browser MCP to inspect `qa.constructiviq.com` and capture real selectors. If none is configured, add Chrome DevTools MCP (or Playwright MCP):
+```bash
+claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest
+# or:
+claude mcp add playwright -- npx @playwright/mcp@latest
+```
+Verify with `claude mcp list`. If you cannot add one, you can still generate — just leave `// LOCATOR:` stubs for the developer to fill via `npx playwright codegen`.
+
 ## When to trigger
 
 Invoke this skill when the user message contains ANY of:
