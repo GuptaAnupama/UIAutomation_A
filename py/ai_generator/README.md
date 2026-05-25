@@ -112,3 +112,32 @@ If the trigger doesn't fire (older tool version, or you prefer explicit control)
 pip install -r requirements-dev.txt
 pytest
 ```
+
+## Impact selection (Plan D)
+
+Given a change, emit a TestNG suite of the tests it impacts. The engine reads
+`@TestGraph` annotations from the test classes — no product-repo access; you
+tell it what changed.
+
+```bash
+# A changed page/component:
+python -m ai_generator impact --component LoginPage --out ui-automation/testng-impact.xml
+
+# A Jira issue (tests that cover it + their dependents):
+python -m ai_generator impact --jira CIQ-11316 --out ui-automation/testng-impact.xml
+
+# An explicit changed-component list (e.g. from the product repo's CI):
+python -m ai_generator impact --changed-components LoginPage,DashboardPage --out ui-automation/testng-impact.xml
+
+# Just list what's impacted (no XML):
+python -m ai_generator impact --component ProjectPage --print
+```
+
+Run the emitted suite:
+```bash
+mvn -pl ui-automation test -DsuiteXmlFile=testng-impact.xml -Denv=QA
+```
+
+Dependencies ripple along **action/state** edges (`dependsOn`, `produces`/`consumes`)
+— a change to a test's verification only does not pull its dependents. Exit code
+is non-zero if the change resolves to no known node (CI can flag "unknown component").
