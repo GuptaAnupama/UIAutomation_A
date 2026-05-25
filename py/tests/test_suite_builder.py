@@ -22,3 +22,20 @@ def test_write_to_file(tmp_path):
     assert path.exists()
     assert text.startswith("<?xml")
     assert "Sanity" in text and "env-QA" in text
+
+
+def test_build_suite_from_classes_lists_each_class():
+    xml = suite_builder.build_suite_from_classes(["LoginPageTest", "ProjectPageTest"],
+                                                 suite_name="Impact")
+    assert 'name="Impact"' in xml
+    assert "com.ciq.ui.automation.testcases.LoginPageTest" in xml
+    assert "com.ciq.ui.automation.testcases.ProjectPageTest" in xml
+
+
+def test_write_suite_from_classes(tmp_path):
+    path = suite_builder.write_suite_from_classes(tmp_path / "testng-impact.xml",
+                                                  ["LoginPageTest"], suite_name="Impact")
+    text = path.read_text(encoding="utf-8")
+    assert path.exists()
+    assert text.startswith("<?xml")
+    assert "LoginPageTest" in text
