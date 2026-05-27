@@ -40,8 +40,14 @@ def test_renders_prompt_with_jira_story_and_qmetry_steps(tmp_path):
     assert "Sample story" in prompt
     assert "TC-1" in prompt
     assert "qa.constructiviq.com" in prompt
-    assert "LoginPage.doLogin" in prompt
+    # methods are grouped by class: a "**LoginPage**" header + "doLogin" entry
+    assert "LoginPage" in prompt
+    assert "doLogin" in prompt
     assert "AuthenticatedBaseTest" in prompt
+    # @TestGraph generation instruction is present
+    assert "@TestGraph" in prompt
+    # requirementLinks pre-filled with the Jira key when --jira used
+    assert "CIQ-11316" in prompt
 
     # Structured files
     assert (out_dir / "framework-index.json").exists()

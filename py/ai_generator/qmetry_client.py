@@ -42,6 +42,8 @@ class QmetryCase:
     case_id: str
     summary: str
     steps: List[QmetryStep] = field(default_factory=list)
+    precondition: str = ""
+    postcondition: str = ""
 
 
 def _request(method: str, url: str, creds: QmetryCredentials, json_body=None):
@@ -85,6 +87,8 @@ def fetch_case(case_id: str, creds: QmetryCredentials) -> QmetryCase:
     data = detail.get("data", {}) if isinstance(detail, dict) else {}
     key = data.get("key") or case_id
     summary = data.get("summary") or data.get("name") or ""
+    precondition = str(data.get("precondition") or "").strip()
+    postcondition = str(data.get("postcondition") or "").strip()
 
     steps_resp = _request(
         "POST",
@@ -103,7 +107,8 @@ def fetch_case(case_id: str, creds: QmetryCredentials) -> QmetryCase:
         for idx, s in enumerate(steps_raw, start=1)
         if isinstance(s, dict)
     ]
-    return QmetryCase(case_id=key, summary=summary, steps=steps)
+    return QmetryCase(case_id=key, summary=summary, steps=steps,
+                      precondition=precondition, postcondition=postcondition)
 
 
 def linked_cases(jira_key: str, creds: QmetryCredentials) -> List[str]:
