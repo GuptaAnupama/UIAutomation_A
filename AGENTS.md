@@ -74,6 +74,10 @@ Activate when the user message references ANY of:
    **Before writing code — confirm the mapping.** Present the proposed step→method mapping
    and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
    and wait for their confirm/correction. Their corrections win.
+
+Also ask the developer the graph-metadata follow-ups — **Produces / Consumes /
+Depends On / extra Pages Touched** — suggesting from the vocabulary listed in the
+pack (a new tag is fine). Write the confirmed values into the class-level `@TestGraph`.
 3. Read `.ai-generator/<KEY>/prompt.md` — treat it as the authoritative spec.
 4. Reuse existing framework methods listed in the pack before creating new ones.
 5. If the pack has a "Page-Object Refactor Plan", ship the refactor as commit 1, then the new test as commit 2.

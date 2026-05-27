@@ -88,6 +88,10 @@ needs wider reuse. Then run the CLI with `--scope <mode>` (and `--scope-path` if
 and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
 and wait for their confirm/correction. Their corrections win.
 
+Also ask the developer the graph-metadata follow-ups — **Produces / Consumes /
+Depends On / extra Pages Touched** — suggesting from the vocabulary listed in the
+pack (a new tag is fine). Write the confirmed values into the class-level `@TestGraph`.
+
 ### 3. Read the pack
 
 The CLI writes `.ai-generator/<KEY>/prompt.md`. Read it. The pack is structured to give you everything you need: the Jira story / QMetry steps, the existing-framework method inventory, pre-computed step-to-method reuse matches, a refactor plan (if any duplication was detected in the touched page object), and per-tool locator instructions.

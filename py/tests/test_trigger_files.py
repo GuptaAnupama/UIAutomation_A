@@ -63,3 +63,9 @@ def test_all_three_mention_scope_and_confirm_mapping():
         text = path.read_text(encoding="utf-8")
         assert "--scope" in text, f"{path.name} must mention --scope"
         assert "confirm" in text.lower(), f"{path.name} must mention the confirm-mapping step"
+
+
+def test_all_three_mention_graph_followups():
+    for path in ALL_TRIGGER_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "Produces" in text, f"{path.name} must mention the graph follow-ups (Produces/Consumes/...)"

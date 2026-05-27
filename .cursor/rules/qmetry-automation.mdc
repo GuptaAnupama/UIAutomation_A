@@ -77,6 +77,10 @@ Activate when ANY of these appears in the user message:
    and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
    and wait for their confirm/correction. Their corrections win.
 
+Also ask the developer the graph-metadata follow-ups — **Produces / Consumes /
+Depends On / extra Pages Touched** — suggesting from the vocabulary listed in the
+pack (a new tag is fine). Write the confirmed values into the class-level `@TestGraph`.
+
 3. Read `.ai-generator/<KEY>/prompt.md`. Treat it as the source of truth.
 4. Reuse methods listed under "Reuse First — Existing Framework Methods" before creating new ones; honor the "Pre-Computed Step Matches" table.
 5. If "Page-Object Refactor Plan" is non-empty: commit the refactor first (commit 1), then the new test (commit 2).
