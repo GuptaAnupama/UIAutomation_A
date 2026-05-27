@@ -131,6 +131,19 @@ test's **action/execution steps**, NEVER its verification:
   (Pattern: `AuthenticatedBaseTest.doLogin` performs the login actions; it does
   not assert the login page.)
 
+## Graph metadata for @TestGraph
+
+Pre-filled by the generator (verify these):
+- **pageUnderTest:** {{ prefilled_page or "(unknown — set the page under test)" }}
+- **requirementLinks:** {{ prefilled_requirements }}
+
+Ask the developer (suggest from the vocabulary below; a new tag is fine and
+becomes vocabulary once this test is committed):
+- **Produces?** existing tags: {{ vocab.produces | join(", ") if vocab.produces else "(none yet)" }}
+- **Consumes?** existing tags: {{ vocab.consumes | join(", ") if vocab.consumes else "(none yet)" }}
+- **Depends On?** existing tests: {{ vocab.depends_on | join(", ") if vocab.depends_on else "(none yet)" }}
+- **Extra Pages Touched?** existing pages: {{ vocab.pages | join(", ") if vocab.pages else "(none yet)" }}
+
 ## Confirm the mapping first
 
 Before writing ANY code, present to the developer your proposed:
@@ -144,11 +157,10 @@ they confirm should you generate the test class and page object.
 
 1. Create `ui-automation/src/main/java/com/ciq/ui/automation/pageobjects/<Feature>Page.java` extending `BasePage`.
 2. Create `ui-automation/src/test/java/com/ciq/ui/automation/testcases/<Feature>PageTest.java` extending the right base ({{ "AuthenticatedBaseTest" if requires_login else "BaseTest" }}).
-3. Add a **class-level `@TestGraph`** so the test joins the dependency graph:
-   - `pageUnderTest` = the primary page (e.g. `"<Feature>Page"`); `pagesTouched` = every page the test drives (include `"LoginPage"`, `"ProjectPage"`, etc. as used).
-   - `produces` / `consumes` = state/data artifacts created or required by the **action** steps (e.g. `"project"`, `"submittal"`).
-   - `requirementLinks` = {% if jira_story %}`{"{{ jira_story.key }}"}`{% else %}the Jira key(s) this test covers, if any{% endif %}.
-   - Leave `dependsOn` empty unless this test actually invokes another test's flow.
+3. Add the **class-level `@TestGraph`** using the confirmed values from the
+   "Graph metadata for @TestGraph" section above (pageUnderTest, pagesTouched,
+   produces, consumes, requirementLinks; leave dependsOn empty unless this test
+   invokes another test's flow).
 4. Add the test class to `ui-automation/testng.xml`.
 5. Reuse the methods marked above.
 6. If you run a `<Feature>Page` refactor, commit it separately (commit 1) before the new test (commit 2).

@@ -28,9 +28,18 @@ def write_pack(*, out_root: Path, key: str, env: str, env_url: str,
                index: MethodIndex,
                refactor_plan: RefactorPlan,
                requires_login: bool,
-               scope: str = "default") -> Path:
+               scope: str = "default",
+               prefilled_page: Optional[str] = None,
+               prefilled_requirements: Optional[List[str]] = None,
+               vocab=None) -> Path:
     out_dir = out_root / key
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    from ai_generator.vocab import Vocabulary
+    if vocab is None:
+        vocab = Vocabulary()
+    if prefilled_requirements is None:
+        prefilled_requirements = []
 
     j = _env()
     prompt = j.get_template("prompt.md.j2").render(
@@ -41,6 +50,9 @@ def write_pack(*, out_root: Path, key: str, env: str, env_url: str,
         refactor_plan=refactor_plan,
         requires_login=requires_login,
         scope=scope,
+        prefilled_page=prefilled_page,
+        prefilled_requirements=prefilled_requirements,
+        vocab=vocab,
     )
     (out_dir / "prompt.md").write_text(prompt, encoding="utf-8")
 
