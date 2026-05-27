@@ -66,7 +66,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 def _impact(args) -> int:
     scan_dir = Path(args.scan_dir) if args.scan_dir else TESTCASES_DIR
-    metas = framework_index.build_testgraph_index(scan_dir)
+    metas = framework_index.build_testgraph_index([scan_dir])
     graph = dependency_graph.build_graph(metas)
     changed = [c.strip() for c in args.changed_components.split(",")] if args.changed_components else None
     seeds = impact_mod.resolve_seeds(graph, component=args.component,

@@ -18,9 +18,20 @@ def test_parse_page_object_extracts_methods_and_log_messages(tmp_path, fixture_t
 def test_build_index_walks_directory(tmp_path, fixture_text):
     (tmp_path / "SamplePage.java").write_text(fixture_text("sample_pageobject.java"))
 
-    index = framework_index.build_index(tmp_path)
+    index = framework_index.build_index([tmp_path])
 
     assert any(m.name == "clickLogin" for m in index.methods)
     serialized = index.to_dict()
     assert isinstance(serialized, dict)
     assert "methods" in serialized
+
+
+def test_build_index_accepts_single_file_and_empty(tmp_path, fixture_text):
+    f = tmp_path / "SamplePage.java"
+    f.write_text(fixture_text("sample_pageobject.java"))
+
+    by_file = framework_index.build_index([f])
+    assert any(m.name == "clickLogin" for m in by_file.methods)
+
+    empty = framework_index.build_index([])
+    assert empty.methods == []

@@ -22,7 +22,7 @@ def test_parse_testgraph_extracts_all_fields(tmp_path, fixture_text):
 
 def test_build_testgraph_index_walks_directory(tmp_path, fixture_text):
     (tmp_path / "SubmittalsPageTest.java").write_text(fixture_text("sample_testgraph.java"))
-    metas = framework_index.build_testgraph_index(tmp_path)
+    metas = framework_index.build_testgraph_index([tmp_path])
     assert any(m.class_name == "SubmittalsPageTest" for m in metas)
 
 

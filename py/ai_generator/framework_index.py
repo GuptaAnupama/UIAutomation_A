@@ -93,13 +93,23 @@ def _extract_body(text: str, open_brace_idx: int) -> str:
     return text[open_brace_idx:]  # unmatched — return the rest
 
 
-def build_index(root: Path) -> MethodIndex:
+def _iter_java(roots) -> "list[Path]":
+    out: list[Path] = []
+    for r in roots:
+        r = Path(r)
+        if r.is_dir():
+            out.extend(sorted(r.rglob("*.java")))
+        elif r.is_file() and r.suffix == ".java":
+            out.append(r)
+    return out
+
+
+def build_index(roots) -> MethodIndex:
     index = MethodIndex()
-    for java_file in sorted(root.rglob("*.java")):
+    for java_file in _iter_java(roots):
         try:
             index.methods.extend(parse_java_file(java_file))
         except Exception:
-            # Skip unparseable file; framework will note this in the pack
             continue
     return index
 
@@ -166,9 +176,9 @@ def parse_testgraph_file(path: Path) -> List["TestGraphMeta"]:
     return metas
 
 
-def build_testgraph_index(root: Path) -> List["TestGraphMeta"]:
+def build_testgraph_index(roots) -> List["TestGraphMeta"]:
     metas: list[TestGraphMeta] = []
-    for java_file in sorted(root.rglob("*.java")):
+    for java_file in _iter_java(roots):
         try:
             metas.extend(parse_testgraph_file(java_file))
         except Exception:
