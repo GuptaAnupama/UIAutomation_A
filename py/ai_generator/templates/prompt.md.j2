@@ -1,6 +1,7 @@
 # AI-Generation Context Pack — {{ key }}
 
 **Target env:** {{ env }} → `{{ env_url }}`
+**Scope:** {{ scope }}
 **Framework conventions to follow:**
 - Test class: `extends BaseTest` (pre-login screens) or `extends AuthenticatedBaseTest` (post-login).
 - Page object: `extends BasePage`; use existing action verbs only (doClick, doInput, hover, dropdown, etc.).
@@ -42,6 +43,13 @@
 {% endfor %}
 {% endfor %}
 
+{% if scope == "manual" %}
+## Manual Mapping (no scan performed)
+
+No framework scan was done (manual scope). Ask the developer which existing
+`BasePage` / page-object methods map to each QMetry step, build the mapping
+together, then confirm it (see "Confirm the mapping first" below) before coding.
+{% else %}
 ## Reuse First — Existing Framework Methods
 
 The AI tool MUST scan this list before writing any new method. If a QMetry
@@ -67,6 +75,7 @@ The planner found these likely reuses:
 {% endfor %}
 {% else %}
 _None found — all steps will need new implementations._
+{% endif %}
 {% endif %}
 
 ## Page-Object Refactor Plan
@@ -121,6 +130,15 @@ test's **action/execution steps**, NEVER its verification:
 - Keep all **assertions only inside `@Test`** methods, never in the setup path.
   (Pattern: `AuthenticatedBaseTest.doLogin` performs the login actions; it does
   not assert the login page.)
+
+## Confirm the mapping first
+
+Before writing ANY code, present to the developer your proposed:
+- step → existing-method mapping, and
+- `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes).
+
+Wait for their confirmation or correction. Their corrections win. Only after
+they confirm should you generate the test class and page object.
 
 ## Generation Instructions
 

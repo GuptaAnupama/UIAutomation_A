@@ -27,7 +27,8 @@ def write_pack(*, out_root: Path, key: str, env: str, env_url: str,
                qmetry_cases: List[QmetryCase],
                index: MethodIndex,
                refactor_plan: RefactorPlan,
-               requires_login: bool) -> Path:
+               requires_login: bool,
+               scope: str = "default") -> Path:
     out_dir = out_root / key
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -39,6 +40,7 @@ def write_pack(*, out_root: Path, key: str, env: str, env_url: str,
         index_methods=[m.to_dict() for m in index.methods],
         refactor_plan=refactor_plan,
         requires_login=requires_login,
+        scope=scope,
     )
     (out_dir / "prompt.md").write_text(prompt, encoding="utf-8")
 

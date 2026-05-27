@@ -70,3 +70,37 @@ def test_omits_jira_story_section_when_absent(tmp_path):
     assert "Jira Story" not in prompt
     assert not (out_dir / "jira-story.md").exists()
     assert (out_dir / "qmetry-steps.md").exists()
+
+
+def test_manual_scope_omits_inventory_and_adds_manual_block(tmp_path):
+    from ai_generator.qmetry_client import QmetryCase, QmetryStep
+    from ai_generator.framework_index import MethodIndex
+    from ai_generator.refactor_planner import RefactorPlan
+    cases = [QmetryCase(case_id="TC-1", summary="x",
+                        steps=[QmetryStep(order=1, action="do", expected_result="ok")])]
+    out_dir = context_pack.write_pack(
+        out_root=tmp_path, key="TC-1", env="QA",
+        env_url="https://qa.constructiviq.com",
+        jira_story=None, qmetry_cases=cases,
+        index=MethodIndex(), refactor_plan=RefactorPlan(),
+        requires_login=False, scope="manual",
+    )
+    prompt = (out_dir / "prompt.md").read_text(encoding="utf-8")
+    assert "**Scope:** manual" in prompt
+    assert "ask the developer" in prompt.lower()
+    assert "Reuse First" not in prompt  # inventory section suppressed in manual mode
+
+
+def test_confirm_mapping_block_present_in_all_modes(tmp_path):
+    from ai_generator.qmetry_client import QmetryCase
+    from ai_generator.framework_index import MethodIndex
+    from ai_generator.refactor_planner import RefactorPlan
+    out_dir = context_pack.write_pack(
+        out_root=tmp_path, key="TC-1", env="QA",
+        env_url="https://qa.constructiviq.com",
+        jira_story=None, qmetry_cases=[QmetryCase(case_id="TC-1", summary="x", steps=[])],
+        index=MethodIndex(), refactor_plan=RefactorPlan(),
+        requires_login=False, scope="framework",
+    )
+    prompt = (out_dir / "prompt.md").read_text(encoding="utf-8")
+    assert "Confirm the mapping" in prompt
