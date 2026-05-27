@@ -56,3 +56,10 @@ def test_all_three_warn_against_auto_merge_and_direct_push():
     for path in ALL_TRIGGER_FILES:
         text = path.read_text(encoding="utf-8").lower()
         assert "auto-merge" in text, f"{path.name} should explicitly forbid auto-merge"
+
+
+def test_all_three_mention_scope_and_confirm_mapping():
+    for path in ALL_TRIGGER_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "--scope" in text, f"{path.name} must mention --scope"
+        assert "confirm" in text.lower(), f"{path.name} must mention the confirm-mapping step"

@@ -68,6 +68,15 @@ Activate when ANY of these appears in the user message:
    # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
    ```
 
+   **Before running the CLI — ask the scope.** Ask the developer which scan scope to use:
+   `full` / `framework` / `scoped <path>` / `manual` (default: scoped-to-page). Narrower
+   scopes mean smaller packs and fewer tokens — prefer the default unless the developer
+   needs wider reuse. Then run the CLI with `--scope <mode>` (and `--scope-path` if scoped).
+
+   **Before writing code — confirm the mapping.** Present the proposed step→method mapping
+   and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
+   and wait for their confirm/correction. Their corrections win.
+
 3. Read `.ai-generator/<KEY>/prompt.md`. Treat it as the source of truth.
 4. Reuse methods listed under "Reuse First — Existing Framework Methods" before creating new ones; honor the "Pre-Computed Step Matches" table.
 5. If "Page-Object Refactor Plan" is non-empty: commit the refactor first (commit 1), then the new test (commit 2).

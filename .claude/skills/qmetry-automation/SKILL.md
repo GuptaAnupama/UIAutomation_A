@@ -79,6 +79,15 @@ python -m ai_generator generate --jira CIQ-11316 --env QA --login --touched-clas
 Pass `--login` whenever the test will run behind authentication (the default for nearly every screen except LoginPage itself).
 Pass `--env DEMO|QA|PERF|PROD` based on user input; default `QA`.
 
+**Before running the CLI — ask the scope.** Ask the developer which scan scope to use:
+`full` / `framework` / `scoped <path>` / `manual` (default: scoped-to-page). Narrower
+scopes mean smaller packs and fewer tokens — prefer the default unless the developer
+needs wider reuse. Then run the CLI with `--scope <mode>` (and `--scope-path` if scoped).
+
+**Before writing code — confirm the mapping.** Present the proposed step→method mapping
+and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
+and wait for their confirm/correction. Their corrections win.
+
 ### 3. Read the pack
 
 The CLI writes `.ai-generator/<KEY>/prompt.md`. Read it. The pack is structured to give you everything you need: the Jira story / QMetry steps, the existing-framework method inventory, pre-computed step-to-method reuse matches, a refactor plan (if any duplication was detected in the touched page object), and per-tool locator instructions.

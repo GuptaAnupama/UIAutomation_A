@@ -65,6 +65,15 @@ Activate when the user message references ANY of:
    python -m ai_generator generate --jira CIQ-11316 --env QA --login
    # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
    ```
+
+   **Before running the CLI — ask the scope.** Ask the developer which scan scope to use:
+   `full` / `framework` / `scoped <path>` / `manual` (default: scoped-to-page). Narrower
+   scopes mean smaller packs and fewer tokens — prefer the default unless the developer
+   needs wider reuse. Then run the CLI with `--scope <mode>` (and `--scope-path` if scoped).
+
+   **Before writing code — confirm the mapping.** Present the proposed step→method mapping
+   and `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes) to the developer
+   and wait for their confirm/correction. Their corrections win.
 3. Read `.ai-generator/<KEY>/prompt.md` — treat it as the authoritative spec.
 4. Reuse existing framework methods listed in the pack before creating new ones.
 5. If the pack has a "Page-Object Refactor Plan", ship the refactor as commit 1, then the new test as commit 2.
