@@ -10,8 +10,23 @@ from ai_generator import config, jira_client, qmetry_client
 from ai_generator import framework_index, refactor_planner, context_pack, suite_builder
 from ai_generator import dependency_graph, impact as impact_mod
 
+import re as _re
+from ai_generator import scope as scope_mod
+
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 TESTCASES_DIR = _REPO_ROOT / "ui-automation/src/test/java/com/ciq/ui/automation/testcases"
+
+
+def _derive_page_name(touched_class, component, qmetry_cases):
+    if touched_class:
+        return touched_class[:-4] if touched_class.endswith("Test") else touched_class
+    if component:
+        return component
+    for c in qmetry_cases:
+        m = _re.search(r"([A-Z][A-Za-z]+Page)", c.summary or "")
+        if m:
+            return m.group(1)
+    return None
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -25,6 +40,8 @@ def _parser() -> argparse.ArgumentParser:
     g.add_argument("--out", default=".ai-generator", help="Output root directory")
     g.add_argument("--touched-class", help="Page object to refactor-scope to")
     g.add_argument("--login", action="store_true", help="Mark test as login-required")
+    g.add_argument("--scope", choices=["full", "framework", "scoped", "manual"], default=None)
+    g.add_argument("--scope-path", default=None, help="Path to scan when --scope scoped")
 
     s = sub.add_parser("suite", help="Emit a TestNG suite XML")
     s.add_argument("--suite", required=True, choices=["SMOKE", "SANITY", "REGRESSION"])
@@ -92,6 +109,11 @@ def _generate(args) -> int:
     env_url = config.resolve_env_url(args.env)
     repo_root = Path(__file__).resolve().parents[2]
 
+    # Validate scope args up front (before any credential/network work).
+    if args.scope == "scoped" and not args.scope_path:
+        print("error: scoped mode requires --scope-path", file=sys.stderr)
+        return 2
+
     jira_story = None
     qmetry_case_ids: list[str] = []
     if args.jira:
@@ -109,9 +131,16 @@ def _generate(args) -> int:
     qm_creds = config.load_qmetry_credentials()
     qmetry_cases = [qmetry_client.fetch_case(cid, qm_creds) for cid in qmetry_case_ids]
 
-    idx = framework_index.build_index(
-        repo_root / "ui-automation/src/main/java/com/ciq/ui/automation/pageobjects"
-    )
+    page = _derive_page_name(args.touched_class, getattr(args, "component", None), qmetry_cases)
+    try:
+        scan_paths = scope_mod.resolve_scan_paths(
+            args.scope, page=page, scope_path=args.scope_path, repo_root=repo_root)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    effective_scope = args.scope or ("scoped-to-page:" + page if page else "framework")
+    print(f"Scope: {effective_scope} -> {len(scan_paths)} path(s)")
+    idx = framework_index.build_index(scan_paths)
 
     plan = refactor_planner.plan(
         qmetry_cases[0] if qmetry_cases else qmetry_client.QmetryCase(case_id="?", summary="", steps=[]),
@@ -128,6 +157,7 @@ def _generate(args) -> int:
         index=idx,
         refactor_plan=plan,
         requires_login=args.login,
+        scope=(args.scope or "default"),
     )
     print(f"Wrote {out_dir}")
     return 0

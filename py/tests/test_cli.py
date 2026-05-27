@@ -62,3 +62,27 @@ def test_impact_print_lists_tests(tmp_path, capsys):
                    "--scan-dir", str(src), "--print"])
     assert rc == 0
     assert "LoginPageTest" in capsys.readouterr().out
+
+
+def test_derive_page_from_touched_class():
+    assert cli._derive_page_name("ProjectPageTest", None, []) == "ProjectPage"
+
+
+def test_derive_page_from_component():
+    assert cli._derive_page_name(None, "LoginPage", []) == "LoginPage"
+
+
+def test_derive_page_from_qmetry_summary():
+    from ai_generator.qmetry_client import QmetryCase
+    cases = [QmetryCase(case_id="TC-1", summary="Verify the DashboardPage filters", steps=[])]
+    assert cli._derive_page_name(None, None, cases) == "DashboardPage"
+
+
+def test_derive_page_returns_none_when_unknown():
+    assert cli._derive_page_name(None, None, []) is None
+
+
+def test_generate_scoped_without_path_exits_nonzero(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))  # no creds -> but scope check happens first
+    rc = cli.main(["generate", "--qmetry", "TC-1", "--scope", "scoped"])
+    assert rc != 0
