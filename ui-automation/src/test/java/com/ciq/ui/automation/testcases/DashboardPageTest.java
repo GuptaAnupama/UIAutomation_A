@@ -7,6 +7,9 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
+import com.ciq.ui.automation.enums.Environment;
+import com.ciq.ui.automation.enums.TestSuite;
+import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
@@ -16,6 +19,7 @@ import com.ciq.ui.automation.pageobjects.ProjectPage;
  * <p>Contains the tests related to Login page.</p>
  * 
  */
+@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage"}, consumes = {"project"})
 public final class DashboardPageTest extends BaseTest {
 
 	/**
@@ -36,7 +40,7 @@ public final class DashboardPageTest extends BaseTest {
 	 */
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard, CategoryType.Dashboard })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -48,7 +52,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -60,7 +64,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -72,7 +76,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -84,7 +88,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
