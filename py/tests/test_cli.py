@@ -86,3 +86,11 @@ def test_generate_scoped_without_path_exits_nonzero(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))  # no creds -> but scope check happens first
     rc = cli.main(["generate", "--qmetry", "TC-1", "--scope", "scoped"])
     assert rc != 0
+
+
+def test_requirement_links_from_jira():
+    assert cli._requirement_links("CIQ-11316") == ["CIQ-11316"]
+
+
+def test_requirement_links_empty_without_jira():
+    assert cli._requirement_links(None) == []

@@ -12,6 +12,7 @@ from ai_generator import dependency_graph, impact as impact_mod
 
 import re as _re
 from ai_generator import scope as scope_mod
+from ai_generator import vocab as vocab_mod
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 TESTCASES_DIR = _REPO_ROOT / "ui-automation/src/test/java/com/ciq/ui/automation/testcases"
@@ -27,6 +28,10 @@ def _derive_page_name(touched_class, component, qmetry_cases):
         if m:
             return m.group(1)
     return None
+
+
+def _requirement_links(jira):
+    return [jira] if jira else []
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -142,6 +147,10 @@ def _generate(args) -> int:
     print(f"Scope: {effective_scope} -> {len(scan_paths)} path(s)")
     idx = framework_index.build_index(scan_paths)
 
+    vocab_metas = framework_index.build_testgraph_index([TESTCASES_DIR])
+    vocabulary = vocab_mod.derive_vocabulary(vocab_metas)
+    prefilled_requirements = _requirement_links(args.jira)
+
     plan = refactor_planner.plan(
         qmetry_cases[0] if qmetry_cases else qmetry_client.QmetryCase(case_id="?", summary="", steps=[]),
         idx,
@@ -158,6 +167,9 @@ def _generate(args) -> int:
         refactor_plan=plan,
         requires_login=args.login,
         scope=(args.scope or "default"),
+        prefilled_page=page,
+        prefilled_requirements=prefilled_requirements,
+        vocab=vocabulary,
     )
     print(f"Wrote {out_dir}")
     return 0
