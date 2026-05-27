@@ -135,7 +135,7 @@ test's **action/execution steps**, NEVER its verification:
 
 Pre-filled by the generator (verify these):
 - **pageUnderTest:** {{ prefilled_page or "(unknown — set the page under test)" }}
-- **requirementLinks:** {{ prefilled_requirements }}
+- **requirementLinks:** {{ prefilled_requirements | join(", ") if prefilled_requirements else "(none)" }}
 
 Ask the developer (suggest from the vocabulary below; a new tag is fine and
 becomes vocabulary once this test is committed):
