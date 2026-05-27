@@ -141,3 +141,24 @@ mvn -pl ui-automation test -DsuiteXmlFile=testng-impact.xml -Denv=QA
 Dependencies ripple along **action/state** edges (`dependsOn`, `produces`/`consumes`)
 — a change to a test's verification only does not pull its dependents. Exit code
 is non-zero if the change resolves to no known node (CI can flag "unknown component").
+
+## Scan scope (token control)
+
+`generate` only scans as much of the framework as you ask, so the context pack
+stays small. Pick a mode with `--scope`:
+
+| `--scope` | Scans | When |
+|---|---|---|
+| (omitted) | the page-under-test's files, else framework dirs | default — token-frugal |
+| `framework` | `pageobjects/` + `testcases/` | full reuse within the framework |
+| `scoped` | the `--scope-path` you give | a specific package/folder/file |
+| `full` | all of `main/java` + `test/java` | rare; biggest pack |
+| `manual` | nothing | you map steps to methods by hand (the AI asks you) |
+
+```bash
+python -m ai_generator generate --qmetry TC-1234 --scope framework
+python -m ai_generator generate --qmetry TC-1234 --scope scoped --scope-path ui-automation/src/main/java/com/ciq/ui/automation/pageobjects
+python -m ai_generator generate --qmetry TC-1234 --scope manual
+```
+
+In every mode the AI tool confirms the proposed step→method mapping with you before writing code.
