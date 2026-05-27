@@ -162,3 +162,17 @@ python -m ai_generator generate --qmetry TC-1234 --scope manual
 ```
 
 In every mode the AI tool confirms the proposed step→method mapping with you before writing code.
+
+## Graph metadata — prompted, not stored in QMetry
+
+The dependency-graph fields (`produces`, `consumes`, `dependsOn`, extra
+`pagesTouched`) are **not** QMetry custom fields. The generator pre-fills
+`pageUnderTest` and `requirementLinks`, and the AI tool asks you for the rest as
+follow-up questions, suggesting from a vocabulary **auto-derived from existing
+`@TestGraph` annotations** (no vocab file — the annotations are the vocabulary).
+Your confirmed answers are written into the new test's `@TestGraph`, and become
+part of the vocabulary once committed.
+
+QMetry stays the source of truth only for **steps**, **Sanity/Regression Suite**,
+and **Linked Requirements**; the generator never writes back to QMetry (e.g.
+`Automated?` stays a QA-only gate).
