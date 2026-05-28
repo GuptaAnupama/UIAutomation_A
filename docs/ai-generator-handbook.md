@@ -372,6 +372,47 @@ The `AnnotationTransformer` listener translates `suites`/`environments` into Tes
 ### Login = action, never assertion
 Dependencies are on a test's **action/state**, never its verification. The pattern: a prerequisite's *action flow* is invoked in `@BeforeMethod` (state setup); the prerequisite's *assertions* never gate the dependent. This is enforced *by construction* — `@TestGraph` has no verification field.
 
+### Configuration & runtime — the `automation_dev_env` knob
+
+The single config file is `ui-automation/src/test/resources/Config/config.properties`. It owns env URLs, default credentials, browser, headless mode, screenshot policy, test-id attribute, and the **pinned dev env** so you don't have to remember `-Denv` every time.
+
+Resolution chain (Java framework AND Python generator — same answer either side):
+
+```
+1. -Denv / --env             ← CI + explicit override (wins)
+2. automation_dev_env        ← config.properties (pinned dev env)
+3. fail loudly               ← clear error pointing at the fix
+```
+
+Example `config.properties` slice:
+```properties
+qa_url=https://qa.constructiviq.com/
+demo_url=https://demo.constructiviq.com/
+perf_url=https://perf.constructiviq.com/
+prod_url=https://app.constructiviq.com/
+automation_dev_env=qa          # ← pinned dev env; change to demo/perf/prod when needed
+testidattribute=data-testid
+browser=chrome
+headmode=true
+```
+
+**End-to-end behaviour:**
+
+| Command | What env it targets | Why |
+|---|---|---|
+| `mvn -pl ui-automation test -Denv=PROD …` | PROD | `-Denv` wins |
+| `mvn -pl ui-automation test …` (no `-Denv`) | whatever `automation_dev_env` says | step 2 |
+| `python -m ai_generator generate --qmetry X --env demo` | DEMO | `--env` wins |
+| `python -m ai_generator generate --qmetry X` | whatever `automation_dev_env` says | step 2 |
+| Either command, with `automation_dev_env` also unset | **error**: "No env configured. Pass -Denv / --env, or set automation_dev_env in config.properties" | fail loud |
+
+**Test data + credentials** (separate from env):
+- **Per-iteration data** comes from `ui-automation/src/test/resources/Excel/testdata.xlsx` — sheet `DATA` rows where `TestName == method.name()` and `Execute == "yes"`. Each row → one `Map<String, String> data` argument to the `@Test` method, accessed with `data.get("Username")`, `data.get("Password")`, etc.
+- **Default creds** sit in `config.properties` (`username`/`password`) as a fallback; the Excel `data.get(...)` columns are the primary path in tests today.
+- **Sheet `RUNNERMANAGER`** in the same workbook controls which tests are active.
+
+A new team member typically does **only** this: set `automation_dev_env` to the env they actually develop against, fill their row in `testdata.xlsx` if it doesn't already cover them, and run `doctor`.
+
 ---
 
 ## 7. QMetry integration — what's read, what's never written
