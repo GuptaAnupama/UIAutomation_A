@@ -10,21 +10,22 @@ public final class WaitUtils {
 
     // ✅ Wait for element visible
     public static void waitForElementVisible(Page page, String locator) {
-        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(50000));
+        page.locator(locator).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(50000));
     }
 
     // ✅ Wait for element clickable (visible + enabled)
     public static void waitForElementClickable(Page page, String locator) {
-        Locator element = page.locator(locator);
-        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
-	        if (!element.isEnabled()) {
-	            throw new RuntimeException("Element not clickable: " + locator);
-	        }
+
+        Locator element = page.locator(locator).first();
+        element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(50000));
+        if (!element.isEnabled()) {
+            throw new RuntimeException("Element is not clickable: " + locator);
+        }
     }
 
     // ✅ Wait for element hidden
     public static void waitForElementHidden(Page page, String locator) {
-        page.locator(locator).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(50000));
+        page.locator(locator).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN).setTimeout(50000));
     }
 
     // ✅ Wait for URL

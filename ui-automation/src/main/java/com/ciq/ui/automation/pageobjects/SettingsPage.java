@@ -65,9 +65,9 @@ public final class SettingsPage extends BasePage {
     private final String orderDurationTextBox = "//input[@class='text-edit-offset' and @data-testid='input-name']";
     private final String saveOrderDuration = "//button[@data-testid='button-submit']//span[@class='anticon anticon-check']";
     private final String saveMaterialTemplate = "//button[@data-testid='index-button-save' and @type='button']";
-    private final String deleteOnsiteStorageIcon = "//span[@class='anticon anticon-delete cursor-pointer px-1']";
+    private final String deleteOnsiteStorageIcon = "//span[contains(@class,'anticon anticon-delete cursor-pointer px-1')]";
     private final String yesModalButton = "//div[@class='ant-modal-confirm-btns']//button[@class='ant-btn ant-btn-primary w-24']";
-    private final String addOnsiteStorageIcon = "//div[@class='pb-5 shrink-0 flex-col relative'][3]//div[@class='ant-space ant-space-horizontal ant-space-align-center ml-2 pt-1']//div[@class='ant-space-item']//*[@class='cursor-pointer']";
+    private final String addOnsiteStorageIcon = "//div[@class='flex items-center ']//span[contains(@class,'anticon anticon-plus cursor-pointer')]";
     private final String offsetName = "//input[@id='OffsetName' and @type='text']";
     private final String offsetDuration = "//input[@id='duration' and @type='text']";
     private final String addModalButton = "//button[@data-testid='index-button-add']";
@@ -90,6 +90,7 @@ public final class SettingsPage extends BasePage {
     	doClick(addCompanyButton, "Add company button");
     	page.waitForTimeout(1000);
     	doClick(companyNameDropdown, "Company dropdown");
+    	isElementVisible(addNewCompany);
     	doClick(addNewCompany, "New company button");
     	doInputWithClear(companyName, nameOfCompany , "Company name entered");
     	doInputWithClear(firstName, "Ragini" , "Contact First name entered");
@@ -109,7 +110,7 @@ public final class SettingsPage extends BasePage {
     	doInputWithClear(searchCompanies, nameOfCompany, "Search Company");
     	page.waitForTimeout(1000);
     	isElementVisible(companyLogName);
-    	page.waitForTimeout(1000);
+    	waitForElementVisible(companyLogName,40000);
     	return getText(companyLogName);	    	
     }
     
@@ -137,7 +138,7 @@ public final class SettingsPage extends BasePage {
     	page.waitForTimeout(3000);
     	isElementVisible(searchUser);
     	doInputWithClear(searchUser, userName, "Search User");
-    	page.waitForTimeout(1000);
+    	waitForElementVisible(userEmailLog,40000);
     	return getText(userEmailLog);	    	
     }
     
@@ -148,6 +149,7 @@ public final class SettingsPage extends BasePage {
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(prepDurationTextBox, duration , "SC prep Duration is entered");
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
 
@@ -161,6 +163,7 @@ public final class SettingsPage extends BasePage {
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(submittedBySCMilestoneAction, text , "Submitted by SC milestone action is entered");
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
 
@@ -174,6 +177,7 @@ public final class SettingsPage extends BasePage {
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(submittalIDField, text , "ID is entered");
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
 	
@@ -187,6 +191,7 @@ public final class SettingsPage extends BasePage {
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(highRiskField, text , "ID is entered");
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
     
@@ -197,11 +202,14 @@ public final class SettingsPage extends BasePage {
     	doClick(submittalNumberingTab, "Submittal Numbering Tab is clicked");
     	page.waitForTimeout(2000);
     	isElementVisible(submittalNumberingTabHeader);
+    	isElementVisible(editButton);
     	doClick(editButton, "Edit button is clicked");
     	String dynamicLocator = String.format(submittalSpecRadioButton, value);
         Locator radio = page.locator(dynamicLocator);
         radio.click();
+        isElementVisible(saveButton);
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
     
@@ -227,48 +235,63 @@ public final class SettingsPage extends BasePage {
             }
         }
         targetRow.locator(".//div[@col-id='default']//input[@type='radio']").click();
-        page.waitForTimeout(500);
+        waitForElementVisible(successMessage,40000);
         return getText(successMessage);	
     }	
     	
     public String renameMaterialFields(String text) {
+    	isElementVisible(moduleSettingsTab);
     	doClick(moduleSettingsTab, "Module settings Tab is clicked");
+    	isElementVisible(materialsTab);
     	doClick(materialsTab, "Submittals Tab is clicked");
     	isElementVisible(renameFieldsTab);
     	doClick(renameFieldsTab, "Rename Fields Tab is clicked");
-    	page.waitForTimeout(2000);
+    	//page.waitForTimeout(2000);
     	isElementVisible(renameFieldsTabHeader);
+    	isElementVisible(editButton);
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(materialIDField, text , "ID is entered");
+    	isElementVisible(saveButton);
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
     
     public String changeMaterialRiskThreshold(String text) {
+    	isElementVisible(moduleSettingsTab);
     	doClick(moduleSettingsTab, "Module settings Tab is clicked");
+    	isElementVisible(materialsTab);
     	doClick(materialsTab, "Submittals Tab is clicked");
     	isElementVisible(riskTab);
     	doClick(riskTab, "Risk Tab is clicked");
-    	page.waitForTimeout(2000);
+    	//page.waitForTimeout(2000);
     	isElementVisible(riskTabHeader);
+    	isElementVisible(editButton);
     	doClick(editButton, "Edit button is clicked");
     	doInputWithClear(highRiskField, text , "ID is entered");
+    	isElementVisible(saveButton);
     	doClick(saveButton, "Save button is clicked");
+    	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);	
     }
     
     public String changeMaterialMilestoneDuration() {
     	doClick(moduleSettingsTab, "Module settings Tab is clicked");
     	doClick(materialsTab, "Materials Tab is clicked");
-    	page.waitForTimeout(1000);
-    	isElementVisible(materialTemplateTabHeader);
-    	page.waitForTimeout(500);
+    	//page.waitForTimeout(1000);
+    	waitForElementVisible(materialTemplateTabHeader,40000);
+    	//page.waitForTimeout(500);
+    	waitForElementVisible(madeToOrderTemplateButton,40000);
     	doClick(madeToOrderTemplateButton, "Materials template name button is clicked");
+    	waitForElementVisible(editButton,40000);
     	doClick(editButton, "Edit button is clicked");
-    	page.waitForTimeout(500);
+    	//page.waitForTimeout(500);
+    	waitForElementVisible(editOrderDuration,40000);
     	doClick(editOrderDuration, "Edit duration is clicked");
     	setRandomValue1To20Different(orderDurationTextBox);
+    	isElementVisible(saveOrderDuration);
     	doClick(saveOrderDuration, "Save duration is clicked");
+    	isElementVisible(saveMaterialTemplate);
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
     	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);
@@ -282,23 +305,30 @@ public final class SettingsPage extends BasePage {
     	waitForElementVisible(madeToStockTemplateButton,40000);
     	doClick(madeToStockTemplateButton, "Materials template name button is clicked");
     	isElementVisible(materialTemplateTabHeader);
+    	isElementVisible(editButton);
     	doClick(editButton, "Edit button is clicked");
     	waitForElementVisible(deleteOnsiteStorageIcon,40000);
+    	scrollIntoView(deleteOnsiteStorageIcon);
     	doClick(deleteOnsiteStorageIcon, "Delete Onsite storage button is clicked");
+    	isElementVisible(yesModalButton);
     	doClick(yesModalButton, "Save duration is clicked");
+    	isElementVisible(saveMaterialTemplate);
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
     	waitForElementVisible(successMessage,40000);
     	return getText(successMessage);
     }
     
     public boolean addOnsiteStorageMilestone() {
-    	page.waitForTimeout(500);
+    	waitForElementVisible(editButton,40000);
     	doClick(editButton, "Edit button is clicked");
-    	page.waitForTimeout(500);
+    	scrollIntoView(addOnsiteStorageIcon);
+    	waitForElementVisible(addOnsiteStorageIcon,40000);
     	doClick(addOnsiteStorageIcon, "Add Onsite storage button is clicked");
     	doInputWithClear(offsetName, "Onsite Storage" , "Offset name is entered");
     	doInputWithClear(offsetDuration, "5" , "Offset duration is entered");
+    	isElementVisible(addModalButton);
     	doClick(addModalButton, "Add button is clicked");
+    	isElementVisible(saveMaterialTemplate);
     	doClick(saveMaterialTemplate, "Save Material Template button is clicked");
     	return waitForElementVisible(successMessage,40000);
     }

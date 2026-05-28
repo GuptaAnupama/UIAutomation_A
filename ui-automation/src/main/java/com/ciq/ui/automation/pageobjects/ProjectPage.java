@@ -3,9 +3,11 @@ package com.ciq.ui.automation.pageobjects;
 import java.util.List;
 
 import com.ciq.ui.automation.pageobjects.ProjectPage;
+import com.ciq.ui.automation.utils.WaitUtils;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
 
 public final class ProjectPage extends BasePage  {
@@ -36,7 +38,7 @@ public final class ProjectPage extends BasePage  {
 	    private final String managementMode = "text=Submittal Management Mode";
 	    private final String createProjectButton = "//button[@type='submit']";
 	    private final String listOfProjects = "//a[@data-testid='index-link-project-submittal-list']//div[@class='truncated-text-container truncate max-w-full w-full ']";
-	    private final String deleteProjectIcon = "//span[@aria-label='delete']/*[@data-icon='delete']";
+	    private final String deleteProjectIcon = "//button[@data-testid='index-button-delete-project']/span[@aria-label='delete']";
 	    private final String deleteProjectButton = "//div[@class='ant-modal-body']//button[@class='ant-btn ant-btn-primary']";
 	    private final String projectDeleteMessage = "//div[@class='ant-message-custom-content ant-message-success']";
 	    private final String projectListing = "//a[@href='/projects']";
@@ -118,7 +120,6 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public boolean checkProjectSearchPresence() {
-	    	isElementVisible(actionColumn);
 	        return isElementVisible(searchProjects);
 	    }
 
@@ -157,6 +158,7 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public void clickSubscritptionModuleSettingsMenu() {
+	    	isElementVisible(subscriptionModuleSettingsMenu);
 	        doClick(subscriptionModuleSettingsMenu, "Subscription Module Settings Menu");
 	    }
 
@@ -167,7 +169,7 @@ public final class ProjectPage extends BasePage  {
 	        doInputWithClear(projectName, nameOfProject, "Project Name");
 	        doInputWithClear(projectDetails, "Test Project", "Project Details");
 	        doInputWithClear(projectNumber,nameOfProject, "Project Number");
-	        page.waitForTimeout(2000);
+	        page.waitForTimeout(1000);
 	        doClick(timeZone, "Time zone dropdown");
 	        selectDropdownOption(timeZoneValue,"Alaska Time", "Select Alaska Time");
 	        scrollIntoView(managementMode);
@@ -184,23 +186,27 @@ public final class ProjectPage extends BasePage  {
 	    }
 
 	    public String deleteProject(String projectName) {
-	    	isElementVisible(actionColumn);
+	    	isElementVisible(searchProjects);
 	    	doInputWithClear(searchProjects, projectName, "Search Project");
-	    	waitForElementVisible(projectSearchBadge,10000);
-	        doClick(deleteProjectIcon, "Delete Icon");
+	    	Locator deleteIcon = page().locator(deleteProjectIcon).first();
+	    	deleteIcon.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(30000));
+	    	deleteIcon.click();
 	        isElementVisible(deleteProjectButton);
 	        doClick(deleteProjectButton, "Delete Confirm Button");
-	        waitForElementVisible(projectDeleteMessage,10000);
+	        waitForElementVisible(projectDeleteMessage,40000);
 	        return getText(projectDeleteMessage);
 	    }
 
 	    public ProjectPage clickOnLoggedinUserIcon() {
+	    	WaitUtils.waitForElementVisible(page, userIcon);
 	        doClick(userIcon, "User Icon");
+	        WaitUtils.waitForElementVisible(page, logout);
 	        isElementVisible(logout);
 	        return this;
 	    }
 
 	    public LoginPage clickOnLogout() {
+	    	WaitUtils.waitForElementVisible(page, logout);
 	        doClick(logout, "Logout Button");
 	        isElementVisible(loginLabel);
 	        return new LoginPage();

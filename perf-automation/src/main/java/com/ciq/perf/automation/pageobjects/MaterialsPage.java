@@ -305,8 +305,8 @@ public final class MaterialsPage extends BasePage   {
     }
 	
 	public String bulkEditMaterialSpecifications() throws InterruptedException {
-        String selectedSpecification = selectFirstDifferentOption(specSectionDropdown,specSectionSelectedValue, specSectionOptions);
-        WaitUtils.waitForElementClickable(page, applyButton);
+        String selectedSpecification = selectFirstDifferentOptionLogic(specSectionDropdown,specSectionSelectedValue, specSectionOptions);
+        isElementVisible(applyButton);
         doClick(applyButton, "Apply button is clicked");
 	    return selectedSpecification;
     }

@@ -10,6 +10,7 @@ import com.ciq.ui.automation.frameworkannotation.FrameworkConfig;
 import com.ciq.ui.automation.utils.PropertyUtils;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.WaitUntilState;
 
 public final class PlaywrightManager {
 
@@ -110,11 +111,12 @@ public final class PlaywrightManager {
 				url = PropertyUtils.getValue(ConfigProperties.URL);
 			}
 
-			pageInstance.navigate(url);
+			//pageInstance.navigate(url);
+			pageInstance.navigate(url,new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED).setTimeout(60000));
 
 			// ---------------- CRITICAL STABILITY FIX ----------------
-			pageInstance.waitForLoadState(LoadState.DOMCONTENTLOADED);
-			pageInstance.waitForLoadState(LoadState.NETWORKIDLE);
+			//pageInstance.waitForLoadState(LoadState.DOMCONTENTLOADED);
+			//pageInstance.waitForLoadState(LoadState.NETWORKIDLE);
 
 			// ---------------- Debug logs (pipeline visibility) ----------------
 			/*System.out.println("Navigated URL: " + pageInstance.url());

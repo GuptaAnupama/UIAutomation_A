@@ -1,5 +1,1 @@
-<<<<<<< Updated upstream
-ReadMe
-=======
-ReadMe
->>>>>>> Stashed changes
+Read me - DND

@@ -16,6 +16,7 @@ import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
 import com.ciq.ui.automation.pageobjects.SubmittalsPage;
+import com.ciq.ui.automation.utils.WaitUtils;
 
 public final class SubmittalsPageTest extends BaseTest {
 
@@ -445,13 +446,13 @@ public final class SubmittalsPageTest extends BaseTest {
 		
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnSubmittalsMenu();
-		new SubmittalsPage().searchSubmittal("S5");
-		String message = new SubmittalsPage().inlineEditSubmittalTitle("TestSubmittal");
+		SubmittalsPage sp = new SubmittalsPage();
+		sp.searchSubmittal("S5");
+		String message = sp.inlineEditSubmittalTitle("TestSubmittal");
 		
-		Assertions.assertThat(message).isEqualToIgnoringCase("Updated successfully.");
-		
-		new SubmittalsPage().searchSubmittal("TestSubmittal");
-		new SubmittalsPage().inlineEditSubmittalTitle("S5");
+		Assertions.assertThat(message).isEqualToIgnoringCase("Updated successfully.");		
+		sp.searchSubmittal("TestSubmittal");
+		sp.inlineEditSubmittalTitle("S5");
 	}
 	
 	

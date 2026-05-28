@@ -184,10 +184,12 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public void clickSubmittalsMenu() throws InterruptedException {
+		isElementVisible(submittalsLink);
 		doClick(submittalsLink,  "Submittal Menu is clicked");		
 	}
 	
 	public void clickMaterialsMenu() throws InterruptedException {
+		isElementVisible(materialsLink);
 		doClick(materialsLink,  "Bulk Edit button is clicked");
 		isElementVisible(createMaterialButton);
 	}
@@ -197,22 +199,26 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public boolean mBulkEditDetailsButtonPresence() throws InterruptedException {
+		isElementVisible(mBulkEditButton);
 		doClick(mBulkEditButton,  "Click Edit button");		
 		return isElementVisible(mBulkEditDetailsButton);	
 	}
 	
 	public boolean mBulkEditDurationsButtonPresence() throws InterruptedException {
+		isElementVisible(mBulkEditButton);
 		doClick(mBulkEditButton,  "Click Edit button");		
 		return isElementVisible(mBulkEditDurationButton);
 	}
 	
 	public String clickMBulkEditDetails() throws InterruptedException {
+		isElementVisible(mBulkEditButton);
 		doClick(mBulkEditButton,  "Bulk Edit button is clicked");
 		doClick(mBulkEditDetailsButton,  "Bulk Edit Details button is clicked");		
 		return getText(mBulkEditDetailsTitle);
 	}
 	
 	public String clickMBulkEditDurations() throws InterruptedException {
+		isElementVisible(mBulkEditButton);
 		doClick(mBulkEditButton,  "Bulk Edit button is clicked");
 		doClick(mBulkEditDurationButton,  "Bulk Edit Durations button is clicked");	
 		return getText(mBulkEditDetailsTitle);
@@ -263,11 +269,12 @@ public final class MaterialsPage extends BasePage   {
         return validateColumn(materialSpecification);
     }
 	
-	public String bulkEditMaterialSpecifications() {
-		page.waitForTimeout(3000);
+	public String bulkEditMaterialSpecifications() throws InterruptedException {
+		isElementVisible(specSectionSelectedValue);
         String selectedSpecification = selectFirstDifferentOption(specSectionDropdown, specSectionSelectedValue, specSectionOptions);
+        isElementVisible(applyButton);
         doClick(applyButton, "Apply button is clicked");
-        page.waitForTimeout(1000);
+        //page.waitForTimeout(1000);
 	    return selectedSpecification;
     }
 		
@@ -276,11 +283,13 @@ public final class MaterialsPage extends BasePage   {
     }
 	
 	public void bulkEditMaterialQuantity(String unit) {
-		page.waitForTimeout(1000);
+		isElementVisible(bulkEditQuantity);
 	    setRandomValue1To20Different(bulkEditQuantity);
+	    isElementVisible(bulkEditQuantityUnit);
 	    doClick(bulkEditQuantityUnit, "Quantity Unit dropdown clicked");
 	    selectDropdownOption(quantityUnitList, unit, "Quantity unit selected");
 	    scrollIntoView(applyButton);
+	    isElementVisible(applyButton);
 	    doClick(applyButton, "Apply clicked");
 	    page.waitForTimeout(3000);
 	}
@@ -290,10 +299,12 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String bulkEditMaterialRC() throws InterruptedException {
+		isElementVisible(rcSelectedValue);
 		String selectedRC = selectFirstDifferentOption(rcDropdown, rcSelectedValue,specSectionOptions);	    
 		doClick(assigneeDropdown, "Apply button is clicked");
 	    Locator submitter = page.locator(assigneeOptions);
-	    submitter.first().click();	    
+	    submitter.first().click();
+	    isElementVisible(applyButton);
 	    doClick(applyButton, "Apply button is clicked");
 	    return selectedRC;
 	}
@@ -303,6 +314,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String bulkEditMaterialAssignee() {
+		isElementVisible(assigneeSelectedValue);
         String selectedAssignee = selectFirstDifferentOption(assigneeDropdown, assigneeSelectedValue, assigneeOptions);
         doClick(applyButton, "Apply button is clicked");
 	    return selectedAssignee;
@@ -314,7 +326,9 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String bulkEditMaterialGC() throws InterruptedException {
 		scrollIntoView(manufacturerLabel);
+		isElementVisible(gcSelectedValue);
 		String selectedGC = selectFirstDifferentOption(gcDropdown, gcSelectedValue, assigneeOptions);
+		isElementVisible(applyButton);
         doClick(applyButton, "Apply button is clicked");
 	    return selectedGC;
 	}
@@ -324,6 +338,7 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String bulkEditMaterialTemplate() throws InterruptedException {
+		isElementVisible(templateSelectedValue);
 		String selectedTemplate = selectFirstDifferentOption(templateDropdown, templateSelectedValue, specSectionOptions);
         doClick(applyButton, "Apply button is clicked");
 	    return selectedTemplate;
@@ -338,11 +353,16 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public String bulkEditMaterialPrepDuration(String prep) throws InterruptedException {
+		isElementVisible(durationEditButton);
 		doClick(durationEditButton,  "Bulk edit duration Button is clicked");
+		isElementVisible(materialOrderEdit);
 		doClick(materialOrderEdit,  "Edit Button is clicked");
 		setRandomValue1To20Different(materialOrderBox);
+		isElementVisible(materialOrderCheck);
 		doClick(materialOrderCheck,  "Check Button is clicked");
+		isElementVisible(durationEditButton);
 		doClick(durationEditButton,  "Save Button is clicked");
+		isElementVisible(durationXbutton);
 		doClick(durationXbutton,  "X Button is clicked");
 		return prep;
 	}
@@ -352,16 +372,22 @@ public final class MaterialsPage extends BasePage   {
     }
 	
 	public String bulkEditMaterialFloatDuration(String prep) throws InterruptedException {
+		isElementVisible(durationEditButton);
 		doClick(durationEditButton,  "Bulk edit duration Button is clicked");
+		isElementVisible(materialFloatEdit);
 		doClick(materialFloatEdit,  "Edit Button is clicked");	
 		setRandomValue1To20Different(materialFloatBox);
+		isElementVisible(materialFloatCheck);
 		doClick(materialFloatCheck,  "Check Button is clicked");	
+		isElementVisible(durationEditButton);
 		doClick(durationEditButton,  "Save Button is clicked");
+		isElementVisible(durationXbutton);
 		doClick(durationXbutton,  "X Button is clicked");
 		return prep;
 	}
 	
 	public String completedMaterialsDurationText() {
+		isElementVisible(completeMaterialDurationText);
 		return getText(completeMaterialDurationText);		
 	}
 	
@@ -369,8 +395,11 @@ public final class MaterialsPage extends BasePage   {
 		hoverElement(statusColumnLabel, "Hover on header");
 		isElementVisible(statusFilterIcon);
 		doClick(statusFilterIcon, "Status filter is clicked");
+		isElementVisible(statusFilterAll);
 		doClick(statusFilterAll, "Status filter is clicked");
+		isElementVisible(statusFilterMaterialDelievered);
 		doClick(statusFilterMaterialDelievered, "Status filter is clicked");
+		isElementVisible(statusFilterImg);
 		doClick(statusFilterImg, "Status filter is clicked");
 		isElementVisible(filterButton);
 		page.waitForTimeout(1000);
@@ -379,8 +408,10 @@ public final class MaterialsPage extends BasePage   {
 	public void filterForStatusOpen() throws InterruptedException {
 		hoverElement(statusColumnLabel, "Hover on header");
 		isElementVisible(statusFilterIcon);
-		doClick(statusFilterIcon, "Status filter is clicked");	
+		doClick(statusFilterIcon, "Status filter is clicked");
+		isElementVisible(statusFilterMaterialDelievered);
 		doClick(statusFilterMaterialDelievered, "Status filter is clicked");
+		isElementVisible(statusFilterImg);
 		doClick(statusFilterImg, "Status filter is clicked");
 	}
 	
@@ -393,29 +424,36 @@ public final class MaterialsPage extends BasePage   {
 	
 	public void viewSelect() throws InterruptedException {
 		isElementVisible(viewButton);
-		doClick(viewButton, "View button is clicked");			
+		doClick(viewButton, "View button is clicked");	
+		isElementVisible(viewSelect);
 		doClick(viewSelect, "View is clicked");
 	}
 	
 	public String viewCreate() throws InterruptedException {
 		isElementVisible(viewButton);
 		doClick(viewButton, "View button is clicked");
+		isElementVisible(saveView);
 		doClick(saveView, "Save view button is clicked");
 		doInputWithClear(viewName,"myView", "View name is entered");
+		isElementVisible(saveView);
 		doClick(saveView, "View name is saved");
 		isElementVisible(viewSuccessMessage);	
 		return getText(viewSuccessMessage);
 	}
 	
 	public String viewDelete() throws InterruptedException {
+		isElementVisible(viewOptions);
 		doClick(viewOptions, "View delete button is clicked");
+		isElementVisible(viewDelete);
 		doClick(viewDelete,  "View delete button is clicked");
+		isElementVisible(viewDeleteOk);
 		doClick(viewDeleteOk,  "View delete Ok button is clicked");
 		isElementVisible(viewRemoveMessage);
 		return getText(viewRemoveMessage);
 	}
 	
 	public void clickMaterialTitleColumn() throws InterruptedException {	
+		isElementVisible(materialTitleHeader);
 		doClick(materialTitleHeader,"Material title is clicked");
 	}
 	
@@ -437,20 +475,22 @@ public final class MaterialsPage extends BasePage   {
 	public String newMaterialCreation() throws InterruptedException {
 		isElementVisible(newMaterialButton);	
 		hoverElement(newMaterialButton, "New Material button is clicked");
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
+		isElementVisible(individualMaterial);
 		moveToAndClick(individualMaterial, "New Material button is clicked");
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
+		isElementVisible(newMaterialTitle);
 		doInputWithClear(newMaterialTitle,materialTitle, "Name is entered");
 		doInputWithClear(newMaterialDiscription,"Test new material", "New Material description is entered");
+		isElementVisible(createMaterialButton);
 		doClick(createMaterialButton, "Create Material button is clicked");
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
 		isElementVisible(successNotification);
 		return materialTitle;			
 	}
 	
 	public String searchMaterial(String material) throws InterruptedException {
 		doClick(materialSearch, "Search Textbox is clicked");
-		//doClear(materialSearch,  "Search Textbox is cleared");
 		doInputWithClear(materialSearch,material, "Search text is entered");
 		page.waitForTimeout(1000);
 		String materialName = getText(materialTitleColumn);	
@@ -471,7 +511,7 @@ public final class MaterialsPage extends BasePage   {
 		pressEnterKey(inlineEditMaterialName);	
 		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
 		return successMessage;		
 	}
 	
@@ -483,7 +523,7 @@ public final class MaterialsPage extends BasePage   {
 		pressEnterKey(inlineEditMaterialFloat);		
 		waitForElementVisible(updateMessage,40000);
 		String successMessage = getText(updateMessage);
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
 		return successMessage;		
 	}
 	
@@ -494,13 +534,14 @@ public final class MaterialsPage extends BasePage   {
 		doClick(earlyCalendar, "Calendar icon is clicked");
 		page.locator(selectDate).first().click();
 		doClick(confirmButton, "Confirm button is clicked");
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
 		isElementVisible(updateMessage);
 		String successMessage = getText(updateMessage);
 		return successMessage;		
 	}
 	
 	public void clearCalendardate() throws InterruptedException {
+		isElementVisible(actualCalendar);
 		doClick(actualCalendar, "Calendar icon is clicked");
 		isElementVisible(clearButton);
 		doClick(clearButton, "Clear All button is clicked");
@@ -509,7 +550,8 @@ public final class MaterialsPage extends BasePage   {
 	
 	public String importMaterial() throws InterruptedException, AWTException, IOException {
 		hoverElement(newMaterialButton, "New Material button is clicked");
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
+		isElementVisible(materialImportLogButton);
 		moveToAndClick(materialImportLogButton, "New Material button is clicked");
 		page.waitForTimeout(1000);
 		uploadFileDirect(importUpload, FrameworkConstants.getMaterialImportCSVPath());
@@ -595,7 +637,8 @@ public final class MaterialsPage extends BasePage   {
 	public String materialGIPurchaseOrder() throws InterruptedException {
 		doClick(materialTitleColumn,  "Material title is clicked");
 		scrollIntoView(descriptionLabel);
-		page.waitForTimeout(1000);
+		//page.waitForTimeout(1000);
+		waitForElementVisible(giPurchaseOrder,20000);
 		String po = doRandomInput(giPurchaseOrder, "Purchase order is entered");
 		doClick(descriptionLabel,  "Material title is clicked");
 		waitForElementVisible(updateMessage,20000);
@@ -617,7 +660,7 @@ public final class MaterialsPage extends BasePage   {
 		doClick(descriptionLabel,  "Material title is clicked");
 		waitForElementVisible(updateMessage,20000);
 		//doClick(materialMenu, "Material menu is clicked");
-		page.waitForTimeout(3000);
+		//page.waitForTimeout(3000);
 	}
 	
 	public Map<String, String> validateLinkedSubmittal() {

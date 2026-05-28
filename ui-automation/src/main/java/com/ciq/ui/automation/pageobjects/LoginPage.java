@@ -1,6 +1,7 @@
 package com.ciq.ui.automation.pageobjects;
 
 import com.ciq.ui.automation.pageobjects.LoginPage;
+import com.ciq.ui.automation.utils.WaitUtils;
 import com.ciq.ui.automation.driver.PlaywrightManager;
 import com.ciq.ui.automation.utils.DecodeUtils;
 import com.microsoft.playwright.Page;
@@ -36,23 +37,26 @@ public final class LoginPage extends BasePage {
     // ============================================= PAGE METHODS =========================================== //
 
     public LoginPage enterUsername(String username) {
+    	WaitUtils.waitForElementVisible(page, textboxUsername);
     	doInputWithClear(textboxUsername, username, "Username");
         return this;
     }
 
     public LoginPage enterPassword(String password) {
+    	WaitUtils.waitForElementVisible(page, textboxPassword);
     	doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
     	//doInputWithClear(textboxPassword, password, "Password");
         return this;
     }
 
     public LoginPage clickLoginBtn() {
+    	WaitUtils.waitForElementVisible(page, buttonLogin);
     	doClick(buttonLogin, "Login Button");
         return this;
     }
     
     public LoginPage doLogin(String username, String password, String subscription) {
-    	waitForElementVisible(textboxPassword,10000);
+    	waitForElementVisible(textboxUsername,10000);
     	doInputWithClear(textboxUsername, username, "Username");
     	doClickByRoleAndText("Continue", "Continue Button");
     	isElementVisible(textboxPassword);
@@ -61,51 +65,13 @@ public final class LoginPage extends BasePage {
     	doClick(buttonLogin, "Login Button");
     	isElementVisible(subscrptionTitle);
     	doClick(subscrptionSearch, "Subscription Search");
-    	page.waitForLoadState();
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
-        page.waitForTimeout(1000);
+        WaitUtils.waitForLoader(page);
         return this;
     }
     
-  /*  public LoginPage doLogin(String username, String password, String subscription) {
-    	 
-        // ✅ Step 1: Wait for login page HYDRATION (CRITICAL FIX)
-        page.waitForSelector(textboxUsername,
-            new Page.WaitForSelectorOptions().setTimeout(60000));
-     
-        System.out.println("Login page ready. HTML size: " + page.content().length());
-     
-        // ✅ Step 2: Enter username
-        doInputWithClear(textboxUsername, username, "Username");
-     
-        // ✅ Step 3: Click Continue
-        doClickByRoleAndText("Continue", "Continue Button");
-     
-        // ✅ Step 4: Wait for password field (AFTER continue)
-        page.waitForSelector(textboxPassword,
-            new Page.WaitForSelectorOptions().setTimeout(60000));
-     
-        // ✅ Step 5: Enter password
-        doInputWithClear(textboxPassword, DecodeUtils.getDecodedString(password), "Password");
-     
-        // ✅ Step 6: Click login + wait for API (optional but strong)
-        page.waitForResponse(
-            r -> r.url().contains("/login") && r.status() == 200,
-            () -> doClick(buttonLogin, "Login Button")
-        );
-     
-        // ✅ Step 7: Wait for post-login UI
-        page.waitForSelector(subscrptionTitle,
-            new Page.WaitForSelectorOptions().setTimeout(60000));
-     
-        // ✅ Step 8: Select subscription
-        doClick(subscrptionSearch, "Subscription Search");
-        selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
-     
-        return this;
-    }*/
-    
     public LoginPage clickSubmitBtn() {
+    	WaitUtils.waitForElementVisible(page, buttonSubmit);
     	doClick(buttonSubmit, "Submit Button");
     	return this;
     }
@@ -127,6 +93,7 @@ public final class LoginPage extends BasePage {
     }
 
     public LoginPage clickForgotPasswordLink() {
+    	WaitUtils.waitForElementVisible(page, forgetPassword);
         doClick(forgetPassword, "Forgot Password Link");
         return this;
     }
@@ -136,6 +103,7 @@ public final class LoginPage extends BasePage {
     }
 
     public LoginPage selectSubscription(String subscription) {
+    	WaitUtils.waitForElementVisible(page, subscrptionSearch);
         doClick(subscrptionSearch, "Subscription Search");
         selectDropdownOption(subscriptionDropdwn, subscription, "Subscription Select");
         return this;
@@ -158,6 +126,7 @@ public final class LoginPage extends BasePage {
     }
 
     public String loginPageLabel() {
+    	WaitUtils.waitForElementVisible(page, loginLabel);
         return getText(loginLabel);
     }
 

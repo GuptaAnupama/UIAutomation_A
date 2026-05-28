@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.reports.ExtentLogger;
+import com.ciq.ui.automation.utils.WaitUtils;
 
 
 public final class SchedulePage extends BasePage {
@@ -17,7 +18,7 @@ public final class SchedulePage extends BasePage {
     private final String scheduleDate = "//div[@data-testid='schedule-date']//input[@placeholder='Select schedule date']";
     private final String selectDate = "(//td[contains(@class,'ant-picker-cell') and not(contains(@class,'ant-picker-cell-disabled'))])[1]";
     private final String scheduleImport = "//button[@data-testid='import-button' or @type='submit']/span";
-    private final String scheduleImportedText = "//div[@class='ant-message-custom-content ant-message-success']//span[contains(text(),'Schedule ')]";
+    private final String scheduleImportedText = "//span[contains(text(),'Schedule imported successfully')]";
     private final String scheduleNameColumn = "//a[@class='gridNameLink truncate']//div[@class='truncated-text-container truncate max-w-full w-full ']";
     private final String scheduleDeleteButton = "//div[@col-id='action']//span[@aria-label='delete']";
     private final String scheduleDeleteOk = "//div[@class='ant-modal-confirm-btns']//button[@class='ant-btn ant-btn-primary']/span";
@@ -63,6 +64,7 @@ public final class SchedulePage extends BasePage {
 	private final String offsetValue = "//input[@data-testid='offset-input' and @type='number']";
 	private final String offsetTextOnLog = "//span[@class='flex items-center font-normal text-xs']";
 	private final String reverseDependencyText = "//div[@data-testid='predecessor-badge']/div[3]";
+	private final String skipForNowButton = "//button[@data-testid='activation-steps-do-later']";
     
 // ============================================= CONSTRUCTOR =========================================== //
    
@@ -87,6 +89,7 @@ public final class SchedulePage extends BasePage {
         doClick(selectDate, "Select Date");
         doClick(scheduleImport, "Import Schedule Button");
         page.waitForSelector(scheduleImportedText);
+        doClick(skipForNowButton, "Skip for now Button");
         String scheduleTitle = getText(scheduleNameColumn);
         ExtentLogger.pass("Schedule imported with title: " + scheduleTitle);
         return scheduleTitle;
@@ -126,14 +129,14 @@ public final class SchedulePage extends BasePage {
 		isElementVisible(unlinkAssociatedActivity);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,20000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(1000);
 		doClick(submittalMenu, "Submittal menu is clicked");
-		page.waitForTimeout(3000);
+		WaitUtils.waitForLoader(page);
     }
     
     public void unlinkMaterialAndActivity(String submittal) {
     	doClick(schedulesMenu, "Schedules Menu");
-    	page.waitForTimeout(2000);
+    	waitForElementVisible(submittalLinkingMenu,20000);
     	doClick(submittalLinkingMenu, "Submittal linking menu is selected");
     	isElementVisible(submittalLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Submittal dropdown is clicked");
@@ -145,13 +148,13 @@ public final class SchedulePage extends BasePage {
     	doClick(materialUnlink, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(1000);
     }
     
     public String searchLinkedMaterial(String submittal) throws InterruptedException {
     	doClick(submittalMenu, "Submittal menu is clicked");
     	new SubmittalsPage().viewSelect();
-		page.waitForTimeout(3000);
+		WaitUtils.waitForNetworkIdle(page);
 		doInputWithClear(submittalSearch,submittal,"Text to search is entered");
 		page.waitForTimeout(500);
 		return getText(linkedMaterial);
@@ -160,7 +163,7 @@ public final class SchedulePage extends BasePage {
     public String searchLinkedSubmittal(String material) throws InterruptedException {
     	doClick(materialMenu, "Submittal menu is clicked");
     	new MaterialsPage().viewSelect();
-		page.waitForTimeout(3000);
+    	WaitUtils.waitForNetworkIdle(page);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
 		page.waitForTimeout(1000);
 		return getText(linkedSubmittal);
@@ -169,7 +172,7 @@ public final class SchedulePage extends BasePage {
     public String searchLinkedActivity(String material) throws InterruptedException {
     	doClick(materialMenu, "Material menu is clicked");
     	new MaterialsPage().viewSelect();
-		page.waitForTimeout(3000);
+    	WaitUtils.waitForNetworkIdle(page);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
 		page.waitForTimeout(1000);
 		return getText(linkedActivity);
@@ -191,7 +194,7 @@ public final class SchedulePage extends BasePage {
 		isElementVisible(unlinkAssociatedActivity);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(500);
 		
     	doClick(addAssociatedSubmittal, "Add associated Material is clicked");
     	isElementVisible(searchSubmittalID);
@@ -202,12 +205,12 @@ public final class SchedulePage extends BasePage {
 		isElementVisible(submittalUnlink);
 		doClick(linkSubmittalSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(1000);
     }
     
     public void unlinkSubmittalAndActivity(String material) {
     	doClick(schedulesMenu, "Schedules Menu");
-    	page.waitForTimeout(1000);
+    	page.waitForTimeout(500);
     	doClick(materialLinkingMenu, "Material linking menu is selected");
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
@@ -221,14 +224,14 @@ public final class SchedulePage extends BasePage {
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(1000);
 		
 		doClick(addAssociatedSubmittal, "Add associated Submittal is clicked");
 		isElementVisible(submittalUnlink);
 		doClick(submittalUnlink, "Unlink Submittal is clicked");
 		doClick(linkSubmittalSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(500);
     }
     
     public String offsetLinking(String material, String activity, String colId) {
@@ -251,14 +254,14 @@ public final class SchedulePage extends BasePage {
 		String offset = setRandomValue1To20Different(offsetValue);
 		doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		page.waitForTimeout(500);
 		return ("Offset: +" + offset + " Days");
     }
     
     public String logOffsetValidation(String material) throws InterruptedException {
     	doClick(materialMenu, "Material menu is clicked");
     	new MaterialsPage().viewSelect();
-		page.waitForTimeout(3000);
+    	WaitUtils.waitForNetworkIdle(page);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
 		page.waitForTimeout(500);
 		hoverElement(linkedActivity, "Hover on element");
@@ -268,7 +271,8 @@ public final class SchedulePage extends BasePage {
     
     public void unlinkActivity(String material) {
     	doClick(schedulesMenu, "Schedules Menu");
-    	page.waitForTimeout(2000);
+    	//page.waitForTimeout(2000);
+    	WaitUtils.waitForNetworkIdle(page);
     	doClick(materialLinkingMenu, "Material linking menu is selected");
     	isElementVisible(materialLinkingHeader);
     	doClick(selectSubmittalDropdown, "Select Material dropdown is clicked");
@@ -279,7 +283,7 @@ public final class SchedulePage extends BasePage {
     	doClick(unlinkAssociatedActivity, "Select Submittal for Linking from dropdown");
     	doClick(linkMaterialSave, "Link Activity Save button is clicked");
 		waitForElementVisible(successLinkMessage,40000);
-		page.waitForTimeout(2000);
+		//page.waitForTimeout(2000);
     }
     
     public String materialReverseDependencyLinking(String material, String activity, String colId) {
@@ -310,7 +314,7 @@ public final class SchedulePage extends BasePage {
     public String materialLogRDValidation(String material) throws InterruptedException {
     	doClick(materialMenu, "Material menu is clicked");
     	new MaterialsPage().viewSelect();
-		page.waitForTimeout(3000);
+    	WaitUtils.waitForNetworkIdle(page);
 		doInputWithClear(materialSearch,material,"Text to search is entered");
 		page.waitForTimeout(1000);
 		hoverElement(linkedActivity, "Hover on element");
