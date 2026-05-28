@@ -5,6 +5,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 
 class MissingCredentialsError(RuntimeError):
@@ -57,6 +58,28 @@ def load_qmetry_credentials() -> QmetryCredentials:
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 URL_CONSTANTS = REPO_ROOT / "ui-automation/src/main/java/com/ciq/ui/automation/constants/URLConstants.java"
+
+
+CONFIG_PROPERTIES = REPO_ROOT / "ui-automation/src/test/resources/Config/config.properties"
+
+
+def read_automation_dev_env() -> Optional[str]:
+    """Return the `automation_dev_env` value from config.properties (upper-cased),
+    or None if absent. Used when `--env` is not passed to the CLI.
+    """
+    if not CONFIG_PROPERTIES.exists():
+        return None
+    for line in CONFIG_PROPERTIES.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or line.startswith("!"):
+            continue
+        if "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        if k.strip() == "automation_dev_env":
+            v = v.strip().strip('"').strip("'")
+            return v.upper() or None
+    return None
 
 
 def resolve_env_url(env: str) -> str:

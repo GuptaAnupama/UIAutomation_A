@@ -5,6 +5,7 @@
         <classes>
             <class name="com.ciq.ui.automation.listeners.AnnotationTransformerTest"/>
             <class name="com.ciq.ui.automation.config.TestIdAttributeConfigTest"/>
+            <class name="com.ciq.ui.automation.config.FrameworkConfigTest"/>
         </classes>
     </test>
 </suite>

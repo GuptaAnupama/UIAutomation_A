@@ -41,7 +41,9 @@ def _parser() -> argparse.ArgumentParser:
     g = sub.add_parser("generate", help="Generate a context pack")
     g.add_argument("--jira", help="Jira issue key (e.g. CIQ-11316)")
     g.add_argument("--qmetry", help="QMetry test case ID (e.g. TC-1234)")
-    g.add_argument("--env", default="QA", choices=["DEMO", "QA", "PERF", "PROD"])
+    g.add_argument("--env", default=None, choices=["DEMO", "QA", "PERF", "PROD"],
+                   help="Override env; if omitted, read from config.properties "
+                        "(automation_dev_env). Fails loudly if neither is set.")
     g.add_argument("--out", default=".ai-generator", help="Output root directory")
     g.add_argument("--touched-class", help="Page object to refactor-scope to")
     g.add_argument("--login", action="store_true", help="Mark test as login-required")
@@ -139,7 +141,14 @@ def _impact(args) -> int:
 
 
 def _generate(args) -> int:
-    env_url = config.resolve_env_url(args.env)
+    # Resolve env: --env wins, else config.properties automation_dev_env, else fail loudly.
+    env = args.env or config.read_automation_dev_env()
+    if not env:
+        print("error: no env configured. Pass --env qa|demo|perf|prod, or set "
+              "'automation_dev_env=<env>' in ui-automation/src/test/resources/Config/config.properties",
+              file=sys.stderr)
+        return 2
+    env_url = config.resolve_env_url(env)
     repo_root = Path(__file__).resolve().parents[2]
 
     # Validate scope args up front (before any credential/network work).
@@ -188,7 +197,7 @@ def _generate(args) -> int:
     key = args.jira or args.qmetry
     out_dir = context_pack.write_pack(
         out_root=Path(args.out),
-        key=key, env=args.env, env_url=env_url,
+        key=key, env=env, env_url=env_url,
         jira_story=jira_story,
         qmetry_cases=qmetry_cases,
         index=idx,

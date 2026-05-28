@@ -34,6 +34,25 @@ def test_load_qmetry_credentials_returns_key_and_base_url(tmp_path, monkeypatch)
     assert creds.base_url == "https://qtm/v2"
 
 
+def test_read_automation_dev_env_returns_upper(monkeypatch, tmp_path):
+    cfg = tmp_path / "config.properties"
+    cfg.write_text("# comment\nautomation_dev_env=qa\nbrowser=chrome\n")
+    monkeypatch.setattr(config, "CONFIG_PROPERTIES", cfg)
+    assert config.read_automation_dev_env() == "QA"
+
+
+def test_read_automation_dev_env_returns_none_when_missing(monkeypatch, tmp_path):
+    cfg = tmp_path / "config.properties"
+    cfg.write_text("browser=chrome\n")
+    monkeypatch.setattr(config, "CONFIG_PROPERTIES", cfg)
+    assert config.read_automation_dev_env() is None
+
+
+def test_read_automation_dev_env_returns_real_repo_value():
+    # The committed config.properties has automation_dev_env=qa
+    assert config.read_automation_dev_env() == "QA"
+
+
 def test_resolve_env_url_reads_url_constants_via_grep():
     # Default to QA -> qa.constructiviq.com (from URLConstants.java in the repo)
     url = config.resolve_env_url("QA")
