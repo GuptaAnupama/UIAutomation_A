@@ -116,6 +116,57 @@ Without a browser MCP you can still generate — you'll just need to fill `// LO
 
 ---
 
+## 3a. Health check — run this first
+
+Before anything else, verify every prerequisite is in place with the built-in pre-flight check:
+
+```bash
+cd /home/ashoksand/workspace/qa-automation
+source py/.venv/bin/activate
+python -m ai_generator doctor
+```
+
+You'll get a per-check table like:
+```
+Health check — ai_generator
+  ✓ Python deps            requests, jinja2, lxml importable
+  ✓ Jira creds             present at ~/.config/jira/{email,api_token}
+  ✓ QMetry creds           present at ~/.config/qmetry/{api_key,base_url}
+  ✓ QMetry live            GET /testcases/gK9bfoKkCQEjZ2 → 200
+  ✓ Jira live              GET /rest/api/3/issue/CIQ-11316 → 200
+  ✓ JDK                    openjdk version "17.0.18"
+  ✓ Maven                  Apache Maven 3.8.7
+  ✓ Repo layout            all expected files present
+  ✓ Playwright browsers    chromium-1208, firefox-1466, webkit-2104
+  ⚠ Browser MCP            can't auto-check from Python
+                            → verify in your AI tool's MCP settings
+0 FAIL · 1 WARN · 9 OK   →   exit 0
+```
+
+What each check verifies:
+
+| Check | Verifies |
+|---|---|
+| Python deps | `requests`, `jinja2`, `lxml` importable |
+| Jira / QMetry creds | the cred files exist at the right paths |
+| QMetry live | live `GET /testcases/<id>` returns 200 (probes the real API with your key) |
+| Jira live | live `GET /rest/api/3/issue/CIQ-11316` returns 200 (probes Atlassian with your token) |
+| JDK | `java -version` ≥ 17 |
+| Maven | `mvn -v` parses |
+| Repo layout | `ui-automation/pom.xml`, `py/ai_generator/`, `testcases/` dir, `@TestGraph.java` present |
+| Playwright browsers | `~/.cache/ms-playwright/chromium*` cached |
+| Browser MCP | informational only — Python can't see per-AI-tool MCP config |
+
+**Flags**
+- `--offline` — skip the two live API probes (good for CI hot paths; ~20s faster)
+- `--json` — machine-readable output for CI gates
+
+**Exit code:** `0` if no FAILs (WARNs are allowed); non-zero otherwise. Wire it into your CI before any other `ai_generator` command.
+
+When a check fails, the line has a `hint:` underneath pointing to the fix (e.g. `re-run the printf lines in §3 Credentials`, `apt install openjdk-17-jdk`, `regenerate the Open API key`).
+
+---
+
 ## 4. Daily workflow — the end-to-end happy path
 
 Imagine QMetry has a test case **CIQ-TC-1234**: "Verify Submittal bulk-edit Status filter."
@@ -176,6 +227,15 @@ Green → branch (`git checkout -b feature/CIQ-TC-1234`), commit, `gh pr create`
 ## 5. CLI reference
 
 All commands run from the repo root with the venv active.
+
+### `doctor` — pre-flight health check (run first!)
+
+```bash
+python -m ai_generator doctor               # human-readable, runs live probes
+python -m ai_generator doctor --offline     # skip live API probes (CI)
+python -m ai_generator doctor --json        # machine output for CI gates
+```
+Exit `0` if no FAILs. See §3a for the full check list.
 
 ### `generate` — produce a context pack
 

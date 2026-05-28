@@ -63,6 +63,12 @@ def _parser() -> argparse.ArgumentParser:
     imp.add_argument("--print", action="store_true", dest="print_only",
                      help="List impacted tests instead of writing a suite")
 
+    d = sub.add_parser("doctor", help="Pre-flight health check — verify all prerequisites")
+    d.add_argument("--offline", action="store_true",
+                   help="Skip live Jira/QMetry API probes")
+    d.add_argument("--json", action="store_true", dest="as_json",
+                   help="Machine-readable output for CI")
+
     return p
 
 
@@ -82,6 +88,12 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.cmd == "impact":
         return _impact(args)
+
+    if args.cmd == "doctor":
+        from ai_generator import doctor
+        results = doctor.run_all_checks(offline=args.offline)
+        print(doctor.render_json(results) if args.as_json else doctor.render_human(results))
+        return doctor.exit_code(results)
 
     return 1
 
