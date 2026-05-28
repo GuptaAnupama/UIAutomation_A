@@ -94,3 +94,25 @@ def test_requirement_links_from_jira():
 
 def test_requirement_links_empty_without_jira():
     assert cli._requirement_links(None) == []
+
+
+def test_parse_subcommand_prints_flags(capsys):
+    rc = cli.main(["parse",
+        "https://constructiviq.atlassian.net/jira/apps/x/y/TestCaseDetail/gK9bfoKkCQEjZ2/1?projectKey=CIQ"])
+    assert rc == 0
+    out = capsys.readouterr().out.strip()
+    assert out == "--qmetry gK9bfoKkCQEjZ2"
+
+
+def test_parse_subcommand_no_match_exits_2(capsys):
+    rc = cli.main(["parse", "hello world, automate the login flow"])
+    assert rc == 2
+    assert "no parseable" in capsys.readouterr().err
+
+
+def test_parse_subcommand_json(capsys):
+    import json
+    rc = cli.main(["parse", "CIQ-TC-27", "--json"])
+    assert rc == 0
+    parsed = json.loads(capsys.readouterr().out)
+    assert parsed == {"jira": None, "qmetry": "CIQ-TC-27"}

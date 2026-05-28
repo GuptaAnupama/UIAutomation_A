@@ -65,6 +65,13 @@ def test_all_three_mention_scope_and_confirm_mapping():
         assert "confirm" in text.lower(), f"{path.name} must mention the confirm-mapping step"
 
 
+def test_all_three_mention_parse_helper():
+    for path in ALL_TRIGGER_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "python -m ai_generator parse" in text, \
+            f"{path.name} must instruct calling the deterministic parse helper"
+
+
 def test_all_three_mention_graph_followups():
     for path in ALL_TRIGGER_FILES:
         text = path.read_text(encoding="utf-8")

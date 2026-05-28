@@ -57,7 +57,7 @@ Activate when the user message references ANY of:
 
 ## What to do
 
-1. Extract the Jira key and/or QMetry case ID. Ask only if ambiguous.
+1. **Hybrid parse — deterministic first.** Run `python -m ai_generator parse "<the user's full message>"`. If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in step 2. If it exits non-zero, fall back to interpreting the message yourself using the patterns above and **confirm the extracted id with the developer** before running the CLI.
 2. Run the CLI:
    ```bash
    cd /home/ashoksand/workspace/qa-automation

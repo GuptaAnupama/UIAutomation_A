@@ -51,9 +51,16 @@ Invoke this skill when the user message contains ANY of:
 
 ## What to do
 
-### 1. Parse the reference
+### 1. Parse the reference (hybrid: deterministic first, AI fallback)
 
-Extract a Jira key (if present), a QMetry case ID (if present), or both. If only a URL was given, extract the embedded key/ID. Confirm with the user only if ambiguous.
+Run the CLI parser on the user's message first:
+
+```bash
+python -m ai_generator parse "<the user's full message>"
+```
+
+- If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in the next `generate` call. Fast and deterministic — done.
+- If it exits non-zero with "no parseable Jira/QMetry reference", fall back to your own interpretation using the patterns above, then **confirm the extracted id with the developer** before running `generate`. This keeps common cases deterministic and routes novel inputs through explicit human confirmation.
 
 ### 2. Run the CLI
 

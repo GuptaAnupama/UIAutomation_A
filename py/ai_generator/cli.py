@@ -69,6 +69,12 @@ def _parser() -> argparse.ArgumentParser:
     d.add_argument("--json", action="store_true", dest="as_json",
                    help="Machine-readable output for CI")
 
+    pr = sub.add_parser("parse",
+                        help="Extract --jira / --qmetry flags from any reference (URL, key, free text)")
+    pr.add_argument("text", help="The reference (URL, key, or free-text)")
+    pr.add_argument("--json", action="store_true", dest="as_json",
+                    help="Machine-readable JSON output")
+
     return p
 
 
@@ -94,6 +100,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         results = doctor.run_all_checks(offline=args.offline)
         print(doctor.render_json(results) if args.as_json else doctor.render_human(results))
         return doctor.exit_code(results)
+
+    if args.cmd == "parse":
+        from ai_generator import parse_ref
+        import json as _json
+        ref = parse_ref.parse(args.text)
+        if ref.is_empty():
+            print("error: no parseable Jira/QMetry reference in input", file=sys.stderr)
+            return 2
+        print(_json.dumps(ref.to_dict()) if args.as_json else ref.to_flags())
+        return 0
 
     return 1
 
