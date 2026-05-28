@@ -67,7 +67,68 @@ The **Python tooling never writes a test** and **never writes to QMetry.** It re
 
 ---
 
-## 3. Prerequisites — set these up once
+## 3. Installation — from zero to working in 6 steps
+
+**The "skill" is the repo.** The trigger files for Claude Code / Cursor / Antigravity ship inside `qa-automation` and are auto-discovered when you open the cloned folder in your AI tool. There is no separate install.
+
+```bash
+# 1. Clone the repo (the skill IS the repo)
+git clone git@github.com:ConstructivIQ/qa-automation.git
+cd qa-automation
+git checkout poc-ai-automation-generator       # the POC branch with all this work
+
+# 2. System toolchain (one-time, needs sudo)
+sudo apt-get install -y openjdk-17-jdk maven python3-pip python3-venv python3.12-venv
+
+# 3. Python env + deps
+cd py && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt && cd ..
+
+# 4. Credentials (kept outside the repo)
+mkdir -p ~/.config/jira ~/.config/qmetry
+printf '%s' 'you@constructiviq.com'                            > ~/.config/jira/email
+printf '%s' '<atlassian-api-token>'                            > ~/.config/jira/api_token
+printf '%s' '<qmetry-open-api-key>'                            > ~/.config/qmetry/api_key
+printf '%s' 'https://qtmcloud.qmetry.com/rest/api/latest'      > ~/.config/qmetry/base_url
+chmod 600 ~/.config/jira/* ~/.config/qmetry/*
+
+# 5. Bootstrap Java framework + Playwright browsers (one-time)
+mvn -DskipTests install
+mvn -pl ui-automation exec:java -Dexec.args=install            # Playwright browsers
+
+# 6. Verify EVERYTHING with the health check (see §3a)
+PYTHONPATH=py python -m ai_generator doctor
+# expect 0 FAIL · 1 WARN · 9 OK → exit 0
+```
+
+If step 5 reports missing system libs for Playwright (gstreamer/gtk/etc.), run the captured `apt-get install` list from the QMetry trigger files / boot history.
+
+### How your AI tool picks up the skill (no install step)
+
+Opening `qa-automation/` in your editor activates the trigger:
+
+| Tool | Auto-picks up |
+|---|---|
+| **Claude Code** | `.claude/skills/qmetry-automation/SKILL.md` |
+| **Cursor** | `.cursor/rules/qmetry-automation.mdc` |
+| **Antigravity** (and any tool that reads `AGENTS.md`) | `AGENTS.md` at the repo root |
+
+Reload the project after clone and the trigger is live. No copy-paste, no config import.
+
+### Browser MCP — the one piece that's per-tool
+
+Each AI tool needs Chrome DevTools MCP (or Playwright MCP) for live selector capture:
+
+| Tool | How |
+|---|---|
+| **Claude Code** | `claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` |
+| **Cursor** | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) — `{"mcpServers":{"chrome-devtools":{"command":"npx","args":["chrome-devtools-mcp@latest"]}}}` |
+| **Antigravity** | Settings → Tools/MCP, add the same JSON block |
+
+Without it you can still generate — the AI tool will leave `// LOCATOR:` stubs and you'll fill them via `npx playwright codegen https://qa.constructiviq.com`.
+
+---
+
+## 3 (reference). Prerequisites — set these up once
 
 ### Toolchain (WSL2 Ubuntu 24.04 here)
 - **JDK 17** + **Maven 3.8** (apt: `openjdk-17-jdk maven`)
