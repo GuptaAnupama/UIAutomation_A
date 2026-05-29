@@ -76,3 +76,10 @@ def test_all_three_mention_graph_followups():
     for path in ALL_TRIGGER_FILES:
         text = path.read_text(encoding="utf-8")
         assert "Produces" in text, f"{path.name} must mention the graph follow-ups (Produces/Consumes/...)"
+
+
+def test_all_three_route_folder_to_batch():
+    for path in ALL_TRIGGER_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "generate-folder" in text, \
+            f"{path.name} must route folder ids to generate-folder"

@@ -62,6 +62,19 @@ python -m ai_generator parse "<the user's full message>"
 - If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in the next `generate` call. Fast and deterministic — done.
 - If it exits non-zero with "no parseable Jira/QMetry reference", fall back to your own interpretation using the patterns above, then **confirm the extracted id with the developer** before running `generate`. This keeps common cases deterministic and routes novel inputs through explicit human confirmation.
 
+**Folder URLs route to batch mode.** If `python -m ai_generator parse "<message>"`
+prints `--folder <id>`, run:
+
+```bash
+python -m ai_generator generate-folder --folder <id>
+```
+
+It writes one shared `_common.md` and a per-case `prompt.md` for every
+non-skipped case under `.ai-generator/folder-<id>/`. Walk the per-case
+packs one at a time — each still has its **Confirm the mapping first**
+gate. Cases marked `Automated?` or with zero steps are skipped (see
+`SKIPPED.md`).
+
 ### 2. Run the CLI
 
 From the repo root:
