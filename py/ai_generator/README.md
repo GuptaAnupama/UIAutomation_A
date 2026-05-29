@@ -176,3 +176,29 @@ part of the vocabulary once committed.
 QMetry stays the source of truth only for **steps**, **Sanity/Regression Suite**,
 and **Linked Requirements**; the generator never writes back to QMetry (e.g.
 `Automated?` stays a QA-only gate).
+
+## Folder/batch generation
+
+For a whole QMetry folder, one command writes a per-case pack for every
+non-skipped case plus a shared `_common.md` carrying the heavy reuse
+inventory and framework conventions (written once per batch):
+
+```bash
+python -m ai_generator generate-folder --folder 1500150 --env qa --scope framework
+```
+
+Output:
+```
+.ai-generator/folder-1500150/
+  _common.md
+  framework-index.json
+  CIQ-TC-XXXX/prompt.md
+  CIQ-TC-YYYY/prompt.md
+  SKIPPED.md
+  summary.json
+```
+
+Each per-case `prompt.md` links to `../_common.md`. Stepless cases and cases
+where `Automated?` is `true` are skipped (recorded in `SKIPPED.md` +
+`summary.json`). Exit code is `0` when at least one case was generated, `2`
+otherwise.

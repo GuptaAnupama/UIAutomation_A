@@ -328,6 +328,19 @@ python -m ai_generator impact --component ProjectPage --print
 ```
 Non-zero exit when the change resolves to no graph node (e.g. unknown component).
 
+### `generate-folder` — batch a whole QMetry folder
+
+```bash
+python -m ai_generator generate-folder --folder 1500150 \
+  --project-id 10000 --env qa --scope framework --login \
+  --out .ai-generator
+```
+
+Writes `.ai-generator/folder-<id>/_common.md` once (heavy content), then a
+per-case `prompt.md` for every non-skipped case (stepless + already-automated
+are skipped). Output includes `SKIPPED.md` and `summary.json`. Exit `0` if
+any case generated, `2` if all skipped.
+
 ---
 
 ## 6. Framework conventions (what the generated code must follow)
