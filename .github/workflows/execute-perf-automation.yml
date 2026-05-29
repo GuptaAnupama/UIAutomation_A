@@ -308,62 +308,76 @@ jobs:
           } else {
             "status=PASSED" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
-
       - name: Send UI Test Summary to Teams
         if: always()
         shell: pwsh
         run: |
           $runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           $status = "${{ steps.extract-results.outputs.status }}"
-
+      
           $icon  = if ($status -eq "PASSED") { "✅" } else { "❌" }
           $color = if ($status -eq "PASSED") { "Good" } else { "Attention" }
-
-          $card = @{
-            type = "message"
-            attachments = @(
-              @{
-                contentType = "application/vnd.microsoft.card.adaptive"
-                content = @{
-                  '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
-                  type = "AdaptiveCard"
-                  version = "1.4"
-                  body = @(
-                    @{
-                      type = "TextBlock"
-                      text = "$icon PERF UI Automation Test Summary"
-                      wrap = $true
-                      weight = "Bolder"
-                      size = "Medium"
-                      color = $color
-                    },
-                    @{
-                      type = "FactSet"
-                      facts = @(
-                        @{ title = "Repository"; value = "${{ github.repository }}" }
-                        @{ title = "Workflow"; value = "${{ github.workflow }}" }
-                        @{ title = "Triggered By"; value = "${{ github.actor }}" }
-                        @{ title = "Environment"; value = "$env:TEST_ENV" }
-                        @{ title = "Tests Passed"; value = "${{ steps.extract-results.outputs.passed }}" }
-                        @{ title = "Tests Failed"; value = "${{ steps.extract-results.outputs.failed }}" }
-                        @{ title = "Status"; value = "$status" }
-                      )
-                    }
-                  )
-                  actions = @(
-                    @{
-                      type = "Action.OpenUrl"
-                      title = "View Workflow Run"
-                      url = $runUrl
-                    }
+      
+          $attachment = @{
+            contentType = "application/vnd.microsoft.card.adaptive"
+            content = @{
+              '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+              type = "AdaptiveCard"
+              version = "1.4"
+              body = @(
+                @{
+                  type = "TextBlock"
+                  text = "$icon PERF UI Automation Test Summary"
+                  wrap = $true
+                  weight = "Bolder"
+                  size = "Medium"
+                  color = $color
+                },
+                @{
+                  type = "FactSet"
+                  facts = @(
+                    @{ title = "Repository"; value = "${{ github.repository }}" }
+                    @{ title = "Workflow"; value = "${{ github.workflow }}" }
+                    @{ title = "Triggered By"; value = "${{ github.actor }}" }
+                    @{ title = "Environment"; value = "$env:TEST_ENV" }
+                    @{ title = "Tests Passed"; value = "${{ steps.extract-results.outputs.passed }}" }
+                    @{ title = "Tests Failed"; value = "${{ steps.extract-results.outputs.failed }}" }
+                    @{ title = "Status"; value = "$status" }
                   )
                 }
-              }
-            )
+              )
+              actions = @(
+                @{
+                  type = "Action.OpenUrl"
+                  title = "View Workflow Run"
+                  url = $runUrl
+                }
+              )
+            }
           }
-
-          $json = $card | ConvertTo-Json -Depth 10 -Compress
-          Invoke-RestMethod -Method Post -Uri "${{ secrets.TEAMS_WEBHOOK }}" -ContentType "application/json" -Body $json
+      
+          $card = @{
+            attachments = @($attachment)
+            Attachments = @($attachment)
+          }
+      
+          $json = $card | ConvertTo-Json -Depth 20 -Compress
+      
+          try {
+            Invoke-RestMethod `
+              -Method Post `
+              -Uri "${{ secrets.TEAMS_WEBHOOK }}" `
+              -ContentType "application/json" `
+              -Body $json
+      
+            Write-Host "UI test summary sent to Teams successfully."
+          }
+          catch {
+            Write-Error "Failed to send UI test summary to Teams: $($_.Exception.Message)"
+            Write-Host "Payload for debugging:"
+            Write-Host $json
+            throw
+          }
 
       - name: Read HTML Report and Send Email
         if: always()
@@ -598,61 +612,76 @@ jobs:
             $csvPath = "perf-automation/reports/performance.csv"
             $runUrl  = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             $uri     = "${{ secrets.TEAMS_WEBHOOK }}"
-  
-            if (-not (Test-Path $csvPath)) { exit 0 }
-  
+        
+            if (-not (Test-Path $csvPath)) {
+              Write-Host "Performance CSV not found. Skipping Teams notification."
+              exit 0
+            }
+        
             $rows = Import-Csv $csvPath
-  
+        
             $testBlocks = @()
+        
             foreach ($row in $rows) {
               $testBlocks += @{
                 type = "FactSet"
                 facts = @(
-                  @{ title = "Test"; value = $row.TestName }
-                  @{ title = "Duration (ms)"; value = $row."Duration(sec)" }
+                  @{ title = "Test"; value = "$($row.TestName)" }
+                  @{ title = "Duration"; value = "$($row.'Duration(sec)')" }
                 )
               }
             }
-  
-            $card = @{
-              type = "message"
-              attachments = @(
-                @{
-                  contentType = "application/vnd.microsoft.card.adaptive"
-                  content = @{
-                    '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
-                    version = "1.4"
-                    type = "AdaptiveCard"
-                    body = @(
-                      @{
-                        type = "TextBlock"
-                        text = "✅ PERF QA Performance Test Report"
-                        wrap = $true
-                        weight = "Bolder"
-                        size = "Medium"
-                        color = "Good"
-                      },
-                      @{
-                        type = "TextBlock"
-                        text = "Environment: PERF"
-                        spacing = "Small"
-                        isSubtle = $true
-                      }
-                    ) + $testBlocks
-                    actions = @(
-                      @{
-                        type = "Action.OpenUrl"
-                        title = "View Workflow Run"
-                        url = $runUrl
-                      }
-                    )
+        
+            $attachment = @{
+              contentType = "application/vnd.microsoft.card.adaptive"
+              content = @{
+                '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+                version = "1.4"
+                type = "AdaptiveCard"
+                body = @(
+                  @{
+                    type = "TextBlock"
+                    text = "✅ PERF QA Performance Test Report"
+                    wrap = $true
+                    weight = "Bolder"
+                    size = "Medium"
+                    color = "Good"
+                  },
+                  @{
+                    type = "TextBlock"
+                    text = "Environment: PERF"
+                    spacing = "Small"
+                    isSubtle = $true
+                    wrap = $true
                   }
-                }
-              )
+                ) + $testBlocks
+                actions = @(
+                  @{
+                    type = "Action.OpenUrl"
+                    title = "View Workflow Run"
+                    url = $runUrl
+                  }
+                )
+              }
             }
-  
-            $json = $card | ConvertTo-Json -Depth 15 -Compress
-            Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json          
+        
+            $card = @{
+              attachments = @($attachment)
+              Attachments = @($attachment)
+            }
+        
+            $json = $card | ConvertTo-Json -Depth 30 -Compress
+        
+            try {
+              Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
+              Write-Host "PERF QA Teams notification sent successfully."
+            }
+            catch {
+              Write-Error "Failed to send PERF QA Teams notification: $($_.Exception.Message)"
+              Write-Host "Payload for debugging:"
+              Write-Host $json
+              throw
+            }            
 
   stop-infra:
     if: github.event_name == 'schedule' && always()    
