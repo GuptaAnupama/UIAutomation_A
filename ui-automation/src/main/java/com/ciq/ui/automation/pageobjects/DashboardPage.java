@@ -39,6 +39,12 @@ public final class DashboardPage extends BasePage {
 	private final String changePasswordOption             = "//*[@data-testid='change-password-button']";
 	private final String logoutOption                     = "//*[@data-testid='logout-button']";
 
+	// Cluster C: "Actions due in 2 weeks" table — tablist + view-in-log button
+	// are data-testid'd; individual tabs are identified by their visible text.
+	private final String actionsDueTableTitle             = "//div[contains(@class,'box-header') and normalize-space()='Actions due in 2 weeks']";
+	private final String actionsDueViewInLogBtn           = "//*[@data-testid='index-button-view-in-log']";
+	private final String actionsDueActiveColumnHeaders    = "//*[@data-testid='index-tabs-action-items']//div[contains(@class,'ant-tabs-tabpane-active')]//*[starts-with(@data-testid,'ag-header-cell:colId=')]";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -196,6 +202,52 @@ public final class DashboardPage extends BasePage {
 	        boolean visible = isElementVisible(logoutOption);
 	        ExtentLogger.pass("Logout option visibility: " + visible, true);
 	        return visible;
+	    }
+
+	    // --- Cluster C: "Actions due in 2 weeks" table helpers ---
+
+	    private String actionsDueTabLocator(String tabName) {
+	        // Match a tab whose visible text contains the given tab name.
+	        return "//*[@data-testid='index-tabs-action-items']//*[@role='tab'][contains(normalize-space(.), '" + tabName + "')]";
+	    }
+
+	    public boolean isActionsDueTableVisible() {
+	        boolean visible = waitForElementVisible(actionsDueTableTitle, 40000);
+	        ExtentLogger.pass("Actions Due in 2 weeks table visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public boolean isActionsDueTabVisible(String tabName) {
+	        boolean visible = isElementVisible(actionsDueTabLocator(tabName));
+	        ExtentLogger.pass("Actions Due " + tabName + " tab visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public DashboardPage clickActionsDueTab(String tabName) {
+	        doClick(actionsDueTabLocator(tabName), "Actions Due " + tabName + " tab");
+	        return this;
+	    }
+
+	    /** Reads the count badge embedded in the tab's text (e.g. "Materials3" -> 3). */
+	    public int getActionsDueTabCount(String tabName) {
+	        String text = getText(actionsDueTabLocator(tabName));
+	        String digits = text.replace(tabName, "").replaceAll("\\D", "");
+	        int count = digits.isEmpty() ? 0 : Integer.parseInt(digits);
+	        ExtentLogger.pass("Actions Due " + tabName + " tab count: " + count, true);
+	        return count;
+	    }
+
+	    /** Visible column header texts in the currently-active Actions-Due tabpanel. */
+	    public java.util.List<String> getActionsDueActiveColumnHeaders() {
+	        java.util.List<String> headers = getTextList(actionsDueActiveColumnHeaders);
+	        ExtentLogger.pass("Actions Due active columns: " + headers, true);
+	        return headers;
+	    }
+
+	    /** Clicks the "View in Log" button next to the Actions-Due tablist. Destination
+	     *  page (/materials, /submittals, /bid-packages) depends on the active tab. */
+	    public void clickActionsDueViewInLog() {
+	        doClick(actionsDueViewInLogBtn, "Actions Due View-in-Log button");
 	    }
 
 }
