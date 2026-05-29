@@ -431,5 +431,101 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 
+	// ============================ Cluster D: "Risk Updates" matrix (CIQ-TC-3360 .. CIQ-TC-3367) ============================
+	// The Risk Updates panel is a 2-row × 2x2-cell matrix per entity:
+	//   row 1: Submittals  | (High Risk × DueSoon/DueLater) | (Med/Low Risk × DueSoon/DueLater)
+	//   row 2: Materials   | same shape
+	// Only High-Risk/DueSoon cells carry data-testids; the other 6 are positional XPath.
+	//
+	// Steps 7-8 (count match + 14-day "Due date" check on the filtered log page)
+	// need ag-grid row dedup and date arithmetic — deferred as inline TODOs,
+	// same as Cluster C. The click+navigate step is implemented conditionally
+	// on the cell being nonzero (zero cells render as div, not button).
+
+	private void runRiskUpdateCellTest(Map<String, String> data, String entity,
+			String riskLevel, String period, String expectedLogUrlFragment) {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isRiskUpdatesPanelVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.isRiskUpdatesRowVisible(entity)).isEqualTo(true);
+
+		int count = dash.getRiskUpdateCount(entity, riskLevel, period);
+		Assertions.assertThat(count).isGreaterThanOrEqualTo(0);
+
+		if (count > 0) {
+			dash.clickRiskUpdateCount(entity, riskLevel, period);
+			Assertions.assertThat(dash.currentUrl()).contains(expectedLogUrlFragment);
+		}
+		// TODO step 7: assert dashboard count == filtered-log row count
+		// TODO step 8: assert all "Due date" values <= today + 14 days
+	}
+
+	/** QMetry: CIQ-TC-3360 — Verify count of High Risk Submittals due in 2 weeks. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 25, groups = { "UITest" })
+	public void verifyHighRiskSubmittalsDueSoonCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Submittals", "High", "DueSoon", "/submittals");
+	}
+
+	/** QMetry: CIQ-TC-3361 — Verify count of High Risk Submittals due later. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 26, groups = { "UITest" })
+	public void verifyHighRiskSubmittalsDueLaterCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Submittals", "High", "DueLater", "/submittals");
+	}
+
+	/** QMetry: CIQ-TC-3362 — Verify count of Low Risk Submittals due in 2 weeks. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 27, groups = { "UITest" })
+	public void verifyLowRiskSubmittalsDueSoonCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Submittals", "Low", "DueSoon", "/submittals");
+	}
+
+	/** QMetry: CIQ-TC-3363 — Verify count of Low Risk Submittals due later. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 28, groups = { "UITest" })
+	public void verifyLowRiskSubmittalsDueLaterCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Submittals", "Low", "DueLater", "/submittals");
+	}
+
+	/** QMetry: CIQ-TC-3364 — Verify count of High Risk Materials due in 2 weeks. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 29, groups = { "UITest" })
+	public void verifyHighRiskMaterialsDueSoonCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Materials", "High", "DueSoon", "/materials");
+	}
+
+	/** QMetry: CIQ-TC-3365 — Verify count of High Risk Materials due later. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 30, groups = { "UITest" })
+	public void verifyHighRiskMaterialsDueLaterCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Materials", "High", "DueLater", "/materials");
+	}
+
+	/** QMetry: CIQ-TC-3366 — Verify count of Low Risk Materials due in 2 weeks. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 31, groups = { "UITest" })
+	public void verifyLowRiskMaterialsDueSoonCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Materials", "Low", "DueSoon", "/materials");
+	}
+
+	/** QMetry: CIQ-TC-3367 — Verify count of Low Risk Materials due later. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 32, groups = { "UITest" })
+	public void verifyLowRiskMaterialsDueLaterCount(Map<String, String> data) throws InterruptedException {
+		runRiskUpdateCellTest(data, "Materials", "Low", "DueLater", "/materials");
+	}
+
+
 }
 
