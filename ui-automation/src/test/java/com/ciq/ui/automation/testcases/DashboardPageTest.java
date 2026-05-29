@@ -15,6 +15,7 @@ import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
 import com.ciq.ui.automation.pageobjects.MaterialsPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
+import com.ciq.ui.automation.pageobjects.SubmittalsPage;
 
 /**
  * <p>Contains the tests related to Login page.</p>
@@ -527,5 +528,42 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 
+	// ============================ Cluster E: Alerts + Planning-Due Submittals (CIQ-TC-3368, CIQ-TC-3369) ============================
+
+	/** QMetry: CIQ-TC-3368 — Verify if "Alerts" section is present on dashboard.
+	 *
+	 *  Step 5 (alert triggered when a new schedule is uploaded) is state-dependent
+	 *  on a schedule-upload flow; left as inline TODO. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 33, groups = { "UITest" })
+	public void verifyAlertsSectionOnDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isAlertsSectionVisible()).isEqualTo(true);
+		// TODO TC-3368 step 5: trigger a new-schedule upload and assert an alert appears
+	}
+
+	/** QMetry: CIQ-TC-3369 — Verify if Planning Due - Submittals is present on dashboard.
+	 *  Submittals mirror of CIQ-TC-3370. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 34, groups = { "UITest" })
+	public void verifyPlanningDueSubmittalsOnDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isPlanningDueSectionVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.isPlanningDueSubmittalsTabVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.getPlanningDueSubmittalsCount()).isGreaterThan(0);
+
+		SubmittalsPage submittals = dash.clickCreatePlanForPlanningDueSubmittals();
+		Assertions.assertThat(submittals.areAllListedSubmittalsWithoutDeadline()).isEqualTo(true);
+	}
+
+
 }
+
 
