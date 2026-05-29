@@ -125,8 +125,12 @@ def list_folder_cases(folder_id: int, project_id: int, creds: QmetryCredentials,
     while True:
         resp = _request(
             "POST",
+            # NOTE: do NOT include `customFields` in fields= — the live API
+            # rejects the body with HTTP 400 'Invalid request body' if it's
+            # present (verified 2026-05-29). Custom-field values are
+            # currently null on the sampled cases anyway.
             f"{base}/testcases/search?startAt={start}&maxResults={page_size}"
-            "&fields=key,summary,id,isAutomated,customFields",
+            "&fields=key,summary,id,isAutomated",
             creds,
             json_body={"filter": {
                 "projectId": project_id,
@@ -143,7 +147,9 @@ def list_folder_cases(folder_id: int, project_id: int, creds: QmetryCredentials,
                 "id": str(raw.get("id") or ""),
                 "key": str(raw.get("key") or ""),
                 "summary": str(raw.get("summary") or ""),
-                "is_automated": bool(raw.get("isAutomated")),
+                # Live API returns the field as `automated` even when requested
+                # as `isAutomated` — read both for resilience.
+                "is_automated": bool(raw.get("isAutomated") or raw.get("automated")),
             })
             if len(rows) >= max_cases:
                 return rows
