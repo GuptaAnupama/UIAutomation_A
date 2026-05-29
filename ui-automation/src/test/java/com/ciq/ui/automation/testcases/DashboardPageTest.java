@@ -13,6 +13,7 @@ import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.pageobjects.DashboardPage;
 import com.ciq.ui.automation.pageobjects.LoginPage;
+import com.ciq.ui.automation.pageobjects.MaterialsPage;
 import com.ciq.ui.automation.pageobjects.ProjectPage;
 
 /**
@@ -88,16 +89,42 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
-		
+
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
-		
+
 		boolean flag= new DashboardPage().isSettingsMenuVisible();
 		Assertions.assertThat(flag).isEqualTo(true);
 	}
-	
-	
+
+
+	/**
+	 * QMetry: CIQ-TC-3370 — Verify if Planning Due - Materials is present on dashboard.
+	 *
+	 * Run against a project whose dashboard has at least one planning-due
+	 * material (the "View in log" Materials sub-block only renders then).
+	 * The "Deadline" assertion in the QMetry step maps to ag-grid's
+	 * "Planned Date Of Next Milestone" column being empty for every listed row.
+	 */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 6, groups = { "UITest" })
+	public void verifyPlanningDueMaterialsOnDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isPlanningDueSectionVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.isPlanningDueMaterialsTabVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.getPlanningDueMaterialsCount()).isGreaterThan(0);
+
+		MaterialsPage materials = dash.clickCreatePlanForPlanningDueMaterials();
+		Assertions.assertThat(materials.areAllListedMaterialsWithoutDeadline()).isEqualTo(true);
+	}
+
+
 }
