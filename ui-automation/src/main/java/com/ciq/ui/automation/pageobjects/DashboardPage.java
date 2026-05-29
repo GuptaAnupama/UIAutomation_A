@@ -34,6 +34,11 @@ public final class DashboardPage extends BasePage {
 	private final String designModuleOption               = "//div[@class='font-medium' and normalize-space()='Design']";
 	private final String preconstructionModuleOption      = "//div[@class='font-medium' and normalize-space()='Preconstruction']";
 
+	// Cluster B: profile / account-menu locators (all data-testid'd).
+	private final String loggedInUserAvatar               = "//*[@data-testid='account-menu-trigger']";
+	private final String changePasswordOption             = "//*[@data-testid='change-password-button']";
+	private final String logoutOption                     = "//*[@data-testid='logout-button']";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -166,6 +171,31 @@ public final class DashboardPage extends BasePage {
 	    // page.url() helper is protected in BasePage).
 	    public String currentUrl() {
 	        return page.url();
+	    }
+
+	    // --- Cluster B: profile / account-menu helpers ---
+
+	    public boolean isLoggedInUserAvatarVisible() {
+	        boolean visible = waitForElementVisible(loggedInUserAvatar, 40000);
+	        ExtentLogger.pass("Logged-in user avatar visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public DashboardPage clickLoggedInUserAvatar() {
+	        doClick(loggedInUserAvatar, "Logged-in User Avatar");
+	        return this;
+	    }
+
+	    public boolean isChangePasswordOptionVisible() {
+	        boolean visible = isElementVisible(changePasswordOption);
+	        ExtentLogger.pass("Change Password option visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public boolean isLogoutOptionVisible() {
+	        boolean visible = isElementVisible(logoutOption);
+	        ExtentLogger.pass("Logout option visibility: " + visible, true);
+	        return visible;
 	    }
 
 }
