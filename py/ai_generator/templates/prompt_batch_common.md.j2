@@ -1,0 +1,82 @@
+# AI-Generation Common Pack — folder {{ folder_id }}
+
+**Target env:** {{ env }} → `{{ env_url }}`
+**Scope:** {{ scope }}
+
+This file is the shared half of a batch generation: it carries the framework
+conventions, the reuse-first method inventory, and the locator + dependency
+rules. Each per-case `prompt.md` in this folder links here as
+`../_common.md` — read this once, then process each per-case pack.
+
+## Framework conventions
+
+- Test class: `extends BaseTest` (pre-login screens) or `extends AuthenticatedBaseTest` (post-login).
+- Page object: `extends BasePage`; use existing action verbs only (doClick, doInput, hover, dropdown, etc.).
+- Annotate every `@Test` with `@FrameworkAnnotations(author, category, suites, environments)` and `@Test(priority, groups={"UITest"})`.
+- Add a class-level `@TestGraph(...)` so the test joins the dependency graph (see per-case packs).
+- Reuse existing methods listed below before creating new ones.
+
+## Reuse First — Existing Framework Methods
+
+The AI tool MUST scan this list before writing any new method. If a QMetry
+step semantically matches an entry, call the existing method instead of
+re-implementing.
+
+{% for cls, methods in index_methods | groupby("class") %}
+**{{ cls }}**
+{% for m in methods -%}
+- `{{ m.name }}({{ m.params }})` — logs: {{ m.log_messages | join("; ") }}
+{% endfor %}
+{% endfor %}
+
+## Locator Strategy
+
+**Prefer the configured test-id attribute first; fall back to XPath.**
+The framework configures Playwright's test-id attribute via
+`config.properties` → `testidattribute` (default `data-testid`), applied in
+`PlaywrightManager` with `selectors().setTestIdAttribute(...)`. So:
+
+1. **First choice — test id.** If the element exposes the configured test-id
+   attribute (`data-testid` by default), locate it with
+   `page.getByTestId("<value>")`. Most stable; survives markup/styling changes.
+2. **Fallback — XPath.** Only when an element has no test id, use an XPath
+   (or role/text) locator via the existing `BasePage` helpers (`doClick`,
+   `doInput`, etc.), exactly as the existing page objects do.
+
+Do not hardcode the literal `data-testid` string in Java — use
+`getByTestId(...)` so the configurable attribute name is honoured.
+
+### Capturing selectors
+
+If a browser MCP (Playwright MCP / Chrome DevTools MCP) is configured in your
+AI tool, navigate to `{{ env_url }}`, log in with the QA credentials
+(`UI_AUTOMATION_USERNAME` / `UI_AUTOMATION_PASSWORD` env vars), reach the
+feature under test, and inspect each element: record its `data-testid` if
+present, otherwise derive a robust XPath. If no browser MCP is available,
+leave `// LOCATOR: <element name>` stubs in the new page object (noting
+"test-id preferred") and notify the developer to fill them via Playwright
+codegen externally.
+
+## Dependencies & setup (action vs verification)
+
+If a test requires state from another test (a prerequisite), depend on that
+test's **action/execution steps**, NEVER its verification:
+- Put the prerequisite's **action flow** in a `@BeforeMethod` (reach the required
+  state, e.g. log in, create a project). Do NOT use TestNG `dependsOnMethods` —
+  it skips the test when the prerequisite's *assertion* fails, which is the
+  coupling we reject.
+- Keep all **assertions only inside `@Test`** methods, never in the setup path.
+
+## Generation Instructions (shared)
+
+For each per-case `prompt.md` in this folder:
+
+1. Read the per-case pack and follow the steps + pre-filled metadata.
+2. Confirm the proposed step → method mapping + `@TestGraph` edges with the
+   developer (each per-case pack states the question — do NOT write code
+   until the developer confirms).
+3. Create `ui-automation/src/main/java/com/ciq/ui/automation/pageobjects/<Feature>Page.java` extending `BasePage`.
+4. Create `ui-automation/src/test/java/com/ciq/ui/automation/testcases/<Feature>PageTest.java` extending the right base (per-case states which).
+5. Add the class-level `@TestGraph` using the confirmed values from the per-case Graph-metadata section.
+6. Add the test class to `ui-automation/testng.xml`.
+7. Run `mvn -pl ui-automation test -Dtest=<Feature>PageTest`; if green, commit and `gh pr create`.
