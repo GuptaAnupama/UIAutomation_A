@@ -77,6 +77,19 @@ def _parser() -> argparse.ArgumentParser:
     pr.add_argument("--json", action="store_true", dest="as_json",
                     help="Machine-readable JSON output")
 
+    gf = sub.add_parser("generate-folder",
+                        help="Generate per-case packs for every case in a QMetry folder")
+    gf.add_argument("--folder", required=True, type=int,
+                    help="QMetry folder id (e.g. 1500150)")
+    gf.add_argument("--project-id", type=int, default=10000)
+    gf.add_argument("--env", default=None,
+                    choices=["DEMO", "QA", "PERF", "PROD", "demo", "qa", "perf", "prod"],
+                    help="Override env; if omitted, read automation_dev_env")
+    gf.add_argument("--scope", choices=["full", "framework", "scoped", "manual"], default=None)
+    gf.add_argument("--scope-path", default=None)
+    gf.add_argument("--login", action="store_true")
+    gf.add_argument("--out", default=".ai-generator")
+
     return p
 
 
@@ -113,7 +126,43 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(_json.dumps(ref.to_dict()) if args.as_json else ref.to_flags())
         return 0
 
+    if args.cmd == "generate-folder":
+        return _generate_folder(args)
+
     return 1
+
+
+def _generate_folder(args) -> int:
+    env = (args.env or config.read_automation_dev_env())
+    if not env:
+        print("error: no env configured. Pass --env qa|demo|perf|prod, or set "
+              "'automation_dev_env=<env>' in ui-automation/src/test/resources/Config/config.properties",
+              file=sys.stderr)
+        return 2
+    env = env.upper()
+    env_url = config.resolve_env_url(env)
+    repo_root = Path(__file__).resolve().parents[2]
+    if args.scope == "scoped" and not args.scope_path:
+        print("error: scoped mode requires --scope-path", file=sys.stderr)
+        return 2
+
+    from ai_generator import batch_generator
+    creds = config.load_qmetry_credentials()
+    summary = batch_generator.batch_generate(
+        folder_id=args.folder, project_id=args.project_id, creds=creds,
+        env=env, env_url=env_url,
+        scope=args.scope, scope_path=args.scope_path,
+        requires_login=args.login,
+        out_root=Path(args.out), repo_root=repo_root,
+    )
+    c = summary.counts
+    print(f"Folder {args.folder} (project {args.project_id}):")
+    print(f"  Generated:                {c['generated']}  ->  {summary.out_dir}")
+    print(f"  Skipped (no steps):        {c['no_steps']}  (see SKIPPED.md)")
+    print(f"  Skipped (already auto):    {c['already_automated']}")
+    print(f"  Errors:                    {c['errors']}")
+    print(f"Common pack: {summary.out_dir / '_common.md'} (written once)")
+    return 0 if c["generated"] > 0 else 2
 
 
 def _impact(args) -> int:

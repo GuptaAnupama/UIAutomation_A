@@ -116,3 +116,44 @@ def test_parse_subcommand_json(capsys):
     assert rc == 0
     parsed = json.loads(capsys.readouterr().out)
     assert parsed == {"jira": None, "qmetry": "CIQ-TC-27", "folder": None}
+
+
+def test_generate_folder_requires_folder_flag(capsys):
+    with pytest.raises(SystemExit):
+        cli.main(["generate-folder"])
+
+
+def test_generate_folder_exit_2_when_zero_generated(monkeypatch, tmp_path):
+    # Patch batch_generate to return zero-generated summary
+    from ai_generator import batch_generator
+    def _fake(**kwargs):
+        return batch_generator.BatchSummary(
+            counts={"generated": 0, "no_steps": 0, "already_automated": 0, "errors": 0},
+            out_dir=tmp_path,
+        )
+    monkeypatch.setattr(batch_generator, "batch_generate", _fake)
+    # avoid hitting real credentials
+    from ai_generator import config
+    class _C:
+        api_key = "k"; base_url = "https://x"
+    monkeypatch.setattr(config, "load_qmetry_credentials", lambda: _C())
+    rc = cli.main(["generate-folder", "--folder", "1500150", "--env", "qa",
+                   "--out", str(tmp_path)])
+    assert rc == 2
+
+
+def test_generate_folder_exit_0_when_some_generated(monkeypatch, tmp_path):
+    from ai_generator import batch_generator
+    def _fake(**kwargs):
+        return batch_generator.BatchSummary(
+            counts={"generated": 3, "no_steps": 1, "already_automated": 0, "errors": 0},
+            out_dir=tmp_path,
+        )
+    monkeypatch.setattr(batch_generator, "batch_generate", _fake)
+    from ai_generator import config
+    class _C:
+        api_key = "k"; base_url = "https://x"
+    monkeypatch.setattr(config, "load_qmetry_credentials", lambda: _C())
+    rc = cli.main(["generate-folder", "--folder", "1500150", "--env", "qa",
+                   "--out", str(tmp_path)])
+    assert rc == 0
