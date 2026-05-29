@@ -111,6 +111,49 @@ def fetch_case(case_id: str, creds: QmetryCredentials) -> QmetryCase:
                       precondition=precondition, postcondition=postcondition)
 
 
+def list_folder_cases(folder_id: int, project_id: int, creds: QmetryCredentials,
+                      *, include_child: bool = True,
+                      page_size: int = 50, max_cases: int = 500) -> list[dict]:
+    """List light-weight test-case rows in a QMetry folder.
+
+    Paginates `POST /testcases/search` until `total` or `max_cases` reached.
+    Returns dicts with keys: id, key, summary, is_automated.
+    """
+    base = creds.base_url
+    start = 0
+    rows: list[dict] = []
+    while True:
+        resp = _request(
+            "POST",
+            f"{base}/testcases/search?startAt={start}&maxResults={page_size}"
+            "&fields=key,summary,id,isAutomated,customFields",
+            creds,
+            json_body={"filter": {
+                "projectId": project_id,
+                "folderId": folder_id,
+                "withChild": include_child,
+            }},
+        )
+        if not isinstance(resp, dict):
+            break
+        for raw in (resp.get("data") or []):
+            if not isinstance(raw, dict):
+                continue
+            rows.append({
+                "id": str(raw.get("id") or ""),
+                "key": str(raw.get("key") or ""),
+                "summary": str(raw.get("summary") or ""),
+                "is_automated": bool(raw.get("isAutomated")),
+            })
+            if len(rows) >= max_cases:
+                return rows
+        total = int(resp.get("total") or 0)
+        start += int(resp.get("maxResults") or page_size)
+        if start >= total or not (resp.get("data") or []):
+            break
+    return rows
+
+
 def linked_cases(jira_key: str, creds: QmetryCredentials) -> List[str]:
     """Best-effort discovery of QTM4J test cases linked to a Jira issue.
 

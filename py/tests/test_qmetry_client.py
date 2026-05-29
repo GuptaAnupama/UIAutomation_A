@@ -55,3 +55,49 @@ def test_fetch_case_raises_on_403(qm_creds):
 def test_linked_cases_returns_empty_list_until_verified(qm_creds):
     # Documented best-effort: returns [] so the --jira flow degrades gracefully.
     assert qmetry_client.linked_cases("CIQ-11316", qm_creds) == []
+
+
+@responses.activate
+def test_list_folder_cases_single_page(qm_creds):
+    responses.add(
+        responses.POST, f"{BASE}/testcases/search",
+        json={"total": 2, "startAt": 0, "maxResults": 50, "data": [
+            {"id": "id1", "key": "CIQ-TC-100", "summary": "first",  "isAutomated": False},
+            {"id": "id2", "key": "CIQ-TC-101", "summary": "second", "isAutomated": True},
+        ]}, status=200)
+    rows = qmetry_client.list_folder_cases(1500150, 10000, qm_creds)
+    assert [r["key"] for r in rows] == ["CIQ-TC-100", "CIQ-TC-101"]
+    assert rows[0]["is_automated"] is False
+    assert rows[1]["is_automated"] is True
+
+
+@responses.activate
+def test_list_folder_cases_paginates(qm_creds):
+    responses.add(responses.POST, f"{BASE}/testcases/search",
+                  json={"total": 3, "startAt": 0, "maxResults": 2, "data": [
+                      {"id": "a", "key": "CIQ-TC-1", "summary": "x"},
+                      {"id": "b", "key": "CIQ-TC-2", "summary": "y"},
+                  ]}, status=200)
+    responses.add(responses.POST, f"{BASE}/testcases/search",
+                  json={"total": 3, "startAt": 2, "maxResults": 2, "data": [
+                      {"id": "c", "key": "CIQ-TC-3", "summary": "z"},
+                  ]}, status=200)
+    rows = qmetry_client.list_folder_cases(1500150, 10000, qm_creds, page_size=2)
+    assert [r["key"] for r in rows] == ["CIQ-TC-1", "CIQ-TC-2", "CIQ-TC-3"]
+
+
+@responses.activate
+def test_list_folder_cases_empty(qm_creds):
+    responses.add(responses.POST, f"{BASE}/testcases/search",
+                  json={"total": 0, "startAt": 0, "maxResults": 50, "data": []}, status=200)
+    assert qmetry_client.list_folder_cases(1500150, 10000, qm_creds) == []
+
+
+@responses.activate
+def test_list_folder_cases_respects_max_cap(qm_creds):
+    responses.add(responses.POST, f"{BASE}/testcases/search",
+                  json={"total": 999, "startAt": 0, "maxResults": 50,
+                        "data": [{"id": f"i{n}", "key": f"CIQ-TC-{n}", "summary": "x"} for n in range(50)]},
+                  status=200)
+    rows = qmetry_client.list_folder_cases(1500150, 10000, qm_creds, page_size=50, max_cases=50)
+    assert len(rows) == 50  # stops at the cap; doesn't request more
