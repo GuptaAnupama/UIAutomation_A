@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
+import com.ciq.ui.automation.reports.ExtentLogger;
 import com.ciq.ui.automation.utils.CSVUtils;
 import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Download;
@@ -802,6 +803,19 @@ public final class SubmittalsPage extends BasePage {
 		switchToWindow(1);
 		isElementVisible(submittalLinkingHeader);
 	}
-	
-	
+
+	// Planning-Due Submittals log assertion (mirror of MaterialsPage.areAllListedMaterialsWithoutDeadline
+	// used by CIQ-TC-3370). Verifies every row's "Planned Date Of Next Milestone" cell is empty;
+	// the dashboard's "View in log" routes here with a "Planning due" filter chip already applied.
+	private final String plannedNextMilestoneDateCells =
+		"//*[starts-with(@data-testid,'ag-cell:row-id=') and contains(@data-testid,'colId=planned_next_milestone_date')]";
+
+	public boolean areAllListedSubmittalsWithoutDeadline() {
+		java.util.List<String> deadlines = getTextList(plannedNextMilestoneDateCells);
+		boolean allEmpty = deadlines.stream().allMatch(s -> s == null || s.trim().isEmpty());
+		ExtentLogger.pass("All listed Submittals without Deadline: " + allEmpty
+			+ " (sampled " + deadlines.size() + " rows)", true);
+		return allEmpty;
+	}
+
 }

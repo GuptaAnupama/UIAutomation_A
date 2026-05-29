@@ -52,6 +52,17 @@ public final class DashboardPage extends BasePage {
 	// locate them positionally relative to the row label.
 	private final String riskUpdatesTitle                 = "//div[contains(@class,'box-header') and normalize-space()='Risk Updates']";
 
+	// Cluster E: Alerts section + Planning-Due Submittals sub-block.
+	// The Alerts section header has no data-testid (same shape as the
+	// Planning Due section header). The Submittals sub-block of Planning
+	// Due is anchored on its View-in-log button which carries
+	// data-testid="index-button-create-plan-snpd" (parallel to -mnpd
+	// for Materials used by CIQ-TC-3370).
+	private final String alertsSectionHeader              = "//div[contains(@class,'box-header') and normalize-space()='Alerts']";
+	private final String planningDueSubmittalsBlockHeader = "//*[@data-testid='index-button-create-plan-snpd']/ancestor::div[contains(@class,'box-border')][1]//div[contains(@class,'box-header') and normalize-space()='Submittals']";
+	private final String planningDueSubmittalsCount       = planningDueSubmittalsBlockHeader + "/following-sibling::div[1]";
+	private final String planningDueSubmittalsViewBtn     = "//*[@data-testid='index-button-create-plan-snpd']";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -315,6 +326,32 @@ public final class DashboardPage extends BasePage {
 	    public void clickRiskUpdateCount(String entity, String riskLevel, String period) {
 	        doClick(riskUpdateCellLocator(entity, riskLevel, period),
 	                "Risk Updates " + entity + "/" + riskLevel + "/" + period + " count");
+	    }
+
+	    // --- Cluster E: Alerts + Planning-Due Submittals helpers ---
+
+	    public boolean isAlertsSectionVisible() {
+	        boolean visible = waitForElementVisible(alertsSectionHeader, 40000);
+	        ExtentLogger.pass("Alerts section visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public boolean isPlanningDueSubmittalsTabVisible() {
+	        boolean visible = isElementVisible(planningDueSubmittalsBlockHeader);
+	        ExtentLogger.pass("Planning Due Submittals block visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public int getPlanningDueSubmittalsCount() {
+	        String raw = getText(planningDueSubmittalsCount);
+	        int count = Integer.parseInt(raw.replaceAll("\\D", ""));
+	        ExtentLogger.pass("Planning Due Submittals count: " + count, true);
+	        return count;
+	    }
+
+	    public SubmittalsPage clickCreatePlanForPlanningDueSubmittals() {
+	        doClick(planningDueSubmittalsViewBtn, "Planning Due Submittals View-in-log button");
+	        return new SubmittalsPage();
 	    }
 
 }
