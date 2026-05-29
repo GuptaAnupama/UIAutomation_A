@@ -207,49 +207,50 @@ jobs:
         shell: pwsh
         run: |
           $runUrl = "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-
-          $card = @{
-            type        = "message"
-            attachments = @(
-              @{
-                contentType = "application/vnd.microsoft.card.adaptive"
-                content     = @{
-                  '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
-                  type      = "AdaptiveCard"
-                  version   = "1.4"
-                  body      = @(
-                    @{
-                      type   = "TextBlock"
-                      weight = "Bolder"
-                      size   = "Medium"
-                      text   = "UI Automation Test Summary"
-                    },
-                    @{
-                      type  = "FactSet"
-                      facts = @(
-                        @{ title = "Repository:";   value = "${{ github.repository }}" }
-                        @{ title = "Workflow:";     value = "${{ github.workflow }}" }
-                        @{ title = "Triggered by:"; value = "${{ github.actor }}" }
-                        @{ title = "Env:";          value = "${{ github.event.inputs.env }}" }
-                        @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
-                        @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
-                        @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
-                      )
-                    },
-                    @{
-                      type = "TextBlock"
-                      wrap = $true
-                      text = "$runUrl"
-                    }
+      
+          $attachment = @{
+            contentType = "application/vnd.microsoft.card.adaptive"
+            content     = @{
+              '$schema' = "http://adaptivecards.io/schemas/adaptive-card.json"
+              type      = "AdaptiveCard"
+              version   = "1.4"
+              body      = @(
+                @{
+                  type   = "TextBlock"
+                  weight = "Bolder"
+                  size   = "Medium"
+                  text   = "UI Automation Test Summary"
+                  wrap   = $true
+                },
+                @{
+                  type  = "FactSet"
+                  facts = @(
+                    @{ title = "Repository:";   value = "${{ github.repository }}" }
+                    @{ title = "Workflow:";     value = "${{ github.workflow }}" }
+                    @{ title = "Triggered by:"; value = "${{ github.actor }}" }
+                    @{ title = "Env:";          value = "${{ github.event.inputs.env }}" }
+                    @{ title = "Tests Passed:"; value = "${{ steps.extract-results.outputs.passed }}" }
+                    @{ title = "Tests Failed:"; value = "${{ steps.extract-results.outputs.failed }}" }
+                    @{ title = "Status:";       value = "${{ steps.extract-results.outputs.status }}" }
                   )
+                },
+                @{
+                  type = "TextBlock"
+                  wrap = $true
+                  text = $runUrl
                 }
-              }
-            )
+              )
+            }
           }
-
-          $json = $card | ConvertTo-Json -Depth 10 -Compress
+      
+          $card = @{
+            attachments = @($attachment)
+            Attachments = @($attachment)
+          }
+      
+          $json = $card | ConvertTo-Json -Depth 20 -Compress
           $uri = "${{ secrets.TEAMS_WEBHOOK }}"
-
+      
           try {
             Invoke-RestMethod -Method Post -Uri $uri -ContentType "application/json" -Body $json
             Write-Host "Teams webhook sent successfully."
