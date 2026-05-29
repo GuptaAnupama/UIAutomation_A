@@ -17,15 +17,17 @@ _JIRA_BROWSE     = re.compile(r"/browse/(CIQ-\d+)")
 _QMETRY_KEY      = re.compile(r"\b(CIQ-TC-\d+)\b")
 _QMETRY_SHORT    = re.compile(r"\b(TC-?\d+)\b")
 _JIRA_KEY        = re.compile(r"\b(CIQ-\d+)\b")
+_FOLDER_URL      = re.compile(r"folderId=(\d+)")
 
 
 @dataclass
 class ParsedRef:
     jira: Optional[str] = None
     qmetry: Optional[str] = None
+    folder: Optional[str] = None
 
     def is_empty(self) -> bool:
-        return not self.jira and not self.qmetry
+        return not self.jira and not self.qmetry and not self.folder
 
     def to_flags(self) -> str:
         parts = []
@@ -33,6 +35,8 @@ class ParsedRef:
             parts.append(f"--jira {self.jira}")
         if self.qmetry:
             parts.append(f"--qmetry {self.qmetry}")
+        if self.folder:
+            parts.append(f"--folder {self.folder}")
         return " ".join(parts)
 
     def to_dict(self) -> dict:
@@ -65,5 +69,9 @@ def parse(text: str) -> ParsedRef:
         m = _JIRA_KEY.search(text)
         if m:
             ref.jira = m.group(1)
+
+    m = _FOLDER_URL.search(text)
+    if m:
+        ref.folder = m.group(1)
 
     return ref

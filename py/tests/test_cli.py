@@ -115,4 +115,4 @@ def test_parse_subcommand_json(capsys):
     rc = cli.main(["parse", "CIQ-TC-27", "--json"])
     assert rc == 0
     parsed = json.loads(capsys.readouterr().out)
-    assert parsed == {"jira": None, "qmetry": "CIQ-TC-27"}
+    assert parsed == {"jira": None, "qmetry": "CIQ-TC-27", "folder": None}

@@ -98,4 +98,27 @@ def test_to_flags_empty():
 def test_to_dict_round_trips_via_json():
     r = parse_ref.ParsedRef(qmetry="gK9bfoKkCQEjZ2")
     parsed = json.loads(json.dumps(r.to_dict()))
-    assert parsed == {"jira": None, "qmetry": "gK9bfoKkCQEjZ2"}
+    assert parsed == {"jira": None, "qmetry": "gK9bfoKkCQEjZ2", "folder": None}
+
+
+def test_folder_url_extracts_folder_id():
+    url = ("https://constructiviq.atlassian.net/jira/apps/x/y/Manage/TestCase"
+           "?folderId=1500150&projectId=10000&projectKey=CIQ")
+    r = parse_ref.parse(url)
+    assert r.folder == "1500150"
+    assert r.qmetry is None and r.jira is None
+
+
+def test_to_flags_emits_folder_flag():
+    r = parse_ref.ParsedRef(folder="1500150")
+    assert r.to_flags() == "--folder 1500150"
+
+
+def test_to_flags_combines_folder_with_other_refs():
+    r = parse_ref.ParsedRef(jira="CIQ-11316", folder="1500150")
+    # folder + jira allowed; order: jira, qmetry, folder
+    assert r.to_flags() == "--jira CIQ-11316 --folder 1500150"
+
+
+def test_is_empty_with_only_folder_is_false():
+    assert not parse_ref.ParsedRef(folder="1500150").is_empty()
