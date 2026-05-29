@@ -45,6 +45,13 @@ public final class DashboardPage extends BasePage {
 	private final String actionsDueViewInLogBtn           = "//*[@data-testid='index-button-view-in-log']";
 	private final String actionsDueActiveColumnHeaders    = "//*[@data-testid='index-tabs-action-items']//div[contains(@class,'ant-tabs-tabpane-active')]//*[starts-with(@data-testid,'ag-header-cell:colId=')]";
 
+	// Cluster D: "Risk Updates" 2x2x2 matrix (entity × riskLevel × period).
+	// Only the High-Risk / Due-soon cells carry data-testids
+	// (high-risk-due-soon-button-0 = Submittals row, -1 = Materials row).
+	// The other 6 cells share class="text-matrix-box" with no testid, so we
+	// locate them positionally relative to the row label.
+	private final String riskUpdatesTitle                 = "//div[contains(@class,'box-header') and normalize-space()='Risk Updates']";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -248,6 +255,66 @@ public final class DashboardPage extends BasePage {
 	     *  page (/materials, /submittals, /bid-packages) depends on the active tab. */
 	    public void clickActionsDueViewInLog() {
 	        doClick(actionsDueViewInLogBtn, "Actions Due View-in-Log button");
+	    }
+
+	    // --- Cluster D: "Risk Updates" matrix helpers ---
+
+	    /** entity: "Submittals" or "Materials"
+	     *  riskLevel: "High" or "Low"  (UI label is "High Risk" / "Medium / Low Risk")
+	     *  period: "DueSoon" or "DueLater"
+	     *
+	     *  Cells are laid out row-major in a 2-col grid:
+	     *    1 = HighRisk    + DueSoon  (only this column has data-testid)
+	     *    2 = HighRisk    + DueLater
+	     *    3 = Medium/Low  + DueSoon
+	     *    4 = Medium/Low  + DueLater
+	     */
+	    private int riskCellIndex(String riskLevel, String period) {
+	        boolean high = "High".equalsIgnoreCase(riskLevel);
+	        boolean soon = "DueSoon".equalsIgnoreCase(period);
+	        if (high && soon)   return 1;
+	        if (high && !soon)  return 2;
+	        if (!high && soon)  return 3;
+	        return 4;
+	    }
+
+	    private String riskUpdateCellLocator(String entity, String riskLevel, String period) {
+	        int idx = riskCellIndex(riskLevel, period);
+	        // Cells of the Submittals/Materials row are the first 4 'text-matrix-box'
+	        // divs following the entity label in document order.
+	        return "(//div[descendant::div[normalize-space()='Risk Updates']]"
+	             + "//div[normalize-space()='" + entity + "']"
+	             + "/following::div[contains(@class,'text-matrix-box')])[" + idx + "]";
+	    }
+
+	    public boolean isRiskUpdatesPanelVisible() {
+	        boolean visible = waitForElementVisible(riskUpdatesTitle, 40000);
+	        ExtentLogger.pass("Risk Updates panel visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public boolean isRiskUpdatesRowVisible(String entity) {
+	        String locator = "//div[descendant::div[normalize-space()='Risk Updates']]"
+	                       + "//div[normalize-space()='" + entity + "']";
+	        boolean visible = isElementVisible(locator);
+	        ExtentLogger.pass("Risk Updates " + entity + " row visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public int getRiskUpdateCount(String entity, String riskLevel, String period) {
+	        String raw = getText(riskUpdateCellLocator(entity, riskLevel, period));
+	        int count = Integer.parseInt(raw.replaceAll("\\D", ""));
+	        ExtentLogger.pass("Risk Updates " + entity + "/" + riskLevel + "/" + period
+	                + " count: " + count, true);
+	        return count;
+	    }
+
+	    /** Clicks the count cell. Only effective when the count is &gt; 0 (then the cell
+	     *  renders as a button that navigates to the corresponding filtered log page);
+	     *  zero-count cells render as a plain div and clicking is a no-op. */
+	    public void clickRiskUpdateCount(String entity, String riskLevel, String period) {
+	        doClick(riskUpdateCellLocator(entity, riskLevel, period),
+	                "Risk Updates " + entity + "/" + riskLevel + "/" + period + " count");
 	    }
 
 }
