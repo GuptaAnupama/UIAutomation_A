@@ -26,6 +26,14 @@ public final class DashboardPage extends BasePage {
 	private final String planningDueMaterialsCount       = planningDueMaterialsBlockHeader + "/following-sibling::div[1]";
 	private final String planningDueMaterialsViewBtn     = "//*[@data-testid='index-button-create-plan-mnpd']";
 
+	// Cluster A: navigation/module-access locators.
+	// CIQ logo carries a data-testid; the Design&Preconstruction dropdown
+	// and its two options do not, so they're located by text via XPath.
+	private final String ciqLogo                          = "//*[@data-testid='projectdashboardnavbar-link-app-logo']";
+	private final String designPreconstructionTab         = "//div[normalize-space(text())='Design & Preconstruction']";
+	private final String designModuleOption               = "//div[@class='font-medium' and normalize-space()='Design']";
+	private final String preconstructionModuleOption      = "//div[@class='font-medium' and normalize-space()='Preconstruction']";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -118,6 +126,46 @@ public final class DashboardPage extends BasePage {
 	    public MaterialsPage clickCreatePlanForPlanningDueMaterials() {
 	        doClick(planningDueMaterialsViewBtn, "Planning Due Materials View-in-log button");
 	        return new MaterialsPage();
+	    }
+
+	    // --- Cluster A: project-dashboard navigation helpers ---
+
+	    public boolean isProjectNameVisible() {
+	        boolean visible = waitForElementVisible(projectNameLabel, 40000);
+	        ExtentLogger.pass("Project name label visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public ProjectPage clickCIQLogo() {
+	        doClick(ciqLogo, "CIQ Logo");
+	        return new ProjectPage();
+	    }
+
+	    public boolean isDesignPreconstructionTabVisible() {
+	        boolean visible = waitForElementVisible(designPreconstructionTab, 40000);
+	        ExtentLogger.pass("Design & Preconstruction tab visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public void clickOnDesignModule() {
+	        doClick(designPreconstructionTab, "Design & Preconstruction Tab");
+	        doClick(designModuleOption, "Design Module Option");
+	    }
+
+	    public void clickOnPreconstructionModule() {
+	        doClick(designPreconstructionTab, "Design & Preconstruction Tab");
+	        doClick(preconstructionModuleOption, "Preconstruction Module Option");
+	    }
+
+	    public void clickOnReportsMenu() {
+	        doClick(reportsMenu, "Reports Menu");
+	    }
+
+	    // Expose the current page URL so tests can assert post-click
+	    // navigation landed on the expected module (the underlying
+	    // page.url() helper is protected in BasePage).
+	    public String currentUrl() {
+	        return page.url();
 	    }
 
 }
