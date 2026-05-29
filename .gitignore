@@ -7,3 +7,9 @@
 py/.venv/
 py/**/__pycache__/
 py/.pytest_cache/
+
+# Maven build output
+**/target/
+
+# Playwright MCP session artifacts (snapshots, screenshots, console logs)
+.playwright-mcp/
