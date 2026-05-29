@@ -127,4 +127,156 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 
+	// ============================ Cluster A: dashboard navigation tests (CIQ-TC-3342 .. CIQ-TC-3352) ============================
+	// Captured live 2026-05-29 against qa.constructiviq.com. Module URLs:
+	//   Design          -> /design-packages
+	//   Preconstruction -> /bid-packages
+	//   Submittals      -> /submittals
+	//   Materials       -> /materials
+	//   Schedules       -> /schedule
+	//   Reports         -> /reports
+	//   Settings        -> /settings
+	//   CIQ logo back   -> /projects (assert via ProjectPage.checkAddProjectBtnPresence)
+
+	/** QMetry: CIQ-TC-3342 — Verify if user is able to navigate to Project Dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 7, groups = { "UITest" })
+	public void verifyNavigationToProjectDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isProjectNameVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.currentUrl()).contains("/dashboard");
+	}
+
+	/** QMetry: CIQ-TC-3343 — Verify if user is able to view Project name on Dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 8, groups = { "UITest" })
+	public void verifyProjectNameOnDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		String displayedName = new DashboardPage().getProjectName();
+		Assertions.assertThat(displayedName).contains(data.get("Project Name"));
+	}
+
+	/** QMetry: CIQ-TC-3344 — Verify if user is navigated to Project list if clicks on CIQ logo on dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 9, groups = { "UITest" })
+	public void verifyCIQLogoNavigatesToProjectList(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		ProjectPage projects = new DashboardPage().clickCIQLogo();
+		Assertions.assertThat(projects.checkAddProjectBtnPresence()).isEqualTo(true);
+	}
+
+	/** QMetry: CIQ-TC-3345 — Duplicate of CIQ-TC-3344 in QMetry; kept as a separate test to mirror the source folder 1:1. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 10, groups = { "UITest" })
+	public void verifyCIQLogoNavigatesToProjectListAlt(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		ProjectPage projects = new DashboardPage().clickCIQLogo();
+		Assertions.assertThat(projects.checkAddProjectBtnPresence()).isEqualTo(true);
+	}
+
+	/** QMetry: CIQ-TC-3346 — Verify if user is able to access "Design" module from dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 11, groups = { "UITest" })
+	public void verifyAccessDesignModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isDesignPreconstructionTabVisible()).isEqualTo(true);
+		dash.clickOnDesignModule();
+		Assertions.assertThat(dash.currentUrl()).contains("/design-packages");
+	}
+
+	/** QMetry: CIQ-TC-3347 — Verify if user is able to access "Preconstruction" module from dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 12, groups = { "UITest" })
+	public void verifyAccessPreconstructionModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isDesignPreconstructionTabVisible()).isEqualTo(true);
+		dash.clickOnPreconstructionModule();
+		Assertions.assertThat(dash.currentUrl()).contains("/bid-packages");
+	}
+
+	/** QMetry: CIQ-TC-3348 — Verify if user is able to access "Submittals" module from dashboard. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 13, groups = { "UITest" })
+	public void verifyAccessSubmittalsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isSubmittalsMenuVisible()).isEqualTo(true);
+		dash.clickOnSubmittalsMenu();
+		Assertions.assertThat(dash.currentUrl()).contains("/submittals");
+	}
+
+	/** QMetry: CIQ-TC-3349 — Verify if user is able to access "Materials" module from dashboard. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 14, groups = { "UITest" })
+	public void verifyAccessMaterialsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isMaterialsMenuVisible()).isEqualTo(true);
+		dash.clickOnMaterialsMenu();
+		Assertions.assertThat(dash.currentUrl()).contains("/materials");
+	}
+
+	/** QMetry: CIQ-TC-3350 — Verify if user is able to access "Schedules" module from dashboard. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SchedulePage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 15, groups = { "UITest" })
+	public void verifyAccessSchedulesModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isSchedulesMenuVisible()).isEqualTo(true);
+		dash.clickOnSchedulesMenu();
+		Assertions.assertThat(dash.currentUrl()).contains("/schedule");
+	}
+
+	/** QMetry: CIQ-TC-3351 — Verify if user is able to access "Reports" module from dashboard. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 16, groups = { "UITest" })
+	public void verifyAccessReportsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isReportsMenuVisible()).isEqualTo(true);
+		dash.clickOnReportsMenu();
+		Assertions.assertThat(dash.currentUrl()).contains("/reports");
+	}
+
+	/** QMetry: CIQ-TC-3352 — Verify if user is able to access "Settings" module from dashboard. */
+	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SettingsPage"}, consumes = {"project"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 17, groups = { "UITest" })
+	public void verifyAccessSettingsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isSettingsMenuVisible()).isEqualTo(true);
+		dash.clickOnSettingsMenu();
+		Assertions.assertThat(dash.currentUrl()).contains("/settings");
+	}
+
+
 }
