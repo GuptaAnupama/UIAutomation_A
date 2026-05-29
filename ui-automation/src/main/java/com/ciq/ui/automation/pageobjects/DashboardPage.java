@@ -16,6 +16,16 @@ public final class DashboardPage extends BasePage {
 	private final String reportsMenu      = "//div[@class='pl-1' and contains(text(),'Reports')]";
 	private final String settingsMenu     = "//div[@class='pl-1' and contains(text(),'Settings')]";
 
+	// "Planning Due" dashboard panel — the section header has no data-testid, so
+	// it's located via XPath. The Materials sub-block only renders when there is
+	// at least one planning-due material; the "View in log" button does carry a
+	// data-testid (the older "create-plan-mnpd" id is kept for compatibility
+	// even though the rendered label is now "View in log").
+	private final String planningDueSectionHeader        = "//div[contains(@class,'box-header') and normalize-space()='Planning Due']";
+	private final String planningDueMaterialsBlockHeader = "//*[@data-testid='index-button-create-plan-mnpd']/ancestor::div[contains(@class,'box-border')][1]//div[contains(@class,'box-header') and normalize-space()='Materials']";
+	private final String planningDueMaterialsCount       = planningDueMaterialsBlockHeader + "/following-sibling::div[1]";
+	private final String planningDueMaterialsViewBtn     = "//*[@data-testid='index-button-create-plan-mnpd']";
+
 	
 // ============================================= CONSTRUCTOR =========================================== //
 	  
@@ -84,6 +94,30 @@ public final class DashboardPage extends BasePage {
 	    	isElementVisible(settingsMenu);
 	        doClick(settingsMenu, "Settings Menu");
 	        return new SettingsPage();
+	    }
+
+	    public boolean isPlanningDueSectionVisible() {
+	        boolean visible = waitForElementVisible(planningDueSectionHeader, 40000);
+	        ExtentLogger.pass("Planning Due section visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public boolean isPlanningDueMaterialsTabVisible() {
+	        boolean visible = isElementVisible(planningDueMaterialsBlockHeader);
+	        ExtentLogger.pass("Planning Due Materials block visibility: " + visible, true);
+	        return visible;
+	    }
+
+	    public int getPlanningDueMaterialsCount() {
+	        String raw = getText(planningDueMaterialsCount);
+	        int count = Integer.parseInt(raw.replaceAll("\\D", ""));
+	        ExtentLogger.pass("Planning Due Materials count: " + count, true);
+	        return count;
+	    }
+
+	    public MaterialsPage clickCreatePlanForPlanningDueMaterials() {
+	        doClick(planningDueMaterialsViewBtn, "Planning Due Materials View-in-log button");
+	        return new MaterialsPage();
 	    }
 
 }

@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
+import com.ciq.ui.automation.reports.ExtentLogger;
 import com.ciq.ui.automation.utils.CSVUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
@@ -782,5 +783,18 @@ public final class MaterialsPage extends BasePage   {
 		annotation.setRetryAnalyzer((Class<? extends IRetryAnalyzer>) RetryFailedTests.class);
 	}
 	*/
+
+	// All ag-grid cells in the "Planned Date Of Next Milestone" column for the
+	// currently-loaded rows. Filtering excludes the header cell prefix.
+	private final String plannedNextMilestoneDateCells =
+		"//*[starts-with(@data-testid,'ag-cell:row-id=') and contains(@data-testid,'colId=planned_next_milestone_date')]";
+
+	public boolean areAllListedMaterialsWithoutDeadline() {
+		List<String> deadlines = getTextList(plannedNextMilestoneDateCells);
+		boolean allEmpty = deadlines.stream().allMatch(s -> s == null || s.trim().isEmpty());
+		ExtentLogger.pass("All listed Materials without Deadline: " + allEmpty
+			+ " (sampled " + deadlines.size() + " rows)", true);
+		return allEmpty;
+	}
 
 }
