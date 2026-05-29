@@ -279,4 +279,21 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 
+	// ============================ Cluster B: profile / account menu (CIQ-TC-3353) ============================
+
+	/** QMetry: CIQ-TC-3353 — Verify if user is able to access Profile information. */
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 18, groups = { "UITest" })
+	public void verifyProfileInformationAccessible(Map<String, String> data) throws InterruptedException {
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+
+		DashboardPage dash = new DashboardPage();
+		Assertions.assertThat(dash.isLoggedInUserAvatarVisible()).isEqualTo(true);
+		dash.clickLoggedInUserAvatar();
+		Assertions.assertThat(dash.isChangePasswordOptionVisible()).isEqualTo(true);
+		Assertions.assertThat(dash.isLogoutOptionVisible()).isEqualTo(true);
+	}
+
+
 }
