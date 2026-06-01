@@ -43,7 +43,7 @@ def build_suite(suite: str, env: Optional[str]) -> str:
 
 
 def write_suite(out_path: Path, suite: str, env: Optional[str]) -> Path:
-    out_path.write_text(_render(suite, env), encoding="utf-8")
+    out_path.write_text(_render(suite, env), encoding="utf-8", newline="")
     return out_path
 
 
@@ -59,5 +59,5 @@ def build_suite_from_classes(classes, suite_name: str = "Impact") -> str:
 
 
 def write_suite_from_classes(out_path: Path, classes, suite_name: str = "Impact") -> Path:
-    out_path.write_text(build_suite_from_classes(classes, suite_name), encoding="utf-8")
+    out_path.write_text(build_suite_from_classes(classes, suite_name), encoding="utf-8", newline="")
     return out_path

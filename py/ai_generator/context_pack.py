@@ -54,14 +54,14 @@ def write_pack(*, out_root: Path, key: str, env: str, env_url: str,
         prefilled_requirements=prefilled_requirements,
         vocab=vocab,
     )
-    (out_dir / "prompt.md").write_text(prompt, encoding="utf-8")
+    (out_dir / "prompt.md").write_text(prompt, encoding="utf-8", newline="")
 
-    (out_dir / "framework-index.json").write_text(index.to_json(), encoding="utf-8")
-    (out_dir / "qmetry-steps.md").write_text(_qmetry_md(qmetry_cases), encoding="utf-8")
+    (out_dir / "framework-index.json").write_text(index.to_json(), encoding="utf-8", newline="")
+    (out_dir / "qmetry-steps.md").write_text(_qmetry_md(qmetry_cases), encoding="utf-8", newline="")
     if jira_story is not None:
-        (out_dir / "jira-story.md").write_text(_jira_md(jira_story), encoding="utf-8")
+        (out_dir / "jira-story.md").write_text(_jira_md(jira_story), encoding="utf-8", newline="")
     if refactor_plan.refactor_suggestions or refactor_plan.step_matches:
-        (out_dir / "refactor-plan.md").write_text(_refactor_md(refactor_plan), encoding="utf-8")
+        (out_dir / "refactor-plan.md").write_text(_refactor_md(refactor_plan), encoding="utf-8", newline="")
 
     return out_dir
 

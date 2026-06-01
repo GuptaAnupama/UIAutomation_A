@@ -68,8 +68,8 @@ def batch_generate(*, folder_id: int, project_id: int, creds: QmetryCredentials,
         scope=(scope or "default"),
         index_methods=[m.to_dict() for m in index.methods],
     )
-    (folder_out / "_common.md").write_text(common, encoding="utf-8")
-    (folder_out / "framework-index.json").write_text(index.to_json(), encoding="utf-8")
+    (folder_out / "_common.md").write_text(common, encoding="utf-8", newline="")
+    (folder_out / "framework-index.json").write_text(index.to_json(), encoding="utf-8", newline="")
 
     summary = BatchSummary(out_dir=folder_out)
     skipped: list[tuple[dict, str]] = []
@@ -100,12 +100,12 @@ def batch_generate(*, folder_id: int, project_id: int, creds: QmetryCredentials,
                 prefilled_page=page,
                 prefilled_requirements=[],
             )
-            (case_dir / "prompt.md").write_text(rendered, encoding="utf-8")
+            (case_dir / "prompt.md").write_text(rendered, encoding="utf-8", newline="")
             # Tiny QMetry-steps sidecar (mirrors single-case generate).
             steps_md = [f"# {case.case_id} — {case.summary}\n"]
             for s in case.steps:
                 steps_md.append(f"{s.order}. **{s.action}** → _{s.expected_result}_")
-            (case_dir / "qmetry-steps.md").write_text("\n".join(steps_md), encoding="utf-8")
+            (case_dir / "qmetry-steps.md").write_text("\n".join(steps_md), encoding="utf-8", newline="")
             summary.counts["generated"] += 1
         except Exception as e:  # one bad case must not abort the loop
             skipped.append((row, f"error: {e.__class__.__name__}: {e}"))
@@ -115,13 +115,13 @@ def batch_generate(*, folder_id: int, project_id: int, creds: QmetryCredentials,
     lines = ["# Skipped cases", ""]
     for row, reason in skipped:
         lines.append(f"- {row.get('key', '?')} — {reason}")
-    (folder_out / "SKIPPED.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (folder_out / "SKIPPED.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
 
     # summary.json
     (folder_out / "summary.json").write_text(json.dumps({
         "folder_id": folder_id, "project_id": project_id,
         "counts": summary.counts,
         "skipped": [{"key": r.get("key"), "reason": reason} for r, reason in skipped],
-    }, indent=2), encoding="utf-8")
+    }, indent=2), encoding="utf-8", newline="")
 
     return summary

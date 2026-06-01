@@ -16,6 +16,12 @@ pip install -r requirements.txt
 
 ## Configure credentials
 
+Four small files under `~/.config/{jira,qmetry}/`. The CLI reads them lazily —
+nothing is read at import time, so commands that don't hit Jira/QMetry work
+without them.
+
+**Linux / macOS / WSL / Git Bash:**
+
 ```bash
 mkdir -p ~/.config/jira ~/.config/qmetry
 echo -n "ashok@constructiviq.com"      > ~/.config/jira/email
@@ -25,8 +31,27 @@ echo -n "https://qtmcloud.qmetry.com/rest/qtm4j/automation/v2" > ~/.config/qmetr
 chmod 600 ~/.config/jira/* ~/.config/qmetry/*
 ```
 
+**Windows (PowerShell):** files land at `C:\Users\<you>\.config\{jira,qmetry}\`.
+`-NoNewline` is the equivalent of `echo -n` — without it Jira/QMetry will reject
+the token with a 401.
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.config\jira","$HOME\.config\qmetry" | Out-Null
+
+Set-Content -NoNewline -Encoding ascii "$HOME\.config\jira\email"      "ashok@constructiviq.com"
+Set-Content -NoNewline -Encoding ascii "$HOME\.config\jira\api_token"  "<jira-api-token>"
+Set-Content -NoNewline -Encoding ascii "$HOME\.config\qmetry\api_key"  "<qmetry-api-key>"
+Set-Content -NoNewline -Encoding ascii "$HOME\.config\qmetry\base_url" "https://qtmcloud.qmetry.com/rest/qtm4j/automation/v2"
+```
+
+Don't edit these with Notepad — it adds a BOM and a trailing newline that
+breaks the API token. Use PowerShell, VS Code (LF, no final newline), or
+Git Bash.
+
 > The QMetry base URL above is the common QTM4J Cloud shape — replace it with
 > the exact value from your QMetry config screen ("Sample request" / "Base URL").
+
+Run `python -m ai_generator doctor` to verify all four files are detected.
 
 ## Generate a context pack
 
@@ -82,7 +107,13 @@ When the Plan C trigger files are installed, pasting a QMetry/Jira reference int
 |---|---|---|
 | Claude Code | `qmetry-automation` skill | `.claude/skills/qmetry-automation/SKILL.md` |
 | Cursor | `qmetry-automation` rule | `.cursor/rules/qmetry-automation.mdc` |
-| Antigravity (and other tools that read `AGENTS.md`) | Workspace agent instructions | `AGENTS.md` (repo root) |
+| Antigravity | `qmetry-automation` skill (on-demand auto-load) | `.agents/skills/qmetry-automation/SKILL.md` |
+| Any other agent that reads `AGENTS.md` (Aider, Cline, Codex, generic) | Workspace agent instructions | `AGENTS.md` (repo root) |
+
+Antigravity also reads root `AGENTS.md` as an always-on rules file (since
+v1.20.3, March 2026), so it gets both the always-on baseline from `AGENTS.md`
+**and** the on-demand `qmetry-automation` skill activation — same UX as Claude
+Code.
 
 ### Recognised reference forms
 

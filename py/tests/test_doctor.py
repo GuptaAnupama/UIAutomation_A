@@ -174,16 +174,78 @@ def test_repo_layout_missing(tmp_path):
 # --- playwright browsers ---
 
 def test_playwright_browsers_present(monkeypatch, tmp_path):
-    monkeypatch.setenv("HOME", str(tmp_path))
-    (tmp_path / ".cache/ms-playwright/chromium-1208").mkdir(parents=True)
+    # Use PLAYWRIGHT_BROWSERS_PATH override so the test is OS-agnostic.
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", str(tmp_path))
+    (tmp_path / "chromium-1208").mkdir(parents=True)
     r = doctor.check_playwright_browsers()
     assert r.status == doctor.OK
     assert "chromium-1208" in r.message
 
 
 def test_playwright_browsers_missing(monkeypatch, tmp_path):
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", str(tmp_path / "absent"))
     assert doctor.check_playwright_browsers().status == doctor.FAIL
+
+
+def test_playwright_cache_dir_per_platform(monkeypatch, tmp_path):
+    monkeypatch.delenv("PLAYWRIGHT_BROWSERS_PATH", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))
+
+    monkeypatch.setattr(doctor.sys, "platform", "linux")
+    assert doctor._playwright_cache_dir() == tmp_path / ".cache" / "ms-playwright"
+
+    monkeypatch.setattr(doctor.sys, "platform", "darwin")
+    assert doctor._playwright_cache_dir() == tmp_path / "Library" / "Caches" / "ms-playwright"
+
+    monkeypatch.setattr(doctor.sys, "platform", "win32")
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "AppData" / "Local"))
+    assert doctor._playwright_cache_dir() == tmp_path / "AppData" / "Local" / "ms-playwright"
+
+
+def test_playwright_cache_dir_env_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", str(tmp_path / "custom"))
+    assert doctor._playwright_cache_dir() == tmp_path / "custom"
+
+
+def test_playwright_cache_dir_env_override_zero_falls_back(monkeypatch, tmp_path):
+    # Playwright treats "0" as "use the default" — _playwright_cache_dir mirrors that.
+    monkeypatch.setenv("PLAYWRIGHT_BROWSERS_PATH", "0")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(doctor.sys, "platform", "linux")
+    assert doctor._playwright_cache_dir() == tmp_path / ".cache" / "ms-playwright"
+
+
+# --- install hint (cross-OS doctor remediation) ---
+
+def test_install_hint_per_platform(monkeypatch):
+    monkeypatch.setattr(doctor.sys, "platform", "linux")
+    assert "apt install" in doctor._install_hint("jdk")
+    assert "apt install" in doctor._install_hint("maven")
+
+    monkeypatch.setattr(doctor.sys, "platform", "darwin")
+    assert "brew install" in doctor._install_hint("jdk")
+    assert "brew install" in doctor._install_hint("maven")
+
+    monkeypatch.setattr(doctor.sys, "platform", "win32")
+    assert "winget" in doctor._install_hint("jdk")
+    assert "winget" in doctor._install_hint("maven")
+
+
+def test_jdk_remediation_uses_platform_hint(monkeypatch):
+    monkeypatch.setattr(doctor, "_run", lambda cmd: _CP(err='openjdk version "11.0.20" 2026'))
+    monkeypatch.setattr(doctor.sys, "platform", "darwin")
+    r = doctor.check_jdk()
+    assert r.status == doctor.FAIL
+    assert "brew" in r.hint
+
+
+def test_maven_remediation_uses_platform_hint(monkeypatch):
+    def _raise(cmd): raise FileNotFoundError("mvn")
+    monkeypatch.setattr(doctor, "_run", _raise)
+    monkeypatch.setattr(doctor.sys, "platform", "win32")
+    r = doctor.check_maven()
+    assert r.status == doctor.FAIL
+    assert "winget" in r.hint
 
 
 # --- browser MCP (always WARN) ---

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import List, Optional
@@ -27,6 +28,51 @@ class CheckResult:
 
 def _home() -> Path:
     return Path(os.environ.get("HOME", str(Path.home())))
+
+
+def _platform_key() -> str:
+    if sys.platform == "darwin":
+        return "darwin"
+    if sys.platform.startswith("win"):
+        return "win"
+    return "linux"
+
+
+_INSTALL_HINTS = {
+    "jdk": {
+        "linux":  "apt install openjdk-17-jdk  (or: dnf install java-17-openjdk-devel)",
+        "darwin": "brew install openjdk@17",
+        "win":    "winget install Microsoft.OpenJDK.17  (or: choco install openjdk17)",
+    },
+    "maven": {
+        "linux":  "apt install maven",
+        "darwin": "brew install maven",
+        "win":    "winget install Apache.Maven  (or: choco install maven)",
+    },
+}
+
+
+def _install_hint(tool: str) -> str:
+    return _INSTALL_HINTS[tool][_platform_key()]
+
+
+def _playwright_cache_dir() -> Path:
+    """Resolve Playwright's browser cache location.
+
+    Honors the standard PLAYWRIGHT_BROWSERS_PATH env var when set to a real
+    path (Playwright treats "0" as "use the default" — we do too). Otherwise
+    falls back to the per-OS default.
+    """
+    override = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+    if override and override != "0":
+        return Path(override)
+    key = _platform_key()
+    if key == "darwin":
+        return _home() / "Library" / "Caches" / "ms-playwright"
+    if key == "win":
+        local = os.environ.get("LOCALAPPDATA") or str(_home() / "AppData" / "Local")
+        return Path(local) / "ms-playwright"
+    return _home() / ".cache" / "ms-playwright"
 
 
 def check_python_deps() -> CheckResult:
@@ -118,15 +164,15 @@ def check_jdk() -> CheckResult:
         if not m:
             first = out.splitlines()[0] if out else "(no output)"
             return CheckResult(FAIL, "JDK", f"unrecognised: {first}",
-                               "apt install openjdk-17-jdk")
+                               _install_hint("jdk"))
         major = int(m.group(1))
         first = out.splitlines()[0]
         if major < 17:
             return CheckResult(FAIL, "JDK", f"version {major} < 17 ({first})",
-                               "apt install openjdk-17-jdk")
+                               _install_hint("jdk"))
         return CheckResult(OK, "JDK", first)
     except FileNotFoundError:
-        return CheckResult(FAIL, "JDK", "java not on PATH", "apt install openjdk-17-jdk")
+        return CheckResult(FAIL, "JDK", "java not on PATH", _install_hint("jdk"))
 
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*[a-zA-Z]")
@@ -138,10 +184,10 @@ def check_maven() -> CheckResult:
         text = r.stdout or r.stderr or ""
         first = _ANSI_RE.sub("", text.splitlines()[0]) if text else ""
         if "Maven" not in first:
-            return CheckResult(FAIL, "Maven", f"unexpected: {first!r}", "apt install maven")
+            return CheckResult(FAIL, "Maven", f"unexpected: {first!r}", _install_hint("maven"))
         return CheckResult(OK, "Maven", first.strip())
     except FileNotFoundError:
-        return CheckResult(FAIL, "Maven", "mvn not on PATH", "apt install maven")
+        return CheckResult(FAIL, "Maven", "mvn not on PATH", _install_hint("maven"))
 
 
 def check_repo_layout(repo_root: Path) -> CheckResult:
@@ -162,7 +208,7 @@ def check_repo_layout(repo_root: Path) -> CheckResult:
 
 
 def check_playwright_browsers() -> CheckResult:
-    cache = _home() / ".cache" / "ms-playwright"
+    cache = _playwright_cache_dir()
     if not cache.exists():
         return CheckResult(FAIL, "Playwright browsers", f"no cache at {cache}",
                            "mvn -pl ui-automation exec:java -Dexec.args=install")
