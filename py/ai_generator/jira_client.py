@@ -29,6 +29,9 @@ class JiraStory:
     description: str
     comments: List[JiraComment] = field(default_factory=list)
     linked_qmetry_case_ids: List[str] = field(default_factory=list)
+    # Numeric Jira issue id — needed by QMetry's testcase search filter
+    # `requirementIds`, which keys on the numeric id (not the issue key).
+    numeric_id: Optional[int] = None
 
 
 def fetch_issue(key: str, creds: JiraCredentials, tenant: str = "constructiviq") -> JiraStory:
@@ -47,12 +50,18 @@ def fetch_issue(key: str, creds: JiraCredentials, tenant: str = "constructiviq")
 
     data = response.json()
     fields = data.get("fields", {})
+    raw_id = data.get("id")
+    try:
+        numeric_id = int(raw_id) if raw_id is not None else None
+    except (TypeError, ValueError):
+        numeric_id = None
     return JiraStory(
         key=data["key"],
         summary=fields.get("summary", ""),
         description=_extract_description_text(fields.get("description")),
         comments=_extract_comments(fields.get("comment", {})),
         linked_qmetry_case_ids=[],  # QMetry linkage discovered by qmetry_client, not Jira
+        numeric_id=numeric_id,
     )
 
 

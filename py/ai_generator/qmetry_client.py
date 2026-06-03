@@ -160,14 +160,53 @@ def list_folder_cases(folder_id: int, project_id: int, creds: QmetryCredentials,
     return rows
 
 
-def linked_cases(jira_key: str, creds: QmetryCredentials) -> List[str]:
-    """Best-effort discovery of QTM4J test cases linked to a Jira issue.
+def linked_cases(jira_key: str, creds: QmetryCredentials,
+                 *, requirement_id: int | None = None,
+                 project_id: int = 10000,
+                 max_cases: int = 200) -> List[str]:
+    """Discover QTM4J test cases linked to a Jira issue.
 
-    QTM4J links test cases to Jira issues via "requirements". Resolving a Jira
-    key to its linked test cases requires the requirement-id mapping, which is
-    not yet verified against a live linked example. Until confirmed, return an
-    empty list so the --jira flow degrades gracefully (developer passes
-    --qmetry explicitly). fetch_case (the QMetry-first critical path) is fully
-    verified against the live API.
+    QTM4J stores Jira linkage as "requirements" keyed by the NUMERIC Jira
+    issue id (not the human-readable key). Live-verified against CIQ-10767
+    on 2026-06-03 — `requirementIds` is the correct filter field for
+    `POST /testcases/search`. Other names we tried (`linkedJiraIssueKeys`,
+    `linkedRequirementKeys`) are silently ignored by the API and return
+    every test case in the project.
+
+    Pass `requirement_id` when known (jira_client.JiraStory.numeric_id
+    carries it). Without it, this function returns an empty list because
+    the issue-key->numeric-id mapping requires Jira credentials, which
+    aren't available here.
     """
-    return []
+    if requirement_id is None:
+        return []
+    base = creds.base_url
+    start = 0
+    page_size = 50
+    ids: list[str] = []
+    while True:
+        resp = _request(
+            "POST",
+            f"{base}/testcases/search?startAt={start}&maxResults={page_size}"
+            "&fields=key,summary,id,isAutomated",
+            creds,
+            json_body={"filter": {
+                "projectId": project_id,
+                "requirementIds": [requirement_id],
+            }},
+        )
+        if not isinstance(resp, dict):
+            break
+        for row in (resp.get("data") or []):
+            if not isinstance(row, dict):
+                continue
+            key = row.get("key")
+            if key:
+                ids.append(str(key))
+            if len(ids) >= max_cases:
+                return ids
+        total = int(resp.get("total") or 0)
+        start += int(resp.get("maxResults") or page_size)
+        if start >= total or not (resp.get("data") or []):
+            break
+    return ids

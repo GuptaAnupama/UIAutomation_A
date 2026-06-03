@@ -212,7 +212,12 @@ def _generate(args) -> int:
         jira_story = jira_client.fetch_issue(args.jira, jc)
         try:
             qm_creds = config.load_qmetry_credentials()
-            qmetry_case_ids = qmetry_client.linked_cases(args.jira, qm_creds)
+            qmetry_case_ids = qmetry_client.linked_cases(
+                args.jira, qm_creds, requirement_id=jira_story.numeric_id,
+            )
+            if qmetry_case_ids:
+                print(f"Found {len(qmetry_case_ids)} QMetry case(s) linked to {args.jira}",
+                      file=sys.stderr)
         except config.MissingCredentialsError:
             qmetry_case_ids = []
 
