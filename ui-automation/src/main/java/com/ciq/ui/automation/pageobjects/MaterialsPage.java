@@ -836,5 +836,84 @@ public final class MaterialsPage extends BasePage   {
 		return visible;
 	}
 
+	// Group-by panel option locator parameterised by field name (None, Division,
+	// Responsible Contractor, ...). Clicking the option applies the grouping.
+	private String groupByOptionByName(String fieldName) {
+		return "//div[contains(@class,'hover:bg-ciq-gray-200') and normalize-space()='"
+			+ fieldName + "']";
+	}
+
+	// Group header rows in the ag-grid. After grouping is applied, each unique
+	// value of the grouped field becomes a top-level row with class
+	// "ag-row-group" and a testid of the form
+	//   "ag-row:row-id=row-group-<colId>-<value>"
+	// The visible text is "Name (Count)" e.g. "Unassigned (3)".
+	private final String groupHeaderRows = "//*[contains(@class,'ag-row-group')]";
+
+	// The active Group By field is visible in ag-grid's Row Groups drop area:
+	//   data-testid="ag-column-drop-cell-drag-handle:source=panel;area=Row Groups;label=<NAME>"
+	// We extract the label by matching the testid prefix and reading the value.
+	private final String activeGroupByDropCell =
+		"//*[starts-with(@data-testid,'ag-column-drop-cell-drag-handle:source=panel;area=Row Groups;label=')]";
+
+	/** Open the Group By panel (if not already open) and click the option for
+	 *  {@code fieldName}. After click the panel closes and grouping is applied
+	 *  (if a real field was chosen) or removed (if "None" was chosen).
+	 *
+	 *  <p>Implementation note: the side button is a toggle. If a previous
+	 *  selection left the panel open, clicking the side button again would
+	 *  close it and make the option click time out. We probe option visibility
+	 *  first and only click the side button if the panel isn't already
+	 *  displaying the options.</p> */
+	public MaterialsPage selectGroupByField(String fieldName) {
+		String optionLocator = groupByOptionByName(fieldName);
+		if (!isElementVisible(optionLocator)) {
+			doClick(groupBySideButton, "Group By side button");
+		}
+		doClick(optionLocator, "Group By option: " + fieldName);
+		return this;
+	}
+
+	/** Remove any active grouping by selecting "None". */
+	public MaterialsPage removeGrouping() {
+		return selectGroupByField("None");
+	}
+
+	/** True if any group-header rows are currently rendered. */
+	public boolean isGroupingApplied() {
+		boolean applied = isElementVisible(groupHeaderRows);
+		ExtentLogger.pass("Grouping applied: " + applied, true);
+		return applied;
+	}
+
+	/** Visible group header texts. Format per row: "Name (Count)" (e.g.
+	 *  "Unassigned (3)"). Returns empty list if grouping is not applied. */
+	public List<String> getGroupHeaderTexts() {
+		List<String> headers = getTextList(groupHeaderRows);
+		// Each row's innerText includes the full row content; we want just the
+		// group label which is the first non-empty token. The auto-cell text
+		// is the group name + count badge, both visible.
+		ExtentLogger.pass("Group headers (" + headers.size() + "): " + headers, true);
+		return headers;
+	}
+
+	/** Read the currently-active Group By field name from ag-grid's Row Groups
+	 *  drop area. Returns empty string if no grouping is applied. */
+	public String getActiveGroupByField() {
+		java.util.List<com.microsoft.playwright.Locator> matches =
+			page().locator("xpath=" + activeGroupByDropCell).all();
+		if (matches.isEmpty()) {
+			ExtentLogger.pass("Active Group By field: (none)", true);
+			return "";
+		}
+		String testid = matches.get(0).getAttribute("data-testid");
+		// Parse: ...;label=<NAME>
+		int idx = testid == null ? -1 : testid.lastIndexOf("label=");
+		String label = (idx >= 0) ? testid.substring(idx + "label=".length()) : "";
+		ExtentLogger.pass("Active Group By field: " + label, true);
+		return label;
+	}
+
 }
+
 
