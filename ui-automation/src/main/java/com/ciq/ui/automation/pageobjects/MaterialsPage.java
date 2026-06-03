@@ -1015,13 +1015,78 @@ public final class MaterialsPage extends BasePage   {
 			"//*[@data-testid='ag-column-panel']//div[contains(@class,'ag-column-select-virtual-list-item')]"
 			+ "//*[normalize-space()='" + columnLabel + "']/ancestor::div[contains(@class,'ag-column-select-virtual-list-item')]";
 		doClick(labelLocator, "Column selector row: " + columnLabel);
-		// Read the checkbox state via the input checked attribute
 		boolean visible = isDivisionColumnVisible();
 		ExtentLogger.pass("After toggle, Division column visible in grid: " + visible, true);
 		return visible;
 	}
 
+	// ====================== Cluster H: Group + filters/sort/inline-edit helpers ======================
+
+	/** True iff a column header containing the given visible label is rendered
+	 *  in the main materials log grid. Pass-through helper for tests that need
+	 *  to assert presence/absence of arbitrary columns (not just Division). */
+	public boolean isColumnHeaderVisible(String columnLabel) {
+		return getColumnHeadersInOrder().stream()
+			.anyMatch(h -> h.contains(columnLabel));
+	}
+
+	/** True iff a row matching the given label is currently rendered in the
+	 *  Columns tool panel. Caller is responsible for opening the panel first. */
+	public boolean isColumnInSelectorPanel(String columnLabel) {
+		String labelLocator =
+			"//*[@data-testid='ag-column-panel']//div[contains(@class,'ag-column-select-virtual-list-item')]"
+			+ "//*[normalize-space()='" + columnLabel + "']";
+		return isElementVisible(labelLocator);
+	}
+
+	/** Click any column header by its visible label (toggles sort). Uses
+	 *  Playwright's .first() because the header label text appears nested in
+	 *  multiple wrapper divs inside the ag-grid header cell. */
+	public MaterialsPage clickColumnHeaderByLabel(String label) {
+		String locator =
+			"(//*[@data-testid='material-feature-log-page']"
+			+ "//*[starts-with(@data-testid,'ag-header-cell:colId=')]"
+			+ "//*[normalize-space()='" + label + "'])[1]";
+		doClick(locator, "Column header: " + label);
+		return this;
+	}
+
+	/** True iff the data column with the specified ag-grid colId is EFFECTIVELY
+	 *  visible (not display:none / zero-width) in the main materials log grid.
+	 *  ag-grid keeps the header cell in the DOM even when the column is
+	 *  hidden, so simple DOM-presence checks (isElementVisible) return false
+	 *  positives. We use Playwright's locator.isVisible() which checks
+	 *  effective rendering. */
+	public boolean isDataColumnVisibleByColId(String colId) {
+		String locator =
+			"//*[@data-testid='material-feature-log-page']"
+			+ "//*[@data-testid='ag-header-cell:colId=" + colId + "']";
+		try {
+			boolean v = page().locator("xpath=" + locator).first().isVisible();
+			ExtentLogger.pass("Column colId=" + colId + " effectively visible: " + v, true);
+			return v;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	/** Click the Material Title cell in the first non-group row. Used by inline
+	 *  edit smoke tests. Returns true if an inline edit input becomes visible
+	 *  (some cells require double-click for edit; this helper attempts a single
+	 *  click and reports the resulting state without forcing an outcome). */
+	public boolean clickFirstMaterialTitleCellAndReportEditMode() {
+		String firstNameCell =
+			"(//*[starts-with(@data-testid,'ag-cell:row-id=') and "
+			+ "not(starts-with(@data-testid,'ag-cell:row-id=row-group-')) and "
+			+ "contains(@data-testid,'colId=name')])[1]";
+		doClick(firstNameCell, "First Material Title cell");
+		boolean editing = isElementVisible(editingInput);
+		ExtentLogger.pass("Inline edit active after click: " + editing, true);
+		return editing;
+	}
+
 }
+
 
 
 
