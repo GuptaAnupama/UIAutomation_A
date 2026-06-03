@@ -7,6 +7,7 @@ import java.util.Objects;
 import com.ciq.ui.automation.enums.ConfigProperties;
 import com.ciq.ui.automation.exceptions.BrowserInovkationFailedException;
 import com.ciq.ui.automation.frameworkannotation.FrameworkConfig;
+import com.ciq.ui.automation.utils.FeatureFlagInterceptor;
 import com.ciq.ui.automation.utils.PropertyUtils;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.LoadState;
@@ -161,6 +162,32 @@ public final class PlaywrightManager {
 			default:
 				return pw.chromium();
 		}
+	}
+
+	/**
+	 * Attach feature-flag overrides to the current thread's page. Intercepts the
+	 * upstream ProductEntitlementsQuery response and rewrites the {@code enabled}
+	 * field for the named flags. See {@link FeatureFlagInterceptor} for the full
+	 * contract; this is the convenience entry point most tests use.
+	 *
+	 * <p>Must be called BEFORE the action that triggers the entitlements fetch
+	 * (typically immediately after login, before clicking into the project). The
+	 * test should drive the flagged screen via navigation that the interceptor
+	 * can observe — meaning either reload after login, or call this before
+	 * navigating to any project page.</p>
+	 *
+	 * <p>Live-validated 2026-06-03 against CIQ-10767 / MATERIAL_CSI_CLASSIFICATION:
+	 * flipping the flag false→true makes the Group By side button and Division
+	 * column render on the Material log.</p>
+	 */
+	public static void withFeatureFlags(Map<String, Boolean> overrides) {
+		Page p = getPage();
+		if (p == null) {
+			throw new IllegalStateException(
+				"PlaywrightManager.withFeatureFlags called before initPlaywright; "
+				+ "ensure setUp ran first.");
+		}
+		FeatureFlagInterceptor.attach(p, overrides);
 	}
 
 	public static void closePlaywright() {
