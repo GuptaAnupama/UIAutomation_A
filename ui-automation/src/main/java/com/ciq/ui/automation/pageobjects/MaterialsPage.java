@@ -797,4 +797,44 @@ public final class MaterialsPage extends BasePage   {
 		return allEmpty;
 	}
 
+	// ============================ Group By (CIQ-10767 / MATERIAL_CSI_CLASSIFICATION) ============================
+	// The Group By UI is only rendered when the MATERIAL_CSI_CLASSIFICATION
+	// feature flag is enabled — either by BE in the subscription, or per-test
+	// via PlaywrightManager.withFeatureFlags(Map.of("MATERIAL_CSI_CLASSIFICATION", true)).
+
+	// Side button on the right-rail (ag-grid tool panel)
+	private final String groupBySideButton    = "//*[@data-testid='ag-side-button:label=Group By']";
+	// Open Group By panel — options have no data-testid; the panel renders a
+	// list of div rows styled with the design-system hover class. The visible
+	// list is "None" + the available group-by fields (alphabetical). We grab
+	// each row's text directly.
+	private final String groupByPanelOptions  =
+		"//div[contains(@class,'hover:bg-ciq-gray-200')]";
+	// Division column header in the ag-grid
+	private final String divisionColumnHeader = "//*[@data-testid='ag-header-cell:colId=division']";
+
+	public boolean isGroupByControlVisible() {
+		boolean visible = waitForElementVisible(groupBySideButton, 40000);
+		ExtentLogger.pass("Group By control visibility: " + visible, true);
+		return visible;
+	}
+
+	public MaterialsPage openGroupByPanel() {
+		doClick(groupBySideButton, "Group By side button");
+		return this;
+	}
+
+	public List<String> getGroupByOptions() {
+		List<String> options = getTextList(groupByPanelOptions);
+		ExtentLogger.pass("Group By options: " + options, true);
+		return options;
+	}
+
+	public boolean isDivisionColumnVisible() {
+		boolean visible = isElementVisible(divisionColumnHeader);
+		ExtentLogger.pass("Division column visibility: " + visible, true);
+		return visible;
+	}
+
 }
+

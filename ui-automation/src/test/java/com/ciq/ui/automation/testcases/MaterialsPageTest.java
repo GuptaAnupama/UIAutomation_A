@@ -579,17 +579,55 @@ public final class MaterialsPageTest extends BaseTest {
 	}	
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
 	@Test(priority = 31, groups = { "BulkEdit" })
 	public void verifyMaterialSingleLeadTime(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
-		
+
 		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
 		new DashboardPage().clickOnMaterialsMenu();
 		MaterialsPage mp = new MaterialsPage();
 
-		String message = mp.singleSendRequestLeadTimes("M2");		
-		Assertions.assertThat(message).contains("Request sent successfully via email.");	
-	}	
-	
+		String message = mp.singleSendRequestLeadTimes("M2");
+		Assertions.assertThat(message).contains("Request sent successfully via email.");
+	}
+
+
+	/**
+	 * QMetry: CIQ-TC-4881 — Verify Group By option is available with Division
+	 * and Responsible Contractor (Jira CIQ-10767).
+	 *
+	 * The Group By UI is gated by the MATERIAL_CSI_CLASSIFICATION feature flag,
+	 * which is off in the 00_UI_TestAutomation subscription. The test uses
+	 * PlaywrightManager.withFeatureFlags to flip the flag for the duration of
+	 * this test only — no BE change needed, no impact on other tests sharing
+	 * the subscription.
+	 */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 32, groups = { "UITest" })
+	public void verifyGroupByOptionsOnMaterialLog(Map<String, String> data) throws InterruptedException {
+		// Attach the interceptor BEFORE login navigates anywhere that fetches the flags.
+		com.ciq.ui.automation.driver.PlaywrightManager.withFeatureFlags(java.util.Map.of(
+			"MATERIAL_CSI_CLASSIFICATION", true
+		));
+
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+
+		MaterialsPage mp = new MaterialsPage();
+		Assertions.assertThat(mp.isGroupByControlVisible()).isEqualTo(true);
+		Assertions.assertThat(mp.isDivisionColumnVisible()).isEqualTo(true);
+
+		mp.openGroupByPanel();
+		List<String> options = mp.getGroupByOptions();
+		Assertions.assertThat(options).contains("Division", "Responsible Contractor");
+		Assertions.assertThat(options.indexOf("Division"))
+			.isLessThan(options.indexOf("Responsible Contractor"));
+	}
+
 }
