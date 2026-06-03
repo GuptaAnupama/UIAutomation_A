@@ -630,4 +630,123 @@ public final class MaterialsPageTest extends BaseTest {
 			.isLessThan(options.indexOf("Responsible Contractor"));
 	}
 
+
+	// ====================== Cluster F: grouping basics (CIQ-10767 / TC-4882..4914) ======================
+	// All 6 tests use the same feature-flag override
+	// (MATERIAL_CSI_CLASSIFICATION). They share a private setUp helper to keep
+	// each test focused on the assertion under verification.
+
+	private MaterialsPage setUpGroupingScreen(Map<String, String> data) {
+		com.ciq.ui.automation.driver.PlaywrightManager.withFeatureFlags(java.util.Map.of(
+			"MATERIAL_CSI_CLASSIFICATION", true
+		));
+		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
+		new ProjectPage().performExistingProjectSearch(data.get("Project Name"));
+		new DashboardPage().clickOnMaterialsMenu();
+		return new MaterialsPage();
+	}
+
+	/** QMetry: CIQ-TC-4882 — Group Materials by Responsible Contractor. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 33, groups = { "UITest" })
+	public void verifyGroupMaterialsByResponsibleContractor(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Responsible Contractor");
+		Assertions.assertThat(mp.getActiveGroupByField()).isEqualTo("Responsible Contractor");
+		Assertions.assertThat(mp.getGroupHeaderTexts()).isNotEmpty();
+	}
+
+	/** QMetry: CIQ-TC-4883 — Group Materials by Division. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 34, groups = { "UITest" })
+	public void verifyGroupMaterialsByDivision(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Division");
+		Assertions.assertThat(mp.getActiveGroupByField()).isEqualTo("Division");
+		Assertions.assertThat(mp.getGroupHeaderTexts()).isNotEmpty();
+	}
+
+	/** QMetry: CIQ-TC-4884 — Group categories listed in alphabetical order.
+	 *  Per the Jira description, "Unassigned" / "No Division" are pinned at the
+	 *  end; everything else is alphabetical. We verify that the non-pinned
+	 *  headers (those whose label is not the literal "Unassigned" / "No Division")
+	 *  appear in case-insensitive alphabetical order. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 35, groups = { "UITest" })
+	public void verifyGroupCategoriesInAlphabeticalOrder(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Responsible Contractor");
+		List<String> headers = mp.getGroupHeaderTexts();
+		// Strip trailing "(N)" count and any pinned-Unassigned entries
+		List<String> labels = headers.stream()
+			.map(h -> h.replaceAll("\\s*\\(\\d+\\)\\s*$", "").trim())
+			.filter(s -> !s.equalsIgnoreCase("Unassigned") && !s.equalsIgnoreCase("No Division"))
+			.collect(Collectors.toList());
+		List<String> sorted = labels.stream()
+			.sorted(String.CASE_INSENSITIVE_ORDER)
+			.collect(Collectors.toList());
+		Assertions.assertThat(labels).isEqualTo(sorted);
+	}
+
+	/** QMetry: CIQ-TC-4885 — Item count displayed for each group. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 36, groups = { "UITest" })
+	public void verifyGroupItemCountDisplayed(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Responsible Contractor");
+		List<String> headers = mp.getGroupHeaderTexts();
+		Assertions.assertThat(headers).isNotEmpty();
+		java.util.regex.Pattern countBadge = java.util.regex.Pattern.compile("\\(\\d+\\)");
+		Assertions.assertThat(headers).allMatch(h -> countBadge.matcher(h).find(),
+			"every group header must include a (count) badge");
+	}
+
+	/** QMetry: CIQ-TC-4886 — Only one Group By field can be selected at a time. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 37, groups = { "UITest" })
+	public void verifyOnlyOneGroupByAtATime(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Responsible Contractor");
+		Assertions.assertThat(mp.getActiveGroupByField()).isEqualTo("Responsible Contractor");
+		mp.selectGroupByField("Division");
+		Assertions.assertThat(mp.getActiveGroupByField()).isEqualTo("Division");
+	}
+
+	/** QMetry: CIQ-TC-4914 — Remove grouping returns the log to ungrouped state. */
+	@TestGraph(pageUnderTest = "MaterialsPage",
+		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
+		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
+		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@Test(priority = 38, groups = { "UITest" })
+	public void verifyRemoveGroupingReturnsToFlatList(Map<String, String> data) throws InterruptedException {
+		MaterialsPage mp = setUpGroupingScreen(data);
+		mp.selectGroupByField("Division");
+		Assertions.assertThat(mp.isGroupingApplied()).isEqualTo(true);
+		mp.removeGrouping();
+		Assertions.assertThat(mp.isGroupingApplied()).isEqualTo(false);
+		Assertions.assertThat(mp.getActiveGroupByField()).isEqualTo("");
+	}
+
 }
+
