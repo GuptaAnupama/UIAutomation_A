@@ -31,7 +31,16 @@ public final class SubmittalsPage extends BasePage {
 	String submittalTitle = randomValues(); 
 	
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
-	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
+	// Per-row selection checkbox in the Submittals ag-grid.
+	// The earlier selector relied on chained class names that change with
+	// every ag-grid theme bump and also matched checkboxes whose own
+	// receive-click region was covered by sticky overlays — clicks would
+	// resolve to the element but the click event timed out at 60s
+	// (verified failure mode 2026-06-03). The new selector targets the
+	// stable per-row data-testid (`ag-selection-checkbox:row-id=<uuid>`)
+	// which only the selectable rows expose.
+	private final String submittalCheckbox =
+		"//*[starts-with(@data-testid,'ag-selection-checkbox:row-id=')]";
 	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
 	private final String bulkEditButton = "//button[@title='Actions']";
 	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";

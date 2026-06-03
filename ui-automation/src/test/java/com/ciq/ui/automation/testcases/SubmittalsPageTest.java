@@ -614,7 +614,19 @@ public final class SubmittalsPageTest extends BaseTest {
 		new SubmittalsPage().clickSBulkEditLinks();
 		new SubmittalsPage().bulkEditSubmittalUnlinkActivities();
 		Map<String,String> map3 = new SubmittalsPage().validateLinkedActivities();
-		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));	
+		// Diagnostic: print the three states so a failure (most often:
+		// unlink didn't actually unlink a pre-existing activity) is
+		// debuggable from the ExtentReport without re-running. Verified
+		// failure mode on 2026-06-03: a row's map3 value was
+		// "2999 - Casework #2" while map1.get(key) was "", i.e. unlink
+		// left the test's own newly-linked activity in place.
+		com.ciq.ui.automation.reports.ExtentLogger.pass(
+			"verifySubmittalBulkEditLinkWithActivity — map1 (initial): " + map1, true);
+		com.ciq.ui.automation.reports.ExtentLogger.pass(
+			"verifySubmittalBulkEditLinkWithActivity — map2 (after link 2999): " + map2, true);
+		com.ciq.ui.automation.reports.ExtentLogger.pass(
+			"verifySubmittalBulkEditLinkWithActivity — map3 (after unlink, should == map1): " + map3, true);
+		map3.forEach((key, value) -> Assertions.assertThat(map1.get(key)).isEqualTo(value));
 	}
 	
 	
