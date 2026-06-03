@@ -144,6 +144,41 @@ becomes vocabulary once this test is committed):
 - **Depends On?** existing tests: {{ vocab.depends_on | join(", ") if vocab.depends_on else "(none yet)" }}
 - **Extra Pages Touched?** existing pages: {{ vocab.pages | join(", ") if vocab.pages else "(none yet)" }}
 
+## Pre-flight: live feature availability check
+
+**Before** the confirm-mapping gate, drive the configured browser MCP to the
+target screen on `{{ env_url }}` and verify the UI element(s) the QMetry
+steps assert against actually exist. Many cases reference features behind
+flags (e.g. `MATERIAL_CSI_CLASSIFICATION`, env-specific seeded data, or
+sub-features rolled out per subscription).
+
+Required signals to capture:
+
+1. **Logged in + project loaded** — basic prereq, fail fast if not.
+2. **Target element present** — for each unique UI element named in the
+   QMetry steps (button, column header, menu, dialog), confirm it renders.
+3. **Variant data** — if the case asserts a list/count, confirm at least
+   one matching item exists on this project; otherwise the test would
+   pass-by-empty (false positive).
+
+Decision table:
+
+| Signal              | Result                                                       |
+|---------------------|--------------------------------------------------------------|
+| All present         | Proceed to "Confirm the mapping first" below.                |
+| Element missing     | Write `.ai-generator/<KEY>/SKIPPED.md` with: source case,    |
+|                     | what's missing, root cause if knowable (Jira comments often  |
+|                     | mention feature flags), suggested fix (enable flag / use     |
+|                     | different project). **Do NOT write any test code.** Surface  |
+|                     | the SKIPPED.md to the developer and stop.                    |
+| Variant data absent | Ask the developer for a project where the variant exists,    |
+|                     | or write SKIPPED.md the same way.                            |
+
+This pre-flight is the cheapest way to avoid hours of speculative coding
+against a feature that isn't reachable for the test account. The
+SKIPPED.md artifact is the skill's intentional output here — it's
+reviewable, actionable, and saves debugging "why does mvn fail" later.
+
 ## Confirm the mapping first
 
 Before writing ANY code, present to the developer your proposed:
