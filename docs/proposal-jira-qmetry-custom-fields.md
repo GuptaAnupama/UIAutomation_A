@@ -113,6 +113,69 @@ Each item is a **structured field** away from being a 5-second machine lookup.
 
 ---
 
+## Understanding the Tier system
+
+The **Automation Tier** (Jira) / **Test Tier** (QMetry) field is the single
+biggest leverage point in this proposal — without it, 53 cases under one
+story all look equally urgent and automation effort gets allocated by
+guesswork instead of impact. Four values:
+
+| Tier | Meaning | Example from CIQ-10767 | Implies |
+|---|---|---|---|
+| **Tier 1: gate** | If this fails, nothing downstream works | TC-4881 ("does Group By even exist?") | Automate FIRST. Runs on every PR. Failure blocks release. |
+| **Tier 2: behaviour** | Verifies the feature works as the spec says | TC-4882 (group by RC), TC-4884 (alphabetical order) | Automate after Tier 1. Runs on every PR. Should pass before merge. |
+| **Tier 3: edge** | Niche scenarios, boundary conditions | TC-4923 ("No Division group absent when all materials have valid divisions") | Automate when convenient. Nightly run. Informational, not blocking. |
+| **Manual only** | Can't be reliably automated | TC-4912 ("PDF export handles grouping correctly" — file inspection fragile) | Stays manual. Don't waste effort. |
+
+### Why it matters in practice
+
+| Decision | Without tiers | With tiers |
+|---|---|---|
+| Which N cases to automate first? | Guesswork; usually pick the easiest | Burn down Tier 1 → Tier 2 → Tier 3 |
+| How often to run in CI? | One pipeline, all-or-nothing | Tier 1 every PR, Tier 2 hourly, Tier 3 nightly |
+| What blocks a release? | Any red test | Only Tier 1 red blocks; Tier 3 red is a warning |
+| With 4 automation hours per week, what to do? | Try to do everything, finish nothing | Top-down by tier; finish what you start |
+
+### Real distribution — CIQ-10767's 53 linked cases
+
+| Tier | Approx count | Examples |
+|---|---|---|
+| Tier 1: gate | ~3 | TC-4881, TC-4882, TC-4883 |
+| Tier 2: behaviour | ~25 | TC-4884, TC-4885, TC-4886, TC-4891–4898 |
+| Tier 3: edge | ~20 | TC-4923 (No Division absent), TC-4924 (grouping with zero materials), TC-4929 (Division derivation variants) |
+| Manual only | ~5 | TC-4911 (Excel export), TC-4912 (PDF export), TC-4913 (Division in export) |
+
+If tiers were already on CIQ-10767 when automation started, we would not
+have spent the same effort on TC-4908 (an edge case that turned out to
+contradict the product) as on TC-4881 (the foundational gate). The tier
+field would have pushed TC-4908 to the bottom of the queue.
+
+### Who assigns the tier, when
+
+| Phase | Owner | What they do |
+|---|---|---|
+| Story creation | PM | Proposes the tier per case, based on user impact |
+| Test-case creation | QA | Confirms (or pushes back) when writing the case |
+| Grooming meeting | All | Adjudicate disagreements; lock the value |
+| Automation planning | Automation lead | Pulls cases by tier in order |
+
+### How automation tooling uses it
+
+The `ai_generator` skill would read the tier when planning a batch:
+
+```
+$ python -m ai_generator generate --jira CIQ-10767 --tier 1
+   Found 3 Tier-1 cases linked. Proceeding.
+
+$ python -m ai_generator generate --jira CIQ-10767 --tier 1,2
+   Found 28 cases. Estimated ~6 hours of automation work. Proceed?
+```
+
+Today the skill grabs all 53 cases because there's no way to know which
+ones gate the others — exactly the cost the tier field eliminates.
+
+---
+
 ## How these fields enable reuse
 
 ### Pattern 1: Shared setup
