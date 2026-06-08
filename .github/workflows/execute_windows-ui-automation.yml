@@ -66,6 +66,28 @@ jobs:
         shell: pwsh
         run: mvn -v
 
+      # LibreOffice is used by ListenersClass.onStart → LibreOfficeRefresher
+      # to recalculate WORKDAY.INTL / TODAY()-driven cached values in
+      # Date_Block.xlsx and Linking_Computations.xlsx at suite start.
+      # POI 5.4.1's formula evaluator can't handle the nested ABS patterns
+      # those oracle files use; LibreOffice Calc can. If install fails the
+      # refresher logs a warning and the suite still runs with stale
+      # cached values.
+      - name: Install LibreOffice (Calc only)
+        shell: pwsh
+        run: choco install libreoffice-still -y --no-progress
+
+      - name: Verify LibreOffice
+        shell: pwsh
+        run: |
+          $sofficePath = "C:\Program Files\LibreOffice\program\soffice.com"
+          if (Test-Path $sofficePath) {
+            & $sofficePath --version
+            "C:\Program Files\LibreOffice\program" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          } else {
+            Write-Host "soffice.com not at expected path — LibreOfficeRefresher will fall back to stale cached values"
+          }
+
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
