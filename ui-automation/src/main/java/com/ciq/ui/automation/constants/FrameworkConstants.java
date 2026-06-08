@@ -20,6 +20,7 @@ public final class FrameworkConstants {
 	private static final String TEST_DATA_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/testdata.xlsx";
 	private static final String DATE_BLOCK_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/Date_Block.xlsx";
 	private static final String DATE_BLOCK_TRIGGER_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/Date_Block_Trigger.xlsx";
+	private static final String LINKING_COMPUTATIONS_EXCEL_PATH = RESOURCES_FOLDER_PATH+"/Excel/Linking_Computations.xlsx";
 	private static final String TEST_DATA_JSON_PATH = RESOURCES_FOLDER_PATH+"/JSON/data.json";
 	private static final String EXTENT_REPORT_FOLDER_PATH = System.getProperty("user.dir")+"/extent-output/";
 	private static final String RUNNER_MANAGER_SHEET_NAME = "RUNNERMANAGER";
@@ -76,6 +77,10 @@ public final class FrameworkConstants {
 	
 	public static String getDateBlockTriggerExcelPath() {
 		return DATE_BLOCK_TRIGGER_EXCEL_PATH;
+	}
+
+	public static String getLinkingComputationsExcelPath() {
+		return LINKING_COMPUTATIONS_EXCEL_PATH;
 	}
 	
 	public static String getDownloadPath() {
