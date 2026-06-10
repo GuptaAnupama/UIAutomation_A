@@ -25,7 +25,7 @@ public final class MaterialsPageTest extends BaseTest {
 	private static final String MATERIAL_SEARCH = PropertyUtils.getValue(ConfigProperties.MATERIAL_SEARCH);
 
 
-		
+	
 	@FrameworkAnnotations(author = { "Ragini" }, category = {CategoryType.Materials })
 	@Test(priority = 1, groups = { "Perf Test" }) 
 	
@@ -133,8 +133,8 @@ public final class MaterialsPageTest extends BaseTest {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		//new MaterialsPage().clearMaterialInlineEditDeadlineDate();
-		//WaitUtils.waitForPageLoad(page);
+		new MaterialsPage().clearMaterialInlineEditDeadlineDate();
+		WaitUtils.waitForPageLoad(page);
 		});
 	}
 	
@@ -154,9 +154,7 @@ public final class MaterialsPageTest extends BaseTest {
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}
-		//WaitUtils.waitForPageLoad(page);
-		});
+		}});
 	}
 	
 	
