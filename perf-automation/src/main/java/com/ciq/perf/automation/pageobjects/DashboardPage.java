@@ -7,7 +7,7 @@ public final class DashboardPage extends BasePage {
 	
 //============================================= PAGE LOCATORS ===========================================// 	
 	
-	private final String submittalHeader = "//div[@class='text-xl font-semibold' and contains(text(),'Submittals')]";
+	private final String submittalHeader = "//span[@class='text-black text-xl font-semibold' and contains(text(),'Submittals')]";
 	private final String submittalsMenu   = "//div[@class='font-medium' and contains(text(),'Submittals')]";
 	private final String materialsMenu    = "//div[@class='font-medium' and contains(text(),'Materials')]";
 	private final String materialHeader    = "//span[@class='text-black text-xl font-semibold' and contains(text(),'Materials')]";
