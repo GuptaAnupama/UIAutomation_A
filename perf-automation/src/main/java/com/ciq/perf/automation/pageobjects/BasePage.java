@@ -148,6 +148,7 @@ public class BasePage {
         Locator selectedVal = page.locator(selectedValueLocator);
         selectedVal.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
         String current = selectedVal.textContent().trim();
+        //System.out.println("Current selected value: " + current);
 
         Locator dropdown = page.locator(dropdownLocator);
         dropdown.waitFor((new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000)));
@@ -163,6 +164,7 @@ public class BasePage {
         }
         for (int i = 0; i < count; i++) {
             String text = options.nth(i).textContent().trim();
+            //System.out.println("Option " + i + ": " + text);
             if (!text.equalsIgnoreCase(current) && !text.isEmpty()) {
                 options.nth(i).click();
                 return text;
@@ -319,12 +321,20 @@ public class BasePage {
 
 /** ------------------------------------ MOUSE ACTIONS ------------------------------------------- **/
 
-    protected void hoverElement(String locator, String elementName) {
+    protected void hoverElement1(String locator, String elementName) {
         Locator elem = page().locator(locator);
         elem.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
 
         elem.scrollIntoViewIfNeeded(); // 🔥 critical for hover
         elem.hover(new Locator.HoverOptions().setForce(true)); // helps when overlay issues exist
+        ExtentLogger.pass("Hovered on " + elementName, true);
+    }
+    
+    protected void hoverElement(String locator, String elementName) {
+        Locator element = getReadyElement(locator);
+        element.scrollIntoViewIfNeeded();
+        page().waitForTimeout(200);
+        element.hover(new Locator.HoverOptions().setForce(true));
         ExtentLogger.pass("Hovered on " + elementName, true);
     }
 
@@ -446,5 +456,11 @@ public class BasePage {
         ExtentLogger.pass("File uploaded successfully via Playwright API: " + file.getName(), true);
     }
 
- 
+    public Locator getReadyElement(String locator) {
+        Locator element = page().locator(locator);
+        element.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(60000));
+        Locator readyElement = element.first();
+        readyElement.scrollIntoViewIfNeeded();
+        return readyElement;
+    }
 }
