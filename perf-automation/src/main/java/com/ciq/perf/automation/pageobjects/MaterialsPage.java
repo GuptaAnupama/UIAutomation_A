@@ -164,7 +164,8 @@ public final class MaterialsPage extends BasePage   {
 	private final String materialDetailsHeader = "//div[@data-testid='feature-header-title' and contains(text(), 'Material Details')]";
 	private final String materialTemplateDropdown = "//div[@data-testid='index-select-template']";
 	private final String materialTemplateValue = "//div[@data-testid='index-select-template']//span[@class='truncate']";
-	private final String materialTemplateOptions = "//div[@class='ant-select-item-option-content']";
+	private final String templateInfoIcon = "//span[@data-testid='compute-strategy-tag-info' and @aria-label='info-circle']";
+	private final String materialTemplateOptions = "//div[@class='ant-select-item-option-content']//span[@class='truncate']";
 	private final String templateChangeMessage = "//span[contains(text(),'Template applied successfully')]";
 	
 	private final String materialDeadline = "//div[@data-testid='dsme-material-section']//button[@data-testid='datepickerwithicon-button']//span[contains(@class,'anticon anticon')]";
@@ -469,8 +470,9 @@ public final class MaterialsPage extends BasePage   {
 	}
 	
 	public void changeMaterialTemplate() throws InterruptedException {
+		isElementVisible(templateInfoIcon);
 		selectFirstDifferentOption(materialTemplateDropdown, materialTemplateValue, materialTemplateOptions);
-		waitForElementVisible(templateChangeMessage, 40000);
+		waitForElementVisible(templateChangeMessage, 10000);
 	}
 	
 	public List<String> FilteredStatusElementsList() {
@@ -511,7 +513,7 @@ public final class MaterialsPage extends BasePage   {
 	
 	
 	public void materialInlineEditDeadlineDate() throws InterruptedException {
-		WaitUtils.waitForPageLoad(page);
+		page.waitForTimeout(1000);
 		hoverElement(materialDeadlineDate, "Mouse hover");
 		doClick(editMaterialDeadlineDate, "Inline edit of Material Deadline date is clicked");
 		page.locator(selectDate).first().click();
@@ -522,7 +524,7 @@ public final class MaterialsPage extends BasePage   {
 		page.waitForTimeout(1000);
 		hoverElement(materialDeadlineDate, "Mouse hover");
 		doClick(editMaterialDeadlineDate, "Inline edit of Material Deadline date is clicked");
-		page.locator("text=Clear Date").click();
+		page.locator("//span[normalize-space()='Clear Date']").click();
 	    waitForElementVisible(updateMessage, 40000);
 	}
 	
@@ -780,7 +782,6 @@ public final class MaterialsPage extends BasePage   {
 	public void addMaterialDeadlineManually() throws InterruptedException {
 		doClick(materialDeadline, "Edit icon for material deadline is clicked");
 		page.locator(selectDate).first().click();
-		WaitUtils.waitForPageLoad(page);
 		waitForElementVisible(updateMessage,40000);
 	}
     
