@@ -16,6 +16,7 @@ import org.apache.poi.ss.usermodel.DataFormatter;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFFormulaEvaluator;
+import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
@@ -47,29 +48,42 @@ public final class ExcelUtils {
 	
 	
 	public static List<Map<String, String>> getExcelData(String sheetname) {
-		List<Map<String, String>> list = null;
+		List<Map<String, String>> list = new ArrayList<>();
 
 		try(FileInputStream fis = new FileInputStream(FrameworkConstants.getTestDataExcelPath());
 				XSSFWorkbook workbook = new XSSFWorkbook(fis);) {
 
 			XSSFSheet sheet = workbook.getSheet(sheetname);
+			if (sheet == null) return list;
 
-			Map<String, String> map = null;
-			list = new ArrayList<>();
+			XSSFRow headerRow = sheet.getRow(0);
+			if (headerRow == null) return list;
+			int colLastNum = headerRow.getLastCellNum();
+			DataFormatter df = new DataFormatter();
 
-			int lastRowNum =  sheet.getLastRowNum();
-			int colLastNum = sheet.getRow(0).getLastCellNum();
-
-			for(int i=1; i<=lastRowNum; i++) {
-				map = new HashMap<>();
-				for(int j=0; j<colLastNum; j++) {
-					String key = sheet.getRow(0).getCell(j).getStringCellValue();
-					String value = sheet.getRow(i).getCell(j).getStringCellValue();
+			int lastRowNum = sheet.getLastRowNum();
+			for (int i = 1; i <= lastRowNum; i++) {
+				XSSFRow row = sheet.getRow(i);
+				if (row == null) continue;
+				// Skip phantom rows where TestName (col 0) is missing — openpyxl
+				// and other editors can leave empty rows behind after edits.
+				XSSFCell testNameCell = row.getCell(0);
+				if (testNameCell == null
+						|| df.formatCellValue(testNameCell).trim().isEmpty()) {
+					continue;
+				}
+				Map<String, String> map = new HashMap<>();
+				for (int j = 0; j < colLastNum; j++) {
+					XSSFCell headerCell = headerRow.getCell(j);
+					if (headerCell == null) continue;
+					String key = df.formatCellValue(headerCell);
+					XSSFCell dataCell = row.getCell(j);
+					String value = dataCell == null ? "" : df.formatCellValue(dataCell);
 					map.put(key, value);
 				}
 				list.add(map);
 			}
-			
+
 		} catch (FileNotFoundException e) {
 			throw new InvalidExcelPathException("Test data Excel file not found!!!!");
 		} catch (IOException e) {

@@ -18,7 +18,8 @@
 			<class name="com.ciq.ui.automation.testcases.SchedulePageTest" />
 			<class name="com.ciq.ui.automation.testcases.SettingsPageTest" />
 			<class name="com.ciq.ui.automation.testcases.MaterialsPageTest" />
-			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />		
+			<class name="com.ciq.ui.automation.testcases.DateBlockTest" />
+			<class name="com.ciq.ui.automation.testcases.LinkingComputationsTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

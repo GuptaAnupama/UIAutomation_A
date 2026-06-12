@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Unit" verbose="1">
+    <test name="UnitTests">
+        <classes>
+            <class name="com.ciq.ui.automation.listeners.AnnotationTransformerTest"/>
+            <class name="com.ciq.ui.automation.config.TestIdAttributeConfigTest"/>
+            <class name="com.ciq.ui.automation.config.FrameworkConfigTest"/>
+        </classes>
+    </test>
+</suite>

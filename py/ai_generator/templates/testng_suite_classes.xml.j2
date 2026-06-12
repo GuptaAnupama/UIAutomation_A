@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="{{ suite_name }}" parallel="classes" thread-count="3">
+    <listeners>
+        <listener class-name="com.ciq.ui.automation.listeners.ListenersClass"/>
+        <listener class-name="com.ciq.ui.automation.listeners.MethodInterceptor"/>
+        <listener class-name="com.ciq.ui.automation.listeners.AnnotationTransformer"/>
+    </listeners>
+    <test name="{{ suite_name }}">
+        <classes>
+            {% for c in classes -%}
+            <class name="com.ciq.ui.automation.testcases.{{ c }}"/>
+            {% endfor -%}
+        </classes>
+    </test>
+</suite>

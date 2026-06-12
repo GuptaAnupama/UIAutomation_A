@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
+import com.ciq.ui.automation.reports.ExtentLogger;
 import com.ciq.ui.automation.utils.CSVUtils;
 import com.ciq.ui.automation.utils.WaitUtils;
 import com.microsoft.playwright.Download;
@@ -30,7 +31,16 @@ public final class SubmittalsPage extends BasePage {
 	String submittalTitle = randomValues(); 
 	
 	private final String submittalSearch = "//input[@class='ant-input'][@placeholder='Search Submittals']";
-	private final String submittalCheckbox = "//div[@class='ag-labeled ag-label-align-right ag-checkbox ag-input-field']//input[@class='ag-input-field-input ag-checkbox-input']";
+	// Per-row selection checkbox in the Submittals ag-grid.
+	// The earlier selector relied on chained class names that change with
+	// every ag-grid theme bump and also matched checkboxes whose own
+	// receive-click region was covered by sticky overlays — clicks would
+	// resolve to the element but the click event timed out at 60s
+	// (verified failure mode 2026-06-03). The new selector targets the
+	// stable per-row data-testid (`ag-selection-checkbox:row-id=<uuid>`)
+	// which only the selectable rows expose.
+	private final String submittalCheckbox =
+		"//*[starts-with(@data-testid,'ag-selection-checkbox:row-id=')]";
 	private final String allSubmittalCheckbox = "//div[@col-id='ag-Grid-SelectionColumn']//input[@aria-label='Column with Header Selection']";
 	private final String bulkEditButton = "//button[@title='Actions']";
 	private final String bulkEditDetailsButton = "//span[contains(text(),'Details')]";
@@ -802,6 +812,19 @@ public final class SubmittalsPage extends BasePage {
 		switchToWindow(1);
 		isElementVisible(submittalLinkingHeader);
 	}
-	
-	
+
+	// Planning-Due Submittals log assertion (mirror of MaterialsPage.areAllListedMaterialsWithoutDeadline
+	// used by CIQ-TC-3370). Verifies every row's "Planned Date Of Next Milestone" cell is empty;
+	// the dashboard's "View in log" routes here with a "Planning due" filter chip already applied.
+	private final String plannedNextMilestoneDateCells =
+		"//*[starts-with(@data-testid,'ag-cell:row-id=') and contains(@data-testid,'colId=planned_next_milestone_date')]";
+
+	public boolean areAllListedSubmittalsWithoutDeadline() {
+		java.util.List<String> deadlines = getTextList(plannedNextMilestoneDateCells);
+		boolean allEmpty = deadlines.stream().allMatch(s -> s == null || s.trim().isEmpty());
+		ExtentLogger.pass("All listed Submittals without Deadline: " + allEmpty
+			+ " (sampled " + deadlines.size() + " rows)", true);
+		return allEmpty;
+	}
+
 }

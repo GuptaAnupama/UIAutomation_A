@@ -1,0 +1,85 @@
+# AI-Generation Per-Case Pack — {{ case.case_id }}
+
+**See [`_common.md`](../_common.md) for shared framework conventions, reuse
+inventory, locator strategy, and the generation instructions. Read it once
+per batch; this file only carries case-specific content.**
+
+**Target env:** {{ env }} → `{{ env_url }}`
+**Scope:** {{ scope }}
+
+## QMetry Test Case
+
+### {{ case.case_id }} — {{ case.summary }}
+{% if case.precondition %}
+**Precondition:** {{ case.precondition }}
+{% endif %}
+{% if case.postcondition %}
+**Postcondition:** {{ case.postcondition }}
+{% endif %}
+
+| # | Action | Expected | Data |
+|---|---|---|---|
+{% for step in case.steps -%}
+| {{ step.order }} | {{ step.action }} | {{ step.expected_result }} | {{ step.data }} |
+{% endfor %}
+
+## Pre-Computed Step Matches
+
+{% if refactor_plan.step_matches %}
+| QMetry Step | Suggested Method | Score |
+|---|---|---|
+{% for sm in refactor_plan.step_matches -%}
+| {{ sm.step_order }}. {{ sm.step_action }} | `{{ sm.method_class }}.{{ sm.method_name }}` | {{ sm.score }} |
+{% endfor %}
+{% else %}
+_None found — all steps will need new implementations._
+{% endif %}
+
+## Page-Object Refactor Plan
+
+{% if refactor_plan.refactor_suggestions %}
+{% for s in refactor_plan.refactor_suggestions %}
+- **{{ s.class_name }}**: {{ s.description }}
+{% endfor %}
+
+**Commit policy:** ship the refactor as commit 1, then the new test class as commit 2 — separate diffs for QA review.
+{% else %}
+_No duplication detected._
+{% endif %}
+
+## Graph metadata for @TestGraph
+
+Pre-filled by the generator (verify these):
+- **pageUnderTest:** {{ prefilled_page or "(unknown — set the page under test)" }}
+- **requirementLinks:** {{ prefilled_requirements | join(", ") if prefilled_requirements else "(none)" }}
+
+Ask the developer (suggest from the vocabulary; a new tag is fine and becomes
+vocabulary once this test is committed):
+- **Produces?** existing tags: {{ vocab.produces | join(", ") if vocab.produces else "(none yet)" }}
+- **Consumes?** existing tags: {{ vocab.consumes | join(", ") if vocab.consumes else "(none yet)" }}
+- **Depends On?** existing tests: {{ vocab.depends_on | join(", ") if vocab.depends_on else "(none yet)" }}
+- **Extra Pages Touched?** existing pages: {{ vocab.pages | join(", ") if vocab.pages else "(none yet)" }}
+
+## Pre-flight: live feature availability check
+
+Before the confirm-mapping gate, drive the configured browser MCP to the
+target screen and verify each UI element the QMetry steps name actually
+renders. If the target is feature-flagged off, env-data-missing, or the
+test account lacks access, append an entry to the folder's `SKIPPED.md`
+(reason + suggested fix) and skip this case — do NOT write speculative
+test code. See the shared `_common.md` for the full decision table.
+
+## Confirm the mapping first
+
+Before writing ANY code for this case, present to the developer your proposed:
+- step → existing-method mapping, and
+- `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes).
+
+Wait for their confirmation or correction. Their corrections win. Only after
+they confirm should you generate the test class and page object.
+
+## Generation reminder
+
+Use the class-level `@TestGraph` from above; the test class extends
+`{{ "AuthenticatedBaseTest" if requires_login else "BaseTest" }}`. Follow the
+shared generation instructions in `../_common.md` for the rest.

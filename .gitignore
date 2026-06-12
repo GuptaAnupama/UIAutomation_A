@@ -1,1 +1,15 @@
 *_index.html
+
+# AI generator output (per-run context packs)
+.ai-generator/
+
+# Python venv
+py/.venv/
+py/**/__pycache__/
+py/.pytest_cache/
+
+# Maven build output
+**/target/
+
+# Playwright MCP session artifacts (snapshots, screenshots, console logs)
+.playwright-mcp/

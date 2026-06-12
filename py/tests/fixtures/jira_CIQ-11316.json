@@ -1,0 +1,63 @@
+{
+  "id": "43923",
+  "key": "CIQ-11316",
+  "fields": {
+    "summary": "POC – Agentic AI based Playwright Automation Generation using Claude for Jira & QMetry Test Cases",
+    "issuetype": { "name": "Story" },
+    "labels": ["POC"],
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "heading",
+          "content": [{ "type": "text", "text": "Objective" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Evaluate using Claude-based agentic AI to generate Playwright UI automation from Jira stories and QMetry test cases."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "content": [{ "type": "text", "text": "Acceptance Criteria" }]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Generated automation must reuse existing framework patterns and require human review before merge."
+            }
+          ]
+        }
+      ]
+    },
+    "comment": {
+      "comments": [
+        {
+          "author": { "displayName": "Aditya Dinesh Dastane" },
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  { "type": "text", "text": "Kindly share the UI Automation Jira ticket and QMetry test case for this POC." }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "maxResults": 1,
+      "total": 1,
+      "startAt": 0
+    }
+  }
+}

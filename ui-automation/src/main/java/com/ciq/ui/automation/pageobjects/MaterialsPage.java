@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 import com.ciq.ui.automation.constants.FrameworkConstants;
 import com.ciq.ui.automation.exceptions.InvalidExcelPathException;
+import com.ciq.ui.automation.reports.ExtentLogger;
 import com.ciq.ui.automation.utils.CSVUtils;
 import com.microsoft.playwright.Download;
 import com.microsoft.playwright.Locator;
@@ -783,4 +784,309 @@ public final class MaterialsPage extends BasePage   {
 	}
 	*/
 
+	// All ag-grid cells in the "Planned Date Of Next Milestone" column for the
+	// currently-loaded rows. Filtering excludes the header cell prefix.
+	private final String plannedNextMilestoneDateCells =
+		"//*[starts-with(@data-testid,'ag-cell:row-id=') and contains(@data-testid,'colId=planned_next_milestone_date')]";
+
+	public boolean areAllListedMaterialsWithoutDeadline() {
+		List<String> deadlines = getTextList(plannedNextMilestoneDateCells);
+		boolean allEmpty = deadlines.stream().allMatch(s -> s == null || s.trim().isEmpty());
+		ExtentLogger.pass("All listed Materials without Deadline: " + allEmpty
+			+ " (sampled " + deadlines.size() + " rows)", true);
+		return allEmpty;
+	}
+
+	// ============================ Group By (CIQ-10767 / MATERIAL_CSI_CLASSIFICATION) ============================
+	// The Group By UI is only rendered when the MATERIAL_CSI_CLASSIFICATION
+	// feature flag is enabled — either by BE in the subscription, or per-test
+	// via PlaywrightManager.withFeatureFlags(Map.of("MATERIAL_CSI_CLASSIFICATION", true)).
+
+	// Side button on the right-rail (ag-grid tool panel)
+	private final String groupBySideButton    = "//*[@data-testid='ag-side-button:label=Group By']";
+	// Open Group By panel — options have no data-testid; the panel renders a
+	// list of div rows styled with the design-system hover class. The visible
+	// list is "None" + the available group-by fields (alphabetical). We grab
+	// each row's text directly.
+	private final String groupByPanelOptions  =
+		"//div[contains(@class,'hover:bg-ciq-gray-200')]";
+	// Division column header in the ag-grid
+	private final String divisionColumnHeader = "//*[@data-testid='ag-header-cell:colId=division']";
+
+	public boolean isGroupByControlVisible() {
+		boolean visible = waitForElementVisible(groupBySideButton, 40000);
+		ExtentLogger.pass("Group By control visibility: " + visible, true);
+		return visible;
+	}
+
+	public MaterialsPage openGroupByPanel() {
+		doClick(groupBySideButton, "Group By side button");
+		return this;
+	}
+
+	public List<String> getGroupByOptions() {
+		List<String> options = getTextList(groupByPanelOptions);
+		ExtentLogger.pass("Group By options: " + options, true);
+		return options;
+	}
+
+	public boolean isDivisionColumnVisible() {
+		boolean visible = isElementVisible(divisionColumnHeader);
+		ExtentLogger.pass("Division column visibility: " + visible, true);
+		return visible;
+	}
+
+	// Group-by panel option locator parameterised by field name (None, Division,
+	// Responsible Contractor, ...). Clicking the option applies the grouping.
+	private String groupByOptionByName(String fieldName) {
+		return "//div[contains(@class,'hover:bg-ciq-gray-200') and normalize-space()='"
+			+ fieldName + "']";
+	}
+
+	// Group header rows in the ag-grid. After grouping is applied, each unique
+	// value of the grouped field becomes a top-level row with class
+	// "ag-row-group" and a testid of the form
+	//   "ag-row:row-id=row-group-<colId>-<value>"
+	// The visible text is "Name (Count)" e.g. "Unassigned (3)".
+	private final String groupHeaderRows = "//*[contains(@class,'ag-row-group')]";
+
+	// The active Group By field is visible in ag-grid's Row Groups drop area:
+	//   data-testid="ag-column-drop-cell-drag-handle:source=panel;area=Row Groups;label=<NAME>"
+	// We extract the label by matching the testid prefix and reading the value.
+	private final String activeGroupByDropCell =
+		"//*[starts-with(@data-testid,'ag-column-drop-cell-drag-handle:source=panel;area=Row Groups;label=')]";
+
+	/** Open the Group By panel (if not already open) and click the option for
+	 *  {@code fieldName}. After click the panel closes and grouping is applied
+	 *  (if a real field was chosen) or removed (if "None" was chosen).
+	 *
+	 *  <p>Implementation note: the side button is a toggle. If a previous
+	 *  selection left the panel open, clicking the side button again would
+	 *  close it and make the option click time out. We probe option visibility
+	 *  first and only click the side button if the panel isn't already
+	 *  displaying the options.</p> */
+	public MaterialsPage selectGroupByField(String fieldName) {
+		String optionLocator = groupByOptionByName(fieldName);
+		if (!isElementVisible(optionLocator)) {
+			doClick(groupBySideButton, "Group By side button");
+		}
+		doClick(optionLocator, "Group By option: " + fieldName);
+		return this;
+	}
+
+	/** Remove any active grouping by selecting "None". */
+	public MaterialsPage removeGrouping() {
+		return selectGroupByField("None");
+	}
+
+	/** True if any group-header rows are currently rendered. */
+	public boolean isGroupingApplied() {
+		boolean applied = isElementVisible(groupHeaderRows);
+		ExtentLogger.pass("Grouping applied: " + applied, true);
+		return applied;
+	}
+
+	/** Visible group header texts. Format per row: "Name (Count)" (e.g.
+	 *  "Unassigned (3)"). Returns empty list if grouping is not applied. */
+	public List<String> getGroupHeaderTexts() {
+		List<String> headers = getTextList(groupHeaderRows);
+		// Each row's innerText includes the full row content; we want just the
+		// group label which is the first non-empty token. The auto-cell text
+		// is the group name + count badge, both visible.
+		ExtentLogger.pass("Group headers (" + headers.size() + "): " + headers, true);
+		return headers;
+	}
+
+	/** Read the currently-active Group By field name from ag-grid's Row Groups
+	 *  drop area. Returns empty string if no grouping is applied. */
+	public String getActiveGroupByField() {
+		java.util.List<com.microsoft.playwright.Locator> matches =
+			page().locator("xpath=" + activeGroupByDropCell).all();
+		if (matches.isEmpty()) {
+			ExtentLogger.pass("Active Group By field: (none)", true);
+			return "";
+		}
+		String testid = matches.get(0).getAttribute("data-testid");
+		int idx = testid == null ? -1 : testid.lastIndexOf("label=");
+		String label = (idx >= 0) ? testid.substring(idx + "label=".length()) : "";
+		ExtentLogger.pass("Active Group By field: " + label, true);
+		return label;
+	}
+
+	// ====================== Cluster G: Division column behavior (CIQ-10767 / TC-4891..4898) ======================
+
+	// Scope header selection to the main materials log grid only — the page
+	// also renders inner ag-grids (e.g. dashboard widgets) whose header cells
+	// share the same testid prefix.
+	private final String allColumnHeaders   =
+		"//*[@data-testid='material-feature-log-page']//*[starts-with(@data-testid,'ag-header-cell:colId=')]";
+	private final String divisionMenuButton = "//*[@data-testid='ag-header-cell-menu-button:colId=division']";
+	private final String divisionCells      =
+		"//*[starts-with(@data-testid,'ag-cell:row-id=') and contains(@data-testid,'colId=division')]";
+	private final String editingInput       = "//*[contains(@class,'ag-cell-edit-wrapper')]//input";
+	private final String createMaterialPanelTitleField = "//input[@id='title']";
+	private final String createMaterialDivisionField   = "//*[@id='division' or @data-testid='create-material-division-field' or contains(@name,'division')]";
+	// Two cancel-ish buttons render in the Create Material panel (top-right X
+	// and form Cancel). Prefer the form button by its stable testid.
+	private final String dialogCancelOrClose           = "//*[@data-testid='index-button-cancel']";
+	// Columns side button (toggle for the columns tool panel — parallel to Group By)
+	private final String columnsSideButton2  = "//*[@data-testid='ag-side-button:label=Columns']";
+	private final String columnSelectorRow   =
+		"//*[@data-testid='ag-column-panel']//div[contains(@class,'ag-column-select-virtual-list-item')]";
+
+	/** Ordered list of column headers visible in the materials grid (left to right). */
+	public List<String> getColumnHeadersInOrder() {
+		List<String> headers = getTextList(allColumnHeaders);
+		ExtentLogger.pass("Column headers (" + headers.size() + "): " + headers, true);
+		return headers;
+	}
+
+	/** Click the Division column header (toggles sort). */
+	public MaterialsPage clickDivisionColumnHeader() {
+		doClick(divisionColumnHeader, "Division column header");
+		return this;
+	}
+
+	/** Visible Division-cell values across loaded rows. */
+	public List<String> getDivisionColumnValues() {
+		List<String> values = getTextList(divisionCells);
+		ExtentLogger.pass("Division column values (" + values.size() + "): " + values, true);
+		return values;
+	}
+
+	/** Click the first Division cell. Returns true if an inline-edit input appears
+	 *  (i.e. the cell IS editable) and false otherwise (read-only / system-generated). */
+	public boolean isDivisionCellEditableOnClick() {
+		java.util.List<com.microsoft.playwright.Locator> cells = page().locator("xpath=" + divisionCells).all();
+		if (cells.isEmpty()) {
+			ExtentLogger.pass("No Division cells to click — skipping editability check", true);
+			return false;
+		}
+		cells.get(0).click();
+		boolean editing = isElementVisible(editingInput);
+		ExtentLogger.pass("Division cell entered edit mode after click: " + editing, true);
+		return editing;
+	}
+
+	/** Open the Add Material panel. Returns true if Division is among the fields
+	 *  in the open panel and false otherwise. Closes the panel before returning. */
+	public boolean isDivisionFieldInCreatePanel() {
+		doClick(newMaterialButton, "Add Material button");
+		doClick(individualMaterial, "Manually create a Material option");
+		// Wait for the create dialog to render
+		page().locator("xpath=" + createMaterialPanelTitleField).waitFor(
+			new com.microsoft.playwright.Locator.WaitForOptions().setTimeout(10000));
+		boolean present = isElementVisible(createMaterialDivisionField);
+		ExtentLogger.pass("Division field present in Create Material panel: " + present, true);
+		// Cleanup: cancel/close the dialog
+		if (isElementVisible(dialogCancelOrClose)) {
+			doClick(dialogCancelOrClose, "Cancel/Close create dialog");
+		}
+		return present;
+	}
+
+	/** Drag the Division column header to the position currently held by
+	 *  {@code targetColId}. Uses Playwright's locator.dragTo() which dispatches
+	 *  real pointer events suitable for ag-grid's HTML5 drag-and-drop handlers. */
+	public MaterialsPage dragDivisionToColumn(String targetColId) {
+		com.microsoft.playwright.Locator source = page().locator(
+			"xpath=//*[@data-testid='ag-header-cell:colId=division']");
+		com.microsoft.playwright.Locator target = page().locator(
+			"xpath=//*[@data-testid='ag-header-cell:colId=" + targetColId + "']");
+		source.dragTo(target);
+		ExtentLogger.pass("Dragged Division column over " + targetColId, true);
+		return this;
+	}
+
+	/** Open the Columns tool panel (parallel to Group By). */
+	public MaterialsPage openColumnsPanel() {
+		// Only click if the panel isn't already open (toggle button)
+		if (!isElementVisible(columnSelectorRow)) {
+			doClick(columnsSideButton2, "Columns side button");
+		}
+		return this;
+	}
+
+	/** Toggle the checkbox for a column in the open Columns tool panel by its
+	 *  visible label. Returns whether the checkbox is checked after the click. */
+	public boolean toggleColumnVisibilityViaSelector(String columnLabel) {
+		openColumnsPanel();
+		String labelLocator =
+			"//*[@data-testid='ag-column-panel']//div[contains(@class,'ag-column-select-virtual-list-item')]"
+			+ "//*[normalize-space()='" + columnLabel + "']/ancestor::div[contains(@class,'ag-column-select-virtual-list-item')]";
+		doClick(labelLocator, "Column selector row: " + columnLabel);
+		boolean visible = isDivisionColumnVisible();
+		ExtentLogger.pass("After toggle, Division column visible in grid: " + visible, true);
+		return visible;
+	}
+
+	// ====================== Cluster H: Group + filters/sort/inline-edit helpers ======================
+
+	/** True iff a column header containing the given visible label is rendered
+	 *  in the main materials log grid. Pass-through helper for tests that need
+	 *  to assert presence/absence of arbitrary columns (not just Division). */
+	public boolean isColumnHeaderVisible(String columnLabel) {
+		return getColumnHeadersInOrder().stream()
+			.anyMatch(h -> h.contains(columnLabel));
+	}
+
+	/** True iff a row matching the given label is currently rendered in the
+	 *  Columns tool panel. Caller is responsible for opening the panel first. */
+	public boolean isColumnInSelectorPanel(String columnLabel) {
+		String labelLocator =
+			"//*[@data-testid='ag-column-panel']//div[contains(@class,'ag-column-select-virtual-list-item')]"
+			+ "//*[normalize-space()='" + columnLabel + "']";
+		return isElementVisible(labelLocator);
+	}
+
+	/** Click any column header by its visible label (toggles sort). Uses
+	 *  Playwright's .first() because the header label text appears nested in
+	 *  multiple wrapper divs inside the ag-grid header cell. */
+	public MaterialsPage clickColumnHeaderByLabel(String label) {
+		String locator =
+			"(//*[@data-testid='material-feature-log-page']"
+			+ "//*[starts-with(@data-testid,'ag-header-cell:colId=')]"
+			+ "//*[normalize-space()='" + label + "'])[1]";
+		doClick(locator, "Column header: " + label);
+		return this;
+	}
+
+	/** True iff the data column with the specified ag-grid colId is EFFECTIVELY
+	 *  visible (not display:none / zero-width) in the main materials log grid.
+	 *  ag-grid keeps the header cell in the DOM even when the column is
+	 *  hidden, so simple DOM-presence checks (isElementVisible) return false
+	 *  positives. We use Playwright's locator.isVisible() which checks
+	 *  effective rendering. */
+	public boolean isDataColumnVisibleByColId(String colId) {
+		String locator =
+			"//*[@data-testid='material-feature-log-page']"
+			+ "//*[@data-testid='ag-header-cell:colId=" + colId + "']";
+		try {
+			boolean v = page().locator("xpath=" + locator).first().isVisible();
+			ExtentLogger.pass("Column colId=" + colId + " effectively visible: " + v, true);
+			return v;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	/** Click the Material Title cell in the first non-group row. Used by inline
+	 *  edit smoke tests. Returns true if an inline edit input becomes visible
+	 *  (some cells require double-click for edit; this helper attempts a single
+	 *  click and reports the resulting state without forcing an outcome). */
+	public boolean clickFirstMaterialTitleCellAndReportEditMode() {
+		String firstNameCell =
+			"(//*[starts-with(@data-testid,'ag-cell:row-id=') and "
+			+ "not(starts-with(@data-testid,'ag-cell:row-id=row-group-')) and "
+			+ "contains(@data-testid,'colId=name')])[1]";
+		doClick(firstNameCell, "First Material Title cell");
+		boolean editing = isElementVisible(editingInput);
+		ExtentLogger.pass("Inline edit active after click: " + editing, true);
+		return editing;
+	}
+
 }
+
+
+
+

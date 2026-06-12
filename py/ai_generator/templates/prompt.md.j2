@@ -1,0 +1,202 @@
+# AI-Generation Context Pack — {{ key }}
+
+**Target env:** {{ env }} → `{{ env_url }}`
+**Scope:** {{ scope }}
+**Framework conventions to follow:**
+- Test class: `extends BaseTest` (pre-login screens) or `extends AuthenticatedBaseTest` (post-login).
+- Page object: `extends BasePage`; use existing action verbs only (doClick, doInput, hover, dropdown, etc.).
+- Annotate every @Test with `@FrameworkAnnotations(author, category, suites, environments)` and `@Test(priority, groups={"UITest"})`.
+- Add a class-level `@TestGraph(...)` so the test joins the dependency graph (see Generation Instructions).
+- Reuse existing methods listed below before creating new ones.
+
+{% if jira_story %}
+## Jira Story — {{ jira_story.key }}
+
+**Summary:** {{ jira_story.summary }}
+
+**Description / Acceptance Criteria:**
+{{ jira_story.description }}
+
+{% if jira_story.comments %}
+**Comments:**
+{% for c in jira_story.comments %}
+- **{{ c.author }}:** {{ c.body }}
+{% endfor %}
+{% endif %}
+{% endif %}
+
+## QMetry Test Cases
+
+{% for case in qmetry_cases %}
+### {{ case.case_id }} — {{ case.summary }}
+{% if case.precondition %}
+**Precondition:** {{ case.precondition }}
+{% endif %}
+{% if case.postcondition %}
+**Postcondition:** {{ case.postcondition }}
+{% endif %}
+
+| # | Action | Expected | Data |
+|---|---|---|---|
+{% for step in case.steps -%}
+| {{ step.order }} | {{ step.action }} | {{ step.expected_result }} | {{ step.data }} |
+{% endfor %}
+{% endfor %}
+
+{% if scope == "manual" %}
+## Manual Mapping (no scan performed)
+
+No framework scan was done (manual scope). Ask the developer which existing
+`BasePage` / page-object methods map to each QMetry step, build the mapping
+together, then confirm it (see "Confirm the mapping first" below) before coding.
+{% else %}
+## Reuse First — Existing Framework Methods
+
+The AI tool MUST scan this list before writing any new method. If a QMetry
+step semantically matches an entry, call the existing method instead of
+re-implementing.
+
+{% for cls, methods in index_methods | groupby("class") %}
+**{{ cls }}**
+{% for m in methods -%}
+- `{{ m.name }}({{ m.params }})` — logs: {{ m.log_messages | join("; ") }}
+{% endfor %}
+{% endfor %}
+
+## Pre-Computed Step Matches
+
+The planner found these likely reuses:
+
+{% if refactor_plan.step_matches %}
+| QMetry Step | Suggested Method | Score |
+|---|---|---|
+{% for sm in refactor_plan.step_matches -%}
+| {{ sm.step_order }}. {{ sm.step_action }} | `{{ sm.method_class }}.{{ sm.method_name }}` | {{ sm.score }} |
+{% endfor %}
+{% else %}
+_None found — all steps will need new implementations._
+{% endif %}
+{% endif %}
+
+## Page-Object Refactor Plan
+
+{% if refactor_plan.refactor_suggestions %}
+{% for s in refactor_plan.refactor_suggestions %}
+- **{{ s.class_name }}**: {{ s.description }}
+{% endfor %}
+
+**Commit policy:** ship the refactor as commit 1, then the new test class as commit 2 — separate diffs for QA review.
+{% else %}
+_No duplication detected in the touched page object._
+{% endif %}
+
+## Locator Strategy
+
+**Prefer the configured test-id attribute first; fall back to XPath.**
+The framework configures Playwright's test-id attribute via
+`config.properties` → `testidattribute` (default `data-testid`), applied in
+`PlaywrightManager` with `selectors().setTestIdAttribute(...)`. So:
+
+1. **First choice — test id.** If the element exposes the configured test-id
+   attribute (`data-testid` by default), locate it with
+   `page.getByTestId("<value>")`. Most stable; survives markup/styling changes.
+2. **Fallback — XPath.** Only when an element has no test id, use an XPath
+   (or role/text) locator via the existing `BasePage` helpers (`doClick`,
+   `doInput`, etc.), exactly as the existing page objects do.
+
+Do not hardcode the literal `data-testid` string in Java — use
+`getByTestId(...)` so the configurable attribute name is honoured.
+
+### Capturing selectors
+
+If a browser MCP (Playwright MCP / Chrome DevTools MCP) is configured in your
+AI tool, navigate to `{{ env_url }}`, log in with the QA credentials
+(`UI_AUTOMATION_USERNAME` / `UI_AUTOMATION_PASSWORD` env vars), reach the
+feature under test, and inspect each element: record its `data-testid` if
+present, otherwise derive a robust XPath.
+
+If no browser MCP is available, leave `// LOCATOR: <element name>` stubs in
+the new page object (noting "test-id preferred") and notify the developer to
+fill them via Playwright codegen externally.
+
+## Dependencies & setup (action vs verification)
+
+If this test requires state from another test (a prerequisite), depend on that
+test's **action/execution steps**, NEVER its verification:
+- Put the prerequisite's **action flow** in a `@BeforeMethod` (reach the required
+  state, e.g. log in, create a project). Do NOT use TestNG `dependsOnMethods` —
+  it skips this test when the prerequisite's *assertion* fails, which is the
+  coupling we reject.
+- Keep all **assertions only inside `@Test`** methods, never in the setup path.
+  (Pattern: `AuthenticatedBaseTest.doLogin` performs the login actions; it does
+  not assert the login page.)
+
+## Graph metadata for @TestGraph
+
+Pre-filled by the generator (verify these):
+- **pageUnderTest:** {{ prefilled_page or "(unknown — set the page under test)" }}
+- **requirementLinks:** {{ prefilled_requirements | join(", ") if prefilled_requirements else "(none)" }}
+
+Ask the developer (suggest from the vocabulary below; a new tag is fine and
+becomes vocabulary once this test is committed):
+- **Produces?** existing tags: {{ vocab.produces | join(", ") if vocab.produces else "(none yet)" }}
+- **Consumes?** existing tags: {{ vocab.consumes | join(", ") if vocab.consumes else "(none yet)" }}
+- **Depends On?** existing tests: {{ vocab.depends_on | join(", ") if vocab.depends_on else "(none yet)" }}
+- **Extra Pages Touched?** existing pages: {{ vocab.pages | join(", ") if vocab.pages else "(none yet)" }}
+
+## Pre-flight: live feature availability check
+
+**Before** the confirm-mapping gate, drive the configured browser MCP to the
+target screen on `{{ env_url }}` and verify the UI element(s) the QMetry
+steps assert against actually exist. Many cases reference features behind
+flags (e.g. `MATERIAL_CSI_CLASSIFICATION`, env-specific seeded data, or
+sub-features rolled out per subscription).
+
+Required signals to capture:
+
+1. **Logged in + project loaded** — basic prereq, fail fast if not.
+2. **Target element present** — for each unique UI element named in the
+   QMetry steps (button, column header, menu, dialog), confirm it renders.
+3. **Variant data** — if the case asserts a list/count, confirm at least
+   one matching item exists on this project; otherwise the test would
+   pass-by-empty (false positive).
+
+Decision table:
+
+| Signal              | Result                                                       |
+|---------------------|--------------------------------------------------------------|
+| All present         | Proceed to "Confirm the mapping first" below.                |
+| Element missing     | Write `.ai-generator/<KEY>/SKIPPED.md` with: source case,    |
+|                     | what's missing, root cause if knowable (Jira comments often  |
+|                     | mention feature flags), suggested fix (enable flag / use     |
+|                     | different project). **Do NOT write any test code.** Surface  |
+|                     | the SKIPPED.md to the developer and stop.                    |
+| Variant data absent | Ask the developer for a project where the variant exists,    |
+|                     | or write SKIPPED.md the same way.                            |
+
+This pre-flight is the cheapest way to avoid hours of speculative coding
+against a feature that isn't reachable for the test account. The
+SKIPPED.md artifact is the skill's intentional output here — it's
+reviewable, actionable, and saves debugging "why does mvn fail" later.
+
+## Confirm the mapping first
+
+Before writing ANY code, present to the developer your proposed:
+- step → existing-method mapping, and
+- `@TestGraph` edges (pageUnderTest, pagesTouched, produces, consumes).
+
+Wait for their confirmation or correction. Their corrections win. Only after
+they confirm should you generate the test class and page object.
+
+## Generation Instructions
+
+1. Create `ui-automation/src/main/java/com/ciq/ui/automation/pageobjects/<Feature>Page.java` extending `BasePage`.
+2. Create `ui-automation/src/test/java/com/ciq/ui/automation/testcases/<Feature>PageTest.java` extending the right base ({{ "AuthenticatedBaseTest" if requires_login else "BaseTest" }}).
+3. Add the **class-level `@TestGraph`** using the confirmed values from the
+   "Graph metadata for @TestGraph" section above (pageUnderTest, pagesTouched,
+   produces, consumes, requirementLinks; leave dependsOn empty unless this test
+   invokes another test's flow).
+4. Add the test class to `ui-automation/testng.xml`.
+5. Reuse the methods marked above.
+6. If you run a `<Feature>Page` refactor, commit it separately (commit 1) before the new test (commit 2).
+7. Run `mvn -pl ui-automation test -Dtest=<Feature>PageTest` and confirm green before opening the PR.

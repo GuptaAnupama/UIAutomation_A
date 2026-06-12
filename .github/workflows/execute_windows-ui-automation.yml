@@ -14,6 +14,16 @@ on:
           - QA
           - PERF
           - PROD
+      suite:
+        description: "Test suite to run (ALL = current testng.xml)"
+        required: true
+        type: choice
+        default: ALL
+        options:
+          - ALL
+          - SMOKE
+          - SANITY
+          - REGRESSION
 
 permissions:
   contents: read
@@ -56,6 +66,28 @@ jobs:
         shell: pwsh
         run: mvn -v
 
+      # LibreOffice is used by ListenersClass.onStart → LibreOfficeRefresher
+      # to recalculate WORKDAY.INTL / TODAY()-driven cached values in
+      # Date_Block.xlsx and Linking_Computations.xlsx at suite start.
+      # POI 5.4.1's formula evaluator can't handle the nested ABS patterns
+      # those oracle files use; LibreOffice Calc can. If install fails the
+      # refresher logs a warning and the suite still runs with stale
+      # cached values.
+      - name: Install LibreOffice (Calc only)
+        shell: pwsh
+        run: choco install libreoffice-still -y --no-progress
+
+      - name: Verify LibreOffice
+        shell: pwsh
+        run: |
+          $sofficePath = "C:\Program Files\LibreOffice\program\soffice.com"
+          if (Test-Path $sofficePath) {
+            & $sofficePath --version
+            "C:\Program Files\LibreOffice\program" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          } else {
+            Write-Host "soffice.com not at expected path — LibreOfficeRefresher will fall back to stale cached values"
+          }
+
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         with:
@@ -83,6 +115,17 @@ jobs:
           aws-secret-access-key: ${{ secrets.INFRA_NONPROD_SECRET_KEY }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Build TestNG suite XML for selected suite
+        if: ${{ github.event.inputs.suite != 'ALL' }}
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check -r py/requirements.txt
+          $env:PYTHONPATH = "py"
+          python -m ai_generator suite `
+            --suite "${{ github.event.inputs.suite }}" `
+            --env "${{ github.event.inputs.env }}" `
+            --out "ui-automation/testng-generated.xml"
+
       - name: Run Maven TestNG Tests
         shell: pwsh
         continue-on-error: true
@@ -109,7 +152,7 @@ jobs:
           mvn -B -pl ui-automation clean test `
             "-Dbrowser=chrome" `
             "-Dheadless=true" `
-            "-DsuiteXmlFile=testng.xml" `
+            "-DsuiteXmlFile=$( if ('${{ github.event.inputs.suite }}' -eq 'ALL') { 'testng.xml' } else { 'testng-generated.xml' } )" `
             "-Denv=${{ github.event.inputs.env }}" `
             "-Dusername=${{ secrets.UI_AUTOMATION_USERNAME }}" `
             "-Dpassword=${{ secrets.UI_AUTOMATION_PASSWORD }}"

@@ -8,6 +8,7 @@ import org.testng.ITestResult;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.reports.ExtentLogger;
 import com.ciq.ui.automation.reports.ExtentReport;
+import com.ciq.ui.automation.utils.LibreOfficeRefresher;
 
 /**
  * Handles extent report logging
@@ -16,6 +17,11 @@ public class ListenersClass implements ITestListener, ISuiteListener {
 
     @Override
     public void onStart(ISuite suite) {
+        // Refresh xlsx oracle files via headless LibreOffice BEFORE
+        // ExtentReport init so any reporting captures the fresh state. If
+        // soffice isn't installed this is a no-op with one log line; tests
+        // run against the previously cached values, same as before.
+        LibreOfficeRefresher.refreshAll();
         ExtentReport.initReports();
     }
 
