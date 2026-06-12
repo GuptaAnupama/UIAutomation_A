@@ -95,6 +95,54 @@ $PyExe = $py.Bin
 $PyPre = $py.Pre
 
 # -----------------------------------------------------------------------------
+# Step 1.5 - Windows long-path support
+# -----------------------------------------------------------------------------
+# Windows enforces a 260-character path limit unless LongPathsEnabled is set in
+# the registry AND the kernel has been rebooted. pip extracts packages like
+# playwright/lxml/jinja2 into deeply nested folders that routinely exceed 260
+# chars, so without this flag the install half-completes and dies with
+# "FileNotFoundError: ... \\?\..." errors that hide the real cause. Surface the
+# problem up-front so the user fixes it once instead of debugging cryptic pip
+# failures.
+
+function Test-LongPathsEnabled {
+  try {
+    $lp = Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' `
+            -Name LongPathsEnabled -ErrorAction Stop
+    return ([int]$lp.LongPathsEnabled -eq 1)
+  } catch {
+    return $false
+  }
+}
+
+if (-not (Test-LongPathsEnabled)) {
+  Header '1.5/4  Windows long-path support'
+  Warn 'Long-path support is DISABLED in the Windows registry.'
+  Warn 'pip will likely fail extracting packages with deeply nested files'
+  Warn '(playwright, lxml, jinja2, etc.) and the install will half-complete.'
+  Write-Host ''
+  Write-Host 'To fix, open a NEW PowerShell window AS ADMINISTRATOR and run:'
+  Write-Host ''
+  Write-Host '  Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `' -ForegroundColor Yellow
+  Write-Host '    -Name "LongPathsEnabled" -Value 1' -ForegroundColor Yellow
+  Write-Host ''
+  Write-Host 'Then REBOOT Windows (required - the kernel only re-reads the flag at boot):'
+  Write-Host ''
+  Write-Host '  shutdown /r /t 0' -ForegroundColor Yellow
+  Write-Host ''
+  Write-Host 'After reboot, re-run this bootstrap script.'
+  Write-Host ''
+  $reply = Read-Host 'Continue anyway and risk a half-installed venv? [y/N]'
+  if ($reply -notmatch '^[Yy]') {
+    Err-Msg 'Aborted. Enable LongPathsEnabled, reboot, then re-run.'
+    exit 1
+  }
+  Warn 'Continuing with long-path support disabled - pip may fail.'
+} else {
+  Ok 'Long-path support is enabled.'
+}
+
+# -----------------------------------------------------------------------------
 # Step 2 - venv + requirements
 # -----------------------------------------------------------------------------
 Header '2/4  Virtualenv + requirements'
