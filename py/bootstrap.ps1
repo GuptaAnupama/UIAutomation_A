@@ -6,7 +6,7 @@
 .DESCRIPTION
   1. Ensure Python 3.10+ is installed (offers to install via winget)
   2. Create a venv under py\.venv and install requirements
-  3. Prompt for QMetry + Jira credentials (idempotent — keeps existing values)
+  3. Prompt for QMetry + Jira credentials (idempotent - keeps existing values)
   4. Write them to %USERPROFILE%\.config\{qmetry,jira}\ with current-user-only ACL
   5. Validate live (Invoke-WebRequest) and run the Python doctor
 
@@ -26,15 +26,15 @@ function Warn($msg)  { Write-Host "[!]  $msg" -ForegroundColor Yellow }
 function Err-Msg($msg) { Write-Host "[X]  $msg" -ForegroundColor Red }
 function Header($t)  { Write-Host ""; Write-Host $t -ForegroundColor White; Write-Host ('-' * 60) }
 
-# Repo layout — this script lives in py\
+# Repo layout - this script lives in py\
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot  = (Resolve-Path (Join-Path $ScriptDir '..')).Path
 $PyDir     = Join-Path $RepoRoot 'py'
 $VenvDir   = Join-Path $PyDir '.venv'
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step 1 — Python 3.10+
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
+# Step 1 - Python 3.10+
+# -----------------------------------------------------------------------------
 Header '1/4  Python 3.10+'
 
 function Find-Python {
@@ -64,7 +64,7 @@ if ($py) {
   # Resolve a concrete path for the message; py launcher may not have a single fixed path.
   try { $resolved = (Get-Command $py.Bin -ErrorAction SilentlyContinue).Source } catch { $resolved = $py.Bin }
   if (-not $resolved) { $resolved = $py.Bin }
-  Ok "Python $($py.Ver) is already installed at $resolved — using the existing install. No action needed for this step."
+  Ok "Python $($py.Ver) is already installed at $resolved - using the existing install. No action needed for this step."
 } else {
   Warn 'Python 3.10+ not found on PATH.'
   $reply = Read-Host 'Install Python 3.12 via winget? [Y/n]'
@@ -94,9 +94,9 @@ if ($py) {
 $PyExe = $py.Bin
 $PyPre = $py.Pre
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step 2 — venv + requirements
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
+# Step 2 - venv + requirements
+# -----------------------------------------------------------------------------
 Header '2/4  Virtualenv + requirements'
 
 if (-not (Test-Path $VenvDir)) {
@@ -113,9 +113,9 @@ if (-not (Test-Path $VenvPython)) { Err-Msg "venv python not found at $VenvPytho
 if ($LASTEXITCODE -ne 0) { Err-Msg 'pip install failed.'; exit 1 }
 Ok "Dependencies installed in $VenvDir"
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step 3 — credentials (idempotent)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
+# Step 3 - credentials (idempotent)
+# -----------------------------------------------------------------------------
 Header '3/4  Credentials'
 
 $QmetryDir = Join-Path $env:USERPROFILE '.config\qmetry'
@@ -221,9 +221,9 @@ Write-Secret (Join-Path $JiraDir   'email')     $jiraEmail
 Write-Secret (Join-Path $JiraDir   'api_token') $jiraTok
 Ok 'Wrote credential files under %USERPROFILE%\.config\ with current-user-only ACL'
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step 4 — live validation
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
+# Step 4 - live validation
+# -----------------------------------------------------------------------------
 Header '4/4  Validation'
 
 Say "Probing QMetry $qmBase/testcases/search ..."
@@ -239,9 +239,9 @@ try {
 if ($qmStatus -ge 200 -and $qmStatus -lt 400) {
   Ok "QMetry OK (HTTP $qmStatus)"
 } elseif ($qmStatus -eq 401 -or $qmStatus -eq 403) {
-  Err-Msg "QMetry rejected the key (HTTP $qmStatus) — re-check the API key."
+  Err-Msg "QMetry rejected the key (HTTP $qmStatus) - re-check the API key."
 } else {
-  Warn "QMetry returned HTTP $qmStatus — not a clear pass; check the base URL."
+  Warn "QMetry returned HTTP $qmStatus - not a clear pass; check the base URL."
 }
 
 Say 'Probing Jira /rest/api/3/myself ...'
@@ -258,9 +258,9 @@ try {
 if ($jiraStatus -ge 200 -and $jiraStatus -lt 300) {
   Ok "Jira OK (HTTP $jiraStatus)"
 } elseif ($jiraStatus -eq 401 -or $jiraStatus -eq 403) {
-  Err-Msg "Jira rejected the credentials (HTTP $jiraStatus) — refresh the token."
+  Err-Msg "Jira rejected the credentials (HTTP $jiraStatus) - refresh the token."
 } else {
-  Warn "Jira returned HTTP $jiraStatus — check connectivity."
+  Warn "Jira returned HTTP $jiraStatus - check connectivity."
 }
 
 # Final smoke check
@@ -268,7 +268,7 @@ if (Test-Path (Join-Path $PyDir 'ai_generator')) {
   Say "Running 'python -m ai_generator doctor --offline' ..."
   Push-Location $RepoRoot
   $env:PYTHONPATH = $PyDir
-  try { & $VenvPython -m ai_generator doctor --offline } catch { Warn "Doctor reported issues — run the full doctor for details." }
+  try { & $VenvPython -m ai_generator doctor --offline } catch { Warn "Doctor reported issues - run the full doctor for details." }
   Pop-Location
 }
 
