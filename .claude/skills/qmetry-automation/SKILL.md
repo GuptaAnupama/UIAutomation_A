@@ -7,9 +7,44 @@ description: Use when the user references a QMetry test case ID (TC-XXXX), a Jir
 
 You are helping a QA engineer generate Playwright Java automation from a QMetry test case (and optionally a Jira story). This repo has a Python CLI that does the deterministic data fetching; your job is to (1) recognise the reference the user pasted, (2) run the CLI, (3) follow the resulting `prompt.md`, and (4) optionally drive the browser via the MCP servers configured in the user's Claude Code.
 
+## Sub-command routing (read this FIRST)
+
+The user can pass a sub-command keyword as the first token of args. If they do, run the matching Python CLI command and **return its stdout verbatim**, then stop. **Do not proceed to the automation flow described below.**
+
+| First token of args | What to run | What it does |
+|---|---|---|
+| `configure` | `python -m ai_generator configure` | Interactive setup wizard — walks the user through QMetry + Jira credentials. Idempotent; safe to re-run. |
+| `doctor` | `python -m ai_generator doctor` | Health check — validates credentials, MCP servers, JDK/Maven/Python. Pass `--offline` to skip live API probes. |
+| `show` | `python -m ai_generator show` | Display current config (secrets masked). |
+| `reset` | `python -m ai_generator reset` | Delete credential files after per-file confirmation. |
+| `help` | `python -m ai_generator help` | Print the end-user sub-command reference. |
+
+For `configure` and `reset`, the CLI is interactive — execute it in a way that lets the user respond (e.g. via the Bash tool without piping; the user types into the prompt).
+
+If the first token is **none of the above** (or there are no args), treat the input as a Jira/QMetry URL or case ID and proceed with the automation flow described in the rest of this document.
+
+Examples:
+- `/qmetry-automation configure` → run setup wizard
+- `/qmetry-automation doctor --offline` → quick health check, skip live API
+- `/qmetry-automation show` → print current config
+- `/qmetry-automation CIQ-11523` → automation flow (default)
+- `/qmetry-automation https://constructiviq.atlassian.net/browse/CIQ-11523 — upload …` → automation flow (default)
+
 ## Prerequisites — check these first, set up any that are missing
 
 Before running the CLI, verify the environment. If something is missing, walk the user through the fix, then continue.
+
+**First-time setup (recommended):** one bootstrap script does steps 1 + 2 below — installs Python if missing, creates the venv, installs requirements, prompts for credentials, writes the credential files with restrictive permissions, and validates them live. Idempotent: safe to re-run.
+
+| Platform | Run |
+|---|---|
+| Linux / macOS / WSL | `bash py/bootstrap.sh` |
+| Windows (PowerShell) | `powershell -ExecutionPolicy Bypass -File py\bootstrap.ps1` |
+| Windows (double-click) | `py\bootstrap.cmd` |
+
+Linux/macOS auto-installs Python via the OS package manager (apt / dnf / pacman / zypper / brew). Windows auto-installs via `winget install Python.Python.3.12`. If Python 3.10+ is already present, all scripts detect it and re-use the existing install — no reinstall.
+
+If the user prefers to set things up manually, the two steps it automates are:
 
 **1. Python env (one-time):**
 ```bash

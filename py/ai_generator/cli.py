@@ -90,6 +90,12 @@ def _parser() -> argparse.ArgumentParser:
     gf.add_argument("--login", action="store_true")
     gf.add_argument("--out", default=".ai-generator")
 
+    # End-user config sub-commands (no extra args)
+    sub.add_parser("configure", help="Interactive credentials/defaults setup wizard")
+    sub.add_parser("show",      help="Display current config with secrets masked")
+    sub.add_parser("reset",     help="Delete credential files (with confirmation)")
+    sub.add_parser("help",      help="Show the end-user sub-command reference")
+
     return p
 
 
@@ -115,6 +121,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         results = doctor.run_all_checks(offline=args.offline)
         print(doctor.render_json(results) if args.as_json else doctor.render_human(results))
         return doctor.exit_code(results)
+
+    if args.cmd == "configure":
+        from ai_generator import configure as cfg
+        return cfg.run_configure()
+
+    if args.cmd == "show":
+        from ai_generator import configure as cfg
+        return cfg.run_show()
+
+    if args.cmd == "reset":
+        from ai_generator import configure as cfg
+        return cfg.run_reset()
+
+    if args.cmd == "help":
+        from ai_generator import configure as cfg
+        return cfg.run_help()
 
     if args.cmd == "parse":
         from ai_generator import parse_ref
