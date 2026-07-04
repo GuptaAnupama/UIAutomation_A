@@ -80,8 +80,10 @@ git checkout poc-ai-automation-generator       # the POC branch with all this wo
 # 2. System toolchain (one-time, needs sudo)
 sudo apt-get install -y openjdk-17-jdk maven python3-pip python3-venv python3.12-venv
 
-# 3. Python env + deps
-cd py && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt && cd ..
+# 3. Python env + deps (run from the repo root; or just run the bootstrap: bash py/bootstrap.sh / py\bootstrap.cmd)
+python3 -m venv py/.venv
+py/.venv/bin/python -m pip install -r py/requirements-dev.txt -e py
+# Windows: py\.venv\Scripts\python.exe -m pip install -r py\requirements-dev.txt -e py
 
 # 4. Credentials (kept outside the repo)
 mkdir -p ~/.config/jira ~/.config/qmetry
@@ -96,7 +98,8 @@ mvn -DskipTests install
 mvn -pl ui-automation exec:java -Dexec.args=install            # Playwright browsers
 
 # 6. Verify EVERYTHING with the health check (see §3a)
-PYTHONPATH=py python -m ai_generator doctor
+py/.venv/bin/python -m ai_generator doctor
+# Windows: py\.venv\Scripts\python.exe -m ai_generator doctor
 # expect 0 FAIL · 1 WARN · 9 OK → exit 0
 ```
 
@@ -114,15 +117,17 @@ Opening `qa-automation/` in your editor activates the trigger:
 
 Reload the project after clone and the trigger is live. No copy-paste, no config import.
 
-### Browser MCP — the one piece that's per-tool
+### Browser MCP — wired up for you
 
-Each AI tool needs Chrome DevTools MCP (or Playwright MCP) for live selector capture:
+Each AI tool needs the Playwright MCP for live selector capture. The wiring ships with the repo / bootstrap:
 
 | Tool | How |
 |---|---|
-| **Claude Code** | `claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` |
-| **Cursor** | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) — `{"mcpServers":{"chrome-devtools":{"command":"npx","args":["chrome-devtools-mcp@latest"]}}}` |
-| **Antigravity** | Settings → Tools/MCP, add the same JSON block |
+| **Claude Code** | reads the committed `.mcp.json` at the repo root — on first open, answer **Yes** when asked to enable the `playwright` server (declined earlier? run `claude mcp reset-project-choices` inside the repo) |
+| **Cursor** | reads the committed `.cursor/mcp.json` (project-scoped) — enable the `playwright` server in Cursor Settings → MCP if prompted |
+| **Antigravity** | user-level `~/.gemini/config/mcp_config.json` — the bootstrap script writes/merges it automatically |
+
+All three need Node.js (`npx`) — the bootstrap checks for it and offers to install it.
 
 Without it you can still generate — the AI tool will leave `// LOCATOR:` stubs and you'll fill them via `npx playwright codegen https://qa.constructiviq.com`.
 
@@ -138,12 +143,16 @@ Without it you can still generate — the AI tool will leave `// LOCATOR:` stubs
 
 ### Python env (one-time)
 ```bash
-cd /home/ashoksand/workspace/qa-automation/py
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+# from the repo root
+python3 -m venv py/.venv
+
+# macOS/Linux/WSL:
+py/.venv/bin/python -m pip install -r py/requirements.txt -e py
 # or, for development with tests:
-pip install -r requirements-dev.txt
+py/.venv/bin/python -m pip install -r py/requirements-dev.txt -e py
+
+# Windows:
+py\.venv\Scripts\python.exe -m pip install -r py\requirements-dev.txt -e py
 ```
 
 ### Credentials (one-time, kept outside the repo)
@@ -165,13 +174,15 @@ chmod 600 ~/.config/jira/* ~/.config/qmetry/*
 **Key gotcha:** the QMetry API host is **`qtmcloud.qmetry.com`** (QTM4J, the Jira app), **not** `testmanagement.qmetry.com` (the standalone product, wrong tenant).
 
 ### Browser MCP (recommended for accurate selectors)
-Each AI tool needs a browser MCP so the agent can navigate `qa.constructiviq.com` and capture real selectors:
+Each AI tool needs a browser MCP so the agent can navigate `qa.constructiviq.com` and capture real selectors. The wiring is already handled:
 
 | Tool | How |
 |---|---|
-| **Antigravity** | Settings → Tools/MCP, add the JSON server block (`{"mcpServers":{"chrome-devtools":{"command":"npx","args":["chrome-devtools-mcp@latest"]}}}`) |
-| **Cursor** | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) — same JSON server block |
-| **Claude Code** | `claude mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` |
+| **Antigravity** | user-level `~/.gemini/config/mcp_config.json` — written/merged automatically by the bootstrap script |
+| **Cursor** | committed `.cursor/mcp.json` (project-scoped) — enable the `playwright` server in Cursor Settings → MCP if prompted |
+| **Claude Code** | committed `.mcp.json` at the repo root — answer **Yes** when asked to enable the `playwright` server (or run `claude mcp reset-project-choices` inside the repo) |
+
+All three need Node.js (`npx`) — the bootstrap checks for it and offers to install it.
 
 Without a browser MCP you can still generate — you'll just need to fill `// LOCATOR:` stubs via `npx playwright codegen` externally.
 
@@ -182,9 +193,9 @@ Without a browser MCP you can still generate — you'll just need to fill `// LO
 Before anything else, verify every prerequisite is in place with the built-in pre-flight check:
 
 ```bash
-cd /home/ashoksand/workspace/qa-automation
-source py/.venv/bin/activate
-python -m ai_generator doctor
+# from the repo root
+py/.venv/bin/python -m ai_generator doctor
+# Windows: py\.venv\Scripts\python.exe -m ai_generator doctor
 ```
 
 You'll get a per-check table like:
@@ -244,9 +255,9 @@ Pick `framework` for full reuse coverage, `manual` to skip the scan entirely (yo
 
 ### Step 2 — the AI tool runs the CLI
 ```bash
-cd /home/ashoksand/workspace/qa-automation
-source py/.venv/bin/activate
-python -m ai_generator generate --qmetry CIQ-TC-1234 --env QA --scope framework --login
+# from the repo root
+py/.venv/bin/python -m ai_generator generate --qmetry CIQ-TC-1234 --env QA --scope framework --login
+# Windows: py\.venv\Scripts\python.exe -m ai_generator generate --qmetry CIQ-TC-1234 --env QA --scope framework --login
 ```
 Output:
 ```
@@ -267,7 +278,7 @@ Wrote .ai-generator/CIQ-TC-1234
 - **Confirm the mapping first** — explicit gate before any code is written
 
 ### Step 4 — the AI tool drives a browser, asks you, writes code
-With a browser MCP wired in, the AI navigates `qa.constructiviq.com`, logs in, reaches the feature under test, and captures real `data-testid` selectors. It then asks you:
+With a browser MCP wired in, the AI navigates `qa.constructiviq.com`, logs in — reading the `username`, `password`, and `subscription` values from `ui-automation/src/test/resources/Config/config.properties` (email → password → choose subscription "00_UI_TestAutomation" from the dropdown → Continue) — reaches the feature under test, and captures real `data-testid` selectors. It then asks you:
 - "Page under test = `SubmittalsPage`?" (pre-filled, confirm)
 - "Produces? suggested: project, submittal, materialPlan, schedule" → you pick / add
 - "Consumes? suggested: project, …"
@@ -278,16 +289,17 @@ You confirm the step→method reuse mapping too. Only after your confirmation do
 
 ### Step 5 — run, branch, PR
 ```bash
-mvn -pl ui-automation test -Dtest=SubmittalsStatusFilterTest -Dbrowser=chrome -Dheadless=true -Denv=QA \
-  -Dusername="$UI_AUTOMATION_USERNAME" -Dpassword="$UI_AUTOMATION_PASSWORD"
+mvn -pl ui-automation test -Dtest=SubmittalsStatusFilterTest -Dbrowser=chrome -Dheadless=true -Denv=QA
 ```
+CI overrides credentials via `-D` flags from GitHub secrets; locally everything comes from `config.properties` / `testdata.xlsx`.
+
 Green → branch (`git checkout -b feature/CIQ-TC-1234`), commit, `gh pr create`. **Never push to develop directly. Never auto-merge.**
 
 ---
 
 ## 5. CLI reference
 
-All commands run from the repo root with the venv active.
+All commands run from the repo root via the venv's Python — `py/.venv/bin/python` on macOS/Linux/WSL, `py\.venv\Scripts\python.exe` on Windows. The snippets below abbreviate it as `python`.
 
 ### `doctor` — pre-flight health check (run first!)
 
@@ -421,7 +433,7 @@ headmode=true
 
 **Test data + credentials** (separate from env):
 - **Per-iteration data** comes from `ui-automation/src/test/resources/Excel/testdata.xlsx` — sheet `DATA` rows where `TestName == method.name()` and `Execute == "yes"`. Each row → one `Map<String, String> data` argument to the `@Test` method, accessed with `data.get("Username")`, `data.get("Password")`, etc.
-- **Default creds** sit in `config.properties` (`username`/`password`) as a fallback; the Excel `data.get(...)` columns are the primary path in tests today.
+- **Default creds** sit in `config.properties` (`username` / `password` / `subscription=00_UI_TestAutomation`) — the single source of truth for local use; the Excel `data.get(...)` columns are the primary path in tests today.
 - **Sheet `RUNNERMANAGER`** in the same workbook controls which tests are active.
 
 A new team member typically does **only** this: set `automation_dev_env` to the env they actually develop against, fill their row in `testdata.xlsx` if it doesn't already cover them, and run `doctor`.

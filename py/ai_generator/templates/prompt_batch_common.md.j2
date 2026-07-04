@@ -49,10 +49,13 @@ Do not hardcode the literal `data-testid` string in Java — use
 ### Capturing selectors
 
 If a browser MCP (Playwright MCP / Chrome DevTools MCP) is configured in your
-AI tool, navigate to `{{ env_url }}`, log in with the QA credentials
-(`UI_AUTOMATION_USERNAME` / `UI_AUTOMATION_PASSWORD` env vars), reach the
-feature under test, and inspect each element: record its `data-testid` if
-present, otherwise derive a robust XPath. If no browser MCP is available,
+AI tool, navigate to `{{ env_url }}` and log in using the `username`,
+`password`, and `subscription` values from
+`ui-automation/src/test/resources/Config/config.properties` (enter the email,
+then the password, choose the subscription `00_UI_TestAutomation` from the
+dropdown, then Continue). Reach the feature under test, and inspect each
+element: record its `data-testid` if present, otherwise derive a robust
+XPath. If no browser MCP is available,
 leave `// LOCATOR: <element name>` stubs in the new page object (noting
 "test-id preferred") and notify the developer to fill them via Playwright
 codegen externally.

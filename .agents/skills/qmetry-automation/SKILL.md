@@ -5,17 +5,30 @@ description: Use when the user references a QMetry test case ID (TC-XXXX), a Jir
 
 # QMetry → Playwright Automation Generator
 
-You are helping a QA engineer generate Playwright Java automation from a QMetry test case (and optionally a Jira story). This repo has a Python CLI that does the deterministic data fetching; your job is to (1) recognise the reference the user pasted, (2) run the CLI, (3) follow the resulting `prompt.md`, and (4) optionally drive the browser via the MCP servers configured in the user's Antigravity workspace.
+You are helping a QA engineer generate Playwright Java automation from a QMetry test case (and optionally a Jira story). This repo has a Python CLI that does the deterministic data fetching; your job is to (1) recognise the reference the user pasted, (2) run the CLI, (3) follow the resulting `prompt.md`, and (4) optionally drive the browser via the MCP servers configured for the user's tool (Claude Code, Cursor, or Antigravity — see Prerequisites).
 
 ## Prerequisites — check these first, set up any that are missing
 
 Before running the CLI, verify the environment. If something is missing, walk the user through the fix, then continue.
 
-**1. Python env (one-time):**
+**1. Python env (one-time):** run the bootstrap script from the repo root — it creates
+`py/.venv` and pip-installs `ai_generator` (editable) into it:
 ```bash
-cd /home/ashoksand/workspace/qa-automation/py
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# macOS/Linux/WSL:
+py/bootstrap.sh
 ```
+```powershell
+# Windows (PowerShell):
+py\bootstrap.ps1
+```
+After bootstrap, always invoke the CLI via the venv interpreter (do not `activate`):
+
+| OS | Command |
+| --- | --- |
+| macOS/Linux/WSL | `py/.venv/bin/python -m ai_generator <args>` |
+| Windows | `py\.venv\Scripts\python.exe -m ai_generator <args>` |
+
+The command examples below show the macOS/Linux/WSL form; substitute the Windows form as needed.
 
 **2. QMetry + Jira credentials (one-time):** check the files exist; if not, create them.
 ```bash
@@ -35,29 +48,19 @@ On Windows the same files live under `C:\Users\<you>\.config\{jira,qmetry}\` —
 PowerShell snippet in `py/ai_generator/README.md` § "Configure credentials" (the
 `-NoNewline` flag matters; Notepad will corrupt the token with a BOM + trailing newline).
 
-**3. Browser MCP for selector capture (recommended).** Antigravity needs a browser MCP
-to inspect `qa.constructiviq.com` and capture real selectors. Add one via
-**Settings → MCP Servers** in Antigravity (or by editing the MCP config file
-Antigravity surfaces in that panel) with one of:
+**3. Browser MCP for selector capture (recommended).** A browser MCP is needed to
+inspect `qa.constructiviq.com` and capture real selectors. Wiring depends on the tool:
 
-```json
-{
-  "mcpServers": {
-    "chrome-devtools": { "command": "npx", "args": ["chrome-devtools-mcp@latest"] }
-  }
-}
-```
+- **Claude Code (all OSes):** reads `.mcp.json` at the repo root (already committed).
+  On first open it asks to enable the `playwright` server — answer Yes. If you
+  previously declined, run `claude mcp reset-project-choices` inside the repo.
+- **Cursor:** reads `.cursor/mcp.json` (project-scoped, committed). Enable the
+  `playwright` server in Cursor Settings → MCP if prompted.
+- **Antigravity:** user-level `~/.gemini/config/mcp_config.json` — the bootstrap
+  script writes/merges it automatically.
 
-```json
-{
-  "mcpServers": {
-    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
-  }
-}
-```
-
-After adding, restart the Antigravity workspace and verify the server appears
-green in the MCP Servers panel. If you cannot add one, you can still generate —
+All three need Node.js (`npx`) — the bootstrap checks and offers to install it.
+If you cannot enable a browser MCP, you can still generate —
 just leave `// LOCATOR:` stubs for the developer to fill via `npx playwright codegen`.
 
 ## When to trigger
@@ -74,20 +77,20 @@ Invoke this skill when the user message contains ANY of:
 
 ### 1. Parse the reference (hybrid: deterministic first, AI fallback)
 
-Run the CLI parser on the user's message first:
+Run the CLI parser on the user's message first (from the repo root):
 
 ```bash
-python -m ai_generator parse "<the user's full message>"
+py/.venv/bin/python -m ai_generator parse "<the user's full message>"
 ```
 
 - If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in the next `generate` call. Fast and deterministic — done.
 - If it exits non-zero with "no parseable Jira/QMetry reference", fall back to your own interpretation using the patterns above, then **confirm the extracted id with the developer** before running `generate`. This keeps common cases deterministic and routes novel inputs through explicit human confirmation.
 
-**Folder URLs route to batch mode.** If `python -m ai_generator parse "<message>"`
+**Folder URLs route to batch mode.** If the `parse` command
 prints `--folder <id>`, run:
 
 ```bash
-python -m ai_generator generate-folder --folder <id>
+py/.venv/bin/python -m ai_generator generate-folder --folder <id>
 ```
 
 It writes one shared `_common.md` and a per-case `prompt.md` for every
@@ -98,23 +101,20 @@ gate. Cases marked `Automated?` or with zero steps are skipped (see
 
 ### 2. Run the CLI
 
-From the repo root:
+From the repo root (Windows: `py\.venv\Scripts\python.exe -m ai_generator ...`):
 
 ```bash
-cd /home/ashoksand/workspace/qa-automation
-source py/.venv/bin/activate
-
 # With Jira (auto-discovers linked QMetry):
-python -m ai_generator generate --jira CIQ-11316 --env QA --login
+py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login
 
 # QMetry only (legacy test case, no story):
-python -m ai_generator generate --qmetry TC-1234 --env QA --login
+py/.venv/bin/python -m ai_generator generate --qmetry TC-1234 --env QA --login
 
 # Both explicit:
-python -m ai_generator generate --jira CIQ-11316 --qmetry TC-1234 --env QA --login
+py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --qmetry TC-1234 --env QA --login
 
 # If the user identifies a specific page object they expect to touch:
-python -m ai_generator generate --jira CIQ-11316 --env QA --login --touched-class ProjectPage
+py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login --touched-class ProjectPage
 ```
 
 Pass `--login` whenever the test will run behind authentication (the default for nearly every screen except LoginPage itself).
@@ -149,17 +149,18 @@ In particular:
 
 ### 5. Capture selectors
 
-If a browser MCP (Playwright MCP, Chrome DevTools MCP) is configured, navigate the env URL from the pack header, log in with `UI_AUTOMATION_USERNAME`/`UI_AUTOMATION_PASSWORD` (env vars), reach the feature, capture selectors, paste them into the new page object.
+If a browser MCP (Playwright MCP, Chrome DevTools MCP) is configured, navigate the env URL from the pack header, then read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` and use them to log in (enter the email, then the password, choose subscription `00_UI_TestAutomation` from the dropdown, then Continue). Reach the feature, capture selectors, paste them into the new page object.
 
 If no browser MCP is configured, leave `// LOCATOR: <element>` stubs and tell the developer to fill them via `npx playwright codegen <env-url>`.
 
 ### 6. Run and open the PR
 
 ```bash
-cd ui-automation
-mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA \
-  -Dusername="$UI_AUTOMATION_USERNAME" -Dpassword="$UI_AUTOMATION_PASSWORD"
+# From the repo root:
+mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA
 ```
+
+(CI overrides credentials via `-D` flags from GitHub secrets; locally everything comes from `config.properties` / `testdata.xlsx`.)
 
 If green, commit (two commits if a refactor was part of the work) and `gh pr create`.
 
