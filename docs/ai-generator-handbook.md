@@ -113,7 +113,8 @@ Opening `qa-automation/` in your editor activates the trigger:
 |---|---|
 | **Claude Code** | `.claude/skills/qmetry-automation/SKILL.md` |
 | **Cursor** | `.cursor/rules/qmetry-automation.mdc` |
-| **Antigravity** (and any tool that reads `AGENTS.md`) | `AGENTS.md` at the repo root |
+| **Antigravity** | `AGENTS.md` (always-on router, since v1.20.3) **+** `.agents/skills/qmetry-automation/SKILL.md` (on-demand skill) |
+| Any other tool that reads `AGENTS.md` (Aider, Cline, Codex) | `AGENTS.md` at the repo root |
 
 Reload the project after clone and the trigger is live. No copy-paste, no config import.
 

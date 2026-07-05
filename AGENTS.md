@@ -2,6 +2,10 @@
 
 This file gives agentic AI tools (Antigravity, and any other tool that reads `AGENTS.md`) workspace-level instructions for working in `qa-automation`.
 
+## Skill routing (read first)
+
+When the user's message contains a QMetry case ID (`TC-XXXX` / `TC1234`), a Jira key (`CIQ-XXXX`), or a `constructiviq.atlassian.net` Jira/QMetry URL — or asks to "automate"/"generate a Playwright test for" such a reference — immediately load and follow `.agents/skills/qmetry-automation/SKILL.md` and do what it says. That skill file is the source of truth for the generation flow; this file only routes you to it.
+
 ## Project context
 
 `qa-automation` is a Maven-multi-module Playwright Java test framework for the ConstructivIQ web app at `qa.constructiviq.com` (QA env, the default automation target). Key modules:

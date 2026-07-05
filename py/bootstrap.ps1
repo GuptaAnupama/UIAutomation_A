@@ -376,21 +376,20 @@ Write-Host '      claude mcp reset-project-choices'
 Write-Host '  - Cursor: uses the repo .cursor\mcp.json (project-scoped). Enable the playwright'
 Write-Host '    server once under Settings -> MCP if prompted.'
 
-# Antigravity uses a user-level config: %USERPROFILE%\.gemini\config\mcp_config.json
-$gem = Join-Path $env:USERPROFILE '.gemini'
-if (Test-Path $gem) {
-  $gemCfgDir  = Join-Path $gem 'config'
-  New-Item -ItemType Directory -Force -Path $gemCfgDir | Out-Null
-  $gemCfgFile = Join-Path $gemCfgDir 'mcp_config.json'
+# Antigravity uses a user-level MCP config. Merge the playwright server into it,
+# covering both the current (config\) and older preview (antigravity\) layouts.
+function Merge-GeminiMcp($CfgFile) {
+  $dir = Split-Path -Parent $CfgFile
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
   $cfg = $null
-  if (Test-Path $gemCfgFile) {
+  if (Test-Path $CfgFile) {
     try {
-      $raw = Get-Content -Raw -Path $gemCfgFile -ErrorAction Stop
+      $raw = Get-Content -Raw -Path $CfgFile -ErrorAction Stop
       if ($raw -and $raw.Trim()) { $cfg = $raw | ConvertFrom-Json }
     } catch {
-      Warn "Existing $gemCfgFile is not valid JSON - backing it up to mcp_config.json.bak and starting fresh."
-      Copy-Item -Force $gemCfgFile "$gemCfgFile.bak"
+      Warn "Existing $CfgFile is not valid JSON - backing it up to mcp_config.json.bak and starting fresh."
+      Copy-Item -Force $CfgFile "$CfgFile.bak"
       $cfg = $null
     }
   }
@@ -402,7 +401,6 @@ if (Test-Path $gem) {
   }
 
   # PowerShell 5.1: adding a property to a PSCustomObject needs Add-Member -Force.
-  # Handle both cases: mcpServers already exists (preserve other servers) or not.
   $serversProp = $cfg.PSObject.Properties['mcpServers']
   if ($serversProp -and $null -ne $serversProp.Value) {
     $cfg.mcpServers | Add-Member -NotePropertyName 'playwright' -NotePropertyValue $playwrightServer -Force
@@ -412,10 +410,20 @@ if (Test-Path $gem) {
 
   $json = $cfg | ConvertTo-Json -Depth 6
   $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-  [IO.File]::WriteAllText($gemCfgFile, $json, $utf8NoBom)
-  Ok "Antigravity: merged the playwright server into $gemCfgFile (other servers preserved)."
+  [IO.File]::WriteAllText($CfgFile, $json, $utf8NoBom)
+  Ok "Antigravity: merged the playwright server into $CfgFile (other servers preserved)."
+}
+
+$gem = Join-Path $env:USERPROFILE '.gemini'
+if (Test-Path $gem) {
+  Merge-GeminiMcp (Join-Path $gem 'config\mcp_config.json')          # Antigravity 2.0 layout
+  $preview = Join-Path $gem 'antigravity'
+  if (Test-Path $preview) {
+    Merge-GeminiMcp (Join-Path $preview 'mcp_config.json')           # older preview layout
+  }
 } else {
   Say 'Antigravity not detected (no %USERPROFILE%\.gemini directory) - skipped.'
+  Say 'If you use Antigravity, launch it once so .gemini exists, then re-run this bootstrap.'
 }
 
 Write-Host ''

@@ -355,16 +355,16 @@ printf '%s\n' "               claude mcp reset-project-choices"
 printf '%s\n' "  Cursor:      uses the repo's .cursor/mcp.json — enable the playwright"
 printf '%s\n' "               server once under Settings -> MCP."
 
-# Antigravity uses a user-level config — merge the playwright server into it.
-if [ -d "$HOME/.gemini" ] || command -v antigravity >/dev/null 2>&1; then
-  GEMINI_CFG_DIR="$HOME/.gemini/config"
-  GEMINI_CFG="$GEMINI_CFG_DIR/mcp_config.json"
-  mkdir -p "$GEMINI_CFG_DIR"
-  if [ -f "$GEMINI_CFG" ]; then
-    cp -f "$GEMINI_CFG" "$GEMINI_CFG.bak"
-    say "Backed up existing config to $GEMINI_CFG.bak"
+# Antigravity uses a user-level MCP config. Merge the playwright server into it,
+# covering both the current (config/) and older preview (antigravity/) layouts.
+merge_gemini_mcp() {
+  target="$1"
+  mkdir -p "$(dirname "$target")"
+  if [ -f "$target" ]; then
+    cp -f "$target" "$target.bak"
+    say "Backed up existing config to $target.bak"
   fi
-  if "$VENV_DIR/bin/python" - "$GEMINI_CFG" <<'PYEOF'
+  if "$VENV_DIR/bin/python" - "$target" <<'PYEOF'
 import json
 import sys
 
@@ -393,12 +393,20 @@ with open(path, "w", encoding="utf-8") as fh:
     fh.write("\n")
 PYEOF
   then
-    ok "Antigravity: merged the playwright MCP server into $GEMINI_CFG"
+    ok "Antigravity: merged the playwright MCP server into $target"
   else
-    warn "Antigravity: could not update $GEMINI_CFG — add the playwright server manually (other servers were left untouched)."
+    warn "Antigravity: could not update $target — add the playwright server manually (other servers were left untouched)."
+  fi
+}
+
+if [ -d "$HOME/.gemini" ] || command -v antigravity >/dev/null 2>&1; then
+  merge_gemini_mcp "$HOME/.gemini/config/mcp_config.json"          # Antigravity 2.0 layout
+  if [ -d "$HOME/.gemini/antigravity" ]; then
+    merge_gemini_mcp "$HOME/.gemini/antigravity/mcp_config.json"   # older preview layout
   fi
 else
   say "Antigravity not detected — skipping its MCP config."
+  say "If you use Antigravity, launch it once so ~/.gemini exists, then re-run this bootstrap."
 fi
 
 printf '\n'

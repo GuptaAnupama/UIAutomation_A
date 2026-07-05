@@ -1,0 +1,16 @@
+# Normalize by default; let git decide text vs binary.
+* text=auto
+
+# Scripts/sources that MUST stay LF regardless of core.autocrlf on Windows.
+*.sh   text eol=lf
+*.ps1  text eol=lf
+*.cmd  text eol=crlf
+*.py   text eol=lf
+*.j2   text eol=lf
+*.java text eol=lf
+*.md   text eol=lf
+
+# Binary assets — never touch.
+*.xlsx binary
+*.png  binary
+*.jar  binary

@@ -11,6 +11,13 @@ You are helping a QA engineer generate Playwright Java automation from a QMetry 
 
 Before running the CLI, verify the environment. If something is missing, walk the user through the fix, then continue.
 
+**Venv interpreter (`<venv-python>` below):** run the CLI via the venv Python created by the bootstrap — never `activate`:
+
+| OS | `<venv-python>` |
+|---|---|
+| macOS / Linux / WSL | `py/.venv/bin/python` |
+| Windows | `py\.venv\Scripts\python.exe` |
+
 **1. Python env (one-time):** run the bootstrap script from the repo root — it creates
 `py/.venv` and pip-installs `ai_generator` (editable) into it:
 ```bash
@@ -25,7 +32,7 @@ After bootstrap, always invoke the CLI via the venv interpreter (do not `activat
 
 | OS | Command |
 | --- | --- |
-| macOS/Linux/WSL | `py/.venv/bin/python -m ai_generator <args>` |
+| macOS/Linux/WSL | `<venv-python> -m ai_generator <args>` |
 | Windows | `py\.venv\Scripts\python.exe -m ai_generator <args>` |
 
 The command examples below show the macOS/Linux/WSL form; substitute the Windows form as needed.
@@ -80,7 +87,7 @@ Invoke this skill when the user message contains ANY of:
 Run the CLI parser on the user's message first (from the repo root):
 
 ```bash
-py/.venv/bin/python -m ai_generator parse "<the user's full message>"
+<venv-python> -m ai_generator parse "<the user's full message>"
 ```
 
 - If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in the next `generate` call. Fast and deterministic — done.
@@ -90,7 +97,7 @@ py/.venv/bin/python -m ai_generator parse "<the user's full message>"
 prints `--folder <id>`, run:
 
 ```bash
-py/.venv/bin/python -m ai_generator generate-folder --folder <id>
+<venv-python> -m ai_generator generate-folder --folder <id>
 ```
 
 It writes one shared `_common.md` and a per-case `prompt.md` for every
@@ -105,16 +112,16 @@ From the repo root (Windows: `py\.venv\Scripts\python.exe -m ai_generator ...`):
 
 ```bash
 # With Jira (auto-discovers linked QMetry):
-py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login
+<venv-python> -m ai_generator generate --jira CIQ-11316 --env QA --login
 
 # QMetry only (legacy test case, no story):
-py/.venv/bin/python -m ai_generator generate --qmetry TC-1234 --env QA --login
+<venv-python> -m ai_generator generate --qmetry TC-1234 --env QA --login
 
 # Both explicit:
-py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --qmetry TC-1234 --env QA --login
+<venv-python> -m ai_generator generate --jira CIQ-11316 --qmetry TC-1234 --env QA --login
 
 # If the user identifies a specific page object they expect to touch:
-py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login --touched-class ProjectPage
+<venv-python> -m ai_generator generate --jira CIQ-11316 --env QA --login --touched-class ProjectPage
 ```
 
 Pass `--login` whenever the test will run behind authentication (the default for nearly every screen except LoginPage itself).

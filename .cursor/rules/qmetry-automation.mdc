@@ -85,9 +85,9 @@ Activate when ANY of these appears in the user message:
 2. Run the CLI from the repo root:
 
    ```bash
-   # from the repo root
-   py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login
-   # Windows: py\.venv\Scripts\python.exe -m ai_generator generate --jira CIQ-11316 --env QA --login
+   # from the repo root — use the venv python for your OS (both forms shown at parity):
+   py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login          # macOS/Linux/WSL
+   py\.venv\Scripts\python.exe -m ai_generator generate --jira CIQ-11316 --env QA --login   # Windows
    # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
    ```
 
