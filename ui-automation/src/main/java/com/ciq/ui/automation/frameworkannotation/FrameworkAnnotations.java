@@ -25,4 +25,5 @@ public @interface FrameworkAnnotations {
     CategoryType[] category();
     TestSuite[] suites() default {};
     Environment[] environments() default { Environment.ALL };
+    Environment[] excludeEnvironments() default { };
 }

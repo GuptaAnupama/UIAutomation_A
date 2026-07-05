@@ -6,7 +6,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -18,7 +17,7 @@ import com.ciq.ui.automation.pageobjects.SettingsPage;
 @TestGraph(pageUnderTest = "SettingsPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SettingsPage"}, consumes = {"project"})
 public final class SettingsPageTest extends BaseTest {
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyAddNewSubcontractorAdminInProject(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -34,7 +33,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyAddNewArchitectInProject(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -50,7 +49,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyAddNewSubcontractorCompanyInProject(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -68,7 +67,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyAddNewArchitectCompanyInProject(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -86,7 +85,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifySubmittalDefaultDurationChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -103,7 +102,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 6, groups = { "UITest" })
 	public void verifySubmittalMilestoneActionUpdate(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -120,7 +119,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 7, groups = { "UITest" })
 	public void verifySubmittalFieldRename(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -137,7 +136,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 8, groups = { "UITest" })
 	public void verifySubmittalRiskThresholdChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -154,7 +153,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 9, groups = { "UITest" })
 	public void verifySubmittalNumberingChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -170,7 +169,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 10, groups = { "UITest" })
 	public void verifyMaterialDefaultTemplateChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -183,7 +182,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 11, groups = { "UITest" })
 	public void verifyMaterialFieldRename(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -200,7 +199,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 12, groups = { "UITest" })
 	public void verifyMaterialRiskThresholdChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -217,7 +216,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 13, groups = { "UITest" })
 	public void verifyMaterialMilestoneDurationChange(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -232,7 +231,7 @@ public final class SettingsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Settings }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 14, groups = { "UITest" })
 	public void verifyMaterialOnsiteStorageDeleteAndAdd(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

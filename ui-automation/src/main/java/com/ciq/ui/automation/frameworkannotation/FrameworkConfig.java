@@ -9,14 +9,11 @@ public class FrameworkConfig {
 	private FrameworkConfig() {}
 
 	/**
-	 * Resolve the target env, then map it to its URL.
-	 *
-	 * Resolution chain:
-	 *   1. `-Denv=<X>`            (CI / explicit override)
-	 *   2. `automation_dev_env`   (config.properties — pinned dev env)
-	 *   3. fail loudly             (no silent fallback)
+	 * Resolve the target env (uppercased) without throwing.
+	 * Chain: `-Denv=<X>` -> `automation_dev_env` (config.properties).
+	 * Returns null when neither is set/blank.
 	 */
-	public static String baseUrl() {
+	public static String resolveEnvOrNull() {
 	    String env = System.getProperty("env");
 	    if (env == null || env.isBlank()) {
 	        try {
@@ -25,13 +22,21 @@ public class FrameworkConfig {
 	            env = null;
 	        }
 	    }
-	    if (env == null || env.isBlank()) {
+	    return (env == null || env.isBlank()) ? null : env.toUpperCase();
+	}
+
+	/**
+	 * Resolve the target env, then map it to its URL.
+	 * Same chain as {@link #resolveEnvOrNull()} but fails loudly when unset/unknown.
+	 */
+	public static String baseUrl() {
+	    String env = resolveEnvOrNull();
+	    if (env == null) {
 	        throw new IllegalStateException(
 	            "No env configured. Pass -Denv=qa|demo|perf|prod, or set "
 	            + "'automation_dev_env=<env>' in "
 	            + "ui-automation/src/test/resources/Config/config.properties");
 	    }
-	    env = env.toUpperCase();
 	    try {
 	        return RuntimeConfig.get(env + "_URL", "URL", ConfigProperties.valueOf(env + "_URL"));
 	    } catch (IllegalArgumentException e) {

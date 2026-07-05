@@ -12,7 +12,7 @@ rules. Each per-case `prompt.md` in this folder links here as
 
 - Test class: `extends BaseTest` (pre-login screens) or `extends AuthenticatedBaseTest` (post-login).
 - Page object: `extends BasePage`; use existing action verbs only (doClick, doInput, hover, dropdown, etc.).
-- Annotate every `@Test` with `@FrameworkAnnotations(author, category, suites, environments)` and `@Test(priority, groups={"UITest"})`.
+- Annotate every `@Test` with `@FrameworkAnnotations(author, category, suites)` — omit `environments` so the test inherits the `ALL` default (runs in every env). Add `environments = { Environment.X }` only to pin a test to specific envs, or `excludeEnvironments = { Environment.PROD }` to run everywhere except one. Also add `@Test(priority, groups={"UITest"})`.
 - Add a class-level `@TestGraph(...)` so the test joins the dependency graph (see per-case packs).
 - Reuse existing methods listed below before creating new ones.
 

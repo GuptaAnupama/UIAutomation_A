@@ -11,7 +11,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -27,7 +26,7 @@ public final class DateBlockTest extends BaseTest {
 	private DateBlockTest() {}
 
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void RefreshExcel(Map<String, String> data) throws InterruptedException, IOException {
 		DateBlockPage dateBlockPage = new DateBlockPage();
@@ -35,7 +34,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStarted(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -64,7 +63,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -89,7 +88,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM2Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -113,7 +112,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 5, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM3Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -136,7 +135,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 6, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM3CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -160,7 +159,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 7, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -183,7 +182,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 8, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM4CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -207,7 +206,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 9, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -229,7 +228,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 10, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -252,7 +251,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 11, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM5Completedwith(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -274,7 +273,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 12, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM1Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -299,7 +298,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 13, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM1CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -325,7 +324,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 14, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM2CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -351,7 +350,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 15, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM3CompletedwithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -377,7 +376,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 16, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -401,7 +400,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 17, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -428,7 +427,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 18, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -456,7 +455,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 19, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -483,7 +482,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 20, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -512,7 +511,7 @@ public final class DateBlockTest extends BaseTest {
 	
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 21, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedFDRemoved(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -538,7 +537,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 22, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenWorkflowNotStartedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -557,7 +556,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 23, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM1CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -577,7 +576,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 24, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM2CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -597,7 +596,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 25, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM3Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -616,7 +615,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 26, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM3CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -636,7 +635,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 27, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -655,7 +654,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 28, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM4CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -675,7 +674,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 29, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM5CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -693,7 +692,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 30, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenWorkflowNotStartedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -713,7 +712,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 31, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittaWhenSM1CompletedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -734,7 +733,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 32, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenWorkflowNotStartedWithFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -753,7 +752,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 33, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM1CompletedWithFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -773,7 +772,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 34, groups = { "DateBlock" })
 	public void verifyDateBlockSubmittalWhenSM1CompletedWithFDRemoved(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -792,7 +791,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 35, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenWorkflowNotStartedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -811,7 +810,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 36, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM1CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -831,7 +830,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 37, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM2CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -851,7 +850,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 38, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM3Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -870,7 +869,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 39, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM3CompletedWithCD(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -890,7 +889,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 40, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM4Completed(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -908,7 +907,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 41, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenWorkflowNotStartedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -928,7 +927,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 42, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM1CompletedDurationChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -948,7 +947,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 43, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenWorkflowNotStartedFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -967,7 +966,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 44, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM1CompletedFDChanged(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -986,7 +985,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 45, groups = { "DateBlock" })
 	public void verifyDateBlockMaterialWhenMM1CompletedFDRemoved(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1004,7 +1003,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 46, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedAndMaterialStartedEarly(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1031,7 +1030,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 47, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedAndMaterialWithPreActivity(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1057,7 +1056,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 48, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedAndMadeToStock(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1083,7 +1082,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 49, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedAndSixMilestones(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1117,7 +1116,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 50, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedAndChangedToSixMilestones(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1142,7 +1141,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 51, groups = { "DateBlock" })
 	public void verifyDateBlockWhenWorkflowNotStartedAndDurationOfOnsiteStorageRemoved(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1167,7 +1166,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 52, groups = { "DateBlock" })
 	public void verifyDateBlockWhenSM1CompletedAndChangedProjectedDateOfNextMilestone(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -1194,7 +1193,7 @@ public final class DateBlockTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.DateBlock }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 53, groups = { "DateBlock" })
 	public void verifyDateBlockWhenMM1CompletedAndChangedProjectedDateOfNextMilestone(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

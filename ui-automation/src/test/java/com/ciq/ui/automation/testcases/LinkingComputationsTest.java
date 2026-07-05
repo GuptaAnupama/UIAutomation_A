@@ -6,7 +6,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
@@ -47,7 +46,7 @@ public final class LinkingComputationsTest extends BaseTest {
      */
     @FrameworkAnnotations(author = {"Ragini"},
         category = { CategoryType.REGRESSION, CategoryType.Submittals },
-        suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+        suites = { TestSuite.REGRESSION })
     @Test(priority = 1, groups = { "UITest" })
     public void verifyLinkingScenario1(Map<String, String> data) throws InterruptedException {
         new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -76,7 +75,7 @@ public final class LinkingComputationsTest extends BaseTest {
     //
     //   @FrameworkAnnotations(author = {"Ragini"},
     //       category = { CategoryType.REGRESSION, CategoryType.Submittals },
-    //       suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+    //       suites = { TestSuite.REGRESSION })
     //   @Test(priority = N, groups = { "UITest" })
     //   public void verifyLinkingScenarioN(Map<String, String> data) throws InterruptedException {
     //       new LoginPage().doLogin(...).clickContinueBtn();

@@ -7,7 +7,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -42,7 +41,7 @@ public final class DashboardPageTest extends BaseTest {
 	 */
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyDSubmittalsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -54,7 +53,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyDMaterialsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -66,7 +65,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyDSchedulesLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -78,7 +77,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyDReportsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -90,7 +89,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyDSettingsLinkPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -111,7 +110,7 @@ public final class DashboardPageTest extends BaseTest {
 	 * "Planned Date Of Next Milestone" column being empty for every listed row.
 	 */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 6, groups = { "UITest" })
 	public void verifyPlanningDueMaterialsOnDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -140,7 +139,7 @@ public final class DashboardPageTest extends BaseTest {
 	//   CIQ logo back   -> /projects (assert via ProjectPage.checkAddProjectBtnPresence)
 
 	/** QMetry: CIQ-TC-3342 — Verify if user is able to navigate to Project Dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 7, groups = { "UITest" })
 	public void verifyNavigationToProjectDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -152,7 +151,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3343 — Verify if user is able to view Project name on Dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 8, groups = { "UITest" })
 	public void verifyProjectNameOnDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -163,7 +162,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3344 — Verify if user is navigated to Project list if clicks on CIQ logo on dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 9, groups = { "UITest" })
 	public void verifyCIQLogoNavigatesToProjectList(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -174,7 +173,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3345 — Duplicate of CIQ-TC-3344 in QMetry; kept as a separate test to mirror the source folder 1:1. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 10, groups = { "UITest" })
 	public void verifyCIQLogoNavigatesToProjectListAlt(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -185,7 +184,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3346 — Verify if user is able to access "Design" module from dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 11, groups = { "UITest" })
 	public void verifyAccessDesignModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -198,7 +197,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3347 — Verify if user is able to access "Preconstruction" module from dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 12, groups = { "UITest" })
 	public void verifyAccessPreconstructionModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -212,7 +211,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3348 — Verify if user is able to access "Submittals" module from dashboard. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 13, groups = { "UITest" })
 	public void verifyAccessSubmittalsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -226,7 +225,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3349 — Verify if user is able to access "Materials" module from dashboard. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 14, groups = { "UITest" })
 	public void verifyAccessMaterialsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -240,7 +239,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3350 — Verify if user is able to access "Schedules" module from dashboard. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SchedulePage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 15, groups = { "UITest" })
 	public void verifyAccessSchedulesModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -253,7 +252,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3351 — Verify if user is able to access "Reports" module from dashboard. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 16, groups = { "UITest" })
 	public void verifyAccessReportsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -267,7 +266,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3352 — Verify if user is able to access "Settings" module from dashboard. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SettingsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 17, groups = { "UITest" })
 	public void verifyAccessSettingsModuleFromDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -283,7 +282,7 @@ public final class DashboardPageTest extends BaseTest {
 	// ============================ Cluster B: profile / account menu (CIQ-TC-3353) ============================
 
 	/** QMetry: CIQ-TC-3353 — Verify if user is able to access Profile information. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 18, groups = { "UITest" })
 	public void verifyProfileInformationAccessible(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -312,7 +311,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3354 — Verify "Materials" count of "Action Due in 2 weeks" table. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 19, groups = { "UITest" })
 	public void verifyActionsDueMaterialsTabNavigatesToFilteredLog(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -329,7 +328,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3355 — Verify required columns are present in the Materials Actions-Due tab. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 20, groups = { "UITest" })
 	public void verifyActionsDueMaterialsTabColumns(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -352,7 +351,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3356 — Verify "Submittals" count of "Action Due in 2 weeks" table. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 21, groups = { "UITest" })
 	public void verifyActionsDueSubmittalsTabNavigatesToFilteredLog(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -369,7 +368,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3357 — Verify required columns are present in the Submittals Actions-Due tab. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 22, groups = { "UITest" })
 	public void verifyActionsDueSubmittalsTabColumns(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -394,7 +393,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3358 — Verify "Bid Package" count of "Action Due in 2 weeks" table. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 23, groups = { "UITest" })
 	public void verifyActionsDueBidPackageTabNavigatesToFilteredLog(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -411,7 +410,7 @@ public final class DashboardPageTest extends BaseTest {
 	}
 
 	/** QMetry: CIQ-TC-3359 — Verify required columns are present in the Bid Package Actions-Due tab. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 24, groups = { "UITest" })
 	public void verifyActionsDueBidPackageTabColumns(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -465,7 +464,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3360 — Verify count of High Risk Submittals due in 2 weeks. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 25, groups = { "UITest" })
 	public void verifyHighRiskSubmittalsDueSoonCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Submittals", "High", "DueSoon", "/submittals");
@@ -473,7 +472,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3361 — Verify count of High Risk Submittals due later. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 26, groups = { "UITest" })
 	public void verifyHighRiskSubmittalsDueLaterCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Submittals", "High", "DueLater", "/submittals");
@@ -481,7 +480,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3362 — Verify count of Low Risk Submittals due in 2 weeks. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 27, groups = { "UITest" })
 	public void verifyLowRiskSubmittalsDueSoonCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Submittals", "Low", "DueSoon", "/submittals");
@@ -489,7 +488,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3363 — Verify count of Low Risk Submittals due later. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 28, groups = { "UITest" })
 	public void verifyLowRiskSubmittalsDueLaterCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Submittals", "Low", "DueLater", "/submittals");
@@ -497,7 +496,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3364 — Verify count of High Risk Materials due in 2 weeks. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 29, groups = { "UITest" })
 	public void verifyHighRiskMaterialsDueSoonCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Materials", "High", "DueSoon", "/materials");
@@ -505,7 +504,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3365 — Verify count of High Risk Materials due later. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 30, groups = { "UITest" })
 	public void verifyHighRiskMaterialsDueLaterCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Materials", "High", "DueLater", "/materials");
@@ -513,7 +512,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3366 — Verify count of Low Risk Materials due in 2 weeks. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 31, groups = { "UITest" })
 	public void verifyLowRiskMaterialsDueSoonCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Materials", "Low", "DueSoon", "/materials");
@@ -521,7 +520,7 @@ public final class DashboardPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-3367 — Verify count of Low Risk Materials due later. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "MaterialsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 32, groups = { "UITest" })
 	public void verifyLowRiskMaterialsDueLaterCount(Map<String, String> data) throws InterruptedException {
 		runRiskUpdateCellTest(data, "Materials", "Low", "DueLater", "/materials");
@@ -534,7 +533,7 @@ public final class DashboardPageTest extends BaseTest {
 	 *
 	 *  Step 5 (alert triggered when a new schedule is uploaded) is state-dependent
 	 *  on a schedule-upload flow; left as inline TODO. */
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 33, groups = { "UITest" })
 	public void verifyAlertsSectionOnDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -548,7 +547,7 @@ public final class DashboardPageTest extends BaseTest {
 	/** QMetry: CIQ-TC-3369 — Verify if Planning Due - Submittals is present on dashboard.
 	 *  Submittals mirror of CIQ-TC-3370. */
 	@TestGraph(pageUnderTest = "DashboardPage", pagesTouched = {"LoginPage", "ProjectPage", "DashboardPage", "SubmittalsPage"}, consumes = {"project"})
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Dashboard }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 34, groups = { "UITest" })
 	public void verifyPlanningDueSubmittalsOnDashboard(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

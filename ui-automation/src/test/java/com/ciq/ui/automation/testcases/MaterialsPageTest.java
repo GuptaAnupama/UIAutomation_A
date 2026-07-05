@@ -11,7 +11,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -26,7 +25,7 @@ public final class MaterialsPageTest extends BaseTest {
 	private MaterialsPageTest() {}
 
 		
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -40,7 +39,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDetailsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -54,7 +53,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDetailsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -68,7 +67,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDurationsPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -82,7 +81,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 5, groups = { "UITest", "BulkEdit" })
 	public void verifyMaterialBulkEditDurationsLanding(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -96,7 +95,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 6, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditSpecifications(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -121,7 +120,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 7, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditQuantity(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -146,7 +145,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 8, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditResponsibleContractor(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -167,7 +166,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 9, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditAssignee(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -188,7 +187,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 		
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 10, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditGC(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -210,7 +209,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 11, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditMaterialTemplate(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -232,7 +231,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 12, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditForPrepDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -254,7 +253,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 13, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditForFloatDuration(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -276,7 +275,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 14, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditDurationForCompletedMaterial(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -291,7 +290,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}	
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 15, groups = { "Functional" })
 	public void verifyMaterialCreateView(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -307,7 +306,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 16, groups = { "Functional" })
 	public void verifyMaterialStatusFilter(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -323,7 +322,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 17, groups = { "Functional" })
 	public void verifyMaterialIDSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -338,7 +337,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 18, groups = { "Functional" })
 	public void verifyMaterialStatusSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -353,7 +352,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 19, groups = { "Functional" })
 	public void verifyNewMaterialCreation(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -368,7 +367,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 20, groups = { "Functional" })
 	public void verifyMaterialnextDeadlineSort(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -388,7 +387,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 21, groups = { "Functional" })
 	public void verifyInlineEditMaterialTitle(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -405,7 +404,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 22, groups = { "Functional" })
 	public void verifyInlineEditMaterialFloat(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -424,7 +423,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 23, groups = { "Functional" })
 	public void verifyMaterialEarlyStart(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -439,7 +438,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 24, groups = { "Functional" })
 	public void verifyMaterialDetailsGIspecSection(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -455,7 +454,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 25, groups = { "Functional" })
 	public void verifyMaterialDetailsPurchaseOrder(Map<String, String> data) throws Exception {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -474,7 +473,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 26, groups = { "Functional" })
 	public void verifyMaterialImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -489,7 +488,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 27, groups = { "Functional" })
 	public void verifyMaterialExport(Map<String, String> data) throws InterruptedException, AWTException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -508,7 +507,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 28, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditLinkWithSubmittal(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -534,7 +533,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 29, groups = { "BulkEdit" })
 	public void verifyMaterialBulkEditLinkWithActivity(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -560,7 +559,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 30, groups = { "BulkEdit" })
 	public void verifyMaterialBulkLeadTime(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -579,7 +578,7 @@ public final class MaterialsPageTest extends BaseTest {
 	}	
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials }, suites = { TestSuite.REGRESSION })
 	@Test(priority = 31, groups = { "BulkEdit" })
 	public void verifyMaterialSingleLeadTime(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -607,7 +606,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 32, groups = { "UITest" })
 	public void verifyGroupByOptionsOnMaterialLog(Map<String, String> data) throws InterruptedException {
 		// Attach the interceptor BEFORE login navigates anywhere that fetches the flags.
@@ -651,7 +650,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 33, groups = { "UITest" })
 	public void verifyGroupMaterialsByResponsibleContractor(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -665,7 +664,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 34, groups = { "UITest" })
 	public void verifyGroupMaterialsByDivision(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -683,7 +682,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 35, groups = { "UITest" })
 	public void verifyGroupCategoriesInAlphabeticalOrder(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -705,7 +704,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 36, groups = { "UITest" })
 	public void verifyGroupItemCountDisplayed(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -722,7 +721,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 37, groups = { "UITest" })
 	public void verifyOnlyOneGroupByAtATime(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -737,7 +736,7 @@ public final class MaterialsPageTest extends BaseTest {
 		pagesTouched = {"LoginPage","ProjectPage","DashboardPage","MaterialsPage"},
 		consumes = {"project","feature-flag:MATERIAL_CSI_CLASSIFICATION"})
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 38, groups = { "UITest" })
 	public void verifyRemoveGroupingReturnsToFlatList(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -766,7 +765,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *    • log + pass otherwise so the suite stays green and the data state is
 	 *      surfaced for whoever resets the test-account columns. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 39, groups = { "UITest" })
 	public void verifyDivisionColumnAppearsNextToSpecSection(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -788,7 +787,7 @@ public final class MaterialsPageTest extends BaseTest {
 	/** QMetry: CIQ-TC-4892 — Division column is system-generated and non-editable.
 	 *  Clicking a Division cell must not put it into edit mode. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 40, groups = { "UITest" })
 	public void verifyDivisionColumnIsNonEditable(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -798,7 +797,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-4893 — Division column not present in the Create Material panel. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 41, groups = { "UITest" })
 	public void verifyDivisionFieldAbsentFromCreatePanel(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -813,7 +812,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  values in the env's data, which this account's project doesn't currently
 	 *  guarantee. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 42, groups = { "UITest" })
 	public void verifyDivisionColumnSupportsFiltering(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -827,7 +826,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  Click the Division column header; verify the resulting values list is
 	 *  monotonic (ascending or descending). */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 43, groups = { "UITest" })
 	public void verifyDivisionColumnSupportsSorting(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -851,7 +850,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-4896 — Division column can be reordered. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 44, groups = { "UITest" })
 	public void verifyDivisionColumnCanBeReordered(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -868,7 +867,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-4897 — Division column can be hidden and shown via column selector. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 45, groups = { "UITest" })
 	public void verifyDivisionColumnCanBeHiddenAndShown(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -886,7 +885,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  explored yet). Skipping with a placeholder so the suite stays green;
 	 *  the TODO documents the missing scope for the next session. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 46, groups = { "UITest" }, enabled = false)
 	public void verifyDivisionColumnCanBeRenamedInProjectSettings(Map<String, String> data) throws InterruptedException {
 		// TODO: navigate to Project Settings → Modules → Material; locate the
@@ -905,7 +904,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  inline-edit infrastructure isn't broken by grouping. The actual
 	 *  expand-then-edit assertion is left as inline TODO. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 47, groups = { "UITest" })
 	public void verifyInlineEditWorksWithinGroupedView(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -921,7 +920,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  (no crash, page still functional). Full per-group sort-order assertion
 	 *  is left as TODO — needs a way to enumerate per-group rows. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 48, groups = { "UITest" })
 	public void verifySortingAppliesWithinGroupedView(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -942,7 +941,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  the data column. Needs a locator strategy that targets the row by its
 	 *  ag-grid colId rather than by visible text. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 49, groups = { "UITest" }, enabled = false)
 	public void verifyColumnHideIsCommonAcrossGroups(Map<String, String> data) throws InterruptedException {
 		// TODO: refactor toggleColumnVisibilityViaSelector to accept colId or
@@ -951,7 +950,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-4907 — Column order change is common across all groups. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 50, groups = { "UITest" })
 	public void verifyColumnReorderIsCommonAcrossGroups(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -978,7 +977,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  This looks like a real product-vs-spec divergence worth filing to BE
 	 *  rather than a test bug. Disabling until the spec or product aligns. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 51, groups = { "UITest" }, enabled = false)
 	public void verifyGroupedColumnHiddenFromLog(Map<String, String> data) throws InterruptedException {
 		// TODO: confirm with PM whether QMetry case or product behaviour is
@@ -988,7 +987,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** QMetry: CIQ-TC-4909 — Grouped column remains in column selector. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 52, groups = { "UITest" })
 	public void verifyGroupedColumnRemainsInColumnSelector(Map<String, String> data) throws InterruptedException {
 		MaterialsPage mp = setUpGroupingScreen(data);
@@ -1003,7 +1002,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  group boundaries + bulk-edit dialog completion. State pollution risk
 	 *  similar to verifySubmittalBulkEditLinkWithActivity. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 53, groups = { "UITest" }, enabled = false)
 	public void verifyBulkEditWorksWithinGroupedView(Map<String, String> data) throws InterruptedException {
 		// TODO: select 2+ materials across different RC groups, click Bulk Edit,
@@ -1014,7 +1013,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  existing helper singleSendRequestLeadTimes covers the action on flat
 	 *  rows, this case just verifies it also works under a grouped view. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 54, groups = { "UITest" }, enabled = false)
 	public void verifyRequestLeadTimeWorksWithinGroupedView(Map<String, String> data) throws InterruptedException {
 		// TODO: apply Group By > Responsible Contractor; select a material row;
@@ -1024,7 +1023,7 @@ public final class MaterialsPageTest extends BaseTest {
 	/** TC-4904 DEFERRED: column-header filter UI hasn't been captured yet
 	 *  (filter menu opens from the header menu button — needs probe). */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 55, groups = { "UITest" }, enabled = false)
 	public void verifyFiltersApplyAcrossGroups(Map<String, String> data) throws InterruptedException {
 		// TODO: capture filter-menu open/apply selectors; assert row count
@@ -1033,7 +1032,7 @@ public final class MaterialsPageTest extends BaseTest {
 
 	/** TC-4915 DEFERRED: depends on the TC-4904 filter helper landing first. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 56, groups = { "UITest" }, enabled = false)
 	public void verifyApplyGroupingWithActiveFiltersAndSorting(Map<String, String> data) throws InterruptedException {
 		// TODO: apply filter (TC-4904 helper) + sort, then group, verify both
@@ -1043,7 +1042,7 @@ public final class MaterialsPageTest extends BaseTest {
 	/** TC-4926 DEFERRED: location of the "common sorting control at the top"
 	 *  not yet captured — needs probe to identify the widget. */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 57, groups = { "UITest" }, enabled = false)
 	public void verifyCommonSortingAppliesAcrossGroups(Map<String, String> data) throws InterruptedException {
 		// TODO: find the common sort control near the grid, apply it, verify
@@ -1054,7 +1053,7 @@ public final class MaterialsPageTest extends BaseTest {
 	 *  the grouped field while grouped by that field requires committing the
 	 *  edit + verifying the row moves to the new group (and cleaning up). */
 	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Materials },
-		suites = { TestSuite.REGRESSION }, environments = { Environment.QA })
+		suites = { TestSuite.REGRESSION })
 	@Test(priority = 58, groups = { "UITest" }, enabled = false)
 	public void verifyInlineEditRcWhileGroupedByRc(Map<String, String> data) throws InterruptedException {
 		// TODO: group by RC, re-enable RC column via selector, inline-edit a
