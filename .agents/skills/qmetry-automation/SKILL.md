@@ -158,8 +158,8 @@ In particular:
 
 The feature flag(s) to mock come from the **Jira ticket / QMetry test case itself** — never from your own judgement. Scan the story and the QMetry steps in the pack for a named flag (upper-snake-case, e.g. `MATERIAL_CSI_CLASSIFICATION`, `EXCEL_EXPORT`).
 
-- **The ticket / case names a flag** that must be on (or off) for the scenario → mock it in the test with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` right after the page is created / login completes, before navigating to the feature. It rewrites the `ProductEntitlementsQuery` response for that page only (see `MaterialsPageTest` for the working pattern). List the detected flag(s) in the confirm-the-mapping step (step 2) so the developer can correct them.
-- **The ticket / case names no flag** → add **no** flag mocking at all. Do not invent flag names, do not toggle anything, do not add `FeatureFlagInterceptor` "just in case."
+- **The ticket / case names a flag** that must be on (or off) for the scenario → **mock that flag's API** with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))`, right after the page is created / login completes and before navigating to the feature. Under the hood this is a Playwright API mock: `page.route()` intercepts the `ProductEntitlementsQuery` GraphQL call and flips the flag's `enabled` value for that page only (see `MaterialsPageTest` for the working pattern). Prefer this helper over a raw `page.route(...)` — it already knows the endpoint and response shape. List the detected flag(s) in the confirm-the-mapping step (step 2) so the developer can correct them.
+- **The ticket / case names no flag** → add **no** flag mocking at all. Do not invent flag names, do not toggle it through the UI, do not add `FeatureFlagInterceptor` "just in case."
 
 ### 6. Capture selectors
 

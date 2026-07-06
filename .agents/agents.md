@@ -20,9 +20,10 @@ confirm the mapping → follow `prompt.md` → mock flags → capture selectors 
   subscription) lives in `ui-automation/src/test/resources/Config/config.properties`.
   Check those before prompting the user for anything.
 - **Mock only the feature flags the ticket names.** If the Jira story / QMetry case
-  names a feature flag that must be on/off, mock it with
-  `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` (see
-  `MaterialsPageTest`). If the ticket names none, add no flag mocking — never invent one.
+  names a feature flag that must be on/off, mock that flag's API with
+  `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` — a Playwright
+  API mock (`page.route`) of the `ProductEntitlementsQuery` response, see
+  `MaterialsPageTest`. If the ticket names none, add no flag mocking — never invent one.
 - **Can't locate a UI element? Leave a `// LOCATOR:` stub and stop — never improvise.**
   A stub the developer fills is correct; a guessed selector or an unrequested extra step
   is a silent bug.
