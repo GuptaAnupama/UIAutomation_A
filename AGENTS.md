@@ -110,16 +110,19 @@ pack (a new tag is fine). Write the confirmed values into the class-level `@Test
 6. Generated test class: `extends AuthenticatedBaseTest` (post-login) or `extends BaseTest` (pre-login).
 7. Generated page object: `extends BasePage` — call only its existing protected helpers.
 8. Add the new test class to `ui-automation/testng.xml`.
-9. Selectors: use the configured browser MCP (Playwright MCP / Chrome DevTools MCP) to navigate `qa.constructiviq.com`, then read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` and use them to log in (enter the email, then the password, choose subscription `00_UI_TestAutomation` from the dropdown, then Continue). Capture selectors. Otherwise leave `// LOCATOR: <element>` stubs.
-10. Run the new test (from the repo root):
+9. Feature flags — mock only what the ticket names. Scan the Jira story / QMetry steps for a named flag (upper-snake-case, e.g. `MATERIAL_CSI_CLASSIFICATION`). If the ticket/case names one that must be on/off for the scenario, mock it with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` after login and before navigating to the feature (see `MaterialsPageTest`), and surface the flag in the confirm-the-mapping step. If the ticket names no flag, add no flag mocking — do not invent one.
+10. Selectors: use the configured browser MCP (Playwright MCP / Chrome DevTools MCP) to navigate `qa.constructiviq.com`, then read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` and use them to log in (enter the email, then the password, choose subscription `00_UI_TestAutomation` from the dropdown, then Continue). Capture selectors. If a browser MCP is not configured, or you cannot locate an element, leave a `// LOCATOR: <element>` stub and stop for that element — do not invent selectors or add steps the case didn't ask for.
+11. Run the new test (from the repo root):
     ```bash
     mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA
     ```
     (CI overrides credentials via `-D` flags from GitHub secrets; locally everything comes from `config.properties` / `testdata.xlsx`.)
-11. If green: branch (never push to `develop` directly), commit, `gh pr create`.
+12. If green: branch (never push to `develop` directly), commit, `gh pr create`.
 
 ## Hard constraints
 
+- **Can't locate a UI element? Leave a `// LOCATOR:` stub and stop — never improvise.** A stub the developer fills is correct; a guessed selector, a hard-coded value, or an unrequested extra step is a silent bug. Stub the element you can't find; keep going with the ones you can.
+- **Mock only the feature flags the ticket names** (step 9). No flag named in the ticket → no `FeatureFlagInterceptor`.
 - Never auto-merge.
 - Never push to `develop` directly — always via branch + PR.
 - If the user provides neither a Jira key nor a QMetry ID, ask for one.
