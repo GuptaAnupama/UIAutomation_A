@@ -48,7 +48,9 @@ def test_all_three_reference_the_same_reference_patterns():
 def test_all_three_invoke_the_same_cli_module():
     for path in ALL_TRIGGER_FILES:
         text = path.read_text(encoding="utf-8")
-        assert "python -m ai_generator generate" in text, \
+        # Prefix varies intentionally per tool (python / py/.venv/bin/python /
+        # <venv-python> placeholder); the invariant is the CLI module + command.
+        assert "-m ai_generator generate" in text, \
             f"{path.name} must instruct the agent to run the same CLI"
 
 
@@ -68,7 +70,7 @@ def test_all_three_mention_scope_and_confirm_mapping():
 def test_all_three_mention_parse_helper():
     for path in ALL_TRIGGER_FILES:
         text = path.read_text(encoding="utf-8")
-        assert "python -m ai_generator parse" in text, \
+        assert "-m ai_generator parse" in text, \
             f"{path.name} must instruct calling the deterministic parse helper"
 
 

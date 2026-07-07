@@ -1,6 +1,6 @@
 ---
 name: qmetry-automation
-description: Use when the user references a QMetry test case ID (TC-XXXX / TC1234), a Jira key (CIQ-XXXX), or a constructiviq.atlassian.net Jira or QMetry URL, or asks to automate / generate / write / build / add a Playwright Java UI test for such a reference.
+description: Use when the user references a QMetry test case ID (TC-XXXX), a Jira key (CIQ-XXXX), or any constructiviq.atlassian.net Jira/QMetry URL and wants Playwright Java automation generated. Runs the ai_generator CLI and then follows the produced prompt.md to write the test class + page object aligned with this repo's framework conventions.
 ---
 
 # QMetry → Playwright Automation Generator

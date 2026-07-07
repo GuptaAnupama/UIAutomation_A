@@ -171,13 +171,20 @@ In particular:
 - The new page object should `extends BasePage`.
 - Add the new test class to `ui-automation/testng.xml`.
 
-### 5. Capture selectors
+### 5. Mock feature flags — only the ones the ticket names
+
+The feature flag(s) to mock come from the **Jira ticket / QMetry test case itself** — never from your own judgement. Scan the story and the QMetry steps in the pack for a named flag (upper-snake-case, e.g. `MATERIAL_CSI_CLASSIFICATION`, `EXCEL_EXPORT`).
+
+- **The ticket / case names a flag** that must be on (or off) for the scenario → **mock that flag's API** with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))`, right after the page is created / login completes and before navigating to the feature. Under the hood this is a Playwright API mock: `page.route()` intercepts the `ProductEntitlementsQuery` GraphQL call and flips the flag's `enabled` value for that page only (see `MaterialsPageTest` for the working pattern). Prefer this helper over a raw `page.route(...)` — it already knows the endpoint and response shape. List the detected flag(s) in the confirm-the-mapping step (step 2) so the developer can correct them.
+- **The ticket / case names no flag** → add **no** flag mocking at all. Do not invent flag names, do not toggle it through the UI, do not add `FeatureFlagInterceptor` "just in case."
+
+### 6. Capture selectors
 
 If a browser MCP (Playwright MCP, Chrome DevTools MCP) is configured, navigate the env URL from the pack header, then log in: read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` and use them — enter the email, enter the password, choose subscription `00_UI_TestAutomation` from the dropdown, click Continue. Then reach the feature, capture selectors, and paste them into the new page object.
 
-If no browser MCP is configured, leave `// LOCATOR: <element>` stubs and tell the developer to fill them via `npx playwright codegen <env-url>`.
+If a browser MCP is **not** configured, or you cannot reach or locate an element (element not found, login blocked, feature gated): leave a `// LOCATOR: <element>` stub for that element and **stop there**. Do **not** invent or guess selectors, do **not** hard-code values, and do **not** perform any step the QMetry case / `prompt.md` did not ask for. Tell the developer which stubs to fill via `npx playwright codegen <env-url>`.
 
-### 6. Run and open the PR
+### 7. Run and open the PR
 
 From the repo root:
 
@@ -191,6 +198,8 @@ If green, commit (two commits if a refactor was part of the work) and `gh pr cre
 
 ## Boundaries
 
+- **Can't locate a UI element? Leave a `// LOCATOR:` stub and stop — never improvise.** A stub the developer fills is correct; a guessed selector, a hard-coded value, or an extra step the ticket didn't ask for is a silent bug. This applies element-by-element: stub the one you can't find, keep going with the ones you can.
+- **Mock only the feature flags the ticket names** (step 5). No flag in the ticket → no `FeatureFlagInterceptor`.
 - Never auto-merge.
 - Never push to `develop` directly. Branch first.
 - If the user provided neither a Jira key nor a QMetry ID, ask once for one.
