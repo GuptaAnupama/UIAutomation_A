@@ -192,6 +192,16 @@ they confirm should you generate the test class and page object.
 
 ## Generation Instructions
 
+**Every `@Test` you write must be real — a genuine action plus at least one real
+assertion. Never emit a placeholder test: no `@Test(enabled = false)` stubs, no
+TODO-only method bodies, no method that only logs "skipped" to keep the suite
+green. If a case (or a specific QMetry step within it) can't be implemented right
+now — an uncaptured/ambiguous selector, deferred scope, an unresolved
+product-vs-spec question, or a risky write-action — record it in
+`.ai-generator/<KEY>/SKIPPED.md` (case id + what's missing + suggested fix) and
+write NO method for it. A stub that silently never runs is worse than an honest
+SKIPPED.md entry.**
+
 1. Create `ui-automation/src/main/java/com/ciq/ui/automation/pageobjects/<Feature>Page.java` extending `BasePage`.
 2. Create `ui-automation/src/test/java/com/ciq/ui/automation/testcases/<Feature>PageTest.java` extending the right base ({{ "AuthenticatedBaseTest" if requires_login else "BaseTest" }}).
 3. Add the **class-level `@TestGraph`** using the confirmed values from the

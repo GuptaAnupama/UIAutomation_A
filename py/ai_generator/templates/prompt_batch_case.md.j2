@@ -69,6 +69,11 @@ test account lacks access, append an entry to the folder's `SKIPPED.md`
 (reason + suggested fix) and skip this case — do NOT write speculative
 test code. See the shared `_common.md` for the full decision table.
 
+**Never emit a placeholder test** — no `@Test(enabled = false)` stub, no
+TODO-only body, no "skipped"-logging no-op — for a case or step you can't
+finish. Record it in `SKIPPED.md` and write no method for it. Every `@Test`
+you write must perform a real action and at least one real assertion.
+
 ## Confirm the mapping first
 
 Before writing ANY code for this case, present to the developer your proposed:
