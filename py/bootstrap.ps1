@@ -9,6 +9,7 @@
   3. Prompt for QMetry + Jira credentials (idempotent - keeps existing values)
   4. Write them to %USERPROFILE%\.config\{qmetry,jira}\ with current-user-only ACL
   5. Validate live (Invoke-WebRequest) and run the Python doctor
+  6. Check Node.js (npx) and wire the Playwright browser MCP server for AI agents
 
 .EXAMPLE
   PS> .\py\bootstrap.ps1
@@ -35,7 +36,7 @@ $VenvDir   = Join-Path $PyDir '.venv'
 # -----------------------------------------------------------------------------
 # Step 1 - Python 3.10+
 # -----------------------------------------------------------------------------
-Header '1/4  Python 3.10+'
+Header '1/6  Python 3.10+'
 
 function Find-Python {
   $tries = @(
@@ -95,7 +96,7 @@ $PyExe = $py.Bin
 $PyPre = $py.Pre
 
 # -----------------------------------------------------------------------------
-# Step 1.5 - Windows long-path support
+# Step 2 - Windows long-path support
 # -----------------------------------------------------------------------------
 # Windows enforces a 260-character path limit unless LongPathsEnabled is set in
 # the registry AND the kernel has been rebooted. pip extracts packages like
@@ -116,7 +117,7 @@ function Test-LongPathsEnabled {
 }
 
 if (-not (Test-LongPathsEnabled)) {
-  Header '1.5/4  Windows long-path support'
+  Header '2/6  Windows long-path support'
   Warn 'Long-path support is DISABLED in the Windows registry.'
   Warn 'pip will likely fail extracting packages with deeply nested files'
   Warn '(playwright, lxml, jinja2, etc.) and the install will half-complete.'
@@ -143,9 +144,9 @@ if (-not (Test-LongPathsEnabled)) {
 }
 
 # -----------------------------------------------------------------------------
-# Step 2 - venv + requirements
+# Step 3 - venv + requirements
 # -----------------------------------------------------------------------------
-Header '2/4  Virtualenv + requirements'
+Header '3/6  Virtualenv + requirements'
 
 if (-not (Test-Path $VenvDir)) {
   Say "Creating venv at $VenvDir"
@@ -159,12 +160,14 @@ if (-not (Test-Path $VenvPython)) { Err-Msg "venv python not found at $VenvPytho
 & $VenvPython -m pip install --quiet --upgrade pip
 & $VenvPython -m pip install --quiet -r (Join-Path $PyDir 'requirements.txt')
 if ($LASTEXITCODE -ne 0) { Err-Msg 'pip install failed.'; exit 1 }
+& $VenvPython -m pip install --quiet -e $PyDir
+if ($LASTEXITCODE -ne 0) { Err-Msg 'pip install -e (ai_generator) failed.'; exit 1 }
 Ok "Dependencies installed in $VenvDir"
 
 # -----------------------------------------------------------------------------
-# Step 3 - credentials (idempotent)
+# Step 4 - credentials (idempotent)
 # -----------------------------------------------------------------------------
-Header '3/4  Credentials'
+Header '4/6  Credentials'
 
 $QmetryDir = Join-Path $env:USERPROFILE '.config\qmetry'
 $JiraDir   = Join-Path $env:USERPROFILE '.config\jira'
@@ -270,9 +273,9 @@ Write-Secret (Join-Path $JiraDir   'api_token') $jiraTok
 Ok 'Wrote credential files under %USERPROFILE%\.config\ with current-user-only ACL'
 
 # -----------------------------------------------------------------------------
-# Step 4 - live validation
+# Step 5 - live validation
 # -----------------------------------------------------------------------------
-Header '4/4  Validation'
+Header '5/6  Validation'
 
 Say "Probing QMetry $qmBase/testcases/search ..."
 $qmStatus = 0
@@ -320,10 +323,112 @@ if (Test-Path (Join-Path $PyDir 'ai_generator')) {
   Pop-Location
 }
 
+# -----------------------------------------------------------------------------
+# Step 6 - AI agent wiring (Node.js + browser MCP)
+# -----------------------------------------------------------------------------
+Header '6/6  AI agent wiring (Node.js + browser MCP)'
+
+function Find-NodeVersion {
+  if (-not (Get-Command node -ErrorAction SilentlyContinue)) { return $null }
+  try {
+    $ver = (node --version) 2>$null | Select-Object -First 1
+    if (-not $ver) { return $null }
+    $major = [int](($ver.Trim().TrimStart('v') -split '\.')[0])
+    if ($major -ge 18) { return $ver.Trim() }
+  } catch { }
+  return $null
+}
+
+$nodeVer = Find-NodeVersion
+if ($nodeVer) {
+  Ok "Node.js $nodeVer found - npx can run the Playwright browser MCP server."
+} else {
+  Warn 'Node.js 18+ not found on PATH. The Playwright browser MCP server needs Node.js (npx).'
+  $reply = Read-Host 'Install Node.js LTS via winget? [Y/n]'
+  if ($reply -match '^[Nn]') {
+    Warn 'Skipped. Install Node.js 18+ from https://nodejs.org and re-run this script to finish MCP wiring.'
+  } elseif (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+    Warn "winget not available. Install 'App Installer' from Microsoft Store, or download Node.js 18+ from https://nodejs.org"
+  } else {
+    Say 'Installing OpenJS.NodeJS.LTS via winget (silent)...'
+    winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements --silent
+    if ($LASTEXITCODE -ne 0) {
+      Warn 'winget install failed. Install Node.js 18+ from https://nodejs.org'
+    } else {
+      # Refresh PATH in this session so the new install is visible
+      $env:Path = [System.Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
+                  [System.Environment]::GetEnvironmentVariable('Path', 'User')
+      $nodeVer = Find-NodeVersion
+      if ($nodeVer) {
+        Ok "Installed Node.js $nodeVer."
+      } else {
+        Warn 'Node.js still not detected in this session. Close this terminal, open a new one, and re-run if MCP fails. https://nodejs.org'
+      }
+    }
+  }
+}
+
+Write-Host ''
+Write-Host 'Browser MCP wiring status:'
+Write-Host '  - Claude Code: uses the repo .mcp.json (already committed). Answer Yes when'
+Write-Host '    prompted to enable the "playwright" server. If you previously declined, run:'
+Write-Host '      claude mcp reset-project-choices'
+Write-Host '  - Cursor: uses the repo .cursor\mcp.json (project-scoped). Enable the playwright'
+Write-Host '    server once under Settings -> MCP if prompted.'
+
+# Antigravity uses a user-level MCP config. Merge the playwright server into it,
+# covering both the current (config\) and older preview (antigravity\) layouts.
+function Merge-GeminiMcp($CfgFile) {
+  $dir = Split-Path -Parent $CfgFile
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+
+  $cfg = $null
+  if (Test-Path $CfgFile) {
+    try {
+      $raw = Get-Content -Raw -Path $CfgFile -ErrorAction Stop
+      if ($raw -and $raw.Trim()) { $cfg = $raw | ConvertFrom-Json }
+    } catch {
+      Warn "Existing $CfgFile is not valid JSON - backing it up to mcp_config.json.bak and starting fresh."
+      Copy-Item -Force $CfgFile "$CfgFile.bak"
+      $cfg = $null
+    }
+  }
+  if ($null -eq $cfg) { $cfg = [pscustomobject]@{} }
+
+  $playwrightServer = @{
+    command = 'npx'
+    args    = @('-y', '@playwright/mcp@latest', '--browser', 'chromium', '--test-id-attribute', 'data-testid')
+  }
+
+  # PowerShell 5.1: adding a property to a PSCustomObject needs Add-Member -Force.
+  $serversProp = $cfg.PSObject.Properties['mcpServers']
+  if ($serversProp -and $null -ne $serversProp.Value) {
+    $cfg.mcpServers | Add-Member -NotePropertyName 'playwright' -NotePropertyValue $playwrightServer -Force
+  } else {
+    $cfg | Add-Member -NotePropertyName 'mcpServers' -NotePropertyValue ([pscustomobject]@{ playwright = $playwrightServer }) -Force
+  }
+
+  $json = $cfg | ConvertTo-Json -Depth 6
+  $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+  [IO.File]::WriteAllText($CfgFile, $json, $utf8NoBom)
+  Ok "Antigravity: merged the playwright server into $CfgFile (other servers preserved)."
+}
+
+$gem = Join-Path $env:USERPROFILE '.gemini'
+if (Test-Path $gem) {
+  Merge-GeminiMcp (Join-Path $gem 'config\mcp_config.json')          # Antigravity 2.0 layout
+  $preview = Join-Path $gem 'antigravity'
+  if (Test-Path $preview) {
+    Merge-GeminiMcp (Join-Path $preview 'mcp_config.json')           # older preview layout
+  }
+} else {
+  Say 'Antigravity not detected (no %USERPROFILE%\.gemini directory) - skipped.'
+  Say 'If you use Antigravity, launch it once so .gemini exists, then re-run this bootstrap.'
+}
+
 Write-Host ''
 Ok 'Bootstrap complete.'
-Write-Host 'Next steps:'
-Write-Host "  $VenvDir\Scripts\Activate.ps1"
-Write-Host '  python -m ai_generator doctor          # full check (live API)'
-Write-Host '  python -m ai_generator show            # display masked config'
-Write-Host '  python -m ai_generator configure       # change a value later'
+Write-Host 'Next steps (run from the repo root):'
+Write-Host '  & py\.venv\Scripts\python.exe -m ai_generator doctor       # full check (live API)'
+Write-Host '  & py\.venv\Scripts\python.exe -m ai_generator show         # display masked config'
+Write-Host '  & py\.venv\Scripts\python.exe -m ai_generator configure    # change a value later'

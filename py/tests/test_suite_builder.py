@@ -39,3 +39,35 @@ def test_write_suite_from_classes(tmp_path):
     assert path.exists()
     assert text.startswith("<?xml")
     assert "LoginPageTest" in text
+
+
+def _write_test_source(dir_path, name, tags):
+    """Write a minimal Java test file carrying the given TestSuite tags."""
+    suites = ", ".join(f"TestSuite.{t}" for t in tags)
+    dir_path.joinpath(f"{name}.java").write_text(
+        "package com.ciq.ui.automation.testcases;\n"
+        f"class {name} {{\n"
+        f"  @FrameworkAnnotations(suites = {{ {suites} }})\n"
+        "  void a() {}\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+
+def test_empty_suite_falls_back_to_full_suite(tmp_path):
+    # Only a SANITY-tagged test exists; nothing is tagged SMOKE.
+    _write_test_source(tmp_path, "FooTest", ["SANITY"])
+    xml = suite_builder.build_suite(suite="SMOKE", env="QA", test_src=tmp_path)
+    # No SMOKE tests -> keep older execution method: run the full suite,
+    # i.e. no group filter at all so every test in the package runs.
+    assert '<include name="Smoke"/>' not in xml
+    assert "<groups>" not in xml
+    assert "com.ciq.ui.automation.testcases" in xml
+
+
+def test_non_empty_suite_keeps_group_filter(tmp_path):
+    # SANITY has a tagged test -> normal group-filtered behaviour.
+    _write_test_source(tmp_path, "FooTest", ["SANITY"])
+    xml = suite_builder.build_suite(suite="SANITY", env="QA", test_src=tmp_path)
+    assert '<include name="Sanity"/>' in xml
+    assert '<include name="env-QA"/>' in xml

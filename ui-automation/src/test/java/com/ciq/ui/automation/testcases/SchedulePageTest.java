@@ -8,7 +8,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -22,7 +21,7 @@ public final class SchedulePageTest extends BaseTest {
 
 	private SchedulePageTest() {}
 		
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyImportScheduleButtonPresence(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -35,7 +34,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "Functional" })
 	public void verifyScheduleCSVImport(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -51,7 +50,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "Functional" })
 	public void verifySubmittalToMaterialLinkingWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -70,7 +69,7 @@ public final class SchedulePageTest extends BaseTest {
 		sp.unlinkMaterialAndActivity("S1");	
 	}
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "Functional" })
 	public void verifySubmittalToMaterialLinkingWithActivityEndDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -90,7 +89,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 5, groups = { "Functional" })
 	public void verifyMaterialToSubmittalLinkingWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -110,7 +109,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 6, groups = { "Functional" })
 	public void verifyMaterialToSubmittalLinkingWithActivityEndDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -130,7 +129,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 7, groups = { "Functional" })
 	public void verifyOffsetLinkedWithMaterialActivity(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -147,7 +146,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 8, groups = { "Functional" })
 	public void verifyMToSLinkingReverseDependencyWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -164,7 +163,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 9, groups = { "Functional" })
 	public void verifyMToSLinkingReverseDependencyWithActivityEndDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -181,7 +180,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 10, groups = { "Functional" })
 	public void verifySToMLinkingReverseDependencyWithActivityStartDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -198,7 +197,7 @@ public final class SchedulePageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.REGRESSION, CategoryType.Schedule }, suites = { TestSuite.REGRESSION })	
 	@Test(priority = 11, groups = { "Functional" })
 	public void verifySToMLinkingReverseDependencyWithActivityEndDate(Map<String, String> data) throws InterruptedException, AWTException, IOException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();

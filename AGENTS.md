@@ -2,6 +2,10 @@
 
 This file gives agentic AI tools (Antigravity, and any other tool that reads `AGENTS.md`) workspace-level instructions for working in `qa-automation`.
 
+## Skill routing (read first)
+
+When the user's message contains a QMetry case ID (`TC-XXXX` / `TC1234`), a Jira key (`CIQ-XXXX`), or a `constructiviq.atlassian.net` Jira/QMetry URL — or asks to "automate"/"generate a Playwright test for" such a reference — immediately load and follow `.agents/skills/qmetry-automation/SKILL.md` and do what it says. That skill file is the source of truth for the generation flow; this file only routes you to it.
+
 ## Project context
 
 `qa-automation` is a Maven-multi-module Playwright Java test framework for the ConstructivIQ web app at `qa.constructiviq.com` (QA env, the default automation target). Key modules:
@@ -14,11 +18,22 @@ This file gives agentic AI tools (Antigravity, and any other tool that reads `AG
 
 ## Prerequisites — check first, set up any that are missing
 
-**1. Python env:**
+**1. Python env:** run the bootstrap script from the repo root — it creates `py/.venv`
+and pip-installs `ai_generator` (editable) into it:
 ```bash
-cd /home/ashoksand/workspace/qa-automation/py
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# macOS/Linux/WSL:
+py/bootstrap.sh
 ```
+```powershell
+# Windows (PowerShell):
+py\bootstrap.ps1
+```
+After bootstrap, always invoke the CLI via the venv interpreter (do not `activate`):
+
+| OS | Command |
+| --- | --- |
+| macOS/Linux/WSL | `py/.venv/bin/python -m ai_generator <args>` |
+| Windows | `py\.venv\Scripts\python.exe -m ai_generator <args>` |
 
 **2. QMetry + Jira credentials:**
 ```bash
@@ -31,17 +46,17 @@ printf '%s' '<jira-api-token>'                            > ~/.config/jira/api_t
 chmod 600 ~/.config/qmetry/* ~/.config/jira/*
 ```
 
-**3. Browser MCP (recommended for selector capture).** Add Chrome DevTools MCP
-(or Playwright MCP) via Antigravity's MCP settings (Settings → Tools/MCP), or
-its MCP config JSON, with this server block:
-```json
-{
-  "mcpServers": {
-    "chrome-devtools": { "command": "npx", "args": ["chrome-devtools-mcp@latest"] }
-  }
-}
-```
-After adding, confirm the server shows as connected in Antigravity's MCP panel.
+**3. Browser MCP (recommended for selector capture).** Wiring depends on the tool:
+
+- **Claude Code (all OSes):** reads `.mcp.json` at the repo root (already committed).
+  On first open it asks to enable the `playwright` server — answer Yes. If you
+  previously declined, run `claude mcp reset-project-choices` inside the repo.
+- **Cursor:** reads `.cursor/mcp.json` (project-scoped, committed). Enable the
+  `playwright` server in Cursor Settings → MCP if prompted.
+- **Antigravity:** user-level `~/.gemini/config/mcp_config.json` — the bootstrap
+  script writes/merges it automatically.
+
+All three need Node.js (`npx`) — the bootstrap checks and offers to install it.
 Without a browser MCP you can still generate — leave `// LOCATOR:` stubs and
 fill them via `npx playwright codegen https://qa.constructiviq.com`.
 
@@ -57,13 +72,13 @@ Activate when the user message references ANY of:
 
 ## What to do
 
-1. **Hybrid parse — deterministic first.** Run `python -m ai_generator parse "<the user's full message>"`. If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in step 2. If it exits non-zero, fall back to interpreting the message yourself using the patterns above and **confirm the extracted id with the developer** before running the CLI.
+1. **Hybrid parse — deterministic first.** From the repo root, run `py/.venv/bin/python -m ai_generator parse "<the user's full message>"` (Windows: `py\.venv\Scripts\python.exe`). If it prints flags (e.g. `--qmetry gK9bfoKkCQEjZ2`), use them verbatim in step 2. If it exits non-zero, fall back to interpreting the message yourself using the patterns above and **confirm the extracted id with the developer** before running the CLI.
 
-   **Folder URLs route to batch mode.** If `python -m ai_generator parse "<message>"`
+   **Folder URLs route to batch mode.** If the `parse` command
    prints `--folder <id>`, run:
 
    ```bash
-   python -m ai_generator generate-folder --folder <id>
+   py/.venv/bin/python -m ai_generator generate-folder --folder <id>
    ```
 
    It writes one shared `_common.md` and a per-case `prompt.md` for every
@@ -71,11 +86,9 @@ Activate when the user message references ANY of:
    packs one at a time — each still has its **Confirm the mapping first**
    gate. Cases marked `Automated?` or with zero steps are skipped (see
    `SKIPPED.md`).
-2. Run the CLI:
+2. Run the CLI (from the repo root; Windows: `py\.venv\Scripts\python.exe`):
    ```bash
-   cd /home/ashoksand/workspace/qa-automation
-   source py/.venv/bin/activate
-   python -m ai_generator generate --jira CIQ-11316 --env QA --login
+   py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login
    # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
    ```
 
@@ -97,15 +110,19 @@ pack (a new tag is fine). Write the confirmed values into the class-level `@Test
 6. Generated test class: `extends AuthenticatedBaseTest` (post-login) or `extends BaseTest` (pre-login).
 7. Generated page object: `extends BasePage` — call only its existing protected helpers.
 8. Add the new test class to `ui-automation/testng.xml`.
-9. Selectors: use the configured browser MCP (Playwright MCP / Chrome DevTools MCP) to navigate `qa.constructiviq.com`, log in with `UI_AUTOMATION_USERNAME`/`UI_AUTOMATION_PASSWORD`, capture selectors. Otherwise leave `// LOCATOR: <element>` stubs.
-10. Run the new test:
+9. Feature flags — mock only what the ticket names. Scan the Jira story / QMetry steps for a named flag (upper-snake-case, e.g. `MATERIAL_CSI_CLASSIFICATION`). If the ticket/case names one that must be on/off for the scenario, mock that flag's API with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` after login and before navigating to the feature — a Playwright API mock (`page.route`) of the `ProductEntitlementsQuery` response, see `MaterialsPageTest` — and surface the flag in the confirm-the-mapping step. If the ticket names no flag, add no flag mocking — do not invent one.
+10. Selectors: use the configured browser MCP (Playwright MCP / Chrome DevTools MCP) to navigate `qa.constructiviq.com`, then read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` and use them to log in (enter the email, then the password, choose subscription `00_UI_TestAutomation` from the dropdown, then Continue). Capture selectors. If a browser MCP is not configured, or you cannot locate an element, leave a `// LOCATOR: <element>` stub and stop for that element — do not invent selectors or add steps the case didn't ask for.
+11. Run the new test (from the repo root):
     ```bash
     mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA
     ```
-11. If green: branch (never push to `develop` directly), commit, `gh pr create`.
+    (CI overrides credentials via `-D` flags from GitHub secrets; locally everything comes from `config.properties` / `testdata.xlsx`.)
+12. If green: branch (never push to `develop` directly), commit, `gh pr create`.
 
 ## Hard constraints
 
+- **Can't locate a UI element? Leave a `// LOCATOR:` stub and stop — never improvise.** A stub the developer fills is correct; a guessed selector, a hard-coded value, or an unrequested extra step is a silent bug. Stub the element you can't find; keep going with the ones you can.
+- **Mock only the feature flags the ticket names** (step 9). No flag named in the ticket → no `FeatureFlagInterceptor`.
 - Never auto-merge.
 - Never push to `develop` directly — always via branch + PR.
 - If the user provides neither a Jira key nor a QMetry ID, ask for one.

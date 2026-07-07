@@ -12,6 +12,8 @@ You'll be able to open Claude Code, type something like:
 
 …and Claude will read that Jira ticket, find the linked QMetry test cases, and generate the Playwright Java test code for you.
 
+The setup also wires up the AI's browser (the "Playwright MCP") for Claude Code, Cursor, and Antigravity — that's what lets the AI open the real app, log in, and grab accurate selectors while it writes your test. You never need to set environment variables — tests and the AI read everything from files inside the repo.
+
 ---
 
 ## Before you start — grab two things
@@ -42,7 +44,7 @@ Pick the row that matches your machine:
 | **Windows (easy way)** | Open the `qa-automation` folder in File Explorer and **double-click `py\bootstrap.cmd`** |
 | **Windows (PowerShell)** | Open PowerShell in the repo and run: `powershell -ExecutionPolicy Bypass -File py\bootstrap.ps1` |
 
-A window opens and walks you through 4 short stages. Each stage tells you what it's doing.
+A window opens and walks you through 5 short stages. Each stage tells you what it's doing.
 
 ---
 
@@ -88,6 +90,10 @@ The script calls QMetry and Jira for real, just to make sure your tokens actuall
 
 If you see a red ✗ instead, the token is wrong — re-run the script and type `n` to enter a new one.
 
+### Stage 5 — Browser tooling for the AI
+
+The script checks that Node.js is on your machine (and offers to install it if it's missing), then connects the AI's browser tooling for Claude Code, Cursor, and Antigravity automatically. Nothing for you to do here — just one small thing to remember for later: the first time you open this project in Claude Code, it asks whether to enable the "playwright" server. Answer **Yes**.
+
 ---
 
 ## You're done!
@@ -123,6 +129,12 @@ Your Jira token has expired (they expire after 1 year). Generate a fresh one and
 
 **"QMetry rejected the key"**
 Either the wrong key was pasted, or your QMetry license expired. Check with your QMetry admin if you're sure the key is right.
+
+**The AI says no browser MCP is configured**
+Depends which tool you're in. In **Claude Code**: answer **Yes** when the project asks to enable the playwright server — if you said no earlier, run `claude mcp reset-project-choices` inside the repo and reopen it. In **Cursor**: enable it under **Settings → MCP**. In **Antigravity**: re-run the bootstrap and it will wire it up again.
+
+**"npx or Node.js not found"**
+Re-run the bootstrap — it now installs Node.js too.
 
 **Windows: "running scripts is disabled on this system"**
 Use `py\bootstrap.cmd` (double-click) instead of `bootstrap.ps1`. The `.cmd` wrapper handles this automatically.

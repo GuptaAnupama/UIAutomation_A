@@ -6,7 +6,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
@@ -33,8 +32,7 @@ public final class PasswordFieldPresenceTest extends BaseTest {
     @FrameworkAnnotations(
         author       = { "ai-generator" },
         category     = { CategoryType.Login },
-        suites       = { TestSuite.SANITY, TestSuite.REGRESSION },
-        environments = { Environment.QA }
+        suites       = { TestSuite.SANITY, TestSuite.REGRESSION }
     )
     @Test(priority = 1, groups = { "UITest" })
     public void verifyPasswordFieldPresent(Map<String, String> data) {

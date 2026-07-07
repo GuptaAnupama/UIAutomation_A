@@ -6,7 +6,6 @@ import org.assertj.core.api.Assertions;
 import org.testng.annotations.Test;
 
 import com.ciq.ui.automation.enums.CategoryType;
-import com.ciq.ui.automation.enums.Environment;
 import com.ciq.ui.automation.enums.TestSuite;
 import com.ciq.ui.automation.frameworkannotation.TestGraph;
 import com.ciq.ui.automation.frameworkannotation.FrameworkAnnotations;
@@ -35,7 +34,7 @@ public final class LoginPageTest extends BaseTest {
 	
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyLoginPageTitle(Map<String, String> data) throws InterruptedException {
 		String expectedLoginPageTitle = new LoginPage().getTitle();
@@ -43,7 +42,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 2, groups = { "UITest" })
 	public void verifyEmailFieldVisibility(Map<String, String> data) throws InterruptedException {
 		boolean flag= new LoginPage().checkEmailPresence(); 
@@ -51,7 +50,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 3, groups = { "UITest" })
 	public void verifyPasswordFieldVisibility(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn(); 
@@ -60,7 +59,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 4, groups = { "UITest" })
 	public void verifyLoginButtonVisibility(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn(); 
@@ -69,7 +68,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 5, groups = { "UITest" })
 	public void verifyForgotPasswordVisibilty(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn(); 
@@ -78,7 +77,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 6, groups = { "UITest" })
 	public void verifyForgotPasswordErrorMsg(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn(); 
@@ -87,7 +86,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })	
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login }, suites = { TestSuite.SANITY, TestSuite.REGRESSION })	
 	@Test(priority = 7, groups = { "UITest" })
 	public void verifyForgotPasswordSuccessMsg(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn(); 
@@ -96,7 +95,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 8, groups = { "UITest" })
 	public void loginTestWithValidCredentials(Map<String, String> data) throws InterruptedException {
 		new LoginPage().doLogin(data.get("Username"), data.get("Password"), data.get("Subscription")).clickContinueBtn();
@@ -106,7 +105,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 9, groups = { "UITest" })
 	public void loginTestWithInvalidUsername(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername("ragi@constructiviq.com").clickContinueBtn();
@@ -116,7 +115,7 @@ public final class LoginPageTest extends BaseTest {
 	}
 	
 	
-	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION }, environments = { Environment.QA })
+	@FrameworkAnnotations(author = {"Ragini"}, category = { CategoryType.Login}, suites = { TestSuite.SANITY, TestSuite.REGRESSION })
 	@Test(priority = 10, groups = { "UITest" })
 	public void loginTestWithInvalidPassword(Map<String, String> data) throws InterruptedException {
 		new LoginPage().enterUsername(data.get("Username")).clickContinueBtn();

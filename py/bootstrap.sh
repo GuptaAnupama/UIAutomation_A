@@ -6,6 +6,7 @@
 #   3. Prompt for QMetry + Jira credentials (idempotent — keeps existing values by default)
 #   4. Write them to ~/.config/qmetry/ and ~/.config/jira/ with chmod 600
 #   5. Validate live (curl) and run the Python doctor as a final smoke check
+#   6. Wire up AI agents: check Node.js and configure the Playwright browser MCP
 #
 # Run from the repo root:    bash py/bootstrap.sh
 # Or from anywhere:           bash /path/to/qa-automation/py/bootstrap.sh
@@ -40,7 +41,7 @@ VENV_DIR="$PY_DIR/.venv"
 # ─────────────────────────────────────────────────────────────────────────────
 # Step 1 — ensure Python 3.10+
 # ─────────────────────────────────────────────────────────────────────────────
-header "1/4  Python 3.10+"
+header "1/5  Python 3.10+"
 
 detect_python() {
   for candidate in python3.13 python3.12 python3.11 python3.10 python3 python; do
@@ -123,7 +124,7 @@ fi
 # ─────────────────────────────────────────────────────────────────────────────
 # Step 2 — venv + requirements
 # ─────────────────────────────────────────────────────────────────────────────
-header "2/4  Virtualenv + requirements"
+header "2/5  Virtualenv + requirements"
 
 if [ ! -d "$VENV_DIR" ]; then
   say "Creating venv at $VENV_DIR"
@@ -134,12 +135,14 @@ fi
 
 pip install --quiet --upgrade pip
 pip install --quiet -r "$PY_DIR/requirements.txt"
+# Editable install so "python -m ai_generator" works from any directory (idempotent)
+pip install --quiet -e "$PY_DIR"
 ok "Dependencies installed in $VENV_DIR"
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Step 3 — collect credentials (idempotent)
 # ─────────────────────────────────────────────────────────────────────────────
-header "3/4  Credentials"
+header "3/5  Credentials"
 
 QMETRY_DIR="$HOME/.config/qmetry"
 JIRA_DIR="$HOME/.config/jira"
@@ -233,7 +236,7 @@ ok "Wrote $QMETRY_DIR/{api_key,base_url} and $JIRA_DIR/{email,api_token} (mode 0
 # ─────────────────────────────────────────────────────────────────────────────
 # Step 4 — validate live
 # ─────────────────────────────────────────────────────────────────────────────
-header "4/4  Validation"
+header "4/5  Validation"
 
 if command -v curl >/dev/null 2>&1; then
   say "Probing QMetry $qm_base/testcases/search ..."
@@ -268,10 +271,147 @@ if [ -d "$PY_DIR/ai_generator" ]; then
     warn "Doctor reported issues — run 'python -m ai_generator doctor' for details."
 fi
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Step 5 — AI agent wiring (Node.js + browser MCP)
+# ─────────────────────────────────────────────────────────────────────────────
+header "5/5  AI agent wiring (Node.js + browser MCP)"
+
+node_ok() {
+  command -v node >/dev/null 2>&1 || return 1
+  local ver major
+  ver=$(node --version 2>/dev/null) || return 1
+  major=${ver#v}; major=${major%%.*}
+  [ "$major" -ge 18 ] 2>/dev/null
+}
+
+install_node() {
+  local os; os=$(uname -s)
+  case "$os" in
+    Darwin)
+      if command -v brew >/dev/null 2>&1; then
+        say "Installing node via brew"
+        brew install node
+      else
+        warn "Homebrew not found. Install Node.js 18+ from https://nodejs.org and re-run if you want the browser MCP."
+        return 1
+      fi
+      ;;
+    Linux)
+      if [ -f /etc/os-release ]; then . /etc/os-release; fi
+      case "${ID:-}${ID_LIKE:-}" in
+        *debian*|*ubuntu*)
+          say "Installing nodejs via apt (sudo password may be required)"
+          sudo apt-get install -y nodejs npm
+          ;;
+        *fedora*|*rhel*|*centos*)
+          say "Installing nodejs via dnf"
+          sudo dnf install -y nodejs
+          ;;
+        *arch*)
+          say "Installing nodejs via pacman"
+          sudo pacman -Sy --noconfirm nodejs npm
+          ;;
+        *suse*)
+          say "Installing nodejs via zypper"
+          sudo zypper install -y nodejs
+          ;;
+        *)
+          warn "Unsupported Linux distribution. Install Node.js 18+ from https://nodejs.org if you want the browser MCP."
+          return 1
+          ;;
+      esac
+      ;;
+    *)
+      warn "Unsupported OS: $os. Install Node.js 18+ from https://nodejs.org if you want the browser MCP."
+      return 1
+      ;;
+  esac
+}
+
+if node_ok; then
+  ok "Node.js $(node --version) found"
+else
+  warn "Node.js 18+ not found — the Playwright browser MCP server runs via npx and needs it."
+  printf '%s' "Install Node.js now via the OS package manager? [Y/n] "
+  read -r reply
+  case "${reply:-Y}" in
+    [Nn]*)
+      warn "Skipped Node.js install. The browser MCP is optional — install Node.js 18+ from https://nodejs.org later to enable it."
+      ;;
+    *)
+      if install_node && node_ok; then
+        ok "Node.js $(node --version) installed"
+      else
+        warn "Node.js install did not complete. The browser MCP is optional — install Node.js 18+ from https://nodejs.org later to enable it."
+      fi
+      ;;
+  esac
+fi
+
+say "MCP wiring status:"
+printf '%s\n' "  Claude Code: uses the repo's .mcp.json — answer Yes when it asks to enable"
+printf '%s\n' "               the 'playwright' server. If you previously declined, run:"
+printf '%s\n' "               claude mcp reset-project-choices"
+printf '%s\n' "  Cursor:      uses the repo's .cursor/mcp.json — enable the playwright"
+printf '%s\n' "               server once under Settings -> MCP."
+
+# Antigravity uses a user-level MCP config. Merge the playwright server into it,
+# covering both the current (config/) and older preview (antigravity/) layouts.
+merge_gemini_mcp() {
+  target="$1"
+  mkdir -p "$(dirname "$target")"
+  if [ -f "$target" ]; then
+    cp -f "$target" "$target.bak"
+    say "Backed up existing config to $target.bak"
+  fi
+  if "$VENV_DIR/bin/python" - "$target" <<'PYEOF'
+import json
+import sys
+
+path = sys.argv[1]
+server = {
+    "command": "npx",
+    "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chromium",
+        "--test-id-attribute",
+        "data-testid",
+    ],
+}
+try:
+    with open(path, encoding="utf-8") as fh:
+        config = json.load(fh)
+except FileNotFoundError:
+    config = {}
+if not isinstance(config, dict):
+    raise SystemExit(f"{path} is not a JSON object")
+config.setdefault("mcpServers", {})["playwright"] = server
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump(config, fh, indent=2)
+    fh.write("\n")
+PYEOF
+  then
+    ok "Antigravity: merged the playwright MCP server into $target"
+  else
+    warn "Antigravity: could not update $target — add the playwright server manually (other servers were left untouched)."
+  fi
+}
+
+if [ -d "$HOME/.gemini" ] || command -v antigravity >/dev/null 2>&1; then
+  merge_gemini_mcp "$HOME/.gemini/config/mcp_config.json"          # Antigravity 2.0 layout
+  if [ -d "$HOME/.gemini/antigravity" ]; then
+    merge_gemini_mcp "$HOME/.gemini/antigravity/mcp_config.json"   # older preview layout
+  fi
+else
+  say "Antigravity not detected — skipping its MCP config."
+  say "If you use Antigravity, launch it once so ~/.gemini exists, then re-run this bootstrap."
+fi
+
 printf '\n'
 ok "Bootstrap complete."
-printf '%s\n' "Next steps:"
-printf '%s\n' "  source $VENV_DIR/bin/activate"
-printf '%s\n' "  python -m ai_generator doctor          # full check (live API)"
-printf '%s\n' "  python -m ai_generator show            # display masked config"
-printf '%s\n' "  python -m ai_generator configure       # change a value later"
+printf '%s\n' "Next steps (run from the repo root):"
+printf '%s\n' "  \"$VENV_DIR/bin/python\" -m ai_generator doctor          # full check (live API)"
+printf '%s\n' "  \"$VENV_DIR/bin/python\" -m ai_generator show            # display masked config"
+printf '%s\n' "  \"$VENV_DIR/bin/python\" -m ai_generator configure       # change a value later"

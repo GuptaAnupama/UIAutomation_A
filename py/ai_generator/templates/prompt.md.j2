@@ -5,7 +5,7 @@
 **Framework conventions to follow:**
 - Test class: `extends BaseTest` (pre-login screens) or `extends AuthenticatedBaseTest` (post-login).
 - Page object: `extends BasePage`; use existing action verbs only (doClick, doInput, hover, dropdown, etc.).
-- Annotate every @Test with `@FrameworkAnnotations(author, category, suites, environments)` and `@Test(priority, groups={"UITest"})`.
+- Annotate every @Test with `@FrameworkAnnotations(author, category, suites)` — omit `environments` so the test inherits the `ALL` default (runs in every env). Add `environments = { Environment.X }` only to pin a test to specific envs, or `excludeEnvironments = { Environment.PROD }` to run everywhere except one. Also add `@Test(priority, groups={"UITest"})`.
 - Add a class-level `@TestGraph(...)` so the test joins the dependency graph (see Generation Instructions).
 - Reuse existing methods listed below before creating new ones.
 
@@ -110,10 +110,12 @@ Do not hardcode the literal `data-testid` string in Java — use
 ### Capturing selectors
 
 If a browser MCP (Playwright MCP / Chrome DevTools MCP) is configured in your
-AI tool, navigate to `{{ env_url }}`, log in with the QA credentials
-(`UI_AUTOMATION_USERNAME` / `UI_AUTOMATION_PASSWORD` env vars), reach the
-feature under test, and inspect each element: record its `data-testid` if
-present, otherwise derive a robust XPath.
+AI tool, navigate to `{{ env_url }}` and log in using the `username`,
+`password`, and `subscription` values from
+`ui-automation/src/test/resources/Config/config.properties` (enter the email,
+then the password, choose the subscription `00_UI_TestAutomation` from the
+dropdown, then Continue). Reach the feature under test, and inspect each
+element: record its `data-testid` if present, otherwise derive a robust XPath.
 
 If no browser MCP is available, leave `// LOCATOR: <element name>` stubs in
 the new page object (noting "test-id preferred") and notify the developer to
@@ -189,6 +191,16 @@ Wait for their confirmation or correction. Their corrections win. Only after
 they confirm should you generate the test class and page object.
 
 ## Generation Instructions
+
+**Every `@Test` you write must be real — a genuine action plus at least one real
+assertion. Never emit a placeholder test: no `@Test(enabled = false)` stubs, no
+TODO-only method bodies, no method that only logs "skipped" to keep the suite
+green. If a case (or a specific QMetry step within it) can't be implemented right
+now — an uncaptured/ambiguous selector, deferred scope, an unresolved
+product-vs-spec question, or a risky write-action — record it in
+`.ai-generator/<KEY>/SKIPPED.md` (case id + what's missing + suggested fix) and
+write NO method for it. A stub that silently never runs is worse than an honest
+SKIPPED.md entry.**
 
 1. Create `ui-automation/src/main/java/com/ciq/ui/automation/pageobjects/<Feature>Page.java` extending `BasePage`.
 2. Create `ui-automation/src/test/java/com/ciq/ui/automation/testcases/<Feature>PageTest.java` extending the right base ({{ "AuthenticatedBaseTest" if requires_login else "BaseTest" }}).

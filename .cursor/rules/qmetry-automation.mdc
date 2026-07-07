@@ -16,11 +16,18 @@ repo's framework conventions.
 
 ## Prerequisites — check first, set up any that are missing
 
-**1. Python env:**
-```bash
-cd /home/ashoksand/workspace/qa-automation/py
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-```
+**1. Python env.** The repo bootstrap (`py/bootstrap.sh` on macOS/Linux/WSL,
+`py/bootstrap.ps1` on Windows) creates `py/.venv` and pip-installs
+`ai_generator` editable into it. Run it once if `py/.venv` is missing. Never
+activate the venv; invoke its interpreter directly from the repo root:
+
+| OS | Command |
+|----|---------|
+| macOS / Linux / WSL | `py/.venv/bin/python -m ai_generator <args>` |
+| Windows | `py\.venv\Scripts\python.exe -m ai_generator <args>` |
+
+Every `python -m ai_generator ...` command below means that venv interpreter,
+run from the repo root.
 
 **2. QMetry + Jira credentials:**
 ```bash
@@ -33,18 +40,21 @@ printf '%s' '<jira-api-token>'                            > ~/.config/jira/api_t
 chmod 600 ~/.config/qmetry/* ~/.config/jira/*
 ```
 
-**3. Browser MCP (recommended for selector capture).** Add Chrome DevTools MCP
-(or Playwright MCP) to Cursor's MCP config at `~/.cursor/mcp.json` (global) or
-`.cursor/mcp.json` (project):
-```json
-{
-  "mcpServers": {
-    "chrome-devtools": { "command": "npx", "args": ["chrome-devtools-mcp@latest"] }
-  }
-}
-```
-Reload Cursor (Settings → MCP shows it green). Without a browser MCP you can
-still generate — leave `// LOCATOR:` stubs and fill via `npx playwright codegen`.
+**3. Application login credentials.** The single source of truth for local
+runs is `ui-automation/src/test/resources/Config/config.properties` with the
+keys `username`, `password` (plain text), and `subscription=00_UI_TestAutomation`.
+Data-driven tests additionally read Username/Password/Subscription columns from
+`ui-automation/src/test/resources/Excel/testdata.xlsx` (DATA sheet, password
+Base64-encoded). Never put credentials on the command line or in env vars for
+local work.
+
+**4. Browser MCP (recommended for selector capture).** The repo already
+commits a project-scoped `.cursor/mcp.json` that wires up the Playwright MCP
+server — no manual config needed. If Cursor prompts, enable the `playwright`
+server once in Settings → MCP (it should show green). It needs Node.js
+(`npx`); the bootstrap script checks for it and offers to install it. Without
+a browser MCP you can still generate — leave `// LOCATOR:` stubs and fill via
+`npx playwright codegen`.
 
 ## Trigger patterns
 
@@ -75,9 +85,9 @@ Activate when ANY of these appears in the user message:
 2. Run the CLI from the repo root:
 
    ```bash
-   cd /home/ashoksand/workspace/qa-automation
-   source py/.venv/bin/activate
-   python -m ai_generator generate --jira CIQ-11316 --env QA --login
+   # from the repo root — use the venv python for your OS (both forms shown at parity):
+   py/.venv/bin/python -m ai_generator generate --jira CIQ-11316 --env QA --login          # macOS/Linux/WSL
+   py\.venv\Scripts\python.exe -m ai_generator generate --jira CIQ-11316 --env QA --login   # Windows
    # or --qmetry TC-1234, or both, or add --touched-class <PageObject>
    ```
 
@@ -100,9 +110,10 @@ pack (a new tag is fine). Write the confirmed values into the class-level `@Test
 6. Generated test class: `extends AuthenticatedBaseTest` (post-login) or `extends BaseTest` (pre-login).
 7. Generated page object: `extends BasePage` — call only its existing protected helpers.
 8. Add the new test class to `ui-automation/testng.xml`.
-9. Selectors: use the Playwright/Chrome DevTools MCP if configured to navigate the env URL, log in, capture selectors. Otherwise leave `// LOCATOR: <element>` stubs.
-10. Run `mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA`.
-11. Branch, commit (two commits if refactored), and `gh pr create`. Never push to `develop` directly. Never auto-merge.
+9. Feature flags — mock only what the ticket names. Scan the Jira story / QMetry steps for a named flag (upper-snake-case, e.g. `MATERIAL_CSI_CLASSIFICATION`). If the ticket/case names one that must be on/off for the scenario, mock that flag's API with `FeatureFlagInterceptor.attach(page, Map.of("FLAG_NAME", true))` after login and before navigating to the feature — a Playwright API mock (`page.route`) of the `ProductEntitlementsQuery` response, see `MaterialsPageTest` — and surface the flag when you confirm the mapping. If the ticket names no flag, add no flag mocking — do not invent one.
+10. Selectors: use the Playwright MCP (wired via `.cursor/mcp.json`) to navigate the env URL, log in, capture selectors. For login, read the values of the `username`, `password`, and `subscription` keys from `ui-automation/src/test/resources/Config/config.properties` — the single source of truth for local credentials — and use them: enter the email, then the password, then choose subscription `00_UI_TestAutomation` from the dropdown, then Continue. If a browser MCP is not configured, or you cannot locate an element, leave a `// LOCATOR: <element>` stub and stop for that element — do not invent selectors or add steps the case didn't ask for.
+11. Run `mvn -pl ui-automation test -Dtest=<NewClassName> -Dbrowser=chrome -Dheadless=true -Denv=QA`. CI overrides credentials via `-D` flags from GitHub secrets; locally everything comes from `config.properties` / `testdata.xlsx` — never add credential flags to the command.
+12. Branch, commit (two commits if refactored), and `gh pr create`. Never push to `develop` directly. Never auto-merge.
 
 ## Failures
 
