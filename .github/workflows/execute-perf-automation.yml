@@ -358,7 +358,6 @@ jobs:
       
           $card = @{
             attachments = @($attachment)
-            Attachments = @($attachment)
           }
       
           $json = $card | ConvertTo-Json -Depth 20 -Compress
@@ -667,7 +666,6 @@ jobs:
         
             $card = @{
               attachments = @($attachment)
-              Attachments = @($attachment)
             }
         
             $json = $card | ConvertTo-Json -Depth 30 -Compress
