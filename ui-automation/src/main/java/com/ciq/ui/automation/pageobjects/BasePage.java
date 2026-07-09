@@ -102,14 +102,34 @@ public class BasePage {
     
 /** ------------------------------------- DROPDOWN HANDLING ------------------------------------ **/
     
-    protected void selectDropdownOption(String locator, String text, String elementName) {
+    protected void selectDropdownOption1(String locator, String text, String elementName) {
         try {
-        	page.waitForTimeout(500);
-            Locator element = page().locator(locator).filter(new Locator.FilterOptions().setHasText(text)).first();
+            Locator element = page().locator(locator).filter(new Locator.FilterOptions().setHasText(text));
             element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
+        	page.waitForTimeout(500);
             element.click();
             ExtentLogger.pass("Clicked '" + text + "' from " + elementName, true);
         } catch (Exception e) {
+            ExtentLogger.fail("Unable to click '" + text + "' from " + elementName + " - " + e.getMessage(), true);
+            throw e;
+        }
+    }
+    
+    protected void selectDropdownOption(String locator, String text, String elementName) {
+        try {
+            Locator options = page.locator(locator);
+            options.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
+
+            Locator option = options.filter(new Locator.FilterOptions().setHasText(text)).first();
+            option.scrollIntoViewIfNeeded();
+            option.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
+            option.click();
+
+            ExtentLogger.pass("Clicked '" + text + "' from " + elementName, true);
+            
+        } catch (Exception e) {
+            List<String> availableOptions = page.locator(locator).allTextContents();
+            System.out.println("Options available in dropdown: " + availableOptions);
             ExtentLogger.fail("Unable to click '" + text + "' from " + elementName + " - " + e.getMessage(), true);
             throw e;
         }
@@ -486,11 +506,18 @@ public class BasePage {
         return filtered.all();
     }
       
+    
     protected List<String> getTextList(String locator) {
+        Locator elements = page.locator(locator);
+        elements.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
+        return elements.allInnerTexts().stream().map(String::trim).filter(s -> !s.isEmpty()).collect(Collectors.toList());
+    }
+    
+    protected List<String> getTextList1(String locator) {
         Locator elems = page().locator(locator);
 
         // Step 1: Ensure at least one element exists
-        elems.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(TIMEOUT));
+        elems.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
         List<String> results = new ArrayList<>();
 
         // Step 2: Scroll and collect (handles virtual lists)
@@ -507,8 +534,6 @@ public class BasePage {
                     }
                 } catch (Exception ignored) {}
             }
-            // Scroll to load more elements
-            page().mouse().wheel(0, 1000);
         }
         return results;
     }
@@ -552,14 +577,14 @@ public class BasePage {
         }
     }
     
-    public Locator getReadyElement1(String locator) {
-        Locator element = page().locator(locator).first();
+    public Locator getReadyElement(String locator) {
+        Locator element = page().locator(locator);
         element.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
         page.waitForTimeout(500); 
         return element;
     }
     
-    public Locator getReadyElement(String locator) {
+    public Locator getReadyElement1(String locator) {
         Locator element = page().locator(locator);
         element.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE).setTimeout(TIMEOUT));
         Locator readyElement = element.first();

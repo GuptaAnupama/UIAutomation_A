@@ -38,7 +38,7 @@ public final class LoginPageTest extends BaseTest {
 	@Test(priority = 1, groups = { "UITest" })
 	public void verifyLoginPageTitle(Map<String, String> data) throws InterruptedException {
 		String expectedLoginPageTitle = new LoginPage().getTitle();
-		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("ConstructivIQ");
+		Assertions.assertThat(expectedLoginPageTitle).isEqualTo("Login | ConstructivIQ");
 	}
 	
 	
