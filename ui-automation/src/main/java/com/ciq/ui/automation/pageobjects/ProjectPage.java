@@ -142,6 +142,22 @@ public final class ProjectPage extends BasePage  {
 	        return project;
 	    }
 
+	    /**
+	     * Type the project name into the Search Projects box, then open the
+	     * matching project. Needed for accounts whose project list is long and
+	     * virtualised (the target row is not rendered until filtered) — e.g. the
+	     * "WF new sept" project under the "ACC ConstructivIQ App Test"
+	     * subscription used by CIQ-11728.
+	     */
+	    public String openProjectFromSearch(String project) {
+	    	isElementVisible(actionColumn);
+	    	doInputWithClear(searchProjects, project, "Project search box");
+	    	page.waitForTimeout(2000);
+	    	selectDropdownOption(listOfProjects, project, "Project is present");
+	    	page.waitForURL(url -> url.contains("dashboard"));
+	        return project;
+	    }
+
 	    public void clickUserMenu() {
 	    	isElementVisible(actionColumn);
 	        doClick(usersMenu, "Users Menu");

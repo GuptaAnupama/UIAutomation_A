@@ -11,5 +11,6 @@ public enum CategoryType {
 	DateBlock,
 	Schedule,
 	Dashboard,
-	Integration	
+	Design,
+	Integration
 }

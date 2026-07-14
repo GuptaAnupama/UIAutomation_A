@@ -554,7 +554,32 @@ public final class SubmittalsPage extends BasePage {
 		WaitUtils.waitForElementVisible(page, submittalSearch);
 		doInputWithClear(submittalSearch,submittal,"Text to search is entered");
 		waitForElementVisible(logItemsCount, 10000);
-		return getText(submittalTitleColumn);	
+		return getText(submittalTitleColumn);
+	}
+
+	// --- Search-text retention (CIQ-11728 / CIQ-TC-5871) ---
+	// The Submittal log search box carries placeholder 'Search Submittals'.
+
+	/** Type the given text into the Submittal log search field. */
+	public SubmittalsPage searchSubmittalLog(String text) {
+		typeSearch(submittalSearch, text);
+		return this;
+	}
+
+	/** Clear the Submittal log search field. */
+	public SubmittalsPage clearSearchText() {
+		clearSearch(submittalSearch);
+		return this;
+	}
+
+	/** Current value of the search input (single read; used to assert cleared). */
+	public String getSearchText() {
+		return getInputValue(submittalSearch);
+	}
+
+	/** Retained value of the Submittal log search field (polls for async restore). */
+	public String getRetainedSearchText() {
+		return readRetainedInputValue(submittalSearch);
 	}
 	
 	public String inlineEditSubmittalTitle(String Title) throws InterruptedException {

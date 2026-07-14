@@ -591,4 +591,45 @@ public class BasePage {
         readyElement.scrollIntoViewIfNeeded();
         return readyElement;
     }
+
+/** --------------------------------------------- SEARCH / INPUT VALUE --------------------------------------- **/
+
+    /** Type a quick-filter search term into the given input (clears first, commits with Enter). */
+    protected void typeSearch(String locator, String text) {
+        doClick(locator, "Search field");
+        doInputWithClear(locator, text, "Search text '" + text + "'");
+        pressEnterKey(locator);
+        page().waitForTimeout(1000);
+    }
+
+    /** Clear the given search input and commit. */
+    protected void clearSearch(String locator) {
+        Locator el = getReadyElement(locator);
+        el.fill("");
+        pressEnterKey(locator);
+        page().waitForTimeout(1000);
+    }
+
+    /** Current value of an input (single read). */
+    protected String getInputValue(String locator) {
+        waitForElementVisible(locator, 30000);
+        return page().locator(locator).first().inputValue();
+    }
+
+    /**
+     * Read an input's value, polling briefly because a retained search term is
+     * restored asynchronously after a log page re-mounts. Returns "" if still
+     * empty after the timeout, so a caller asserting a non-empty value fails
+     * honestly rather than flaking.
+     */
+    protected String readRetainedInputValue(String locator) {
+        waitForElementVisible(locator, 30000);
+        String value = "";
+        for (int i = 0; i < 20; i++) {
+            value = page().locator(locator).first().inputValue();
+            if (value != null && !value.isEmpty()) break;
+            page().waitForTimeout(500);
+        }
+        return value;
+    }
 }

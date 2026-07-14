@@ -181,6 +181,49 @@ public final class DashboardPage extends BasePage {
 	        doClick(designModuleOption, "Design Module Option");
 	    }
 
+	    // Live nav labels differ from the stale designPreconstructionTab locator
+	    // above: the menu reads "Precon" and reveals a "Design" option on hover.
+	    // These text-based locators work both from the project dashboard and from
+	    // other log pages (where the nav markup is not the dashboard's font-medium
+	    // cards). Captured against qa.constructiviq.com for CIQ-11728.
+	    private final String preconMenu           = "//div[normalize-space(text())='Precon']";
+	    private final String designMenuItem       = "//div[normalize-space(text())='Design']";
+	    private final String preconstructionItem  = "//div[normalize-space(text())='Preconstruction']";
+	    private final String submittalsLink       = "//a[contains(@href,'/submittals')]";
+	    private final String materialsLink        = "//a[contains(@href,'/materials')]";
+
+	    /** Hover the Precon menu and open the Design Package log. */
+	    public DesignPage openDesignPackageLog() {
+	        hoverElement(preconMenu, "Precon Menu");
+	        doClick(designMenuItem, "Design Menu Option");
+	        page.waitForURL(url -> url.contains("design-packages"));
+	        return new DesignPage();
+	    }
+
+	    /** Hover the Precon menu and open the Preconstruction (Bid Packages) log. */
+	    public BidPage openPreconstructionBidLog() {
+	        hoverElement(preconMenu, "Precon Menu");
+	        doClick(preconstructionItem, "Preconstruction Menu Option");
+	        page.waitForURL(url -> url.contains("bid-packages"));
+	        return new BidPage();
+	    }
+
+	    /** Open the Submittal log via its nav link (works from any log page). */
+	    public SubmittalsPage openSubmittalsLog() {
+	        doClick(submittalsLink, "Submittals Nav Link");
+	        page.waitForURL(url -> url.contains("submittals"));
+	        page.waitForTimeout(2000); // let the log settle before navigating away again
+	        return new SubmittalsPage();
+	    }
+
+	    /** Open the Material log via its nav link (works from any log page). */
+	    public MaterialsPage openMaterialsLog() {
+	        doClick(materialsLink, "Materials Nav Link");
+	        page.waitForURL(url -> url.contains("materials"));
+	        page.waitForTimeout(2000); // let the log settle before navigating away again
+	        return new MaterialsPage();
+	    }
+
 	    public void clickOnPreconstructionModule() {
 	        doClick(designPreconstructionTab, "Design & Preconstruction Tab");
 	        doClick(preconstructionModuleOption, "Preconstruction Module Option");

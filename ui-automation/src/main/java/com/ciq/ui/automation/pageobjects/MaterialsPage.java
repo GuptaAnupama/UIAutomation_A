@@ -494,8 +494,34 @@ public final class MaterialsPage extends BasePage   {
 		doClick(materialSearch, "Search Textbox is clicked");
 		doInputWithClear(materialSearch,material, "Search text is entered");
 		page.waitForTimeout(1000);
-		String materialName = getText(materialTitleColumn);	
-		return materialName;		
+		String materialName = getText(materialTitleColumn);
+		return materialName;
+	}
+
+	// --- Search-text retention (CIQ-11728 / CIQ-TC-5873) ---
+	// The Material log uses the shared ag-Grid quick filter.
+	private final String logSearch = "//input[@data-testid='ciq-ag-search-input']";
+
+	/** Type the given text into the Material log search field. */
+	public MaterialsPage searchMaterialLog(String text) {
+		typeSearch(logSearch, text);
+		return this;
+	}
+
+	/** Clear the Material log search field. */
+	public MaterialsPage clearSearchText() {
+		clearSearch(logSearch);
+		return this;
+	}
+
+	/** Current value of the search input (single read; used to assert cleared). */
+	public String getSearchText() {
+		return getInputValue(logSearch);
+	}
+
+	/** Retained value of the Material log search field (polls for async restore). */
+	public String getRetainedSearchText() {
+		return readRetainedInputValue(logSearch);
 	}
 	
 	
